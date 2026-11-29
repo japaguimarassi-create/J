@@ -52,7 +52,10 @@ ACTOR_PALETTES = {
     "majin_outcast": ((224,147,177),(68,28,61),(127,54,94),(228,193,89),(213,180,183)),
     "namekian_elder": ((103,174,112),(30,67,56),(81,111,73),(205,181,91),(210,217,184)),
     "saiyan_raider": ((187,139,108),(30,28,34),(38,51,78),(218,177,85),(178,192,207)),
-    "yardratian_mentor": ((132,179,158),(38,45,60),(75,88,105),(201,95,119),(199,211,200))
+    "yardratian_mentor": ((132,179,158),(38,45,60),(75,88,105),(201,95,119),(199,211,200)),
+    "kai_guardian_ally": ((151,183,218),(29,44,93),(74,102,159),(219,183,77),(222,226,240)),
+    "namekian_scout_ally": ((103,174,112),(30,67,56),(81,111,73),(205,181,91),(210,217,184)),
+    "saiyan_vanguard_ally": ((187,139,108),(30,28,34),(38,51,78),(218,177,85),(178,192,207))
 }
 
 def shade(color, factor):
@@ -69,8 +72,12 @@ ERAS = {
     "super": ((63, 99, 157), (222, 187, 82), (86, 207, 222))
 }
 
-def draw_actor(actor_id, palette):
-    skin, hair, cloth, accent, metal = palette
+def draw_actor(actor_id, palette, era):
+    skin, hair, base_cloth, base_accent, base_metal = palette
+    era_cloth, era_accent, era_metal = ERAS[era]
+    cloth = blend(base_cloth, era_cloth)
+    accent = blend(base_accent, era_accent)
+    metal = blend(base_metal, era_metal)
     image = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
     rng = random.Random(actor_id)
@@ -139,10 +146,11 @@ def draw_actor(actor_id, palette):
         x, y = rng.randrange(20,48), rng.randrange(20,32)
         pigment = metal if rng.random() < .6 else accent
         draw.point((x,y), fill=(*pigment,255))
-    image.save(ACTORS / f"{actor_id}.png", optimize=True)
+    image.save(ACTORS / f"{actor_id}_{era}.png", optimize=True)
 
 for actor_id, palette in ACTOR_PALETTES.items():
-    draw_actor(actor_id, palette)
+    for era in ERAS:
+        draw_actor(actor_id, palette, era)
 
 def draw_race_overlay(race_id, palette, era):
     skin, dark, base_cloth, base_accent = palette
@@ -321,7 +329,7 @@ for y in range(0,64,8):
 hair.save(HAIR / "hair_base.png", optimize=True)
 
 expected = {
-    "actors": (ACTORS,12,(128,128)),
+    "actors": (ACTORS,60,(128,128)),
     "races": (RACES,96,(64,64)),
     "faces": (FACES,36,(64,64)),
     "hair": (HAIR,1,(64,64)),
@@ -335,4 +343,4 @@ for name,(folder,count,size) in expected.items():
         with Image.open(path) as image:
             if image.size != size or image.mode != "RGBA":
                 raise SystemExit(f"{path}: expected RGBA {size}, found {image.mode} {image.size}")
-print("Generated 241 original visual assets: 12 actors, 96 race-era skins, 96 race-era portraits, 36 face variants, 1 hair atlas.")
+print("Generated 289 original visual assets: 60 actor-era textures, 96 race-era skins, 96 race-era portraits, 36 face variants, 1 hair atlas.")
