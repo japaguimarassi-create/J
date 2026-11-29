@@ -2,6 +2,8 @@ package br.com.japa.dbzur.core.commands;
 
 import br.com.japa.dbzur.core.content.MechanicDefinition;
 import br.com.japa.dbzur.core.content.MechanicsCatalog;
+import br.com.japa.dbzur.core.dragon.DragonBallLedger;
+import br.com.japa.dbzur.core.dragon.DragonBallService;
 import br.com.japa.dbzur.core.forms.TransformationService;
 import br.com.japa.dbzur.core.progression.LongStat;
 import br.com.japa.dbzur.core.progression.ProgressionCapability;
@@ -122,8 +124,55 @@ public final class DBZURCommands {
                         ));
                         return result.success() ? 1 : 0;
                     })))
+                .then(Commands.literal("dragon")
+                    .then(Commands.literal("status").executes(context -> {
+                        ServerPlayer player = context.getSource().getPlayerOrException();
+                        DragonBallLedger ledger = DragonBallLedger.get(player.getServer());
+                        long collected = ledger.snapshot().values().stream().filter(DragonBallLedger.BallRecord::collected).count();
+                        player.sendSystemMessage(Component.literal(
+                            "Dragon Ball cycle " + ledger.cycle() + " | registered " + ledger.snapshot().size()
+                                + "/7 | collected " + collected + "/7 | complete " + ledger.isComplete()
+                        ));
+                        return 1;
+                    }))
+                    .then(Commands.literal("collect")
+                        .then(Commands.argument("id", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 7)).executes(context -> {
+                            ServerPlayer player = context.getSource().getPlayerOrException();
+                            int id = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "id");
+                            DragonBallService.Result result = DragonBallService.collect(player, id);
+                            player.sendSystemMessage(Component.literal(
+                                result.success()
+                                    ? "Dragon Ball " + id + " collected. Cycle: " + result.cycle()
+                                    : "Collection rejected: " + result.reason()
+                            ));
+                            return result.success() ? 1 : 0;
+                        })))
+                    .then(Commands.literal("next-cycle")
+                        .requires(source -> source.hasPermission(2))
+                        .executes(context -> {
+                            ServerPlayer player = context.getSource().getPlayerOrException();
+                            DragonBallService.Result result = DragonBallService.nextCycle(player);
+                            player.sendSystemMessage(Component.literal(
+                                result.success()
+                                    ? "Dragon Ball cycle restarted: " + result.cycle()
+                                    : "Cycle restart rejected: " + result.reason()
+                            ));
+                            return result.success() ? 1 : 0;
+                        })))
                 .then(Commands.literal("admin")
                     .requires(source -> source.hasPermission(2))
+                    .then(Commands.literal("dragon-register")
+                        .then(Commands.argument("id", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 7)).executes(context -> {
+                            ServerPlayer player = context.getSource().getPlayerOrException();
+                            int id = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "id");
+                            DragonBallService.Result result = DragonBallService.register(player, id, player.blockPosition());
+                            player.sendSystemMessage(Component.literal(
+                                result.success()
+                                    ? "Dragon Ball " + id + " registered at your position in " + player.level().dimension().location()
+                                    : "Registration rejected: " + result.reason()
+                            ));
+                            return result.success() ? 1 : 0;
+                        })))
                     .then(Commands.literal("grant-tp")
                         .then(Commands.argument("amount", LongArgumentType.longArg(1L, Long.MAX_VALUE)).executes(context -> {
                             ServerPlayer player = context.getSource().getPlayerOrException();
