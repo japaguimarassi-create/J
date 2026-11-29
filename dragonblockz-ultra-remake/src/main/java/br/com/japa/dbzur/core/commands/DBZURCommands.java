@@ -108,7 +108,7 @@ public final class DBZURCommands {
                                         player.sendSystemMessage(Component.literal("Hair updated: style " + (style + 1) + ", color " + (color + 1) + "."));
                                     });
                                     return 1;
-                                })))))
+                                }))))
                     .then(Commands.literal("reset").executes(context -> {
                         ServerPlayer player = context.getSource().getPlayerOrException();
                         player.getCapability(ProgressionCapability.PLAYER).ifPresent(data -> {
