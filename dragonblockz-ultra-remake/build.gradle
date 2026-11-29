@@ -125,10 +125,10 @@ tasks.register('validateVisualAssets') {
     description = 'Validates all actor, race, face and hair texture resources.'
     def specs = [
         [path: 'textures/entity/actors', count: 12, width: 128, height: 128],
-        [path: 'textures/entity/races', count: 24, width: 64, height: 64],
+        [path: 'textures/entity/races', count: 96, width: 64, height: 64],
         [path: 'textures/entity/faces', count: 36, width: 64, height: 64],
         [path: 'textures/entity/hair', count: 1, width: 64, height: 64],
-        [path: 'textures/gui/races', count: 24, width: 64, height: 64]
+        [path: 'textures/gui/races', count: 96, width: 64, height: 64]
     ]
     doLast {
         def assetRoot = file('src/main/resources/assets/dbzur')
