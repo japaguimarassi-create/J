@@ -26,20 +26,22 @@ public record ActorProfile(
     double followRange,
     double armor,
     String dialogue,
-    List<String> visualFeatures
+    String visualEra,
+    List<String> visualFeatures,
+    String trainingStat,
+    long trainingUnits,
+    long trainingCost,
+    long minimumPower
 ) {
     public ActorProfile {
         visualFeatures = List.copyOf(visualFeatures);
+        trainingStat = trainingStat == null ? "" : trainingStat;
     }
 
     public static Optional<ActorProfile> find(String id) {
-        if (id == null || id.isBlank()) {
-            return Optional.empty();
-        }
+        if (id == null || id.isBlank()) return Optional.empty();
         ResourceLocation key = ResourceLocation.tryParse(DragonBlockZUltraRemake.MOD_ID + ":" + id);
-        if (key == null) {
-            return Optional.empty();
-        }
+        if (key == null) return Optional.empty();
         MechanicDefinition definition = MechanicsCatalog.find("actors", key);
         return definition == null ? Optional.empty() : Optional.of(fromDefinition(id, definition));
     }
@@ -48,13 +50,13 @@ public record ActorProfile(
         JsonObject parameters = definition.parameters();
         JsonArray array = parameters.getAsJsonArray("visual_features");
         List<String> features = new ArrayList<>();
-        for (JsonElement element : array) {
-            features.add(element.getAsString());
-        }
+        for (JsonElement element : array) features.add(element.getAsString());
+        String era = definition.stringValue("visual_era", "z");
+        if (!List.of("classic", "z", "gt", "super").contains(era)) era = "z";
         return new ActorProfile(
             id,
             definition.name(),
-            definition.stringValue("actor_role", "npc"),
+            definition.stringValue("actor_role", "neutral"),
             definition.stringValue("faction", "neutral"),
             definition.stringValue("race_family", "human"),
             definition.stringValue("model_profile", "human"),
@@ -65,30 +67,23 @@ public record ActorProfile(
             definition.doubleValue("follow_range", 16.0D),
             definition.doubleValue("armor", 0.0D),
             definition.stringValue("dialogue", "This character has nothing to say."),
-            features
+            era,
+            features,
+            definition.stringValue("training_stat", ""),
+            definition.longValue("training_units", 1L),
+            definition.longValue("training_cost", 0L),
+            definition.longValue("minimum_power", 0L)
         );
     }
 
-    public boolean hasFeature(String feature) {
-        return visualFeatures.contains(feature);
-    }
+    public boolean hasFeature(String feature) { return visualFeatures.contains(feature); }
+    public boolean isMaster() { return actorRole.equals("master") || actorRole.equals("mentor"); }
+    public boolean isAlly() { return actorRole.equals("ally"); }
+    public boolean isEnemy() { return actorRole.equals("enemy") && hostile; }
 
     public static ActorProfile fallback(String id) {
-        return new ActorProfile(
-            id,
-            "Unknown Character",
-            "npc",
-            "neutral",
-            "human",
-            "human",
-            false,
-            20.0D,
-            1.0D,
-            0.25D,
-            16.0D,
-            0.0D,
-            "This character has no dialogue profile.",
-            List.of()
-        );
+        return new ActorProfile(id, "Unknown Character", "neutral", "neutral", "human", "human", false,
+            20.0D, 1.0D, 0.25D, 16.0D, 0.0D, "This character has no dialogue profile.",
+            "z", List.of(), "", 1L, 0L, 0L);
     }
 }
