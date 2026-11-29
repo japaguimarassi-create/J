@@ -44,7 +44,15 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
 
     @Override
     public ResourceLocation getTextureLocation(ActorModule.ActorEntity entity) {
-        return new ResourceLocation(DragonBlockZUltraRemake.MOD_ID, "textures/entity/actor.png");
+        String texture = switch (entity.getProfile().modelProfile()) {
+            case "saiyan" -> "saiyan";
+            case "namekian" -> "namekian";
+            case "arcosian" -> "arcosian";
+            case "android" -> "android";
+            case "majin" -> "majin";
+            default -> "human";
+        };
+        return new ResourceLocation(DragonBlockZUltraRemake.MOD_ID, "textures/entity/" + texture + ".png");
     }
 
     public static final class Model extends HierarchicalModel<ActorModule.ActorEntity> {

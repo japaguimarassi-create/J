@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Majin Outcast",
+  "description": "Majin Outcast is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
+  "parameters": {
+    "actor_role": "enemy",
+    "faction": "majin_clans",
+    "race_family": "majin",
+    "model_profile": "majin",
+    "hostile": true,
+    "max_health": 95,
+    "attack_damage": 8,
+    "movement_speed": 0.24,
+    "follow_range": 20,
+    "armor": 6,
+    "dialogue": "I was cast out. Now I choose who gets to stay.",
+    "visual_features": [
+      "cape"
+    ]
+  }
+}

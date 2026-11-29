@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Android Sentinel",
+  "description": "Android Sentinel is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
+  "parameters": {
+    "actor_role": "enemy",
+    "faction": "red_ribbon_remnants",
+    "race_family": "android",
+    "model_profile": "android",
+    "hostile": true,
+    "max_health": 88,
+    "attack_damage": 9,
+    "movement_speed": 0.29,
+    "follow_range": 26,
+    "armor": 12,
+    "dialogue": "Threat assessment complete. Neutralization protocol engaged.",
+    "visual_features": [
+      "armor",
+      "scouter",
+      "energy_core"
+    ]
+  }
+}

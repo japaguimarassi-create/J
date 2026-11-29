@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Bio-Android Stalker",
+  "description": "Bio-Android Stalker is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
+  "parameters": {
+    "actor_role": "enemy",
+    "faction": "bio_lab",
+    "race_family": "bio_android",
+    "model_profile": "android",
+    "hostile": true,
+    "max_health": 110,
+    "attack_damage": 11,
+    "movement_speed": 0.32,
+    "follow_range": 32,
+    "armor": 8,
+    "dialogue": "Your biological signature will improve my evolution.",
+    "visual_features": [
+      "armor",
+      "tail",
+      "horns"
+    ]
+  }
+}

@@ -3,7 +3,6 @@ package br.com.japa.dbzur.core.content;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.resources.ResourceLocation;
-
 import java.util.List;
 import java.util.Map;
 
@@ -20,7 +19,8 @@ public final class MechanicDefinitionValidator {
         Map.entry("wishes", List.of("requirements", "effects", "category", "cooldown_days")),
         Map.entry("life_stages", List.of("stage", "minimum_years", "maximum_years", "growth_modifier", "stat_modifiers")),
         Map.entry("recipes", List.of("inputs", "output", "processing_ticks", "station")),
-        Map.entry("events", List.of("trigger", "duration_ticks", "difficulty", "reward_profile", "activation_window"))
+        Map.entry("events", List.of("trigger", "duration_ticks", "difficulty", "reward_profile", "activation_window")),
+        Map.entry("actors", List.of("actor_role", "faction", "race_family", "model_profile", "hostile", "max_health", "attack_damage", "movement_speed", "follow_range", "armor", "dialogue", "visual_features"))
     );
 
     private MechanicDefinitionValidator() {
@@ -44,7 +44,6 @@ public final class MechanicDefinitionValidator {
         if (!json.has("parameters") || !json.get("parameters").isJsonObject()) {
             throw new IllegalArgumentException("parameters must be an object: " + id);
         }
-
         JsonObject parameters = json.getAsJsonObject("parameters");
         for (String key : REQUIRED_PARAMETERS.get(category)) {
             JsonElement value = parameters.get(key);
@@ -58,8 +57,50 @@ public final class MechanicDefinitionValidator {
         if (category.equals("classes") && !parameters.get("stat_modifiers").isJsonObject()) {
             throw new IllegalArgumentException("stat_modifiers must be an object: " + id);
         }
-        if (category.equals("techniques") && !parameters.get("range").isJsonPrimitive()) {
+        if (category.equals("techniques") && (!parameters.get("range").isJsonPrimitive() ||
+            !parameters.getAsJsonPrimitive("range").isNumber())) {
             throw new IllegalArgumentException("technique range must be numeric: " + id);
+        }
+        if (category.equals("actors")) {
+            validateActor(parameters, id);
+        }
+    }
+
+    private static void validateActor(JsonObject parameters, ResourceLocation id) {
+        for (String key : List.of("actor_role", "faction", "race_family", "model_profile", "dialogue")) {
+            JsonElement value = parameters.get(key);
+            if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString() ||
+                value.getAsString().isBlank()) {
+                throw new IllegalArgumentException("actor field must be non-empty text '" + key + "': " + id);
+            }
+        }
+        JsonElement hostile = parameters.get("hostile");
+        if (hostile == null || !hostile.isJsonPrimitive() || !hostile.getAsJsonPrimitive().isBoolean()) {
+            throw new IllegalArgumentException("actor hostile must be boolean: " + id);
+        }
+        for (String key : List.of("max_health", "attack_damage", "movement_speed", "follow_range", "armor")) {
+            JsonElement value = parameters.get(key);
+            if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) {
+                throw new IllegalArgumentException("actor field must be numeric '" + key + "': " + id);
+            }
+            double number = value.getAsDouble();
+            if (!Double.isFinite(number) || number < 0.0D) {
+                throw new IllegalArgumentException("actor field must be finite and non-negative '" + key + "': " + id);
+            }
+        }
+        if (parameters.get("max_health").getAsDouble() <= 0.0D ||
+            parameters.get("movement_speed").getAsDouble() <= 0.0D ||
+            parameters.get("follow_range").getAsDouble() <= 0.0D) {
+            throw new IllegalArgumentException("actor health, movement speed and follow range must be positive: " + id);
+        }
+        JsonElement features = parameters.get("visual_features");
+        if (features == null || !features.isJsonArray() || features.getAsJsonArray().isEmpty()) {
+            throw new IllegalArgumentException("actor visual_features must be a non-empty array: " + id);
+        }
+        for (JsonElement feature : features.getAsJsonArray()) {
+            if (!feature.isJsonPrimitive() || !feature.getAsJsonPrimitive().isString() || feature.getAsString().isBlank()) {
+                throw new IllegalArgumentException("actor visual feature must be non-empty text: " + id);
+            }
         }
     }
 

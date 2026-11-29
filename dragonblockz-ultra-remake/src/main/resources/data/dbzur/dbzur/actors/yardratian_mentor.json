@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Yardratian Mentor",
+  "description": "Yardratian Mentor is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
+  "parameters": {
+    "actor_role": "mentor",
+    "faction": "yardratian_order",
+    "race_family": "yardratian",
+    "model_profile": "human",
+    "hostile": false,
+    "max_health": 62,
+    "attack_damage": 0,
+    "movement_speed": 0.24,
+    "follow_range": 18,
+    "armor": 1,
+    "dialogue": "Control your energy before attempting to cross space in an instant.",
+    "visual_features": [
+      "cape"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Demon Realm Raider",
+  "description": "Demon Realm Raider is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
+  "parameters": {
+    "actor_role": "enemy",
+    "faction": "demon_realm",
+    "race_family": "demon",
+    "model_profile": "majin",
+    "hostile": true,
+    "max_health": 105,
+    "attack_damage": 10,
+    "movement_speed": 0.3,
+    "follow_range": 26,
+    "armor": 9,
+    "dialogue": "The boundary between worlds is about to break.",
+    "visual_features": [
+      "horns",
+      "cape",
+      "energy_core"
+    ]
+  }
+}

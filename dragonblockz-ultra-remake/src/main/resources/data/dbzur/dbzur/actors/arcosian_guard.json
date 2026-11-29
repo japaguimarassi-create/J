@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Arcosian Guard",
+  "description": "Arcosian Guard is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
+  "parameters": {
+    "actor_role": "enemy",
+    "faction": "frieza_force",
+    "race_family": "arcosian",
+    "model_profile": "arcosian",
+    "hostile": true,
+    "max_health": 72,
+    "attack_damage": 8.5,
+    "movement_speed": 0.26,
+    "follow_range": 30,
+    "armor": 9,
+    "dialogue": "You are trespassing in imperial territory.",
+    "visual_features": [
+      "horns",
+      "armor"
+    ]
+  }
+}

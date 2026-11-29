@@ -7,43 +7,25 @@ plugins {
 
 version = mod_version
 group = mod_group_id
-
-base {
-    archivesName = mod_id
-}
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
-}
+base { archivesName = mod_id }
+java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
 
 minecraft {
     mappings channel: 'official', version: minecraft_version
     copyIdeResources = true
-
     runs {
         configureEach {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'info'
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
+            mods { "${mod_id}" { source sourceSets.main } }
         }
-        client {
-        }
-        server {
-            args '--nogui'
-        }
+        client {}
+        server { args '--nogui' }
     }
 }
 
-sourceSets.main.resources {
-    srcDir 'src/generated/resources'
-}
+sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
@@ -53,29 +35,22 @@ dependencies {
 
 tasks.named('processResources') {
     def replaceProperties = [
-        mod_id: mod_id,
-        mod_name: mod_name,
-        mod_version: mod_version,
-        mod_license: mod_license,
-        mod_authors: mod_authors,
-        mod_description: mod_description,
-        loader_version_range: loader_version_range,
-        minecraft_version_range: minecraft_version_range,
-        forge_version_range: forge_version_range
+        mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
+        mod_license: mod_license, mod_authors: mod_authors,
+        mod_description: mod_description, loader_version_range: loader_version_range,
+        minecraft_version_range: minecraft_version_range, forge_version_range: forge_version_range
     ]
     inputs.properties replaceProperties
-    filesMatching('META-INF/mods.toml') {
-        expand replaceProperties
-    }
+    filesMatching('META-INF/mods.toml') { expand replaceProperties }
 }
 
 tasks.register('validateMechanicsCatalog') {
     group = 'verification'
-    description = 'Validates the complete data-driven mechanics catalog.'
+    description = 'Validates the integrated mechanics and actor catalog.'
     def expected = [
         races: 24, classes: 24, forms: 128, techniques: 256,
         planets: 64, missions: 128, masters: 64, traits: 64,
-        wishes: 32, life_stages: 16, recipes: 64, events: 32
+        wishes: 32, life_stages: 16, recipes: 64, events: 32, actors: 12
     ]
     def required = [
         races: ['family','lifespan_years','base_stats','ki_capacity','stamina_capacity','ki_regeneration','stamina_regeneration'],
@@ -89,81 +64,70 @@ tasks.register('validateMechanicsCatalog') {
         wishes: ['requirements','effects','category','cooldown_days'],
         life_stages: ['stage','minimum_years','maximum_years','growth_modifier','stat_modifiers'],
         recipes: ['inputs','output','processing_ticks','station'],
-        events: ['trigger','duration_ticks','difficulty','reward_profile','activation_window']
+        events: ['trigger','duration_ticks','difficulty','reward_profile','activation_window'],
+        actors: ['actor_role','faction','race_family','model_profile','hostile','max_health','attack_damage','movement_speed','follow_range','armor','dialogue','visual_features']
     ]
     doLast {
         def root = file('src/main/resources/data/dbzur/dbzur')
-        if (!root.isDirectory()) {
-            throw new GradleException('Mechanics catalog directory is missing')
-        }
+        if (!root.isDirectory()) throw new GradleException('Mechanics catalog directory is missing')
         int total = 0
         expected.each { category, count ->
             def directory = new File(root, category)
             def resources = fileTree(directory).matching { include '**/*.json' }.files
-            if (resources.size() != count) {
-                throw new GradleException("${category}: expected ${count} definitions, found ${resources.size()}")
-            }
+            if (resources.size() != count) throw new GradleException("${category}: expected ${count}, found ${resources.size()}")
             resources.each { resource ->
                 def json
-                try {
-                    json = new groovy.json.JsonSlurper().parse(resource)
-                } catch (Exception error) {
-                    throw new GradleException("Invalid JSON in ${resource}: ${error.message}")
-                }
+                try { json = new groovy.json.JsonSlurper().parse(resource) }
+                catch (Exception error) { throw new GradleException("Invalid JSON in ${resource}: ${error.message}") }
                 if (json.schema != 1 || json.category != category || !(json.name instanceof String) ||
                     !json.name.trim() || !(json.description instanceof String) ||
                     !json.description.trim() || !(json.parameters instanceof Map)) {
                     throw new GradleException("Invalid top-level schema in ${resource}")
                 }
                 required[category].each { key ->
-                    if (!json.parameters.containsKey(key) || json.parameters[key] == null) {
+                    if (!json.parameters.containsKey(key) || json.parameters[key] == null)
                         throw new GradleException("Missing parameter ${key} in ${resource}")
-                    }
                 }
-                if (category == 'races' && !(json.parameters.base_stats instanceof Map)) {
+                if (category == 'races' && !(json.parameters.base_stats instanceof Map))
                     throw new GradleException("base_stats must be an object in ${resource}")
-                }
-                if (category == 'classes' && !(json.parameters.stat_modifiers instanceof Map)) {
+                if (category == 'classes' && !(json.parameters.stat_modifiers instanceof Map))
                     throw new GradleException("stat_modifiers must be an object in ${resource}")
-                }
-                if (category == 'techniques' && !(json.parameters.range instanceof Number)) {
+                if (category == 'techniques' && !(json.parameters.range instanceof Number))
                     throw new GradleException("range must be numeric in ${resource}")
+                if (category == 'actors') {
+                    def p = json.parameters
+                    def numbers = ['max_health','attack_damage','movement_speed','follow_range','armor']
+                    def validNumbers = numbers.every { k -> p[k] instanceof Number &&
+                        Double.isFinite((p[k] as Number).doubleValue()) && (p[k] as Number).doubleValue() >= 0.0d }
+                    def texts = ['actor_role','faction','race_family','model_profile','dialogue']
+                    def validTexts = texts.every { k -> p[k] instanceof String && !p[k].trim().isEmpty() }
+                    if (!validNumbers || !validTexts || !(p.hostile instanceof Boolean) ||
+                        !(p.visual_features instanceof List) || p.visual_features.isEmpty() ||
+                        !p.visual_features.every { it instanceof String && !it.trim().isEmpty() } ||
+                        (p.max_health as Number).doubleValue() <= 0.0d ||
+                        (p.movement_speed as Number).doubleValue() <= 0.0d ||
+                        (p.follow_range as Number).doubleValue() <= 0.0d)
+                        throw new GradleException("Invalid actor profile in ${resource}")
                 }
                 total++
             }
         }
         def unexpected = root.listFiles()?.findAll { it.isDirectory() && !expected.containsKey(it.name) } ?: []
-        if (!unexpected.isEmpty()) {
-            throw new GradleException("Unexpected catalog categories: ${unexpected*.name}")
-        }
-        if (total != 896) {
-            throw new GradleException("Expected 896 mechanic definitions, found ${total}")
-        }
-        logger.lifecycle("Validated ${total} mechanics definitions across ${expected.size()} categories.")
+        if (!unexpected.isEmpty()) throw new GradleException("Unexpected catalog categories: ${unexpected*.name}")
+        if (total != 908) throw new GradleException("Expected 908 definitions, found ${total}")
+        logger.lifecycle("Validated ${total} definitions across ${expected.size()} categories.")
     }
 }
 
-tasks.named('check') {
-    dependsOn 'validateMechanicsCatalog'
-}
-
-tasks.named('test') {
-    useJUnitPlatform()
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-}
-
+tasks.named('check') { dependsOn 'validateMechanicsCatalog' }
+tasks.named('test') { useJUnitPlatform() }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 tasks.named('jar') {
     manifest {
         attributes([
-            'Specification-Title': mod_id,
-            'Specification-Vendor': mod_authors,
-            'Specification-Version': '1',
-            'Implementation-Title': project.name,
-            'Implementation-Version': project.version,
-            'Implementation-Vendor': mod_authors
+            'Specification-Title': mod_id, 'Specification-Vendor': mod_authors,
+            'Specification-Version': '1', 'Implementation-Title': project.name,
+            'Implementation-Version': project.version, 'Implementation-Vendor': mod_authors
         ])
     }
     finalizedBy 'reobfJar'

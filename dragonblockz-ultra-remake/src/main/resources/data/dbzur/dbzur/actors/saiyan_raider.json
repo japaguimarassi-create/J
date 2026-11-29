@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Saiyan Raider",
+  "description": "Saiyan Raider is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
+  "parameters": {
+    "actor_role": "enemy",
+    "faction": "saiyan_raiders",
+    "race_family": "saiyan",
+    "model_profile": "saiyan",
+    "hostile": true,
+    "max_health": 48,
+    "attack_damage": 7,
+    "movement_speed": 0.31,
+    "follow_range": 28,
+    "armor": 5,
+    "dialogue": "Power is all that matters. Prove that you can survive.",
+    "visual_features": [
+      "tail",
+      "spiky_hair",
+      "armor"
+    ]
+  }
+}

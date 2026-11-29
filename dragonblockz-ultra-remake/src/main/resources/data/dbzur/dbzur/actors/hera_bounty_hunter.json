@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Hera Bounty Hunter",
+  "description": "Hera Bounty Hunter is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
+  "parameters": {
+    "actor_role": "enemy",
+    "faction": "galactic_bounty_guild",
+    "race_family": "hera",
+    "model_profile": "arcosian",
+    "hostile": true,
+    "max_health": 84,
+    "attack_damage": 9,
+    "movement_speed": 0.29,
+    "follow_range": 30,
+    "armor": 7,
+    "dialogue": "Your bounty will fund my next expedition.",
+    "visual_features": [
+      "armor",
+      "horns",
+      "cape"
+    ]
+  }
+}

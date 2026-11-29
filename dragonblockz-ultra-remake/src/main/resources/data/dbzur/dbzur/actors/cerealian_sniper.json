@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Cerealian Sniper",
+  "description": "Cerealian Sniper is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
+  "parameters": {
+    "actor_role": "enemy",
+    "faction": "cerealian_resistance",
+    "race_family": "cerealian",
+    "model_profile": "human",
+    "hostile": true,
+    "max_health": 39,
+    "attack_damage": 10,
+    "movement_speed": 0.28,
+    "follow_range": 36,
+    "armor": 2,
+    "dialogue": "I can see your weak point from here.",
+    "visual_features": [
+      "scouter"
+    ]
+  }
+}
