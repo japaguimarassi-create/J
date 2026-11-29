@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Namekian Scout",
+  "description": "A recruitable Namekian scout who follows the assigned player and helps defend the team.",
+  "parameters": {
+    "actor_role": "ally",
+    "faction": "namekian_clan",
+    "race_family": "namekian",
+    "model_profile": "namekian",
+    "hostile": false,
+    "max_health": 78,
+    "attack_damage": 6,
+    "movement_speed": 0.31,
+    "follow_range": 30,
+    "armor": 4,
+    "dialogue": "I know these lands. Let us travel together.",
+    "visual_era": "classic",
+    "visual_features": [
+      "antennae",
+      "pointed_ears",
+      "cape"
+    ]
+  }
+}
