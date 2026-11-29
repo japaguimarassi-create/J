@@ -185,7 +185,7 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
                 .addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(-5.0F, -12.0F, 0.0F));
             rightArm.addOrReplaceChild("forearm_guard", CubeListBuilder.create().texOffs(0, 80)
                 .addBox(-3.1F, 4.5F, -2.3F, 4.2F, 3.5F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-            PartDefinition leftArm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(32, 48).mirror()
+            PartDefinition leftArm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 48)
                 .addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(5.0F, -12.0F, 0.0F));
             leftArm.addOrReplaceChild("forearm_guard", CubeListBuilder.create().texOffs(0, 80)
                 .addBox(-1.1F, 4.5F, -2.3F, 4.2F, 3.5F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
@@ -193,7 +193,7 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
                 .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(-2.0F, -2.0F, 0.0F));
             rightLeg.addOrReplaceChild("boot", CubeListBuilder.create().texOffs(16, 80)
                 .addBox(-2.2F, 8.0F, -2.3F, 4.4F, 4.0F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-            PartDefinition leftLeg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48).mirror()
+            PartDefinition leftLeg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48)
                 .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(2.0F, -2.0F, 0.0F));
             leftLeg.addOrReplaceChild("boot", CubeListBuilder.create().texOffs(16, 80)
                 .addBox(-2.2F, 8.0F, -2.3F, 4.4F, 4.0F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
