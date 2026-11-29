@@ -75,6 +75,17 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
         private final ModelPart halo;
         private final ModelPart horns;
         private final ModelPart energyCore;
+        private final ModelPart shoulderGuards;
+        private final ModelPart belt;
+        private final ModelPart backSpikes;
+        private final ModelPart headTentacle;
+        private final ModelPart earFins;
+        private final ModelPart wingLeft;
+        private final ModelPart wingRight;
+        private final ModelPart forearmRight;
+        private final ModelPart forearmLeft;
+        private final ModelPart bootRight;
+        private final ModelPart bootLeft;
 
         public Model(ModelPart root) {
             this.root = root;
@@ -96,6 +107,17 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
             cape = body.getChild("cape");
             halo = root.getChild("halo");
             energyCore = body.getChild("energy_core");
+            shoulderGuards = body.getChild("shoulder_guards");
+            belt = body.getChild("belt");
+            backSpikes = body.getChild("back_spikes");
+            headTentacle = head.getChild("head_tentacle");
+            earFins = head.getChild("ear_fins");
+            wingLeft = root.getChild("wing_left");
+            wingRight = root.getChild("wing_right");
+            forearmRight = root.getChild("right_arm").getChild("forearm_guard");
+            forearmLeft = root.getChild("left_arm").getChild("forearm_guard");
+            bootRight = root.getChild("right_leg").getChild("boot");
+            bootLeft = root.getChild("left_leg").getChild("boot");
         }
 
         public static LayerDefinition createBodyLayer() {
@@ -122,6 +144,11 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
             head.addOrReplaceChild("horns", CubeListBuilder.create().texOffs(104, 0)
                 .addBox(-3.5F, -2.0F, -1.0F, 2.0F, 4.0F, 2.0F, none)
                 .addBox(1.5F, -2.0F, -1.0F, 2.0F, 4.0F, 2.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+            head.addOrReplaceChild("head_tentacle", CubeListBuilder.create().texOffs(72, 16)
+                .addBox(-1.0F, -7.0F, -1.0F, 2.0F, 7.0F, 2.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+            head.addOrReplaceChild("ear_fins", CubeListBuilder.create().texOffs(88, 32)
+                .addBox(-6.0F, 1.0F, -1.0F, 3.0F, 2.0F, 2.0F, none)
+                .addBox(3.0F, 1.0F, -1.0F, 3.0F, 2.0F, 2.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
 
             PartDefinition body = root.addOrReplaceChild(
                 "body",
@@ -134,19 +161,38 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
                 .addBox(-4.0F, 10.0F, 2.2F, 8.0F, 8.0F, 1.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
             body.addOrReplaceChild("energy_core", CubeListBuilder.create().texOffs(88, 16)
                 .addBox(-1.5F, 3.0F, -2.8F, 3.0F, 3.0F, 1.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+            body.addOrReplaceChild("shoulder_guards", CubeListBuilder.create().texOffs(0, 64)
+                .addBox(-6.0F, -1.0F, -2.8F, 4.0F, 3.0F, 5.6F, new CubeDeformation(0.15F))
+                .addBox(2.0F, -1.0F, -2.8F, 4.0F, 3.0F, 5.6F, new CubeDeformation(0.15F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+            body.addOrReplaceChild("belt", CubeListBuilder.create().texOffs(32, 64)
+                .addBox(-4.1F, 8.5F, -2.2F, 8.2F, 2.0F, 4.4F, new CubeDeformation(0.08F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+            body.addOrReplaceChild("back_spikes", CubeListBuilder.create().texOffs(56, 64)
+                .addBox(-3.0F, 1.0F, 2.0F, 6.0F, 7.0F, 2.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-            root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16)
+            PartDefinition rightArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16)
                 .addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(-5.0F, -12.0F, 0.0F));
-            root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 48)
+            rightArm.addOrReplaceChild("forearm_guard", CubeListBuilder.create().texOffs(0, 80)
+                .addBox(-3.1F, 4.5F, -2.3F, 4.2F, 3.5F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+            PartDefinition leftArm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 48)
                 .addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(5.0F, -12.0F, 0.0F));
-            root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16)
+            leftArm.addOrReplaceChild("forearm_guard", CubeListBuilder.create().texOffs(0, 80)
+                .addBox(-1.1F, 4.5F, -2.3F, 4.2F, 3.5F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+            PartDefinition rightLeg = root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16)
                 .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(-2.0F, -2.0F, 0.0F));
-            root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48)
+            rightLeg.addOrReplaceChild("boot", CubeListBuilder.create().texOffs(16, 80)
+                .addBox(-2.2F, 8.0F, -2.3F, 4.4F, 4.0F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+            PartDefinition leftLeg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48)
                 .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(2.0F, -2.0F, 0.0F));
+            leftLeg.addOrReplaceChild("boot", CubeListBuilder.create().texOffs(16, 80)
+                .addBox(-2.2F, 8.0F, -2.3F, 4.4F, 4.0F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
             root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(104, 24)
                 .addBox(-1.0F, 0.0F, 0.0F, 2.0F, 2.0F, 10.0F, none), PartPose.offset(0.0F, -9.0F, 2.0F));
             root.addOrReplaceChild("halo", CubeListBuilder.create().texOffs(104, 16)
                 .addBox(-4.0F, -1.0F, -4.0F, 8.0F, 1.0F, 8.0F, none), PartPose.offset(0.0F, -23.0F, 0.0F));
+            root.addOrReplaceChild("wing_left", CubeListBuilder.create().texOffs(32, 80)
+                .addBox(-10.0F, -1.0F, 0.0F, 10.0F, 13.0F, 2.0F, none), PartPose.offset(-4.0F, -13.0F, 2.0F));
+            root.addOrReplaceChild("wing_right", CubeListBuilder.create().texOffs(56, 80)
+                .addBox(0.0F, -1.0F, 0.0F, 10.0F, 13.0F, 2.0F, none), PartPose.offset(4.0F, -13.0F, 2.0F));
             return LayerDefinition.create(mesh, 128, 128);
         }
 
@@ -172,6 +218,21 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
             cape.visible = profile.hasFeature("cape");
             halo.visible = profile.hasFeature("halo");
             energyCore.visible = profile.hasFeature("energy_core");
+            String model = profile.modelProfile();
+            shoulderGuards.visible = profile.hasFeature("armor") || model.equals("android") || model.equals("arcosian");
+            belt.visible = profile.hasFeature("armor") || model.equals("android") || model.equals("saiyan");
+            backSpikes.visible = model.equals("arcosian") || model.equals("bio_android");
+            headTentacle.visible = model.equals("majin");
+            earFins.visible = model.equals("namekian") || model.equals("hera");
+            wingLeft.visible = model.equals("bio_android") || profile.hasFeature("wings");
+            wingRight.visible = wingLeft.visible;
+            forearmRight.visible = profile.hasFeature("armor") || model.equals("android");
+            forearmLeft.visible = forearmRight.visible;
+            bootRight.visible = profile.hasFeature("armor") || model.equals("android");
+            bootLeft.visible = bootRight.visible;
+            headTentacle.xRot = Mth.sin(ageInTicks * 0.07F) * 0.12F;
+            wingLeft.zRot = Mth.sin(ageInTicks * 0.12F) * 0.08F;
+            wingRight.zRot = -wingLeft.zRot;
         }
 
         @Override
