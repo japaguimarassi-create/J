@@ -60,6 +60,11 @@ public final class RaceAppearanceCatalog {
         return NAMES.getOrDefault(raceId, "Unknown Race");
     }
 
+    public static String translationKey(String raceId) {
+        String key = RACE_IDS.contains(raceId) ? raceId : "human";
+        return "race.dbzur." + key;
+    }
+
     public static boolean supportsRace(String raceId) {
         return RACE_IDS.contains(raceId);
     }
