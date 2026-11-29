@@ -144,21 +144,21 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
             head.addOrReplaceChild("hair_spikes", CubeListBuilder.create()
                 .texOffs(32, 0).addBox(-4.0F, -4.0F, -3.0F, 8.0F, 5.0F, 7.0F, none), PartPose.offset(0.0F, 1.0F, 0.0F));
             head.addOrReplaceChild("antenna_left", CubeListBuilder.create()
-                .texOffs(64, 0).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 6.0F, 1.0F, none), PartPose.offset(-1.2F, 0.0F, 0.0F));
+                .texOffs(0, 64).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 6.0F, 1.0F, none), PartPose.offset(-1.2F, 0.0F, 0.0F));
             head.addOrReplaceChild("antenna_right", CubeListBuilder.create()
-                .texOffs(68, 0).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 6.0F, 1.0F, none), PartPose.offset(1.2F, 0.0F, 0.0F));
+                .texOffs(5, 64).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 6.0F, 1.0F, none), PartPose.offset(1.2F, 0.0F, 0.0F));
             head.addOrReplaceChild("ear_left", CubeListBuilder.create()
-                .texOffs(72, 0).addBox(-5.0F, 2.0F, -1.5F, 2.0F, 3.0F, 3.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+                .texOffs(10, 64).addBox(-5.0F, 2.0F, -1.5F, 2.0F, 3.0F, 3.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
             head.addOrReplaceChild("ear_right", CubeListBuilder.create()
-                .texOffs(82, 0).addBox(3.0F, 2.0F, -1.5F, 2.0F, 3.0F, 3.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+                .texOffs(21, 64).addBox(3.0F, 2.0F, -1.5F, 2.0F, 3.0F, 3.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
             head.addOrReplaceChild("scouter", CubeListBuilder.create()
-                .texOffs(92, 0).addBox(2.2F, 2.0F, -4.6F, 2.3F, 2.8F, 1.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
-            head.addOrReplaceChild("horns", CubeListBuilder.create().texOffs(104, 0)
+                .texOffs(32, 64).addBox(2.2F, 2.0F, -4.6F, 2.3F, 2.8F, 1.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+            head.addOrReplaceChild("horns", CubeListBuilder.create().texOffs(40, 64)
                 .addBox(-3.5F, -2.0F, -1.0F, 2.0F, 4.0F, 2.0F, none)
                 .addBox(1.5F, -2.0F, -1.0F, 2.0F, 4.0F, 2.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
-            head.addOrReplaceChild("head_tentacle", CubeListBuilder.create().texOffs(72, 16)
+            head.addOrReplaceChild("head_tentacle", CubeListBuilder.create().texOffs(49, 64)
                 .addBox(-1.0F, -7.0F, -1.0F, 2.0F, 7.0F, 2.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
-            head.addOrReplaceChild("ear_fins", CubeListBuilder.create().texOffs(88, 32)
+            head.addOrReplaceChild("ear_fins", CubeListBuilder.create().texOffs(58, 64)
                 .addBox(-6.0F, 1.0F, -1.0F, 3.0F, 2.0F, 2.0F, none)
                 .addBox(3.0F, 1.0F, -1.0F, 3.0F, 2.0F, 2.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
 
@@ -167,43 +167,43 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
                 CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, none),
                 PartPose.offset(0.0F, -14.0F, 0.0F)
             );
-            body.addOrReplaceChild("chest_armor", CubeListBuilder.create().texOffs(40, 24)
+            body.addOrReplaceChild("chest_armor", CubeListBuilder.create().texOffs(75, 100)
                 .addBox(-4.2F, 0.5F, -2.5F, 8.4F, 5.5F, 1.0F, new CubeDeformation(0.1F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-            body.addOrReplaceChild("cape", CubeListBuilder.create().texOffs(56, 16)
+            body.addOrReplaceChild("cape", CubeListBuilder.create().texOffs(95, 100)
                 .addBox(-4.0F, 10.0F, 2.2F, 8.0F, 8.0F, 1.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
-            body.addOrReplaceChild("energy_core", CubeListBuilder.create().texOffs(88, 16)
+            body.addOrReplaceChild("energy_core", CubeListBuilder.create().texOffs(116, 100)
                 .addBox(-1.5F, 3.0F, -2.8F, 3.0F, 3.0F, 1.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
-            body.addOrReplaceChild("shoulder_guards", CubeListBuilder.create().texOffs(0, 64)
+            body.addOrReplaceChild("shoulder_guards", CubeListBuilder.create().texOffs(0, 76)
                 .addBox(-6.0F, -1.0F, -2.8F, 4.0F, 3.0F, 5.6F, new CubeDeformation(0.15F))
                 .addBox(2.0F, -1.0F, -2.8F, 4.0F, 3.0F, 5.6F, new CubeDeformation(0.15F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-            body.addOrReplaceChild("belt", CubeListBuilder.create().texOffs(32, 64)
+            body.addOrReplaceChild("belt", CubeListBuilder.create().texOffs(22, 76)
                 .addBox(-4.1F, 8.5F, -2.2F, 8.2F, 2.0F, 4.4F, new CubeDeformation(0.08F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-            body.addOrReplaceChild("back_spikes", CubeListBuilder.create().texOffs(56, 64)
+            body.addOrReplaceChild("back_spikes", CubeListBuilder.create().texOffs(50, 76)
                 .addBox(-3.0F, 1.0F, 2.0F, 6.0F, 7.0F, 2.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
 
             PartDefinition rightArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16)
                 .addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(-5.0F, -12.0F, 0.0F));
-            rightArm.addOrReplaceChild("forearm_guard", CubeListBuilder.create().texOffs(0, 80)
+            rightArm.addOrReplaceChild("forearm_guard", CubeListBuilder.create().texOffs(68, 76)
                 .addBox(-3.1F, 4.5F, -2.3F, 4.2F, 3.5F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-            PartDefinition leftArm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 48)
+            PartDefinition leftArm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror()
                 .addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(5.0F, -12.0F, 0.0F));
-            leftArm.addOrReplaceChild("forearm_guard", CubeListBuilder.create().texOffs(0, 80)
+            leftArm.addOrReplaceChild("forearm_guard", CubeListBuilder.create().texOffs(87, 76)
                 .addBox(-1.1F, 4.5F, -2.3F, 4.2F, 3.5F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
             PartDefinition rightLeg = root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16)
                 .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(-2.0F, -2.0F, 0.0F));
-            rightLeg.addOrReplaceChild("boot", CubeListBuilder.create().texOffs(16, 80)
+            rightLeg.addOrReplaceChild("boot", CubeListBuilder.create().texOffs(75, 90)
                 .addBox(-2.2F, 8.0F, -2.3F, 4.4F, 4.0F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-            PartDefinition leftLeg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48)
+            PartDefinition leftLeg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 16).mirror()
                 .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(2.0F, -2.0F, 0.0F));
-            leftLeg.addOrReplaceChild("boot", CubeListBuilder.create().texOffs(16, 80)
+            leftLeg.addOrReplaceChild("boot", CubeListBuilder.create().texOffs(94, 90)
                 .addBox(-2.2F, 8.0F, -2.3F, 4.4F, 4.0F, 4.6F, new CubeDeformation(0.12F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-            root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(104, 24)
+            root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(50, 90)
                 .addBox(-1.0F, 0.0F, 0.0F, 2.0F, 2.0F, 10.0F, none), PartPose.offset(0.0F, -9.0F, 2.0F));
-            root.addOrReplaceChild("halo", CubeListBuilder.create().texOffs(104, 16)
+            root.addOrReplaceChild("halo", CubeListBuilder.create().texOffs(69, 64)
                 .addBox(-4.0F, -1.0F, -4.0F, 8.0F, 1.0F, 8.0F, none), PartPose.offset(0.0F, -23.0F, 0.0F));
-            root.addOrReplaceChild("wing_left", CubeListBuilder.create().texOffs(32, 80)
+            root.addOrReplaceChild("wing_left", CubeListBuilder.create().texOffs(0, 90)
                 .addBox(-10.0F, -1.0F, 0.0F, 10.0F, 13.0F, 2.0F, none), PartPose.offset(-4.0F, -13.0F, 2.0F));
-            root.addOrReplaceChild("wing_right", CubeListBuilder.create().texOffs(56, 80)
+            root.addOrReplaceChild("wing_right", CubeListBuilder.create().texOffs(25, 90)
                 .addBox(0.0F, -1.0F, 0.0F, 10.0F, 13.0F, 2.0F, none), PartPose.offset(4.0F, -13.0F, 2.0F));
             return LayerDefinition.create(mesh, 128, 128);
         }
