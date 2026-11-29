@@ -4,7 +4,7 @@ Projeto fan-made e não oficial. Alvo: Minecraft Java 1.20.1, Forge 47.4.29, Jav
 
 O objetivo é entregar um único mod completo, com os sistemas principais integrados no mesmo JAR. Não haverá addons obrigatórios para raças, transformações, envelhecimento, combate, dimensões, planetas ou exploração espacial.
 
-> Estado atual: 0.2.0-alpha. O projeto agora contém uma base de progressão, serviços iniciais de treino/Ki/formas/técnicas, persistência, sincronização e um catálogo de 896 definições mecânicas carregáveis por datapack. Ainda não equivale ao conjunto completo de sistemas nem substitui testes no cliente e servidor dedicado.
+> Estado atual: 0.2.0-alpha. A base de progressão, seleção inicial de raça, serviços de treino/Ki/formas/técnicas, ciclo de vida configurável, sincronização e catálogo de 896 definições datapack estão implementados no código e passaram no CI. Ainda não equivalem ao conjunto completo de sistemas nem substituem testes em cliente e servidor dedicado.
 
 ## Direção
 
@@ -13,12 +13,14 @@ Preservar a identidade de progressão e combate do DBC, modernizando a implement
 ## Núcleo de código desta fase
 
 - Dados persistentes por jogador: raça, classe, forma ativa e estatísticas de progressão com long.
-- Matemática saturada para soma/multiplicação e custo progressivo de treino.
+- NBT versionado, matemática saturada e custo progressivo de treinamento sem overflow.
+- Seleção de raça validada pelo catálogo, com aplicação de atributos-base, recálculo do poder e configuração inicial de Ki/stamina.
+- Compatibilidade inicial de formas por família racial; Half-Saiyan usa a família Saiyajin no catálogo.
 - Serviço de treino com validação de atributo, TP disponível e atualização do poder.
-- Serviço de Ki/stamina com consumo atômico e regeneração limitada pelas reservas máximas.
+- Serviço de Ki/stamina com consumo atômico, regeneração limitada pelas reservas máximas e intervalo configurável.
 - Serviço de transformação com compatibilidade de família racial, poder, maestria e custo de manutenção.
-- Serviço inicial de técnicas executado no servidor, com verificação de alcance, custo, cooldown, escala e dano.
-- Ciclo de vida com contagem de idade e opção de morte natural desativada por padrão.
+- Serviço inicial de técnicas executado no servidor, com verificação de alvo/alcance, custo, cooldown e dano escalonado.
+- Ciclo de vida com contagem de idade e opção de morte natural desativada por padrão. Quando habilitada, a expiração inicia uma nova geração: a idade biológica zera, o contador de geração aumenta, a forma ativa é removida e as reservas de Ki/stamina são restauradas; o tempo total de vida e os atributos acumulados permanecem.
 - Catálogo JSON com recarga de recursos e validação de categorias.
 - Comandos iniciais para perfil, catálogo, raça, treino, transformação, técnica e concessão administrativa de TP.
 
@@ -42,7 +44,7 @@ Preservar a identidade de progressão e combate do DBC, modernizando a implement
 | Eventos | 32 |
 | **Total** | **896** |
 
-Cada categoria possui parâmetros próprios: atributos, requisitos, custos, multiplicadores, afinidades, condições ambientais, recompensas e condições de ativação. O validador Gradle verifica contagem e campos obrigatórios. Os dados de planetas, missões, desejos e eventos são conteúdo carregável; não significam que geração planetária, campanha, entidades de esferas ou execução completa de eventos já estejam prontos.
+Cada categoria possui parâmetros próprios: atributos, requisitos, custos, multiplicadores, afinidades, condições ambientais, recompensas e condições de ativação. O validador Gradle verifica contagem e campos obrigatórios. Os dados de planetas, missões, desejos e eventos são conteúdo carregável; não significam que geração planetária, campanha, entidades físicas das Esferas do Dragão ou execução completa de eventos já estejam prontos. Os metadados híbridos também não implementam ainda herança genética ou árvore familiar.
 
 ## Um único mod
 
@@ -52,7 +54,7 @@ O jogador instala somente um JAR. Os módulos são divisões internas do código
 
 Quantidades persistentes de progressão que podem crescer usam Java long e NBT putLong/getLong: poder, experiência, TP, Ki, energia, atributos acumulados, maestria, idade biológica, tempo de vida, gerações e contadores.
 
-Não substituímos cegamente todos os int: coordenadas e APIs do Minecraft/Forge continuam usando os tipos exigidos. Física contínua usa double/float; identidades usam UUID ou ResourceLocation. Consulte NUMERIC_POLICY.md.
+Não substituímos cegamente todos os int: coordenadas e APIs do Minecraft/Forge continuam usando os tipos exigidos. Física contínua usa double/float; identidades usam UUID ou ResourceLocation. Consulte docs/NUMERIC_POLICY.md.
 
 ## Plataforma
 
@@ -65,9 +67,13 @@ Não substituímos cegamente todos os int: coordenadas e APIs do Minecraft/Forge
 | Distribuição | Um único JAR |
 | Dependências obrigatórias | Nenhuma além do Forge |
 
-## Desenvolvimento
+## Validação
 
-Build e testes são executados no GitHub Actions com JDK 17 e Gradle 8.8. O pipeline executa validateMechanicsCatalog e só publica o JAR como artifact quando a compilação e os testes passam.
+O GitHub Actions executou gradle clean build --no-daemon com JDK 17 e Gradle 8.8. O build incluiu testes unitários, a tarefa validateMechanicsCatalog e a geração do JAR.
+
+Validação mais recente: [workflow #12 — commit 84e1d93](https://github.com/japaguimarassi-create/J/actions/runs/46274807900). O log confirmou BUILD SUCCESSFUL e Validated 896 mechanics definitions across 12 categories. Artifact: [dbzur-forge-1.20.1](https://github.com/japaguimarassi-create/J/actions/runs/46274807900/artifacts/15315667845).
+
+Isso comprova compilação, testes automatizados e validação de dados. Não comprova inicialização no cliente, servidor dedicado, sincronização multiplayer ou funcionamento visual. Esses testes continuam pendentes.
 
 ## Limite de propriedade intelectual
 

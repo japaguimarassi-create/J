@@ -11,10 +11,11 @@
 ## Fase 1 — Personagem e progressão
 
 - [x] Estatísticas long e identidade de raça, classe e forma ativa.
-- [x] NBT com versão de esquema.
+- [x] NBT com versão de esquema e compatibilidade estrutural com dados anteriores.
 - [x] Aritmética saturada e custo progressivo de TP.
 - [x] Serviço inicial de treino e transação de TP.
-- [x] Consumo e regeneração básicos de Ki/stamina.
+- [x] Consumo e regeneração básicos de Ki/stamina, com intervalo configurável.
+- [x] Seleção de raça por catálogo, atributos-base, reservas e recálculo de poder.
 - [x] Definições de raça, classe, forma e técnica em datapack.
 - [ ] Revisão técnica e teste em cliente/servidor dedicado.
 - [ ] Persistência e sincronização após morte, relog e viagem dimensional.
@@ -23,29 +24,32 @@
 ## Fase 2 — Combate e transformações
 
 - [x] Verificação inicial de requisitos de transformação.
-- [x] Primeira execução de técnica no servidor com custo e cooldown.
+- [x] Compatibilidade inicial de formas por família racial, incluindo Half-Saiyan/Saiyajin.
+- [x] Primeira execução de técnica no servidor com alvo, alcance, custo e cooldown.
 - [ ] Entidades de projéteis, feixes, reações, carga, esquiva, bloqueio e voo.
-- [ ] Biblioteca completa de técnicas e passivas raciais.
+- [ ] Biblioteca completa de efeitos de técnicas e passivas raciais.
 - [ ] HUD, scouter e feedback de combate.
 - [ ] Balanceamento PvP/PvE multiplayer.
 
 ## Fase 3 — Raças e biologia
 
 - [x] Definições para raças clássicas e famílias adicionais.
-- [ ] Regras especiais por raça além de atributos iniciais.
+- [x] Seleção inicial de raça e aplicação de atributos-base.
+- [ ] Regras especiais por raça além de família e atributos iniciais.
 - [ ] Herança híbrida e árvore genealógica.
 - [ ] Fusões e absorção.
-- [ ] Desbloqueios e identidade visual raciais.
-- [ ] Tolerância ambiental e fisiologia.
+- [ ] Identidade visual racial e bônus de potencial por linhagem.
+- [ ] Tolerância ambiental e fisiologia em jogo.
 
 ## Fase 4 — Ciclo de vida
 
 - [x] Contadores persistentes de idade e vida.
 - [x] Morte natural configurável, desativada por padrão.
+- [x] Nova geração após morte natural: idade reinicia, geração aumenta, reservas são restauradas.
 - [x] Definições de etapas de vida.
 - [ ] Transições de idade, crescimento e aparência.
 - [ ] Hitboxes, família e descendentes.
-- [ ] Câmara do Tempo e longevidade racial.
+- [ ] Câmara do Tempo e longevidade racial refinada.
 
 ## Fase 5 — Universo e espaço
 
@@ -85,3 +89,12 @@
 6. Testar overflow e pacotes inválidos.
 7. Não depender de addon externo obrigatório.
 8. Documentação fiel à funcionalidade comprovada.
+
+## Validação automatizada mais recente
+
+- Commit: 84e1d93a64c79748033cddd66a204fd396003bbe
+- Workflow: https://github.com/japaguimarassi-create/J/actions/runs/46274807900
+- Resultado: BUILD SUCCESSFUL
+- Catálogo: 896 definições verificadas em 12 categorias.
+- Artifact: https://github.com/japaguimarassi-create/J/actions/runs/46274807900/artifacts/15315667845
+- Teste dentro do cliente Minecraft e servidor dedicado: ainda pendente.

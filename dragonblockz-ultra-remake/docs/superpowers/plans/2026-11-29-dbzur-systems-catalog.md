@@ -1,6 +1,6 @@
 # DBZ Ultra Remake Systems and Catalog Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking.
+> Execution record: this plan was implemented on the isolated feature branch. Checkboxes below reflect work completed and evidence observed, not aspirations.
 
 **Goal:** Implement the first server-authoritative player/gameplay core and a datapack-backed catalog containing 896 non-empty mechanics definitions.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Java 17, Minecraft 1.20.1, Forge 47.4.29, Gradle 8.8, Gson, Brigadier, JUnit 5, GitHub Actions.
 
-**Spec:** `dragonblockz-ultra-remake/docs/superpowers/specs/2026-11-29-dbzur-systems-design.md`
+**Spec:** dragonblockz-ultra-remake/docs/superpowers/specs/2026-11-29-dbzur-systems-design.md
 
 ## Global Constraints
 
@@ -18,7 +18,7 @@
 - Forge/Minecraft-required types remain compatible with their APIs.
 - Server authority for progression, combat, resource spending, and life-cycle state.
 - No copied third-party code, assets, or decompiled implementation.
-- Work only on `dragonblockz-ultra-remake-1.20.1`; do not modify `main`.
+- Work only on dragonblockz-ultra-remake-1.20.1; do not modify main.
 
 ## Review Focus
 
@@ -32,118 +32,65 @@
 
 ### Task 1: Long progression and character identity
 
-**Files:**
-- Modify: `src/main/java/br/com/japa/dbzur/core/progression/LongStat.java`
-- Modify: `src/main/java/br/com/japa/dbzur/core/progression/LongValueMath.java`
-- Modify: `src/main/java/br/com/japa/dbzur/core/progression/ICharacterProgression.java`
-- Modify: `src/main/java/br/com/japa/dbzur/core/progression/CharacterProgression.java`
-- Test: `src/test/java/br/com/japa/dbzur/core/progression/LongValueMathTest.java`
-- Test: `src/test/java/br/com/japa/dbzur/core/progression/CharacterProgressionTest.java`
-
-**Interfaces:**
-- Produces: `LongValueMath.saturatingMultiply(long,long,long,long)`; `LongValueMath.progressionCost(long,long,long,long)`; identity getters/setters for race, class, and active form.
-- All persistent numeric player state remains indexed by `LongStat`.
-
-- [ ] Add tests for saturating multiply, triangular cost, invalid inputs, and identity defaults.
-- [ ] Run `gradle test --no-daemon`; expected RED because the new methods/accessors are absent.
-- [ ] Implement only the tested methods and fields; preserve the old NBT schema when loading.
-- [ ] Run `gradle clean build --no-daemon`; expected GREEN.
+- [x] Add tests for saturating multiply, progression cost, invalid inputs, and identity.
+- [x] Observe the contract tests fail before implementation.
+- [x] Implement methods and identity fields; preserve the nested NBT values structure for old saves.
+- [x] Run full Gradle build and tests successfully.
 
 ### Task 2: Strict datapack definition catalog
 
-**Files:**
-- Create: `core/content/MechanicDefinition.java`
-- Create: `core/content/MechanicDefinitionValidator.java`
-- Create: `core/content/MechanicsCatalog.java`
-- Create: `core/content/MechanicsReloadListener.java`
-- Create: `core/content/ContentReloadEvents.java`
-- Modify: `DragonBlockZUltraRemake.java`
-- Test: `core/content/MechanicDefinitionValidatorTest.java`
+- [x] Add RED tests for valid definitions, missing description, wrong category and missing category mechanics.
+- [x] Implement parser, required category schemas, immutable catalog snapshots and Forge resource reload listener.
+- [x] Run full build successfully with parser tests.
+- [ ] Expand type/range validation to every field in each category; current validation checks required keys and selected critical types, not all semantic ranges.
 
-**Interfaces:**
-- `MechanicDefinition.parse(String, ResourceLocation, JsonObject)`
-- `MechanicDefinition.longValue(String,long)`, `doubleValue(String,double)`, `stringValue(String,String)`
-- `MechanicsCatalog.find(String,ResourceLocation)`, `all(String)`, `count(String)`, `replaceAll(...)`
+### Task 3: Progression, Ki, training, forms, techniques and commands
 
-- [ ] Add RED tests for valid definitions, missing schema/name/description/parameters, wrong category, and missing category-specific keys.
-- [ ] Run focused JUnit tests; expected RED for missing catalog classes.
-- [ ] Implement parser, category schemas, immutable catalog snapshots, and Forge reload registration.
-- [ ] Run full build; expected GREEN.
+- [x] Add and run tests for TP atomicity, progressive training cost, Ki/stamina atomicity and transformation prerequisites.
+- [x] Implement training, Ki/stamina spend/regeneration, transformation requirements/upkeep and server-side technique use.
+- [x] Add profile, catalog, race, train, transform, untransform, cast and permission-gated administrative TP commands.
+- [x] Add race selection service with base-stat application, Ki/stamina reserves, regeneration and power recalculation.
+- [x] Add Half-Saiyan compatibility with the Saiyan transformation family.
+- [ ] Add dedicated unit/integration tests for technique targeting, line of sight, every cooldown boundary and command permission branches.
+- [ ] Implement projectile entities, beam visuals, flight, blocking, dodging and full combat effects.
 
-### Task 3: Progression, Ki, training, forms, and techniques
+### Task 4: Life cycle, capability lifecycle and network sync
 
-**Files:**
-- Create: `core/progression/TrainingService.java`
-- Create: `core/ki/KiService.java`
-- Create: `core/forms/TransformationService.java`
-- Create: `core/techniques/TechniqueService.java`
-- Create: `core/commands/DBZURCommands.java`
-- Test: service tests under matching `src/test/java/br/com/japa/dbzur` packages.
-
-**Interfaces:**
-- Training consumes `ICharacterProgression`, a `LongStat`, and a positive unit count; it returns a structured success/failure result and never charges TP on failure.
-- Ki/stamina spending returns false without mutating either value if either resource is insufficient.
-- Form activation validates catalog entry, race family, power, and mastery before writing active form.
-- Technique execution validates server-side target/range, requirements, resources, and cooldown before spending or dealing damage.
-
-- [ ] Add tests for failed purchases, cost overflow, invalid target/range contracts, resource atomicity, and form prerequisites.
-- [ ] Verify RED before production changes.
-- [ ] Implement services with all world mutation on the server thread.
-- [ ] Register self-service profile/race/train/form/technique commands and permission-gated administrative TP grants.
-- [ ] Run full build; expected GREEN.
-
-### Task 4: Life cycle, capability lifecycle, and network sync
-
-**Files:**
-- Create: `core/life/LifeCycleService.java`
-- Create: `network/DBZURNetwork.java`
-- Create: `network/ProgressionSyncPacket.java`
-- Create: `network/ClientPacketHandler.java`
-- Modify: `core/progression/ProgressionEvents.java`
-- Modify: `DragonBlockZUltraRemake.java`
-- Test: pure life-stage and packet codec tests where feasible.
-
-**Interfaces:**
-- Player capability sync serializes every `LongStat` as long plus race/class/form identifiers.
-- Client handler only applies data to the local player capability.
-- Death clone copies the original capability; dimension clone does not overwrite target state.
-- Natural death config is disabled by default.
-
-- [ ] Add tests for age-stage boundaries and packet field-count/version rules.
-- [ ] Verify RED for uncovered methods.
-- [ ] Implement packet registration, client-safe dispatch, login/respawn/dimension synchronization, and server tick services.
-- [ ] Correctly revive/invalidate old capabilities only in the death clone path.
-- [ ] Run full build; expected GREEN.
+- [x] Add age-stage boundary tests and a natural-death generation reset test.
+- [x] Implement versioned SimpleChannel packet registration, client-safe dispatch and sync on login, respawn, dimension change and periodic updates.
+- [x] Restrict capability copy/revive/invalidate to death cloning; dimension changes do not overwrite target state.
+- [x] Add configurable natural death, disabled by default; expiry resets biological age, increments generation, clears active form and refills Ki/stamina while preserving lifetime and accumulated stats.
+- [x] Wire regeneration to the configured interval.
+- [ ] Add packet codec/fuzz tests for wrong stat counts, invalid identifiers and stale protocol versions.
+- [ ] Verify lifecycle and packets in actual singleplayer and dedicated-server sessions.
 
 ### Task 5: 896 original content definitions and catalog gate
 
-**Files:**
-- Create: 896 JSON files in `src/main/resources/data/dbzur/dbzur/<category>/` as enumerated in the design spec.
-- Create: `tools/generate_mechanics_catalog.py`
-- Modify: `build.gradle`
-- Test: `tools/validate_mechanics_catalog.py` or the Gradle validation task.
+- [x] Commit 896 populated JSON definitions with unique IDs, non-empty descriptions and category-specific parameters.
+- [x] Add Gradle validateMechanicsCatalog with expected category counts and required fields.
+- [x] Make Gradle check depend on the catalog validator.
+- [x] Run validator; it reported 896 definitions across 12 categories.
+- [x] Run full Gradle build successfully.
+- [ ] Add deterministic standalone content generator. The committed JSON resources are the authoritative source of truth; generator deferred to avoid introducing a second source that could overwrite hand-reviewed data.
 
-- [ ] Generate category-specific definitions with unique IDs, non-empty descriptions, and complete mechanic parameters.
-- [ ] Add Gradle task `validateMechanicsCatalog` to verify all 896 JSON resources and expected category counts.
-- [ ] Make `check` depend on the catalog validator.
-- [ ] Run the validator; expected 896 valid files across 12 categories.
-- [ ] Run full build; expected GREEN.
+### Task 6: Documentation, CI and final verification
 
-### Task 6: Documentation, CI, and final verification
+- [x] Document implemented mechanics separately from data-only categories and deferred gameplay.
+- [x] Record the 896-file breakdown and one-JAR target.
+- [x] Run gradle clean build --no-daemon in GitHub Actions with JDK 17.
+- [x] Read final logs: BUILD SUCCESSFUL, tests passed and Validated 896 mechanics definitions across 12 categories.
+- [x] Upload the mod JAR as a workflow artifact.
+- [ ] Launch Minecraft client and dedicated server and test in-game behavior.
+- [ ] Perform fresh independent review before merging to the default branch.
 
-**Files:**
-- Modify: `README.md`
-- Modify: `docs/ARCHITECTURE.md`
-- Modify: `docs/ROADMAP.md`
-- Create: `docs/IMPLEMENTED_SYSTEMS.md`
-- Modify if needed: `.github/workflows/dbzur-build.yml`
+## Validation evidence
 
-- [ ] Mark only the mechanics proven by code/tests as implemented.
-- [ ] Identify data-only catalogs separately from connected gameplay and deferred world/UI systems.
-- [ ] Run `gradle clean build --no-daemon` in GitHub Actions.
-- [ ] Read full workflow conclusion and logs; publish the artifact only if the workflow succeeds.
-- [ ] Report exact file count, category count, commit, workflow status, and remaining in-game validation.
+- Latest implementation commit: 84e1d93a64c79748033cddd66a204fd396003bbe
+- Workflow: https://github.com/japaguimarassi-create/J/actions/runs/46274807900
+- Result: success.
+- Artifact: https://github.com/japaguimarassi-create/J/actions/runs/46274807900/artifacts/15315667845
+- Catalog validator: 896 populated definitions across 12 categories.
 
-## Self-review
+## Self-review and deferred scope
 
-Coverage maps to the spec as follows: persistent player state and overflow-safe math (Task 1); data-driven categories and strict schema (Task 2); training/Ki/forms/techniques/commands (Task 3); lifecycle and networking (Task 4); all 896 category files and build-time validation (Task 5); documentation and CI claims (Task 6). Planet generation, ship entities, physical Dragon Balls, campaign scripting, final HUD/models, and multiplayer playtesting remain explicitly deferred by the design spec.
+This is a first vertical slice, not a complete implementation of the entire DBC feature set. Planet generation, ship entities, physical Dragon Balls/Super Dragon Balls, campaign scripting, full HUD/models/animations, NPC behavior, lineage inheritance and multiplayer playtesting remain separate milestones. No third-party DBC/JRMCore/DMZ code or assets were copied.
