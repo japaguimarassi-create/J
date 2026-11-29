@@ -45,10 +45,16 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
     @Override
     public ResourceLocation getTextureLocation(ActorModule.ActorEntity entity) {
         ActorProfile profile = entity.getProfile();
-        String individualTexture = profile.id();
-        if (individualTexture.matches("[a-z0-9_]+")) {
+        String individualTexture = switch (profile.id()) {
+            case "android_sentinel", "arcosian_guard", "bio_android_stalker", "cerealian_sniper",
+                 "demon_raider", "galactic_soldier", "hera_bounty_hunter", "kai_scholar",
+                 "majin_outcast", "namekian_elder", "saiyan_raider", "yardratian_mentor",
+                 "kai_guardian_ally", "namekian_scout_ally", "saiyan_vanguard_ally" -> profile.id();
+            default -> null;
+        };
+        if (individualTexture != null) {
             return new ResourceLocation(DragonBlockZUltraRemake.MOD_ID,
-                "textures/entity/actors/" + individualTexture + ".png");
+                "textures/entity/actors/" + individualTexture + "_" + profile.visualEra() + ".png");
         }
         String texture = switch (profile.modelProfile()) {
             case "saiyan" -> "saiyan";
