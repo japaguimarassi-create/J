@@ -4,7 +4,7 @@
   "name": "Namekian Elder",
   "description": "Namekian Elder is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
   "parameters": {
-    "actor_role": "mentor",
+    "actor_role": "master",
     "faction": "namekian_clan",
     "race_family": "namekian",
     "model_profile": "namekian",
@@ -19,6 +19,11 @@
       "antennae",
       "pointed_ears",
       "cape"
-    ]
+    ],
+    "training_stat": "concentration",
+    "training_units": 1,
+    "training_cost": 8,
+    "minimum_power": 0,
+    "visual_era": "classic"
   }
 }
