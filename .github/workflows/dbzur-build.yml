@@ -38,15 +38,37 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate and validate visual assets
+      - name: Inspect licensed DBC texture sources
         working-directory: dragonblockz-ultra-remake
         run: |
           python -m pip install --disable-pip-version-check Pillow
+          mkdir -p build/dbc-reference
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://cdn.modrinth.com/data/qLRD9dg3/versions/v1rPeIJ3/Diogo92%20-%20Dragon%20Block%20C.zip' \
+            -o build/dbc-reference/diogo92-hd.zip
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://cdn.modrinth.com/data/nZdsLVQX/versions/ZeuCrViq/DBC%20Reimagined%20V4.zip' \
+            -o build/dbc-reference/dbc-reimagined-v4.zip
+          python tools/inspect_dbc_reference_packs.py \
+            build/dbc-reference/diogo92-hd.zip \
+            build/dbc-reference/dbc-reimagined-v4.zip
+
+      - name: Generate and validate visual assets
+        working-directory: dragonblockz-ultra-remake
+        run: |
           python tools/generate_visual_assets.py
 
       - name: Build and test
         working-directory: dragonblockz-ultra-remake
         run: gradle clean build --no-daemon
+
+      - name: Upload DBC source audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbzur-dbc-texture-source-audit
+          path: dragonblockz-ultra-remake/build/dbc-reference/REPORT.md
+          if-no-files-found: warn
 
       - name: Upload mod artifact
         if: success()
