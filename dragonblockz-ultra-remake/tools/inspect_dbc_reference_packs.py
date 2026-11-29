@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-OUTPUT = Path("build/dbc-reference")
+OUTPUT = Path("dbc-reference-audit")
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
 def inspect_archive(label, archive_path):
