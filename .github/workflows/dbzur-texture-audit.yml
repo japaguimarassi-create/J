@@ -1,0 +1,34 @@
+name: DBZUR DBC texture source audit
+
+on:
+  push:
+    branches:
+      - dragonblockz-texture-rework
+    paths:
+      - "dragonblockz-ultra-remake/tools/audit_dbc_pack_assets.py"
+      - ".github/workflows/dbzur-texture-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image inspection dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Download and inspect the licensed DBC reference pack
+        working-directory: dragonblockz-ultra-remake
+        run: python tools/audit_dbc_pack_assets.py --out build/dbc-pack-audit
+      - name: Upload source inventory and visual contact sheets
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbzur-dbc-texture-source-audit
+          path: dragonblockz-ultra-remake/build/dbc-pack-audit/
+          if-no-files-found: error
+          retention-days: 7
