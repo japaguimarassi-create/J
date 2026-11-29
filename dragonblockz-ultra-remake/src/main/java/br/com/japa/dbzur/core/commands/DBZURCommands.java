@@ -1,18 +1,17 @@
 package br.com.japa.dbzur.core.commands;
 
-import br.com.japa.dbzur.DragonBlockZUltraRemake;
 import br.com.japa.dbzur.core.content.MechanicDefinition;
 import br.com.japa.dbzur.core.content.MechanicsCatalog;
 import br.com.japa.dbzur.core.forms.TransformationService;
 import br.com.japa.dbzur.core.progression.LongStat;
 import br.com.japa.dbzur.core.progression.ProgressionCapability;
 import br.com.japa.dbzur.core.progression.TrainingService;
+import br.com.japa.dbzur.core.races.RaceSelectionService;
 import br.com.japa.dbzur.core.techniques.TechniqueService;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -59,25 +58,13 @@ public final class DBZURCommands {
                     .then(Commands.argument("id", StringArgumentType.word()).executes(context -> {
                         ServerPlayer player = context.getSource().getPlayerOrException();
                         String raceId = StringArgumentType.getString(context, "id");
-                        ResourceLocation id = parseId(raceId);
-                        MechanicDefinition race = id == null ? null : MechanicsCatalog.find("races", id);
-                        if (race == null) {
-                            player.sendSystemMessage(Component.literal("Unknown race: " + raceId));
-                            return 0;
-                        }
                         player.getCapability(ProgressionCapability.PLAYER).ifPresent(data -> {
-                            data.setRaceId(id.getPath());
-                            var baseStats = race.objectValue("base_stats");
-                            baseStats.entrySet().forEach(entry -> LongStat.byKey(entry.getKey()).ifPresent(stat -> {
-                                if (entry.getValue().isJsonPrimitive() && entry.getValue().getAsJsonPrimitive().isNumber()) {
-                                    data.setValue(stat, Math.max(data.getValue(stat), entry.getValue().getAsLong()));
-                                }
-                            }));
-                            data.setValue(LongStat.KI_MAXIMUM, race.longValue("ki_capacity", 1000L));
-                            data.setValue(LongStat.STAMINA_MAXIMUM, race.longValue("stamina_capacity", 1000L));
-                            data.setValue(LongStat.KI_CURRENT, data.getValue(LongStat.KI_MAXIMUM));
-                            data.setValue(LongStat.STAMINA_CURRENT, data.getValue(LongStat.STAMINA_MAXIMUM));
-                            player.sendSystemMessage(Component.literal("Race selected: " + race.name()));
+                            RaceSelectionService.Result result = RaceSelectionService.select(data, raceId);
+                            player.sendSystemMessage(Component.literal(
+                                result.success()
+                                    ? "Race selected: " + result.displayName() + " | Power: " + data.getValue(LongStat.POWER_LEVEL)
+                                    : "Race selection rejected: " + result.reason()
+                            ));
                         });
                         return 1;
                     })))
@@ -148,12 +135,5 @@ public final class DBZURCommands {
                             return 1;
                         }))))
         );
-    }
-
-    private static ResourceLocation parseId(String value) {
-        if (value == null || !value.matches("[a-z0-9_.-]+")) {
-            return null;
-        }
-        return new ResourceLocation(DragonBlockZUltraRemake.MOD_ID, value);
     }
 }
