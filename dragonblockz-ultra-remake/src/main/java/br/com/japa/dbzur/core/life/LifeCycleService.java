@@ -18,25 +18,37 @@ public final class LifeCycleService {
     public static void tick(ServerPlayer player, ICharacterProgression progression) {
         progression.addValue(LongStat.BIOLOGICAL_AGE_TICKS, 1L);
         progression.addValue(LongStat.LIFETIME_TICKS, 1L);
-
-        if (!DBZURConfig.NATURAL_DEATH.get() || player.tickCount % 20 != 0) {
-            return;
+        if (DBZURConfig.NATURAL_DEATH.get()
+            && player.tickCount % 20 == 0
+            && hasReachedLifespan(progression)) {
+            player.kill();
         }
+    }
 
+    public static boolean hasReachedLifespan(ICharacterProgression progression) {
+        return progression.getValue(LongStat.BIOLOGICAL_AGE_TICKS) >= lifespanTicks(progression);
+    }
+
+    public static long lifespanTicks(ICharacterProgression progression) {
         MechanicDefinition race = MechanicsCatalog.find(
             "races",
             new ResourceLocation("dbzur", progression.getRaceId())
         );
         long lifespanYears = race == null ? 80L : Math.max(1L, race.longValue("lifespan_years", 80L));
-        long lifespanTicks = LongValueMath.saturatingMultiply(
+        return LongValueMath.saturatingMultiply(
             lifespanYears,
             TICKS_PER_YEAR,
             1L,
             Long.MAX_VALUE
         );
-        if (progression.getValue(LongStat.BIOLOGICAL_AGE_TICKS) >= lifespanTicks) {
-            player.kill();
-        }
+    }
+
+    public static void beginNextGeneration(ICharacterProgression progression) {
+        progression.setValue(LongStat.BIOLOGICAL_AGE_TICKS, 0L);
+        progression.addValue(LongStat.GENERATION, 1L);
+        progression.setActiveFormId("");
+        progression.setValue(LongStat.KI_CURRENT, progression.getValue(LongStat.KI_MAXIMUM));
+        progression.setValue(LongStat.STAMINA_CURRENT, progression.getValue(LongStat.STAMINA_MAXIMUM));
     }
 
     public static String stageFor(

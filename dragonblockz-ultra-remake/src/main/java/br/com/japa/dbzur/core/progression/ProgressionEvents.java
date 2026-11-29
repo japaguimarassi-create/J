@@ -1,5 +1,6 @@
 package br.com.japa.dbzur.core.progression;
 
+import br.com.japa.dbzur.config.DBZURConfig;
 import br.com.japa.dbzur.core.content.MechanicDefinition;
 import br.com.japa.dbzur.core.content.MechanicsCatalog;
 import br.com.japa.dbzur.core.forms.TransformationService;
@@ -41,8 +42,12 @@ public final class ProgressionEvents {
         original.reviveCaps();
         try {
             original.getCapability(ProgressionCapability.PLAYER).ifPresent(source ->
-                event.getEntity().getCapability(ProgressionCapability.PLAYER)
-                    .ifPresent(target -> target.copyFrom(source))
+                event.getEntity().getCapability(ProgressionCapability.PLAYER).ifPresent(target -> {
+                    target.copyFrom(source);
+                    if (DBZURConfig.NATURAL_DEATH.get() && LifeCycleService.hasReachedLifespan(source)) {
+                        LifeCycleService.beginNextGeneration(target);
+                    }
+                })
             );
         } finally {
             original.invalidateCaps();
@@ -76,7 +81,7 @@ public final class ProgressionEvents {
         }
         player.getCapability(ProgressionCapability.PLAYER).ifPresent(progression -> {
             LifeCycleService.tick(player, progression);
-            if (player.tickCount % 20 == 0) {
+            if (player.tickCount % DBZURConfig.REGENERATION_INTERVAL.get() == 0) {
                 MechanicDefinition race = MechanicsCatalog.find(
                     "races",
                     new ResourceLocation("dbzur", progression.getRaceId())
@@ -84,6 +89,8 @@ public final class ProgressionEvents {
                 long kiRegen = race == null ? 1L : Math.max(0L, race.longValue("ki_regeneration", 1L));
                 long staminaRegen = race == null ? 1L : Math.max(0L, race.longValue("stamina_regeneration", 1L));
                 KiService.regenerate(progression, kiRegen, staminaRegen);
+            }
+            if (player.tickCount % 20 == 0) {
                 TransformationService.maintain(player, progression);
                 DBZURNetwork.sync(player, progression);
             }

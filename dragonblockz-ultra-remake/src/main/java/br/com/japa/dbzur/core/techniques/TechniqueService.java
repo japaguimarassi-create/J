@@ -5,6 +5,7 @@ import br.com.japa.dbzur.core.content.MechanicsCatalog;
 import br.com.japa.dbzur.core.ki.KiService;
 import br.com.japa.dbzur.core.progression.ICharacterProgression;
 import br.com.japa.dbzur.core.progression.LongStat;
+import br.com.japa.dbzur.core.progression.LongValueMath;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.server.level.ServerPlayer;
@@ -90,7 +91,8 @@ public final class TechniqueService {
         float safeDamage = (float) Math.max(0.0D, Math.min(1_000_000.0D, damage));
         target.hurt(player.damageSources().playerAttack(player), safeDamage);
         long cooldown = Math.max(0L, technique.longValue("cooldown_ticks", 20L));
-        playerCooldowns.put(id, now + cooldown);
+        long cooldownDeadline = LongValueMath.saturatingAdd(now, cooldown, 0L, Long.MAX_VALUE);
+        playerCooldowns.put(id, cooldownDeadline);
         progression.addValue(LongStat.TECHNIQUE_MASTERY, 1L);
         return Result.success(target.getName().getString(), safeDamage);
     }
