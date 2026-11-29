@@ -67,16 +67,28 @@ public final class MechanicDefinitionValidator {
     }
 
     private static void validateActor(JsonObject parameters, ResourceLocation id) {
-        for (String key : List.of("actor_role", "faction", "race_family", "model_profile", "dialogue")) {
+        for (String key : List.of("actor_role", "faction", "race_family", "model_profile", "dialogue", "visual_era")) {
             JsonElement value = parameters.get(key);
             if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString() ||
                 value.getAsString().isBlank()) {
                 throw new IllegalArgumentException("actor field must be non-empty text '" + key + "': " + id);
             }
         }
+        String role = parameters.get("actor_role").getAsString();
+        if (!List.of("enemy", "master", "mentor", "ally").contains(role)) {
+            throw new IllegalArgumentException("unsupported actor role '" + role + "': " + id);
+        }
+        String era = parameters.get("visual_era").getAsString();
+        if (!List.of("classic", "z", "gt", "super").contains(era)) {
+            throw new IllegalArgumentException("unsupported actor visual era: " + id);
+        }
         JsonElement hostile = parameters.get("hostile");
         if (hostile == null || !hostile.isJsonPrimitive() || !hostile.getAsJsonPrimitive().isBoolean()) {
             throw new IllegalArgumentException("actor hostile must be boolean: " + id);
+        }
+        boolean isHostile = hostile.getAsBoolean();
+        if ((role.equals("enemy") && !isHostile) || (!role.equals("enemy") && isHostile)) {
+            throw new IllegalArgumentException("actor role and hostile flag disagree: " + id);
         }
         for (String key : List.of("max_health", "attack_damage", "movement_speed", "follow_range", "armor")) {
             JsonElement value = parameters.get(key);
@@ -101,6 +113,27 @@ public final class MechanicDefinitionValidator {
             if (!feature.isJsonPrimitive() || !feature.getAsJsonPrimitive().isString() || feature.getAsString().isBlank()) {
                 throw new IllegalArgumentException("actor visual feature must be non-empty text: " + id);
             }
+        }
+        if (role.equals("master") || role.equals("mentor")) {
+            requireLong(parameters, "training_units", id, true);
+            requireLong(parameters, "training_cost", id, true);
+            requireLong(parameters, "minimum_power", id, false);
+            JsonElement stat = parameters.get("training_stat");
+            if (stat == null || !stat.isJsonPrimitive() || !stat.getAsJsonPrimitive().isString() ||
+                !List.of("strength", "dexterity", "constitution", "willpower", "mind", "concentration").contains(stat.getAsString())) {
+                throw new IllegalArgumentException("master training_stat is invalid: " + id);
+            }
+        }
+    }
+
+    private static void requireLong(JsonObject parameters, String key, ResourceLocation id, boolean positive) {
+        JsonElement value = parameters.get(key);
+        if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) {
+            throw new IllegalArgumentException("actor field must be a long '" + key + "': " + id);
+        }
+        long number = value.getAsLong();
+        if (number < 0L || positive && number == 0L) {
+            throw new IllegalArgumentException("actor field has invalid long value '" + key + "': " + id);
         }
     }
 
