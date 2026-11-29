@@ -13,7 +13,10 @@
 - Contadores de idade biológica/tempo de vida e opção de morte natural desativada por padrão.
 - Na morte natural habilitada, a próxima geração começa com idade biológica zerada, contador de geração incrementado, forma ativa removida e Ki/stamina restaurados; tempo total de vida e atributos acumulados são preservados.
 - Pacote SimpleChannel para sincronização do estado do jogador ao entrar, renascer, mudar de dimensão e durante atualizações periódicas.
-- Comandos de perfil, catálogo, raça, treino, transformação, técnica e concessão administrativa de TP.
+- Comandos de perfil, catálogo, raça, treino, transformação, técnica, ciclo de Esferas e concessão administrativa de TP.
+- Ledger persistente das sete Esferas no SavedData do Overworld: ciclo, dimensão, posição, coleta única e UUID do coletor.
+- Coleta de esfera validada pelo servidor por dimensão e proximidade; avanço de ciclo bloqueado até as sete coletas.
+- Testes unitários de ciclo, coleta duplicada, IDs inválidos e restauração NBT adicionados; aguardam execução no CI.
 - Parser, validador, catálogo imutável e recarga de definições datapack.
 - 896 definições JSON preenchidas e validador Gradle de contagem, categorias e campos obrigatórios.
 
@@ -38,12 +41,12 @@ A existência de JSON não significa que o sistema completo já seja jogável:
 - Habilidades exclusivas por raça, herança híbrida, árvore familiar e adaptação biológica.
 - Estágios de idade visuais, hitboxes, família e descendência.
 - Geração de planetas, navegação galáctica, naves, pouso e regras ambientais.
-- Conjuntos físicos de Esferas do Dragão, radares, ledger, transporte e invocação.
+- Entidades físicas e itens das Esferas do Dragão, geração/distribuição, radares, transporte, pistas e invocação.
 - NPCs, mestres no mundo, missões, sagas, chefes e campanha.
 - Registro dos itens/blocos de receita e estações de crafting.
 
 ## Política de validação
 
-A execução GitHub Actions #12, commit 84e1d93a64c79748033cddd66a204fd396003bbe, concluiu com sucesso. O log confirma BUILD SUCCESSFUL, testes unitários aprovados e Validated 896 mechanics definitions across 12 categories. O JAR foi enviado como artifact dbzur-forge-1.20.1.
+A execução GitHub Actions #12, commit 84e1d93a64c79748033cddd66a204fd396003bbe, concluiu com sucesso antes da implementação do ledger. O novo código e os testes de Esferas ainda aguardam confirmação de uma execução CI. O log confirma BUILD SUCCESSFUL, testes unitários aprovados e Validated 896 mechanics definitions across 12 categories. O JAR foi enviado como artifact dbzur-forge-1.20.1.
 
 Um build Gradle bem-sucedido valida compilação e testes automatizados. O gate do catálogo valida quantidade e formato JSON. Nenhum dos dois prova funcionamento dentro do Minecraft. Cliente e servidor dedicado precisam ser iniciados e exercitados antes de marcar esses sistemas como testados no jogo.
