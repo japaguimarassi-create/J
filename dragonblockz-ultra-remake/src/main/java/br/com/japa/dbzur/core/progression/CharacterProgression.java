@@ -19,6 +19,7 @@ public final class CharacterProgression implements ICharacterProgression {
     private int eyeStyle;
     private int hairStyle = 1;
     private int hairColor;
+    private String appearanceEra = "z";
 
     public CharacterProgression() {
         for (LongStat stat : LongStat.values()) {
@@ -130,7 +131,7 @@ public final class CharacterProgression implements ICharacterProgression {
 
     @Override
     public void setHairStyle(int style) {
-        hairStyle = Math.max(0, Math.min(5, style));
+        hairStyle = Math.max(0, Math.min(7, style));
     }
 
     @Override
@@ -141,6 +142,20 @@ public final class CharacterProgression implements ICharacterProgression {
     @Override
     public void setHairColor(int color) {
         hairColor = Math.max(0, Math.min(7, color));
+    }
+
+    @Override
+    public String getAppearanceEra() {
+        return appearanceEra;
+    }
+
+    @Override
+    public void setAppearanceEra(String era) {
+        String normalized = era == null ? "z" : era.trim().toLowerCase(java.util.Locale.ROOT);
+        appearanceEra = switch (normalized) {
+            case "classic", "z", "gt", "super" -> normalized;
+            default -> "z";
+        };
     }
 
     private static String normalizeIdentifier(String value, String fallback) {
@@ -170,12 +185,13 @@ public final class CharacterProgression implements ICharacterProgression {
         setEyeStyle(source.getEyeStyle());
         setHairStyle(source.getHairStyle());
         setHairColor(source.getHairColor());
+        setAppearanceEra(source.getAppearanceEra());
     }
 
     @Override
     public CompoundTag serializeNBT() {
         CompoundTag root = new CompoundTag();
-        root.putString("schema_version", "3");
+        root.putString("schema_version", "4");
         root.putString("race_id", raceId);
         root.putString("class_id", classId);
         root.putString("active_form_id", activeFormId);
@@ -185,6 +201,7 @@ public final class CharacterProgression implements ICharacterProgression {
         root.putInt("eye_style", eyeStyle);
         root.putInt("hair_style", hairStyle);
         root.putInt("hair_color", hairColor);
+        root.putString("appearance_era", appearanceEra);
 
         CompoundTag storedValues = new CompoundTag();
         for (LongStat stat : LongStat.values()) {
@@ -218,5 +235,6 @@ public final class CharacterProgression implements ICharacterProgression {
         if (root.contains("eye_style", Tag.TAG_INT)) setEyeStyle(root.getInt("eye_style"));
         if (root.contains("hair_style", Tag.TAG_INT)) setHairStyle(root.getInt("hair_style"));
         if (root.contains("hair_color", Tag.TAG_INT)) setHairColor(root.getInt("hair_color"));
+        if (root.contains("appearance_era", Tag.TAG_STRING)) setAppearanceEra(root.getString("appearance_era"));
     }
 }

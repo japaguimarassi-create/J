@@ -27,13 +27,13 @@ final class CharacterProgressionTest {
         progression.setNoseStyle(7);
         progression.setMouthStyle(-2);
         progression.setEyeStyle(99);
-        progression.setHairStyle(-3);
+        progression.setHairStyle(99);
         progression.setHairColor(90);
 
         assertEquals(1, progression.getNoseStyle());
         assertEquals(0, progression.getMouthStyle());
         assertEquals(5, progression.getEyeStyle());
-        assertEquals(0, progression.getHairStyle());
+        assertEquals(7, progression.getHairStyle());
         assertEquals(7, progression.getHairColor());
     }
 
@@ -50,6 +50,7 @@ final class CharacterProgressionTest {
         original.setEyeStyle(5);
         original.setHairStyle(4);
         original.setHairColor(7);
+        original.setAppearanceEra("gt");
 
         CompoundTag saved = original.serializeNBT();
         CharacterProgression restored = new CharacterProgression();
@@ -65,5 +66,6 @@ final class CharacterProgressionTest {
         assertEquals(5, restored.getEyeStyle());
         assertEquals(4, restored.getHairStyle());
         assertEquals(7, restored.getHairColor());
+        assertEquals("gt", restored.getAppearanceEra());
     }
 }

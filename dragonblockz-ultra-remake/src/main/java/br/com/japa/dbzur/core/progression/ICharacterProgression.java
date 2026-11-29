@@ -34,6 +34,8 @@ public interface ICharacterProgression extends INBTSerializable<CompoundTag> {
     void setHairStyle(int style);
     int getHairColor();
     void setHairColor(int color);
+    String getAppearanceEra();
+    void setAppearanceEra(String era);
 
     void copyFrom(ICharacterProgression source);
 }

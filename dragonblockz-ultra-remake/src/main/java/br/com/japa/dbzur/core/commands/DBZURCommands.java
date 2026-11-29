@@ -2,6 +2,7 @@ package br.com.japa.dbzur.core.commands;
 
 import br.com.japa.dbzur.core.content.MechanicDefinition;
 import br.com.japa.dbzur.core.content.MechanicsCatalog;
+import br.com.japa.dbzur.core.appearance.RaceAppearanceCatalog;
 import br.com.japa.dbzur.core.dragon.DragonBallLedger;
 import br.com.japa.dbzur.core.dragon.DragonBallService;
 import br.com.japa.dbzur.core.forms.TransformationService;
@@ -94,7 +95,7 @@ public final class DBZURCommands {
                                         return 1;
                                     })))))
                     .then(Commands.literal("hair")
-                        .then(Commands.argument("style", IntegerArgumentType.integer(1, 6))
+                        .then(Commands.argument("style", IntegerArgumentType.integer(1, 8))
                             .then(Commands.argument("color", IntegerArgumentType.integer(1, 8))
                                 .executes(context -> {
                                     ServerPlayer player = context.getSource().getPlayerOrException();
@@ -109,6 +110,22 @@ public final class DBZURCommands {
                                     });
                                     return 1;
                                 }))))
+                    .then(Commands.literal("era")
+                        .then(Commands.argument("id", StringArgumentType.word()).executes(context -> {
+                            ServerPlayer player = context.getSource().getPlayerOrException();
+                            String era = StringArgumentType.getString(context, "id").toLowerCase(java.util.Locale.ROOT);
+                            if (!RaceAppearanceCatalog.supportsEra(era)) {
+                                player.sendSystemMessage(Component.literal("Era must be classic, z, gt or super."));
+                                return 0;
+                            }
+                            player.getCapability(ProgressionCapability.PLAYER).ifPresent(data -> {
+                                data.setAppearanceEnabled(true);
+                                data.setAppearanceEra(era);
+                                DBZURNetwork.sync(player, data);
+                                player.sendSystemMessage(Component.literal("Visual era set to " + era + "."));
+                            });
+                            return 1;
+                        })))
                     .then(Commands.literal("reset").executes(context -> {
                         ServerPlayer player = context.getSource().getPlayerOrException();
                         player.getCapability(ProgressionCapability.PLAYER).ifPresent(data -> {
@@ -117,6 +134,8 @@ public final class DBZURCommands {
                             data.setEyeStyle(0);
                             data.setHairStyle(1);
                             data.setHairColor(0);
+                            data.setAppearanceEra("z");
+                            data.setAppearanceEnabled(true);
                             DBZURNetwork.sync(player, data);
                             player.sendSystemMessage(Component.literal("Appearance reset."));
                         });

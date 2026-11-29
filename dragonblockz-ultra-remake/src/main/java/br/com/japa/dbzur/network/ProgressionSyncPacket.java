@@ -22,6 +22,7 @@ public final class ProgressionSyncPacket {
     private final int eyeStyle;
     private final int hairStyle;
     private final int hairColor;
+    private final String appearanceEra;
 
     public ProgressionSyncPacket(UUID playerId, ICharacterProgression progression) {
         this.playerId = playerId;
@@ -38,11 +39,12 @@ public final class ProgressionSyncPacket {
         this.eyeStyle = progression.getEyeStyle();
         this.hairStyle = progression.getHairStyle();
         this.hairColor = progression.getHairColor();
+        this.appearanceEra = progression.getAppearanceEra();
     }
 
     private ProgressionSyncPacket(UUID playerId, long[] values, String raceId, String classId, String activeFormId,
                                   boolean appearanceEnabled, int noseStyle, int mouthStyle, int eyeStyle,
-                                  int hairStyle, int hairColor) {
+                                  int hairStyle, int hairColor, String appearanceEra) {
         this.playerId = playerId;
         this.values = values;
         this.raceId = raceId;
@@ -54,6 +56,7 @@ public final class ProgressionSyncPacket {
         this.eyeStyle = eyeStyle;
         this.hairStyle = hairStyle;
         this.hairColor = hairColor;
+        this.appearanceEra = appearanceEra;
     }
 
     public void encode(FriendlyByteBuf buffer) {
@@ -71,6 +74,7 @@ public final class ProgressionSyncPacket {
         buffer.writeVarInt(eyeStyle);
         buffer.writeVarInt(hairStyle);
         buffer.writeVarInt(hairColor);
+        buffer.writeUtf(appearanceEra, 16);
     }
 
     public static ProgressionSyncPacket decode(FriendlyByteBuf buffer) {
@@ -94,7 +98,8 @@ public final class ProgressionSyncPacket {
             buffer.readVarInt(),
             buffer.readVarInt(),
             buffer.readVarInt(),
-            buffer.readVarInt()
+            buffer.readVarInt(),
+            buffer.readUtf(16)
         );
     }
 
@@ -124,6 +129,7 @@ public final class ProgressionSyncPacket {
     public int eyeStyle() { return eyeStyle; }
     public int hairStyle() { return hairStyle; }
     public int hairColor() { return hairColor; }
+    public String appearanceEra() { return appearanceEra; }
 
     public static void handle(ProgressionSyncPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();

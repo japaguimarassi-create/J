@@ -37,6 +37,11 @@ public final class RaceAppearanceCatalog {
         return new ResourceLocation("dbzur", "textures/entity/races/" + key + ".png");
     }
 
+    public static ResourceLocation skinTexture(String raceId) {
+        String key = RACE_IDS.contains(raceId) ? raceId : "human";
+        return new ResourceLocation("dbzur", "textures/entity/races/" + key + ".png");
+    }
+
     public static String displayName(String raceId) {
         return NAMES.getOrDefault(raceId, "Unknown Race");
     }

@@ -26,6 +26,7 @@ public final class ClientPacketHandler {
             progression.setEyeStyle(packet.eyeStyle());
             progression.setHairStyle(packet.hairStyle());
             progression.setHairColor(packet.hairColor());
+            progression.setAppearanceEra(packet.appearanceEra());
         });
     }
 }
