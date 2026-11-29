@@ -134,11 +134,7 @@ def main():
         "assets/jinryuudragonbc/npcs/piccolo1.png",
         "assets/jinryuudragonbc/npcs/redribbon_soldier.png",
         "assets/jinryuudragonbc/npcs/tien_shinhan.png",
-        "assets/jinryuudragonbc/cc/majin/majin.png",
-        "assets/jinryuudragonbc/cc/majin/majin_arco.png",
-        "assets/jinryuudragonbc/cc/majin/majin_namek.png",
         "assets/jinryuudragonbc/armor/namek_1jbra.png",
-        "assets/jinryuudragonbc/armor/majinbuu_1jbra.png"
     ])
     reimagined_samples = extract_samples("dbc-reimagined-v4", sys.argv[2], [
         "assets/jinryuudragonbc/npcs/nappa.png",
@@ -156,7 +152,7 @@ def main():
         json.dumps({"Diogo92 HD": diogo_samples, "DBC Reimagined V4": reimagined_samples},
                    ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    lines = ["# DBC community texture pack inventory", "", f"Contact sheets: Diogo92 HD ({diogo_count} images), DBC Reimagined V4 ({reimagined_count} images).", ""]
+    lines = ["# DBC community texture pack inventory", "", f"Contact sheets: Diogo92 HD ({diogo_count} images), DBC Reimagined V4 ({reimagined_count} images).", "", "## Compatibility gate", "", "The sampled NPC atlases are character/model UV maps, not interchangeable Minecraft player skins. Aspect ratio and image dimensions alone do not prove UV compatibility with the 1.20.1 actor rig. These files are retained for inspection only and are not copied into the mod JAR.", ""]
     for pack in packs:
         lines += [f"## {pack['label']}", f"Archive: {pack['archive']}", f"PNG files: {pack['png_count']}", ""]
         lines += ["| Source path | Dimensions | Bytes |", "|---|---:|---:|"]

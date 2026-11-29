@@ -78,9 +78,11 @@ Isso comprova compilação, testes automatizados e validação de dados. Não co
 
 ## Limite de propriedade intelectual
 
-Este é um projeto independente. Os JARs de DBC/JRMCore de referência incluem termos que restringem modificação, cópia de código/recursos e redistribuição sem autorização escrita. Nenhum código, textura, som, modelo ou fragmento decompilado desses JARs foi colocado aqui.
+Este é um projeto independente. Nenhum código, modelo, som ou recurso extraído dos JARs oficiais DBC/JRMCore foi colocado aqui. Os termos publicados pela JinGames para seu Texture Pack Addon proíbem redistribuição e uso como base; esses arquivos oficiais não são utilizados.
 
-As mecânicas gerais são guiadas por documentação pública e pesquisa de funcionalidades. Uma portação literal baseada no código original só poderá ser feita com autorização escrita dos titulares. DMZ e seus addons também são referências; este projeto não incorpora código ou assets deles.
+Os resource packs comunitários Diogo92's - Dragon Block C 2.0 e Dragon Block C Reimagined V4 foram baixados apenas para pesquisa de textura. Eles são listados como BSD-2-Clause no Modrinth, mas seus atlas de NPCs usam mapeamentos UV específicos por personagem e não são compatíveis, sem conversão individual de modelo, com o rig de ator atual. Por isso, nenhum PNG desses pacotes é incluído no JAR nesta revisão. A auditoria de origem e as folhas de contato são geradas pela CI para orientar uma adaptação correta.
+
+Uma portação literal baseada no código original só poderá ser feita com autorização escrita dos titulares. DMZ e seus addons também são referências; este projeto não incorpora código ou assets deles.
 
 Este projeto não é afiliado, aprovado ou patrocinado por JinGames, DragonMineZ, Mojang, Microsoft ou pelos titulares de Dragon Ball.
 
