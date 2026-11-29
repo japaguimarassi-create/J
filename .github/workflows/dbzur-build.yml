@@ -67,7 +67,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dbzur-dbc-texture-source-audit
-          path: dragonblockz-ultra-remake/dbc-reference-audit/REPORT.md
+          path: dragonblockz-ultra-remake/dbc-reference-audit/
           if-no-files-found: warn
 
       - name: Upload mod artifact
