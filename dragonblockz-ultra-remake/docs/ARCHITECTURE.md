@@ -40,7 +40,7 @@ O servidor é autoritativo. Ações do cliente são pedidos, não resultados fin
 
 ## Persistência do mundo
 
-Registro de planetas, ciclos de Esferas do Dragão, descobertas universais, restauração de mundo e eventos serão armazenados via SavedData anexado ao Overworld quando precisarem sobreviver à troca de dimensão. Alterações devem marcar os dados como dirty.
+Registro universal de planetas, ciclos de Esferas do Dragão, descobertas, restauração de mundo e eventos usa SavedData no Overworld quando precisa sobreviver à troca de dimensão. O primeiro ledger de Esferas já persiste número do ciclo, dimensão, posição, estado de coleta e UUID do coletor para cada uma das sete esferas. O ciclo só avança quando as sete entradas do ciclo atual estão coletadas. Alterações chamam setDirty. O registro atual é uma fundação de estado e comandos: ainda não cria entidades físicas, itens, radar ou geração automática.
 
 ## Espaço sem carregar uma galáxia inteira
 
