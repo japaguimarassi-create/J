@@ -1,6 +1,7 @@
 package br.com.japa.dbzur;
 
 import br.com.japa.dbzur.config.DBZURConfig;
+import br.com.japa.dbzur.core.actors.ActorModule;
 import br.com.japa.dbzur.core.commands.DBZURCommands;
 import br.com.japa.dbzur.core.content.ContentReloadEvents;
 import br.com.japa.dbzur.core.progression.ProgressionCapability;
@@ -20,6 +21,8 @@ public final class DragonBlockZUltraRemake {
     public DragonBlockZUltraRemake() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         modEventBus.addListener(ProgressionCapability::register);
+        modEventBus.addListener(ActorModule::registerAttributes);
+        ActorModule.register(modEventBus);
         MinecraftForge.EVENT_BUS.register(ProgressionEvents.class);
         MinecraftForge.EVENT_BUS.register(ContentReloadEvents.class);
         MinecraftForge.EVENT_BUS.register(DBZURCommands.class);

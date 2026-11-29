@@ -1,0 +1,174 @@
+package br.com.japa.dbzur.client;
+
+import br.com.japa.dbzur.DragonBlockZUltraRemake;
+import br.com.japa.dbzur.core.actors.ActorModule;
+import br.com.japa.dbzur.core.actors.ActorProfile;
+import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = DragonBlockZUltraRemake.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntity, DBZURActorRenderer.Model> {
+    private static final ModelLayerLocation LAYER = new ModelLayerLocation(
+        new ResourceLocation(DragonBlockZUltraRemake.MOD_ID, "actor"),
+        "main"
+    );
+
+    public DBZURActorRenderer(EntityRendererProvider.Context context) {
+        super(context, new Model(context.bakeLayer(LAYER)), 0.42F);
+    }
+
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(LAYER, Model::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ActorModule.ACTOR.get(), DBZURActorRenderer::new);
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(ActorModule.ActorEntity entity) {
+        return new ResourceLocation(DragonBlockZUltraRemake.MOD_ID, "textures/entity/actor.png");
+    }
+
+    public static final class Model extends HierarchicalModel<ActorModule.ActorEntity> {
+        private final ModelPart root;
+        private final ModelPart head;
+        private final ModelPart body;
+        private final ModelPart rightArm;
+        private final ModelPart leftArm;
+        private final ModelPart rightLeg;
+        private final ModelPart leftLeg;
+        private final ModelPart tail;
+        private final ModelPart antennaLeft;
+        private final ModelPart antennaRight;
+        private final ModelPart earLeft;
+        private final ModelPart earRight;
+        private final ModelPart hair;
+        private final ModelPart scouter;
+        private final ModelPart armor;
+        private final ModelPart cape;
+        private final ModelPart halo;
+        private final ModelPart horns;
+        private final ModelPart energyCore;
+
+        public Model(ModelPart root) {
+            this.root = root;
+            head = root.getChild("head");
+            body = root.getChild("body");
+            rightArm = root.getChild("right_arm");
+            leftArm = root.getChild("left_arm");
+            rightLeg = root.getChild("right_leg");
+            leftLeg = root.getChild("left_leg");
+            tail = root.getChild("tail");
+            antennaLeft = head.getChild("antenna_left");
+            antennaRight = head.getChild("antenna_right");
+            earLeft = head.getChild("ear_left");
+            earRight = head.getChild("ear_right");
+            hair = head.getChild("hair_spikes");
+            scouter = head.getChild("scouter");
+            horns = head.getChild("horns");
+            armor = body.getChild("chest_armor");
+            cape = body.getChild("cape");
+            halo = root.getChild("halo");
+            energyCore = body.getChild("energy_core");
+        }
+
+        public static LayerDefinition createBodyLayer() {
+            MeshDefinition mesh = new MeshDefinition();
+            PartDefinition root = mesh.getRoot();
+            CubeDeformation none = CubeDeformation.NONE;
+            PartDefinition head = root.addOrReplaceChild(
+                "head",
+                CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 8.0F, 8.0F, none),
+                PartPose.offset(0.0F, -22.0F, 0.0F)
+            );
+            head.addOrReplaceChild("hair_spikes", CubeListBuilder.create()
+                .texOffs(32, 0).addBox(-4.0F, -4.0F, -3.0F, 8.0F, 5.0F, 7.0F, none), PartPose.offset(0.0F, 1.0F, 0.0F));
+            head.addOrReplaceChild("antenna_left", CubeListBuilder.create()
+                .texOffs(64, 0).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 6.0F, 1.0F, none), PartPose.offset(-1.2F, 0.0F, 0.0F));
+            head.addOrReplaceChild("antenna_right", CubeListBuilder.create()
+                .texOffs(68, 0).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 6.0F, 1.0F, none), PartPose.offset(1.2F, 0.0F, 0.0F));
+            head.addOrReplaceChild("ear_left", CubeListBuilder.create()
+                .texOffs(72, 0).addBox(-5.0F, 2.0F, -1.5F, 2.0F, 3.0F, 3.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+            head.addOrReplaceChild("ear_right", CubeListBuilder.create()
+                .texOffs(82, 0).addBox(3.0F, 2.0F, -1.5F, 2.0F, 3.0F, 3.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+            head.addOrReplaceChild("scouter", CubeListBuilder.create()
+                .texOffs(92, 0).addBox(2.2F, 2.0F, -4.6F, 2.3F, 2.8F, 1.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+            head.addOrReplaceChild("horns", CubeListBuilder.create().texOffs(104, 0)
+                .addBox(-3.5F, -2.0F, -1.0F, 2.0F, 4.0F, 2.0F, none)
+                .addBox(1.5F, -2.0F, -1.0F, 2.0F, 4.0F, 2.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+            PartDefinition body = root.addOrReplaceChild(
+                "body",
+                CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, none),
+                PartPose.offset(0.0F, -14.0F, 0.0F)
+            );
+            body.addOrReplaceChild("chest_armor", CubeListBuilder.create().texOffs(40, 24)
+                .addBox(-4.2F, 0.5F, -2.5F, 8.4F, 5.5F, 1.0F, new CubeDeformation(0.1F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+            body.addOrReplaceChild("cape", CubeListBuilder.create().texOffs(56, 16)
+                .addBox(-4.0F, 10.0F, 2.2F, 8.0F, 8.0F, 1.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+            body.addOrReplaceChild("energy_core", CubeListBuilder.create().texOffs(88, 16)
+                .addBox(-1.5F, 3.0F, -2.8F, 3.0F, 3.0F, 1.0F, none), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+            root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16)
+                .addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(-5.0F, -12.0F, 0.0F));
+            root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 48)
+                .addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(5.0F, -12.0F, 0.0F));
+            root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16)
+                .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(-2.0F, -2.0F, 0.0F));
+            root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(16, 48)
+                .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, none), PartPose.offset(2.0F, -2.0F, 0.0F));
+            root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(104, 24)
+                .addBox(-1.0F, 0.0F, 0.0F, 2.0F, 2.0F, 10.0F, none), PartPose.offset(0.0F, -9.0F, 2.0F));
+            root.addOrReplaceChild("halo", CubeListBuilder.create().texOffs(104, 16)
+                .addBox(-4.0F, -1.0F, -4.0F, 8.0F, 1.0F, 8.0F, none), PartPose.offset(0.0F, -23.0F, 0.0F));
+            return LayerDefinition.create(mesh, 128, 128);
+        }
+
+        @Override
+        public void setupAnim(ActorModule.ActorEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+            ActorProfile profile = entity.getProfile();
+            head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
+            head.xRot = headPitch * Mth.DEG_TO_RAD;
+            rightArm.xRot = Mth.cos(limbSwing * 0.6662F + Mth.PI) * 2.0F * limbSwingAmount;
+            leftArm.xRot = Mth.cos(limbSwing * 0.6662F) * 2.0F * limbSwingAmount;
+            rightLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
+            leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + Mth.PI) * 1.4F * limbSwingAmount;
+            tail.visible = profile.hasFeature("tail");
+            tail.yRot = Mth.sin(ageInTicks * 0.08F) * 0.28F;
+            antennaLeft.visible = profile.hasFeature("antennae");
+            antennaRight.visible = profile.hasFeature("antennae");
+            earLeft.visible = profile.hasFeature("pointed_ears");
+            earRight.visible = profile.hasFeature("pointed_ears");
+            hair.visible = profile.hasFeature("spiky_hair");
+            scouter.visible = profile.hasFeature("scouter");
+            horns.visible = profile.hasFeature("horns");
+            armor.visible = profile.hasFeature("armor");
+            cape.visible = profile.hasFeature("cape");
+            halo.visible = profile.hasFeature("halo");
+            energyCore.visible = profile.hasFeature("energy_core");
+        }
+
+        @Override
+        public ModelPart root() {
+            return root;
+        }
+    }
+}
