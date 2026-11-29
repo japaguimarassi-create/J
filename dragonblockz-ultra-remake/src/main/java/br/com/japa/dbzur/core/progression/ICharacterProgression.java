@@ -22,5 +22,18 @@ public interface ICharacterProgression extends INBTSerializable<CompoundTag> {
 
     void setActiveFormId(String formId);
 
+    boolean isAppearanceEnabled();
+    void setAppearanceEnabled(boolean enabled);
+    int getNoseStyle();
+    void setNoseStyle(int style);
+    int getMouthStyle();
+    void setMouthStyle(int style);
+    int getEyeStyle();
+    void setEyeStyle(int style);
+    int getHairStyle();
+    void setHairStyle(int style);
+    int getHairColor();
+    void setHairColor(int color);
+
     void copyFrom(ICharacterProgression source);
 }
