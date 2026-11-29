@@ -4,7 +4,7 @@
   "name": "Yardratian Mentor",
   "description": "Yardratian Mentor is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
   "parameters": {
-    "actor_role": "mentor",
+    "actor_role": "master",
     "faction": "yardratian_order",
     "race_family": "yardratian",
     "model_profile": "human",
@@ -17,6 +17,11 @@
     "dialogue": "Control your energy before attempting to cross space in an instant.",
     "visual_features": [
       "cape"
-    ]
+    ],
+    "training_stat": "dexterity",
+    "training_units": 1,
+    "training_cost": 10,
+    "minimum_power": 0,
+    "visual_era": "gt"
   }
 }
