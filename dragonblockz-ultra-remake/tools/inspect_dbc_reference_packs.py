@@ -104,6 +104,20 @@ def create_contact_sheet(archive_path, output_path, limit=120):
         sheet.save(output_path, optimize=True)
     return len(candidates)
 
+
+def extract_samples(label, archive_path, sample_paths):
+    extracted = []
+    with zipfile.ZipFile(archive_path) as archive:
+        names = set(archive.namelist())
+        for source_path in sample_paths:
+            if source_path not in names:
+                continue
+            target = OUTPUT / "source-samples" / label / Path(source_path).name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(archive.read(source_path))
+            extracted.append({"source": source_path, "file": str(target.relative_to(OUTPUT))})
+    return extracted
+
 def main():
     if len(sys.argv) != 3:
         raise SystemExit("usage: inspect_dbc_reference_packs.py <diogo-pack.zip> <reimagined-pack.zip>")
@@ -114,6 +128,34 @@ def main():
     (OUTPUT / "manifest.json").write_text(json.dumps(packs, ensure_ascii=False, indent=2), encoding="utf-8")
     diogo_count = create_contact_sheet(sys.argv[1], OUTPUT / "diogo92-hd-contact-sheet.png")
     reimagined_count = create_contact_sheet(sys.argv[2], OUTPUT / "dbc-reimagined-v4-contact-sheet.png")
+    diogo_samples = extract_samples("diogo92-hd", sys.argv[1], [
+        "assets/jinryuudragonbc/npcs/goku.png",
+        "assets/jinryuudragonbc/npcs/vegeta.png",
+        "assets/jinryuudragonbc/npcs/piccolo1.png",
+        "assets/jinryuudragonbc/npcs/redribbon_soldier.png",
+        "assets/jinryuudragonbc/npcs/tien_shinhan.png",
+        "assets/jinryuudragonbc/cc/majin/majin.png",
+        "assets/jinryuudragonbc/cc/majin/majin_arco.png",
+        "assets/jinryuudragonbc/cc/majin/majin_namek.png",
+        "assets/jinryuudragonbc/armor/namek_1jbra.png",
+        "assets/jinryuudragonbc/armor/majinbuu_1jbra.png"
+    ])
+    reimagined_samples = extract_samples("dbc-reimagined-v4", sys.argv[2], [
+        "assets/jinryuudragonbc/npcs/nappa.png",
+        "assets/jinryuudragonbc/npcs/raditz.png",
+        "assets/jinryuudragonbc/npcs/piccolo1.png",
+        "assets/jinryuudragonbc/npcs/namek01.png",
+        "assets/jinryuudragonbc/npcs/saiyan01.png",
+        "assets/jinryuudragonbc/npcs/c16.png",
+        "assets/jinryuudragonbc/npcs/kami.png",
+        "assets/jinryuudragonbc/npcs/redribbon_soldier.png",
+        "assets/jinryuudragonbc/npcs/yamcha1.png",
+        "assets/jinryuudragonbc/cc/majin/majin.png"
+    ])
+    (OUTPUT / "sample_manifest.json").write_text(
+        json.dumps({"Diogo92 HD": diogo_samples, "DBC Reimagined V4": reimagined_samples},
+                   ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     lines = ["# DBC community texture pack inventory", "", f"Contact sheets: Diogo92 HD ({diogo_count} images), DBC Reimagined V4 ({reimagined_count} images).", ""]
     for pack in packs:
         lines += [f"## {pack['label']}", f"Archive: {pack['archive']}", f"PNG files: {pack['png_count']}", ""]
