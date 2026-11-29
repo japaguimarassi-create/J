@@ -103,7 +103,7 @@ O projeto agora inclui uma entidade visual de corpo planetário com malha esfér
 
 ## Aparência, texturas e criação de personagem
 
-O sistema visual adiciona atlas individuais para os 13 perfis de NPCs/inimigos/aliados/mentores, overlays para as 24 raças selecionáveis, retratos de raça por era e 36 combinações faciais (2 narizes × 3 bocas × 6 olhos). A camada do jogador aplica o tom racial, enquanto oito estilos de cabelo são construídos com peças cúbicas 3D e oito cores.
+O sistema visual adiciona 60 atlas por era para os 15 perfis de NPCs/inimigos/aliados/mentores, overlays para as 24 raças selecionáveis, retratos de raça por era e 36 combinações faciais (2 narizes × 3 bocas × 6 olhos). A camada do jogador aplica o tom racial, enquanto oito estilos de cabelo são construídos com peças cúbicas 3D e oito cores.
 
 Abra o criador visual dentro do mundo pressionando **K**. A tela mostra os 24 retratos raciais da era selecionada e aplica a escolha imediatamente.
 
