@@ -2,87 +2,86 @@
 
 ## Fase 0 — Fundação
 
-- [x] Definir Forge 1.20.1 / Java 17.
-- [x] Criar branch isolada e estrutura inicial.
-- [x] Definir política long para progressão.
-- [x] Criar Capability inicial de progressão do jogador.
-- [x] Adicionar testes unitários de saturação long.
-- [ ] Obter primeiro build verde no GitHub Actions.
-- [ ] Testar inicialização no client e servidor dedicado.
+- [x] Projeto Forge 1.20.1 / Java 17.
+- [x] Branch isolada e estrutura inicial.
+- [x] Política de progressão com long.
+- [x] Capability de jogador e serialização NBT.
+- [x] Workflow de build no GitHub Actions.
 
-## Fase 1 — Núcleo de personagem
+## Fase 1 — Personagem e progressão
 
-- [ ] Dados de raça, classe, linhagem e aparência.
-- [ ] Seis atributos-base com armazenamento long.
-- [ ] TP, experiência, níveis, potencial e custo progressivo.
-- [ ] Sincronização por SimpleChannel.
-- [ ] Persistência e cópia por morte/respawn testadas.
-- [ ] Comandos administrativos de teste.
+- [x] Estatísticas long e identidade de raça, classe e forma ativa.
+- [x] NBT com versão de esquema.
+- [x] Aritmética saturada e custo progressivo de TP.
+- [x] Serviço inicial de treino e transação de TP.
+- [x] Consumo e regeneração básicos de Ki/stamina.
+- [x] Definições de raça, classe, forma e técnica em datapack.
+- [ ] Revisão técnica e teste em cliente/servidor dedicado.
+- [ ] Persistência e sincronização após morte, relog e viagem dimensional.
+- [ ] Tela completa de criação e aparência.
 
-## Fase 2 — Fidelidade de gameplay DBC
+## Fase 2 — Combate e transformações
 
-- [ ] Ki, stamina, release e recuperação.
-- [ ] Combate físico, voo, dash e defesa.
-- [ ] Técnicas e ataques de Ki.
-- [ ] Mestres e aprendizado de habilidades.
-- [ ] Formas raciais e não raciais.
-- [ ] Maestria e custos de manutenção.
-- [ ] Scouter, grupos, missões e HUD.
+- [x] Verificação inicial de requisitos de transformação.
+- [x] Primeira execução de técnica no servidor com custo e cooldown.
+- [ ] Entidades de projéteis, feixes, reações, carga, esquiva, bloqueio e voo.
+- [ ] Biblioteca completa de técnicas e passivas raciais.
+- [ ] HUD, scouter e feedback de combate.
+- [ ] Balanceamento PvP/PvE multiplayer.
 
 ## Fase 3 — Raças e biologia
 
-- [ ] Human, Saiyan/Half-Saiyan, Namekian, Arcosian e Majin.
-- [ ] Bio-Android, Glind/Kai, Yardratian, Cerealian e Tuffle.
-- [ ] Hera, Demon e Angel como expansões configuráveis.
-- [ ] Linhagens e herança de características.
-- [ ] Fisiologia, longevidade e necessidades específicas.
-- [ ] Testes de balanceamento por raça.
+- [x] Definições para raças clássicas e famílias adicionais.
+- [ ] Regras especiais por raça além de atributos iniciais.
+- [ ] Herança híbrida e árvore genealógica.
+- [ ] Fusões e absorção.
+- [ ] Desbloqueios e identidade visual raciais.
+- [ ] Tolerância ambiental e fisiologia.
 
 ## Fase 4 — Ciclo de vida
 
-- [ ] Infância, adolescência, adulto e idoso.
-- [ ] Crescimento visual e hitbox apropriados.
-- [ ] Ritmo de envelhecimento por raça.
-- [ ] Gravidade e Câmara do Tempo influenciando idade/treino.
-- [ ] Envelhecimento avançado, alertas e morte natural opcional.
-- [ ] Descendência e geração configuráveis.
+- [x] Contadores persistentes de idade e vida.
+- [x] Morte natural configurável, desativada por padrão.
+- [x] Definições de etapas de vida.
+- [ ] Transições de idade, crescimento e aparência.
+- [ ] Hitboxes, família e descendentes.
+- [ ] Câmara do Tempo e longevidade racial.
 
 ## Fase 5 — Universo e espaço
 
-- [ ] Registro escalável de estrelas, sistemas e planetas.
-- [ ] Navegação galáctica e rotas.
-- [ ] Naves e controles de viagem.
+- [x] Definições de planetas e satélites.
+- [ ] Registro universal persistente via SavedData.
+- [ ] Dimensões, biomas, estruturas e geração.
+- [ ] Naves, rotas e pouso.
 - [ ] Gravidade, atmosfera, oxigênio, temperatura e radiação.
-- [ ] Superfícies planetárias e geração sob demanda.
-- [ ] Terra, Vegeta, Namekusei, Yardrat, Vampa, Cereal e Sadala.
 - [ ] Estações, asteroides e destroços.
 
-## Fase 6 — Dragões e eventos universais
+## Fase 6 — Dragões
 
-- [ ] Esferas da Terra e Namekusei com ciclos persistentes.
-- [ ] Super Radar com busca progressiva.
+- [x] Catálogo de desejos e parâmetros de ciclos.
+- [ ] Entidades físicas e ledger de sete esferas.
+- [ ] Scouters e busca regional.
 - [ ] Sete Super Esferas físicas no espaço.
-- [ ] Transporte e armazenamento seguros.
-- [ ] NPCs/pistas para palavras de invocação.
-- [ ] Shenlong, Porunga e Super Shenlong.
-- [ ] Desejos configuráveis e reinício de ciclo.
-- [ ] Destruição/restauração planetária protegida.
+- [ ] Transporte, pistas, invocação e dragões.
+- [ ] Desejos validados pelo servidor e reinício de ciclo.
 
-## Fase 7 — Conteúdo final
+## Fase 7 — História e integração
 
-- [ ] Sagas, eventos, chefes, NPCs e estruturas.
-- [ ] Outro Mundo, Câmara do Tempo, mundos Kai e Reino Demoníaco.
-- [ ] Editor interno de raças e formas.
-- [ ] HUD, animações, modelos e efeitos.
-- [ ] Compatibilidade opcional.
-- [ ] Otimização e testes multiplayer.
+- [x] Definições de missões, mestres, traços, receitas e eventos.
+- [ ] Máquina de estados de missões e NPCs.
+- [ ] Mestres no mundo, diálogos e lições.
+- [ ] Chefes, sagas e campanha.
+- [ ] Registro de itens/blocos e bancadas de receita.
+- [ ] HUD, telas, modelos, animações e sons.
+- [ ] Adaptadores opcionais e validação de desempenho.
 
-## Critério para concluir uma fase
+## Gates de validação
 
-1. Compilação sem erros.
-2. Testes unitários e de integração relevantes.
-3. Salvamento/recarregamento validado.
-4. Client e servidor dedicado validados.
-5. Testes multiplayer quando houver sincronização.
-6. Testes de overflow para longs envolvidos.
-7. Nenhum conteúdo obrigatório dependente de addon externo.
+1. Compilar com JDK 17 e Forge 47.4.29.
+2. Testes unitários/de integração do subsistema.
+3. Testar salvamento e recarga NBT.
+4. Iniciar cliente e servidor dedicado.
+5. Validar multiplayer em recursos sincronizados.
+6. Testar overflow e pacotes inválidos.
+7. Não depender de addon externo obrigatório.
+8. Documentação fiel à funcionalidade comprovada.

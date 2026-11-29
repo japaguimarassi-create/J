@@ -27,17 +27,14 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'info'
-
             mods {
                 "${mod_id}" {
                     source sourceSets.main
                 }
             }
         }
-
         client {
         }
-
         server {
             args '--nogui'
         }
@@ -66,11 +63,88 @@ tasks.named('processResources') {
         minecraft_version_range: minecraft_version_range,
         forge_version_range: forge_version_range
     ]
-
     inputs.properties replaceProperties
     filesMatching('META-INF/mods.toml') {
         expand replaceProperties
     }
+}
+
+tasks.register('validateMechanicsCatalog') {
+    group = 'verification'
+    description = 'Validates the complete data-driven mechanics catalog.'
+    def expected = [
+        races: 24, classes: 24, forms: 128, techniques: 256,
+        planets: 64, missions: 128, masters: 64, traits: 64,
+        wishes: 32, life_stages: 16, recipes: 64, events: 32
+    ]
+    def required = [
+        races: ['family','lifespan_years','base_stats','ki_capacity','stamina_capacity','ki_regeneration','stamina_regeneration'],
+        classes: ['role','stat_modifiers','training_discount','technique_affinities'],
+        forms: ['race_family','required_power','minimum_mastery','power_multiplier','ki_drain_per_second','stamina_drain_per_second','unlock_condition','visual_profile'],
+        techniques: ['kind','ki_cost','stamina_cost','cooldown_ticks','range','base_power','scaling_stat','scale_factor','effect'],
+        planets: ['gravity','temperature_c','radiation','oxygen','atmosphere','resources','radius_km','star_system'],
+        missions: ['objective','target','target_count','minimum_power','reward_tp','reward_experience','difficulty'],
+        masters: ['discipline','tier','lessons','minimum_power','affinity'],
+        traits: ['trigger','effects','applies_to','priority'],
+        wishes: ['requirements','effects','category','cooldown_days'],
+        life_stages: ['stage','minimum_years','maximum_years','growth_modifier','stat_modifiers'],
+        recipes: ['inputs','output','processing_ticks','station'],
+        events: ['trigger','duration_ticks','difficulty','reward_profile','activation_window']
+    ]
+    doLast {
+        def root = file('src/main/resources/data/dbzur/dbzur')
+        if (!root.isDirectory()) {
+            throw new GradleException('Mechanics catalog directory is missing')
+        }
+        int total = 0
+        expected.each { category, count ->
+            def directory = new File(root, category)
+            def resources = fileTree(directory).matching { include '**/*.json' }.files
+            if (resources.size() != count) {
+                throw new GradleException("${category}: expected ${count} definitions, found ${resources.size()}")
+            }
+            resources.each { resource ->
+                def json
+                try {
+                    json = new groovy.json.JsonSlurper().parse(resource)
+                } catch (Exception error) {
+                    throw new GradleException("Invalid JSON in ${resource}: ${error.message}")
+                }
+                if (json.schema != 1 || json.category != category || !(json.name instanceof String) ||
+                    !json.name.trim() || !(json.description instanceof String) ||
+                    !json.description.trim() || !(json.parameters instanceof Map)) {
+                    throw new GradleException("Invalid top-level schema in ${resource}")
+                }
+                required[category].each { key ->
+                    if (!json.parameters.containsKey(key) || json.parameters[key] == null) {
+                        throw new GradleException("Missing parameter ${key} in ${resource}")
+                    }
+                }
+                if (category == 'races' && !(json.parameters.base_stats instanceof Map)) {
+                    throw new GradleException("base_stats must be an object in ${resource}")
+                }
+                if (category == 'classes' && !(json.parameters.stat_modifiers instanceof Map)) {
+                    throw new GradleException("stat_modifiers must be an object in ${resource}")
+                }
+                if (category == 'techniques' && !(json.parameters.range instanceof Number)) {
+                    throw new GradleException("range must be numeric in ${resource}")
+                }
+                total++
+            }
+        }
+        def unexpected = root.listFiles()?.findAll { it.isDirectory() && !expected.containsKey(it.name) } ?: []
+        if (!unexpected.isEmpty()) {
+            throw new GradleException("Unexpected catalog categories: ${unexpected*.name}")
+        }
+        if (total != 896) {
+            throw new GradleException("Expected 896 mechanic definitions, found ${total}")
+        }
+        logger.lifecycle("Validated ${total} mechanics definitions across ${expected.size()} categories.")
+    }
+}
+
+tasks.named('check') {
+    dependsOn 'validateMechanicsCatalog'
 }
 
 tasks.named('test') {

@@ -2,74 +2,60 @@
 
 ## Princípio
 
-Um único mod Forge e um único JAR. Os módulos abaixo são divisões internas do código, não addons separados.
+Um único mod Forge e um único JAR. Os domínios abaixo são módulos internos, não addons separados.
 
 | Domínio | Responsabilidade |
 |---|---|
-| Core | ciclo de vida, identificadores, dados e regras globais |
+| Core | ciclo de vida, identificadores, regras e configurações |
 | Character | criação, aparência, raça, classe, linhagem e estado |
 | Progression | atributos, poder, XP, TP, potencial, treino e maestria |
-| Ki | energia, reserva, gasto, recarga, controle e assinaturas |
-| Combat | golpes, colisões, defesa, esquiva, voo e confrontos de Ki |
+| Content | definições datapack validadas e snapshots |
+| Ki | energia, reservas, custos, recuperação e assinaturas |
+| Combat | dano, colisão, defesa, esquiva, voo e confrontos de energia |
 | Techniques | técnicas aprendidas, criadas, configuradas e executadas |
-| Forms | transformações, requisitos, domínio, multiplicadores e manutenção |
+| Forms | transformações, requisitos, maestria, multiplicadores e manutenção |
 | Life | idade, crescimento, longevidade, família e morte natural |
 | Universe | planetas, luas, órbitas, estrelas, galáxias e regiões |
 | Spaceflight | naves, viagem, navegação, combustível e suporte de vida |
-| World | dimensões, biomas, estruturas, geração e destruição/restauração |
-| Dragon | conjuntos de esferas, radar, dragões, invocação e desejos |
+| World | dimensões, biomas, estruturas, geração e restauração |
+| Dragon | conjuntos de esferas, radares, dragões, invocação e desejos |
 | Story | sagas, eventos, mestres, missões, NPCs e chefes |
-| Social | grupos, alianças, rivalidades e regras multiplayer |
+| Social | grupos, alianças, rivalidades e multiplayer |
 | Client | HUD, telas, animações, modelos, renderização e efeitos |
-| Compatibility | adaptadores opcionais, sem dependência obrigatória |
+| Compatibility | adaptadores opcionais sem dependências obrigatórias |
 
-## Autoridade e segurança multiplayer
+## Estado do jogador
 
-O servidor é a autoridade de gameplay. O cliente envia intenções, não resultados: não pode decidir seu poder, TP, Ki, idade, dano, transformação ou localização válida de esfera.
+A Capability do jogador é a fonte persistente de verdade. Estatísticas de progressão usam long. O esquema atual contém raça, classe, forma ativa e uma tabela de estatísticas long. A cópia da morte preserva o estado do jogador; a troca de dimensão não deve sobrescrever a capability de destino. Pacotes SimpleChannel sincronizam o estado ao entrar, renascer, mudar de dimensão e após alterações no servidor.
 
-Pacotes de rede devem validar remetente, limites, estado atual e distância antes de modificar o mundo. Pacotes devem executar alterações na thread principal pelo mecanismo de enfileiramento do Forge.
+## Mecânicas orientadas a dados
 
-## Persistência
+As definições JSON ficam em data/dbzur/dbzur/<categoria>/<id>.json. Um listener de recarga de recursos Forge valida cada definição e publica snapshots imutáveis indexados por categoria e ResourceLocation. As categorias atuais são raças, classes, formas, técnicas, planetas, missões, mestres, traços, desejos, etapas de vida, receitas e eventos.
 
-### Dados por jogador
+A tarefa Gradle validateMechanicsCatalog verifica 896 definições não vazias, contagens por categoria, campos necessários e a estrutura principal. Um registro de dados é um contrato de conteúdo: ele não significa que a entidade, gerador de dimensão, interface ou agendador correspondente esteja concluído.
 
-A fundação usa uma Capability de jogador para progressão. Valores são serializados em NBT como longs. A Capability deve sobreviver a morte/respawn por cópia explícita e ser sincronizada ao cliente por pacotes versionados.
+## Autoridade do gameplay
 
-### Dados globais
+O servidor é autoritativo. Ações do cliente são pedidos, não resultados finais. Progressão, TP, Ki, stamina, desbloqueios de formas, cooldowns, dano e idade são alterados apenas no servidor. Pacotes são versionados e o manipulador do cliente atualiza apenas a cópia do jogador local.
 
-Registro de planetas, ciclos de Esferas do Dragão, estado de destruição/restauração, descobertas globais e eventos persistentes ficam em SavedData anexado ao Overworld quando precisam sobreviver à troca de dimensões.
+## Persistência do mundo
 
-### Entidades e estruturas
-
-Naves, estações, altares, radares e entidades especiais têm dados próprios. Identidades persistentes usam UUID/ResourceLocation, não índices inteiros frágeis.
+Registro de planetas, ciclos de Esferas do Dragão, descobertas universais, restauração de mundo e eventos serão armazenados via SavedData anexado ao Overworld quando precisarem sobreviver à troca de dimensão. Alterações devem marcar os dados como dirty.
 
 ## Espaço sem carregar uma galáxia inteira
 
-O espaço será uma camada de navegação escalada. O sistema mantém metadados de estrelas, planetas, órbitas e rotas sem gerar chunks de todo o universo. Aproximar-se de um planeta inicia transição para sua dimensão de superfície.
+Espaço é uma camada de navegação escalada. Metadados de estrelas, planetas, órbitas e rotas permanecem descarregados até serem necessários. Ao se aproximar de um planeta, uma transição leva a uma dimensão de superfície. Chunks de superfície são gerados apenas próximos aos jogadores ativos. Asteroides, estações e destroços surgem sob demanda.
 
-Cada planeta tem identificador estável, estrela hospedeira, raio lógico, gravidade, atmosfera, temperatura, radiação, biomas, estruturas, recursos e regras de sobrevivência.
+## Consistência das Esferas
 
-A viagem deve ser determinística e salvável. A geração é sob demanda e limitada à região próxima. Destroços, asteroides e estações só são materializados quando necessário.
-
-## Esferas do Dragão
-
-Cada conjunto tem identificador de ciclo, origem e exatamente sete posições/entidades válidas. O servidor mantém o ledger autoritativo para evitar duplicações após salvar, descarregar chunks ou reiniciar o servidor.
-
-As Super Esferas são entidades físicas encontráveis na camada espacial. O radar aponta regiões e assinaturas progressivamente mais precisas, sem revelar instantaneamente a coordenada exata. Transporte e invocação são validados pelo servidor.
-
-## Balanceamento e matemática
-
-Multiplicadores de raça e forma são definidos por dados/configuração. Valores internos podem ser longs, mas fórmulas de combate precisam de aritmética com overflow controlado e curvas de crescimento. Não multiplicar longs diretamente sem checagem.
-
-Os valores originais documentados do DBC são baseline, não limites imutáveis. O Ultra Remake permite progressão maior com soft caps, custos crescentes e resistência/dano calibrados.
+Cada conjunto terá um identificador de ciclo, origem e sete posições/entidades autoritativas. O ledger do servidor impedirá duplicações entre saves, chunks descarregados e reinicializações. Super Esferas serão entidades físicas no espaço; o radar revelará regiões progressivamente mais precisas. Transporte e invocação exigirão validação do servidor.
 
 ## Desempenho
 
-- Não manter milhares de entidades planetárias carregadas.
-- Atualizar sistemas globais em intervalos controlados.
-- Evitar varrer dimensões inteiras para localizar esferas.
-- Usar índices espaciais e consultas por região.
-- Sincronizar deltas, não todo o estado a cada tick.
-- Manter renderização espacial com níveis de detalhe.
-- Separar código cliente do código servidor.
-- Testar mundos dedicados e singleplayer desde cedo.
+- Evitar milhares de entidades planetárias carregadas.
+- Executar sistemas globais em intervalos controlados.
+- Nunca varrer dimensões inteiras para localizar esferas.
+- Usar índices espaciais e consultas regionais.
+- Sincronizar deltas em vez de estado completo a cada tick.
+- Isolar renderização cliente do carregamento do servidor dedicado.
+- Validar singleplayer e servidor dedicado separadamente.
