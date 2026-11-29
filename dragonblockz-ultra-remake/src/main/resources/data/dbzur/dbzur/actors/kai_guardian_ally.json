@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Kai Guardian",
+  "description": "A recruitable Kai guardian who follows the assigned player and protects them in combat.",
+  "parameters": {
+    "actor_role": "ally",
+    "faction": "kai_guardians",
+    "race_family": "glind",
+    "model_profile": "human",
+    "hostile": false,
+    "max_health": 92,
+    "attack_damage": 7,
+    "movement_speed": 0.29,
+    "follow_range": 28,
+    "armor": 8,
+    "dialogue": "I will stand beside you while our paths remain aligned.",
+    "visual_era": "super",
+    "visual_features": [
+      "halo",
+      "armor",
+      "cape"
+    ]
+  }
+}
