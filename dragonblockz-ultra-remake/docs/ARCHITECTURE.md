@@ -59,3 +59,10 @@ Cada conjunto terá um identificador de ciclo, origem e sete posições/entidade
 - Sincronizar deltas em vez de estado completo a cada tick.
 - Isolar renderização cliente do carregamento do servidor dedicado.
 - Validar singleplayer e servidor dedicado separadamente.
+
+
+## Modelos e atores integrados
+
+O domínio de atores mantém uma entidade persistente orientada a perfis para mestres, NPCs, aliados e inimigos. O perfil define identidade, facção, raça, modelo, atributos, hostilidade, diálogo e recursos anatômicos. O renderer cliente mantém geometria articulada e animações compartilhadas; novos tipos de anatomia devem ser adicionados como partes do rig e ativados por perfil, evitando duplicação de IA e entidades.
+
+Corpos planetários visuais usam uma entidade sincronizada própria e uma malha esférica UV procedural no renderer cliente. O identificador do planeta é persistido e sincronizado, e seleciona material e escala. Esse objeto visual não deve ser confundido com dimensão jogável, geração de terreno ou simulação orbital, que precisam ser integradas ao domínio Universe/World.

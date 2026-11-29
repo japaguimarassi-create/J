@@ -1,6 +1,7 @@
 package br.com.japa.dbzur.core.actors;
 
 import br.com.japa.dbzur.DragonBlockZUltraRemake;
+import br.com.japa.dbzur.core.universe.PlanetaryBodyEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;

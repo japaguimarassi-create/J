@@ -5,6 +5,7 @@ import br.com.japa.dbzur.core.actors.ActorModule;
 import br.com.japa.dbzur.core.commands.DBZURCommands;
 import br.com.japa.dbzur.core.content.ContentReloadEvents;
 import br.com.japa.dbzur.core.progression.ProgressionCapability;
+import br.com.japa.dbzur.core.universe.PlanetaryBodyEntity;
 import br.com.japa.dbzur.core.progression.ProgressionEvents;
 import br.com.japa.dbzur.network.DBZURNetwork;
 import net.minecraftforge.common.MinecraftForge;
@@ -23,6 +24,7 @@ public final class DragonBlockZUltraRemake {
         modEventBus.addListener(ProgressionCapability::register);
         modEventBus.addListener(ActorModule::registerAttributes);
         ActorModule.register(modEventBus);
+        PlanetaryBodyEntity.register(modEventBus);
         MinecraftForge.EVENT_BUS.register(ProgressionEvents.class);
         MinecraftForge.EVENT_BUS.register(ContentReloadEvents.class);
         MinecraftForge.EVENT_BUS.register(DBZURCommands.class);

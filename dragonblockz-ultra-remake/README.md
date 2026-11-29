@@ -94,3 +94,8 @@ Este projeto não é afiliado, aprovado ou patrocinado por JinGames, DragonMineZ
 - Limites legais: docs/LEGAL_BOUNDARIES.md
 - Design do núcleo de sistemas: docs/superpowers/specs/2026-11-29-dbzur-systems-design.md
 - Plano de implementação: docs/superpowers/plans/2026-11-29-dbzur-systems-catalog.md
+
+
+## Modelos 3D e atores
+
+O projeto agora inclui uma entidade visual de corpo planetário com malha esférica UV gerada proceduralmente, textura selecionada pelo perfil do planeta e suporte visual inicial a gigantes gasosos. Ela é registrada no mesmo mod/JAR. NPCs e inimigos usam perfis de ator persistentes, com atributos, facção, hostilidade, diálogo, textura e rig articulado compartilhado; as partes anatômicas e equipamentos são ativados pelo perfil. A entidade planetária é atualmente visual: geração de superfície, órbitas, gravidade planetária e viagem continuam como etapas próprias de gameplay.
