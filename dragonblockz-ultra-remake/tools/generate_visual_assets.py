@@ -56,6 +56,17 @@ ACTOR_PALETTES = {
 def shade(color, factor):
     return tuple(max(0, min(255, int(channel * factor))) for channel in color)
 
+def blend(base, overlay, weight=0.58):
+    return tuple(max(0, min(255, int(left * (1.0 - weight) + right * weight)))
+                 for left, right in zip(base, overlay))
+
+ERAS = {
+    "classic": ((196, 82, 54), (224, 181, 77), (64, 97, 139)),
+    "z": ((47, 67, 103), (193, 53, 63), (213, 196, 150)),
+    "gt": ((75, 48, 91), (193, 124, 56), (123, 158, 91)),
+    "super": ((63, 99, 157), (222, 187, 82), (86, 207, 222))
+}
+
 def draw_actor(actor_id, palette):
     skin, hair, cloth, accent, metal = palette
     image = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
@@ -131,8 +142,11 @@ def draw_actor(actor_id, palette):
 for actor_id, palette in ACTOR_PALETTES.items():
     draw_actor(actor_id, palette)
 
-def draw_race_overlay(race_id, palette):
-    skin, dark, cloth, accent = palette
+def draw_race_overlay(race_id, palette, era):
+    skin, dark, base_cloth, base_accent = palette
+    era_cloth, era_accent, metal = ERAS[era]
+    cloth = blend(base_cloth, era_cloth)
+    accent = blend(base_accent, era_accent)
     image = Image.new("RGBA", (64,64), (0,0,0,0))
     draw = ImageDraw.Draw(image)
     def rect(coords, color):
@@ -144,7 +158,6 @@ def draw_race_overlay(race_id, palette):
     cloth_light = shade(cloth,1.3)
     cloth_dark = shade(cloth,.52)
     accent_light = shade(accent,1.25)
-    metal = (210,218,226)
 
     rect((8,0,15,7),skin_light)
     rect((16,0,23,7),skin_dark)
@@ -219,10 +232,13 @@ def draw_race_overlay(race_id, palette):
         rect((9,8,14,9),skin_light)
         rect((21,21,26,22),accent)
 
-    image.save(RACES / f"{race_id}.png", optimize=True)
+    image.save(RACES / f"{race_id}_{era}.png", optimize=True)
 
-def draw_portrait(race_id, palette):
-    skin, dark, cloth, accent = palette
+def draw_portrait(race_id, palette, era):
+    skin, dark, base_cloth, base_accent = palette
+    era_cloth, era_accent, _ = ERAS[era]
+    cloth = blend(base_cloth, era_cloth)
+    accent = blend(base_accent, era_accent)
     image = Image.new("RGBA",(64,64),(14,20,34,255))
     draw = ImageDraw.Draw(image)
     draw.rectangle((2,2,61,61),outline=(*shade(accent,1.05),255),width=2)
@@ -253,11 +269,12 @@ def draw_portrait(race_id, palette):
     else:
         draw.polygon([(18,19),(21,8),(26,12),(31,6),(38,12),(43,8),(47,20)],fill=(*dark,255))
     draw.rectangle((7,56,57,60),fill=(*accent,255))
-    image.save(ICONS / f"{race_id}.png", optimize=True)
+    image.save(ICONS / f"{race_id}_{era}.png", optimize=True)
 
 for race_id, palette in RACE_PALETTES.items():
-    draw_race_overlay(race_id, palette)
-    draw_portrait(race_id, palette)
+    for era in ERAS:
+        draw_race_overlay(race_id, palette, era)
+        draw_portrait(race_id, palette, era)
 
 for nose in range(1,3):
     for mouth in range(1,4):
@@ -303,10 +320,10 @@ hair.save(HAIR / "hair_base.png", optimize=True)
 
 expected = {
     "actors": (ACTORS,12,(128,128)),
-    "races": (RACES,24,(64,64)),
+    "races": (RACES,96,(64,64)),
     "faces": (FACES,36,(64,64)),
     "hair": (HAIR,1,(64,64)),
-    "race_icons": (ICONS,24,(64,64))
+    "race_icons": (ICONS,96,(64,64))
 }
 for name,(folder,count,size) in expected.items():
     files = sorted(folder.glob("*.png"))
@@ -316,4 +333,4 @@ for name,(folder,count,size) in expected.items():
         with Image.open(path) as image:
             if image.size != size or image.mode != "RGBA":
                 raise SystemExit(f"{path}: expected RGBA {size}, found {image.mode} {image.size}")
-print("Generated 97 original visual assets: 12 actors, 24 race skins, 24 portraits, 36 face variants, 1 hair atlas.")
+print("Generated 241 original visual assets: 12 actors, 96 race-era skins, 96 race-era portraits, 36 face variants, 1 hair atlas.")
