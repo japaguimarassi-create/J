@@ -54,7 +54,8 @@
 ## Fase 5 — Universo e espaço
 
 - [x] Definições de planetas e satélites.
-- [ ] Registro universal persistente via SavedData.
+- [x] Ledger persistente de ciclos das sete Esferas via SavedData no Overworld.
+- [ ] Registro universal de planetas, estrelas, órbitas e descobertas via SavedData.
 - [ ] Dimensões, biomas, estruturas e geração.
 - [ ] Naves, rotas e pouso.
 - [ ] Gravidade, atmosfera, oxigênio, temperatura e radiação.
@@ -63,11 +64,13 @@
 ## Fase 6 — Dragões
 
 - [x] Catálogo de desejos e parâmetros de ciclos.
-- [ ] Entidades físicas e ledger de sete esferas.
+- [x] Ledger autoritativo de sete posições, ciclo, coleta e UUID do coletor, persistido no mundo.
+- [x] Comandos de status, registro administrativo e coleta por proximidade/dimensão.
+- [ ] Entidades físicas das esferas, itens de inventário e geração distribuída.
 - [ ] Scouters e busca regional.
 - [ ] Sete Super Esferas físicas no espaço.
 - [ ] Transporte, pistas, invocação e dragões.
-- [ ] Desejos validados pelo servidor e reinício de ciclo.
+- [ ] Desejos validados pelo servidor e reinício de ciclo integrado ao sistema de desejos.
 
 ## Fase 7 — História e integração
 
@@ -98,3 +101,4 @@
 - Catálogo: 896 definições verificadas em 12 categorias.
 - Artifact: https://github.com/japaguimarassi-create/J/actions/runs/46274807900/artifacts/15315667845
 - Teste dentro do cliente Minecraft e servidor dedicado: ainda pendente.
+- Ledger de Esferas: implementação inicial adicionada; build desta revisão ainda pendente.
