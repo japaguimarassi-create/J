@@ -196,7 +196,8 @@ public final class CharacterCreatorScreen extends Screen {
             }
         }
 
-        if (mouseY >= gridY && mouseY < gridY + cellHeight * 4) {
+        if (mouseX >= gridX && mouseX < gridX + cellWidth * COLUMNS
+            && mouseY >= gridY && mouseY < gridY + cellHeight * 4) {
             int column = (int) ((mouseX - gridX) / cellWidth);
             int row = (int) ((mouseY - gridY) / cellHeight);
             if (column >= 0 && column < COLUMNS && row >= 0 && row < 4) {
@@ -209,11 +210,14 @@ public final class CharacterCreatorScreen extends Screen {
             }
         }
 
-        if (mouseY >= optionsY && mouseY < optionsY + 20) {
-            int gap = 3;
-            int buttonWidth = (panelWidth - 20 - gap * 4) / 5;
-            int index = (int) ((mouseX - (panelX + 10)) / (buttonWidth + gap));
-            if (index >= 0 && index < 5) {
+        int optionGap = 3;
+        int optionWidth = (panelWidth - 20 - optionGap * 4) / 5;
+        int optionStart = panelX + 10;
+        if (mouseX >= optionStart && mouseX < optionStart + panelWidth - 20
+            && mouseY >= optionsY && mouseY < optionsY + 20) {
+            int relativeX = (int) mouseX - optionStart;
+            int index = relativeX / (optionWidth + optionGap);
+            if (index >= 0 && index < 5 && relativeX % (optionWidth + optionGap) < optionWidth) {
                 switch (index) {
                     case 0 -> noseStyle = (noseStyle + 1) % RaceAppearanceCatalog.NOSE_STYLES;
                     case 1 -> mouthStyle = (mouthStyle + 1) % RaceAppearanceCatalog.MOUTH_STYLES;
