@@ -20,6 +20,12 @@ public final class ClientPacketHandler {
             progression.setRaceId(packet.raceId());
             progression.setClassId(packet.classId());
             progression.setActiveFormId(packet.activeFormId());
+            progression.setAppearanceEnabled(packet.appearanceEnabled());
+            progression.setNoseStyle(packet.noseStyle());
+            progression.setMouthStyle(packet.mouthStyle());
+            progression.setEyeStyle(packet.eyeStyle());
+            progression.setHairStyle(packet.hairStyle());
+            progression.setHairColor(packet.hairColor());
         });
     }
 }
