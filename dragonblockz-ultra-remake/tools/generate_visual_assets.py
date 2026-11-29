@@ -137,30 +137,88 @@ def draw_race_overlay(race_id, palette):
     draw = ImageDraw.Draw(image)
     def rect(coords, color):
         draw.rectangle(coords, fill=(*color,255))
+    def seam(x1, y1, x2, y2, color):
+        draw.line((x1,y1,x2,y2), fill=(*color,255), width=1)
+    skin_light = shade(skin,1.22)
+    skin_dark = shade(skin,.72)
+    cloth_light = shade(cloth,1.3)
+    cloth_dark = shade(cloth,.52)
+    accent_light = shade(accent,1.25)
+    metal = (210,218,226)
+
+    rect((8,0,15,7),skin_light)
+    rect((16,0,23,7),skin_dark)
+    rect((0,8,7,15),skin_dark)
     rect((8,8,15,15),skin)
-    rect((8,8,15,9),shade(skin,1.15))
-    rect((8,14,15,15),shade(skin,.72))
-    rect((0,8,7,15),shade(skin,.82))
-    rect((16,8,23,15),shade(skin,.78))
-    rect((32,8,39,15),shade(skin,.7))
-    for coords in ((44,20,47,31),(36,52,39,63),(52,20,55,31),(44,52,47,63)):
-        rect(coords,skin)
-        draw.line((coords[0],coords[1],coords[0],coords[3]),fill=(*shade(skin,.72),255))
-        draw.line((coords[2],coords[1],coords[2],coords[3]),fill=(*shade(skin,1.17),255))
+    rect((16,8,23,15),shade(skin,.92))
+    rect((24,8,31,15),skin_dark)
+    rect((8,8,15,9),skin_light)
+    rect((8,14,15,15),skin_dark)
+
+    rect((20,16,27,19),cloth_light)
+    rect((28,16,35,19),cloth_dark)
+    rect((16,20,19,31),cloth_dark)
+    rect((20,20,27,31),cloth)
+    rect((28,20,31,31),cloth_dark)
+    rect((32,20,39,31),shade(cloth,.74))
+    rect((20,21,27,23),accent)
+    rect((21,21,26,21),accent_light)
+    rect((20,28,27,29),metal)
+    rect((23,24,24,27),accent_light)
+    seam(20,30,27,30,shade(cloth,.36))
+
+    for x,y in ((40,16),(32,48)):
+        rect((x+4,y,x+7,y+3),skin_light)
+        rect((x+8,y,x+11,y+3),skin_dark)
+        rect((x,y+4,x+3,y+15),skin_dark)
+        rect((x+4,y+4,x+7,y+15),skin)
+        rect((x+8,y+4,x+11,y+15),skin)
+        rect((x+12,y+4,x+15,y+15),skin_dark)
+        rect((x+4,y+4,x+7,y+7),cloth)
+        rect((x+4,y+8,x+7,y+9),accent)
+        rect((x+4,y+10,x+7,y+15),skin)
+        rect((x+4,y+14,x+7,y+15),accent)
+        seam(x+4,y+4,x+4,y+15,shade(skin,.58))
+        seam(x+7,y+4,x+7,y+15,skin_light)
+
+    for x,y in ((0,16),(16,48)):
+        rect((x+4,y,x+7,y+3),cloth_light)
+        rect((x+8,y,x+11,y+3),cloth_dark)
+        rect((x,y+4,x+3,y+15),cloth_dark)
+        rect((x+4,y+4,x+7,y+15),cloth)
+        rect((x+8,y+4,x+11,y+15),cloth)
+        rect((x+12,y+4,x+15,y+15),cloth_dark)
+        rect((x+4,y+9,x+11,y+10),accent)
+        rect((x+4,y+12,x+11,y+15),dark)
+        rect((x+4,y+14,x+11,y+15),metal)
+
+    rect((21,25,26,27),accent)
+    rect((21,26,26,27),accent_light)
+    rect((4,24,7,25),metal)
+    rect((20,58,23,59),accent)
+    rect((36,56,39,58),accent)
+
     if "namekian" in race_id or race_id == "dragonkin":
-        draw.line((45,22,45,28),fill=(*shade(accent,.85),255),width=2)
-        draw.line((54,22,54,28),fill=(*shade(accent,.85),255),width=2)
-        rect((10,8,13,8),shade(skin,1.3))
+        seam(45,22,45,28,accent_light)
+        seam(54,22,54,28,accent_light)
+        rect((10,8,13,8),skin_light)
+        rect((29,10,30,13),accent)
     elif race_id in ("arcosian","frost_demon"):
-        rect((9,8,14,8),shade(skin,1.25))
-        draw.line((10,12,13,12),fill=(*accent,255))
+        rect((9,8,14,8),skin_light)
+        seam(10,12,13,12,accent)
+        rect((1,10,2,12),accent)
+        rect((29,10,30,12),accent)
     elif race_id in ("majin","ancient_oni","demon"):
-        rect((9,9,14,9),shade(skin,1.18))
-        draw.point((12,13),fill=(*accent,255))
+        rect((9,9,14,9),skin_light)
+        rect((12,13,13,14),accent)
     elif race_id in ("bio_android","tuffle"):
-        draw.line((9,13,14,13),fill=(*shade(dark,.7),255))
+        seam(9,13,14,13,dark)
         for x in (45,47,53,55):
             draw.point((x,25),fill=(*accent,255))
+    elif "saiyan" in race_id:
+        rect((9,8,14,9),skin_light)
+        rect((21,21,26,22),accent)
+
     image.save(RACES / f"{race_id}.png", optimize=True)
 
 def draw_portrait(race_id, palette):

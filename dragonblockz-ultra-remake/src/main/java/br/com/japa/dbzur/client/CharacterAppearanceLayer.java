@@ -1,6 +1,7 @@
 package br.com.japa.dbzur.client;
 
 import br.com.japa.dbzur.DragonBlockZUltraRemake;
+import br.com.japa.dbzur.core.appearance.RaceAppearanceCatalog;
 import br.com.japa.dbzur.core.progression.ICharacterProgression;
 import br.com.japa.dbzur.core.progression.ProgressionCapability;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -22,6 +23,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -34,8 +36,8 @@ public final class CharacterAppearanceLayer extends RenderLayer<AbstractClientPl
         new ResourceLocation(DragonBlockZUltraRemake.MOD_ID, "player_appearance"), "main"
     );
     private static final int[][] HAIR_COLORS = {
-        {34, 29, 28}, {74, 45, 30}, {142, 88, 45}, {225, 191, 88},
-        {176, 55, 49}, {229, 229, 225}, {65, 158, 222}, {130, 83, 176}
+        {34,29,28}, {74,45,30}, {142,88,45}, {225,191,88},
+        {176,55,49}, {229,229,225}, {65,158,222}, {130,83,176}
     };
 
     private final PlayerModel<AbstractClientPlayer> raceModel;
@@ -67,10 +69,10 @@ public final class CharacterAppearanceLayer extends RenderLayer<AbstractClientPl
 
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
-        for (String skin : event.getSkins()) {
+        for (PlayerSkin.Model skin : event.getSkins()) {
             PlayerRenderer renderer = event.getSkin(skin);
             if (renderer != null) {
-                renderer.addLayer(new CharacterAppearanceLayer(renderer, event.getContext(), "slim".equals(skin)));
+                renderer.addLayer(new CharacterAppearanceLayer(renderer, event.getContext(), skin == PlayerSkin.Model.SLIM));
             }
         }
     }
@@ -80,51 +82,49 @@ public final class CharacterAppearanceLayer extends RenderLayer<AbstractClientPl
         PartDefinition root = mesh.getRoot();
         CubeDeformation none = CubeDeformation.NONE;
         PartDefinition hair = root.addOrReplaceChild("hair_root", CubeListBuilder.create(), PartPose.ZERO);
-        hair.addOrReplaceChild("style_0", CubeListBuilder.create().texOffs(0, 0)
-            .addBox(-4.0F, -9.0F, -4.0F, 8.0F, 3.0F, 8.0F, none)
-            .addBox(-4.0F, -7.0F, -3.0F, 8.0F, 1.0F, 6.0F, none), PartPose.ZERO);
-        hair.addOrReplaceChild("style_1", CubeListBuilder.create().texOffs(0, 0)
-            .addBox(-4.0F, -9.0F, -4.0F, 8.0F, 2.0F, 8.0F, none)
-            .addBox(-4.0F, -13.0F, -2.0F, 2.0F, 5.0F, 3.0F, none)
-            .addBox(-2.0F, -15.0F, -1.0F, 2.0F, 7.0F, 3.0F, none)
-            .addBox(0.0F, -14.0F, -2.0F, 2.0F, 6.0F, 3.0F, none)
-            .addBox(2.0F, -12.0F, -1.0F, 2.0F, 4.0F, 3.0F, none), PartPose.ZERO);
-        hair.addOrReplaceChild("style_2", CubeListBuilder.create().texOffs(0, 0)
-            .addBox(-4.0F, -9.0F, -4.0F, 8.0F, 2.0F, 8.0F, none)
-            .addBox(-3.0F, -12.0F, -5.0F, 3.0F, 4.0F, 4.0F, none)
-            .addBox(0.0F, -11.0F, -5.0F, 3.0F, 3.0F, 4.0F, none)
-            .addBox(1.0F, -8.0F, 2.0F, 3.0F, 4.0F, 4.0F, none), PartPose.ZERO);
-        hair.addOrReplaceChild("style_3", CubeListBuilder.create().texOffs(0, 0)
-            .addBox(-4.0F, -9.0F, -4.0F, 8.0F, 2.0F, 8.0F, none)
-            .addBox(-1.5F, -16.0F, -2.0F, 3.0F, 8.0F, 4.0F, none)
-            .addBox(-3.0F, -13.0F, -1.0F, 2.0F, 5.0F, 3.0F, none)
-            .addBox(1.0F, -13.0F, -1.0F, 2.0F, 5.0F, 3.0F, none), PartPose.ZERO);
-        hair.addOrReplaceChild("style_4", CubeListBuilder.create().texOffs(0, 0)
-            .addBox(-4.0F, -9.0F, -4.0F, 8.0F, 2.0F, 8.0F, none)
-            .addBox(-4.0F, -7.0F, -3.0F, 2.0F, 9.0F, 3.0F, none)
-            .addBox(2.0F, -7.0F, -3.0F, 2.0F, 9.0F, 3.0F, none)
-            .addBox(-3.0F, -6.0F, 2.0F, 2.0F, 8.0F, 3.0F, none)
-            .addBox(1.0F, -6.0F, 2.0F, 2.0F, 8.0F, 3.0F, none), PartPose.ZERO);
-        hair.addOrReplaceChild("style_5", CubeListBuilder.create().texOffs(0, 0)
-            .addBox(-4.0F, -9.0F, -4.0F, 8.0F, 3.0F, 8.0F, none)
-            .addBox(-3.0F, -12.0F, -3.0F, 6.0F, 3.0F, 6.0F, none)
-            .addBox(-2.0F, -13.0F, -2.0F, 4.0F, 2.0F, 4.0F, none), PartPose.ZERO);
+        hair.addOrReplaceChild("style_0", CubeListBuilder.create().texOffs(0,0)
+            .addBox(-4,-9,-4,8,3,8,none).addBox(-4,-7,-3,8,1,6,none), PartPose.ZERO);
+        hair.addOrReplaceChild("style_1", CubeListBuilder.create().texOffs(0,0)
+            .addBox(-4,-9,-4,8,2,8,none)
+            .addBox(-4,-13,-2,2,5,3,none).addBox(-2,-15,-1,2,7,3,none)
+            .addBox(0,-14,-2,2,6,3,none).addBox(2,-12,-1,2,4,3,none), PartPose.ZERO);
+        hair.addOrReplaceChild("style_2", CubeListBuilder.create().texOffs(0,0)
+            .addBox(-4,-9,-4,8,2,8,none)
+            .addBox(-3,-12,-5,3,4,4,none).addBox(0,-11,-5,3,3,4,none)
+            .addBox(1,-8,2,3,4,4,none), PartPose.ZERO);
+        hair.addOrReplaceChild("style_3", CubeListBuilder.create().texOffs(0,0)
+            .addBox(-4,-9,-4,8,2,8,none).addBox(-1.5F,-16,-2,3,8,4,none)
+            .addBox(-3,-13,-1,2,5,3,none).addBox(1,-13,-1,2,5,3,none), PartPose.ZERO);
+        hair.addOrReplaceChild("style_4", CubeListBuilder.create().texOffs(0,0)
+            .addBox(-4,-9,-4,8,2,8,none)
+            .addBox(-4,-7,-3,2,9,3,none).addBox(2,-7,-3,2,9,3,none)
+            .addBox(-3,-6,2,2,8,3,none).addBox(1,-6,2,2,8,3,none), PartPose.ZERO);
+        hair.addOrReplaceChild("style_5", CubeListBuilder.create().texOffs(0,0)
+            .addBox(-4,-9,-4,8,3,8,none).addBox(-3,-12,-3,6,3,6,none)
+            .addBox(-2,-13,-2,4,2,4,none), PartPose.ZERO);
+        hair.addOrReplaceChild("style_6", CubeListBuilder.create().texOffs(0,0)
+            .addBox(-4,-9,-4,8,2,8,none)
+            .addBox(-4,-14,-2,2,7,3,none).addBox(-2,-16,-1,2,8,3,none)
+            .addBox(0,-15,-2,2,7,3,none).addBox(2,-13,-1,2,5,3,none)
+            .addBox(-1,-12,2,2,5,3,none), PartPose.ZERO);
+        hair.addOrReplaceChild("style_7", CubeListBuilder.create().texOffs(0,0)
+            .addBox(-4,-9,-4,8,3,8,none)
+            .addBox(-4,-8,-5,8,2,2,none).addBox(-4,-8,3,8,2,2,none)
+            .addBox(-5,-8,-3,2,2,6,none).addBox(3,-8,-3,2,2,6,none), PartPose.ZERO);
 
-        root.addOrReplaceChild("face", CubeListBuilder.create().texOffs(8, 8)
-            .addBox(-4.0F, -8.0F, -4.13F, 8.0F, 8.0F, 0.12F, none), PartPose.ZERO);
-        root.addOrReplaceChild("horns", CubeListBuilder.create().texOffs(32, 0)
-            .addBox(-4.0F, -11.0F, -1.5F, 2.0F, 4.0F, 3.0F, none)
-            .addBox(2.0F, -11.0F, -1.5F, 2.0F, 4.0F, 3.0F, none), PartPose.ZERO);
-        root.addOrReplaceChild("antennae", CubeListBuilder.create().texOffs(40, 0)
-            .addBox(-1.2F, -15.0F, -1.0F, 1.0F, 7.0F, 1.0F, none)
-            .addBox(0.2F, -15.0F, -1.0F, 1.0F, 7.0F, 1.0F, none), PartPose.ZERO);
-        root.addOrReplaceChild("halo", CubeListBuilder.create().texOffs(48, 0)
-            .addBox(-4.0F, -12.0F, -4.0F, 8.0F, 1.0F, 8.0F, none), PartPose.ZERO);
-        root.addOrReplaceChild("head_tentacle", CubeListBuilder.create().texOffs(0, 24)
-            .addBox(-1.0F, -15.0F, -1.0F, 2.0F, 8.0F, 2.0F, none), PartPose.ZERO);
-        root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(16, 24)
-            .addBox(-1.0F, 5.0F, 1.8F, 2.0F, 2.0F, 9.0F, none), PartPose.ZERO);
-        return LayerDefinition.create(mesh, 64, 64);
+        root.addOrReplaceChild("face", CubeListBuilder.create().texOffs(8,8)
+            .addBox(-4,-8,-4.13F,8,8,0.12F,none), PartPose.ZERO);
+        root.addOrReplaceChild("horns", CubeListBuilder.create().texOffs(32,0)
+            .addBox(-4,-11,-1.5F,2,4,3,none).addBox(2,-11,-1.5F,2,4,3,none), PartPose.ZERO);
+        root.addOrReplaceChild("antennae", CubeListBuilder.create().texOffs(40,0)
+            .addBox(-1.2F,-15,-1,1,7,1,none).addBox(0.2F,-15,-1,1,7,1,none), PartPose.ZERO);
+        root.addOrReplaceChild("halo", CubeListBuilder.create().texOffs(48,0)
+            .addBox(-4,-12,-4,8,1,8,none), PartPose.ZERO);
+        root.addOrReplaceChild("head_tentacle", CubeListBuilder.create().texOffs(0,24)
+            .addBox(-1,-15,-1,2,8,2,none), PartPose.ZERO);
+        root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(16,24)
+            .addBox(-1,5,1.8F,2,2,9,none), PartPose.ZERO);
+        return LayerDefinition.create(mesh,64,64);
     }
 
     @Override
@@ -134,53 +134,59 @@ public final class CharacterAppearanceLayer extends RenderLayer<AbstractClientPl
         ICharacterProgression appearance = player.getCapability(ProgressionCapability.PLAYER).orElse(null);
         if (appearance == null || !appearance.isAppearanceEnabled()) return;
 
-        String race = appearance.getRaceId();
-        if (race == null || !race.matches("[a-z0-9_]+")) race = "human";
-
-        ResourceLocation raceTexture = new ResourceLocation(DragonBlockZUltraRemake.MOD_ID,
-            "textures/entity/races/" + race + ".png");
+        String race = RaceAppearanceCatalog.supportsRace(appearance.getRaceId())
+            ? appearance.getRaceId() : "human";
+        ResourceLocation skinTexture = RaceAppearanceCatalog.skinTexture(race);
         getParentModel().copyPropertiesTo(raceModel);
         raceModel.setAllVisible(true);
+        float[] eraTint = switch (appearance.getAppearanceEra()) {
+            case "classic" -> new float[]{1.0F,0.96F,0.89F};
+            case "z" -> new float[]{0.94F,0.97F,1.0F};
+            case "gt" -> new float[]{1.0F,0.92F,0.83F};
+            default -> new float[]{0.96F,1.0F,1.04F};
+        };
         poseStack.pushPose();
-        poseStack.scale(1.002F, 1.002F, 1.002F);
-        VertexConsumer raceConsumer = buffers.getBuffer(RenderType.entityTranslucent(raceTexture));
-        raceModel.renderToBuffer(poseStack, raceConsumer, packedLight, OverlayTexture.NO_OVERLAY,
-            1.0F, 1.0F, 1.0F, 1.0F);
+        poseStack.scale(1.001F,1.001F,1.001F);
+        VertexConsumer raceConsumer = buffers.getBuffer(RenderType.entityCutoutNoCull(skinTexture));
+        raceModel.renderToBuffer(poseStack,raceConsumer,packedLight,OverlayTexture.NO_OVERLAY,
+            eraTint[0],eraTint[1],eraTint[2],1.0F);
         poseStack.popPose();
 
         poseStack.pushPose();
         getParentModel().head.translateAndRotate(poseStack);
-        String facePath = "textures/entity/faces/nose_" + (appearance.getNoseStyle() + 1)
-            + "_mouth_" + (appearance.getMouthStyle() + 1)
-            + "_eyes_" + (appearance.getEyeStyle() + 1) + ".png";
+        String facePath = "textures/entity/faces/nose_" + (appearance.getNoseStyle()+1)
+            + "_mouth_" + (appearance.getMouthStyle()+1)
+            + "_eyes_" + (appearance.getEyeStyle()+1) + ".png";
         VertexConsumer faceConsumer = buffers.getBuffer(RenderType.entityCutoutNoCull(
-            new ResourceLocation(DragonBlockZUltraRemake.MOD_ID, facePath)));
-        face.render(poseStack, faceConsumer, packedLight, OverlayTexture.NO_OVERLAY);
+            new ResourceLocation(DragonBlockZUltraRemake.MOD_ID,facePath)));
+        face.render(poseStack,faceConsumer,packedLight,OverlayTexture.NO_OVERLAY);
 
-        for (int i = 0; i < 6; i++) hairRoot.getChild("style_" + i).visible = appearance.getHairStyle() == i;
-        int[] hairColor = HAIR_COLORS[Math.max(0, Math.min(7, appearance.getHairColor()))];
-        VertexConsumer hairConsumer = buffers.getBuffer(RenderType.entityCutoutNoCull(
-            new ResourceLocation(DragonBlockZUltraRemake.MOD_ID, "textures/entity/hair/hair_base.png")));
-        hairRoot.render(poseStack, hairConsumer, packedLight, OverlayTexture.NO_OVERLAY,
-            hairColor[0] / 255.0F, hairColor[1] / 255.0F, hairColor[2] / 255.0F, 1.0F);
+        for (int index=0;index<RaceAppearanceCatalog.HAIR_STYLES;index++) {
+            hairRoot.getChild("style_"+index).visible = appearance.getHairStyle()==index;
+        }
+        int[] hairColor=HAIR_COLORS[Math.max(0,Math.min(7,appearance.getHairColor()))];
+        VertexConsumer hairConsumer=buffers.getBuffer(RenderType.entityCutoutNoCull(
+            new ResourceLocation(DragonBlockZUltraRemake.MOD_ID,"textures/entity/hair/hair_base.png")));
+        hairRoot.render(poseStack,hairConsumer,packedLight,OverlayTexture.NO_OVERLAY,
+            hairColor[0]/255.0F,hairColor[1]/255.0F,hairColor[2]/255.0F,1.0F);
 
         horns.visible = race.equals("arcosian") || race.equals("frost_demon") || race.equals("demon") || race.equals("ancient_oni");
         antennae.visible = race.startsWith("namekian") || race.equals("dragonkin");
         halo.visible = race.equals("angel") || race.equals("kai") || race.equals("glind");
         headTentacle.visible = race.equals("majin");
         VertexConsumer accessoryConsumer = buffers.getBuffer(RenderType.entityCutoutNoCull(
-            new ResourceLocation(DragonBlockZUltraRemake.MOD_ID, "textures/entity/hair/hair_base.png")));
-        horns.render(poseStack, accessoryConsumer, packedLight, OverlayTexture.NO_OVERLAY, 0.82F, 0.86F, 0.94F, 1.0F);
-        antennae.render(poseStack, accessoryConsumer, packedLight, OverlayTexture.NO_OVERLAY, 0.42F, 0.84F, 0.48F, 1.0F);
-        halo.render(poseStack, accessoryConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 0.86F, 0.42F, 1.0F);
-        headTentacle.render(poseStack, accessoryConsumer, packedLight, OverlayTexture.NO_OVERLAY, 0.86F, 0.35F, 0.55F, 1.0F);
+            new ResourceLocation(DragonBlockZUltraRemake.MOD_ID,"textures/entity/hair/hair_base.png")));
+        horns.render(poseStack,accessoryConsumer,packedLight,OverlayTexture.NO_OVERLAY,0.82F,0.86F,0.94F,1.0F);
+        antennae.render(poseStack,accessoryConsumer,packedLight,OverlayTexture.NO_OVERLAY,0.42F,0.84F,0.48F,1.0F);
+        halo.render(poseStack,accessoryConsumer,packedLight,OverlayTexture.NO_OVERLAY,1.0F,0.86F,0.42F,1.0F);
+        headTentacle.render(poseStack,accessoryConsumer,packedLight,OverlayTexture.NO_OVERLAY,0.86F,0.35F,0.55F,1.0F);
         poseStack.popPose();
 
         if (race.equals("saiyan") || race.equals("half_saiyan") || race.equals("elite_saiyan")
             || race.equals("low_class_saiyan")) {
             poseStack.pushPose();
             getParentModel().body.translateAndRotate(poseStack);
-            tail.render(poseStack, accessoryConsumer, packedLight, OverlayTexture.NO_OVERLAY, 0.55F, 0.32F, 0.20F, 1.0F);
+            tail.render(poseStack,accessoryConsumer,packedLight,OverlayTexture.NO_OVERLAY,0.55F,0.32F,0.20F,1.0F);
             poseStack.popPose();
         }
     }
