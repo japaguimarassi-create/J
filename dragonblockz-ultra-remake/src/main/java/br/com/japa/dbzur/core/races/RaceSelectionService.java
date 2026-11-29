@@ -35,6 +35,7 @@ public final class RaceSelectionService {
         }
 
         progression.setRaceId(id.getPath());
+        progression.setAppearanceEnabled(true);
         race.objectValue("base_stats").entrySet().forEach(entry -> {
             LongStat.byKey(entry.getKey()).filter(BASE_STATS::contains).ifPresent(stat -> {
                 if (entry.getValue().isJsonPrimitive() && entry.getValue().getAsJsonPrimitive().isNumber()) {
