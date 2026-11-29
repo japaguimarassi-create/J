@@ -1,6 +1,5 @@
 package br.com.japa.dbzur.core.dragon;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -17,14 +16,11 @@ import java.util.UUID;
 public final class DragonBallLedger extends SavedData {
     private static final String DATA_NAME = "dbzur_dragon_ball_ledger";
     private static final int BALL_COUNT = 7;
-    private static final Factory<DragonBallLedger> FACTORY =
-        new Factory<>(DragonBallLedger::new, DragonBallLedger::load);
-
     private final Map<Integer, BallRecord> balls = new TreeMap<>();
     private long cycle;
 
     public static DragonBallLedger get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+        return server.overworld().getDataStorage().computeIfAbsent(DragonBallLedger::load, DragonBallLedger::new, DATA_NAME);
     }
 
     public long cycle() {
@@ -74,7 +70,7 @@ public final class DragonBallLedger extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         tag.putLong("cycle", cycle);
         ListTag entries = new ListTag();
         for (BallRecord record : balls.values()) {
@@ -93,7 +89,7 @@ public final class DragonBallLedger extends SavedData {
         return tag;
     }
 
-    public static DragonBallLedger load(CompoundTag tag, HolderLookup.Provider registries) {
+    public static DragonBallLedger load(CompoundTag tag) {
         DragonBallLedger ledger = new DragonBallLedger();
         ledger.cycle = Math.max(0L, tag.getLong("cycle"));
         ListTag entries = tag.getList("balls", Tag.TAG_COMPOUND);
