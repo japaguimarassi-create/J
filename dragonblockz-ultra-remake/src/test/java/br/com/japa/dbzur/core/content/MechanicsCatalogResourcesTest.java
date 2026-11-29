@@ -34,13 +34,13 @@ final class MechanicsCatalogResourcesTest {
                 total++;
             }
         }
-        assertEquals(908, total);
+        assertEquals(911, total);
         assertEquals(Map.ofEntries(
             Map.entry("races", 24), Map.entry("classes", 24), Map.entry("forms", 128),
             Map.entry("techniques", 256), Map.entry("planets", 64), Map.entry("missions", 128),
             Map.entry("masters", 64), Map.entry("traits", 64), Map.entry("wishes", 32),
             Map.entry("life_stages", 16), Map.entry("recipes", 64), Map.entry("events", 32),
-            Map.entry("actors", 12)
+            Map.entry("actors", 15)
         ), counts);
     }
 }
