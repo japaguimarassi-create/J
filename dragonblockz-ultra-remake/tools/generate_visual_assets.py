@@ -10,6 +10,8 @@ HAIR = ROOT / "entity/hair"
 ICONS = ROOT / "gui/races"
 for folder in (ACTORS, RACES, FACES, HAIR, ICONS):
     folder.mkdir(parents=True, exist_ok=True)
+    for stale in folder.glob("*.png"):
+        stale.unlink()
 
 RACE_PALETTES = {
     "adaptive_alien": ((133,178,190),(34,52,72),(70,112,142),(215,163,81)),
