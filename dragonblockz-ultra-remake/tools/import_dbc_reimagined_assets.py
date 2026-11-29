@@ -12,7 +12,7 @@ ACTORS = {
     "demon_raider": "assets/jinryuudragonbc/npcs/hell01.png",
     "galactic_soldier": "assets/jinryuudragonbc/npcs/soldier1.png",
     "hera_bounty_hunter": "assets/jinryuudragonbc/npcs/shu.png",
-    "kai_scholar": "assets/jinryuudragonbc/npcs/kaionorth.png",
+    "kai_scholar": "assets/jinryuudragonbc/npcs/whis.png",
     "majin_outcast": "assets/jinryuudragonbc/cc/majin/majin.png",
     "namekian_elder": "assets/jinryuudragonbc/npcs/piccolo1.png",
     "saiyan_raider": "assets/jinryuudragonbc/npcs/raditz.png",
@@ -33,11 +33,11 @@ RACES = {
     "dragonkin": "assets/jinryuudragonbc/npcs/namek04.png",
     "elite_saiyan": "assets/jinryuudragonbc/npcs/vegeta.png",
     "frost_demon": "assets/jinryuudragonbc/npcs/hell02.png",
-    "glind": "assets/jinryuudragonbc/npcs/kaionorth.png",
+    "glind": "assets/jinryuudragonbc/npcs/whis.png",
     "half_saiyan": "assets/jinryuudragonbc/npcs/gohan1.png",
     "hera": "assets/jinryuudragonbc/npcs/shu.png",
     "human": "assets/jinryuudragonbc/npcs/yamcha1.png",
-    "kai": "assets/jinryuudragonbc/npcs/kaionorth.png",
+    "kai": "assets/jinryuudragonbc/npcs/whis.png",
     "low_class_saiyan": "assets/jinryuudragonbc/npcs/raditz.png",
     "majin": "assets/jinryuudragonbc/cc/majin/majin.png",
     "martial_human": "assets/jinryuudragonbc/npcs/yamcha2.png",
@@ -74,6 +74,15 @@ ERAS = {
     "super": (0.995,1.006,1.012),
 }
 
+RACE_TINTS = {
+    "bio_android": (0.985,1.015,0.985),
+    "ancient_oni": (1.020,0.985,0.985),
+    "arcosian": (0.985,1.000,1.025),
+    "frost_demon": (0.995,0.985,1.025),
+    "kai": (1.015,0.995,1.020),
+    "glind": (0.985,1.000,1.025),
+}
+
 SOURCE_PAGE = "https://modrinth.com/resourcepack/dbc-reimagined/version/V4"
 
 def shade(color, factor):
@@ -96,11 +105,13 @@ def legacy_skin(image):
         return image.copy()
     if (w,h) == (64,32):
         return image.resize((128,64),Image.Resampling.NEAREST)
-    if w >= 128 and h >= 64:
-        return image.crop((0,0,128,64)).resize((128,64),Image.Resampling.NEAREST)
-    if w >= 64 and h >= 32:
+    if (w,h) == (64,64):
         return image.crop((0,0,64,32)).resize((128,64),Image.Resampling.NEAREST)
-    raise ValueError(f"Unsupported source dimensions: {w}x{h}")
+    if w >= 128 and h >= 64 and w == h * 2:
+        return image.resize((128,64),Image.Resampling.NEAREST)
+    if w >= 64 and h >= 32 and w == h * 2:
+        return image.resize((128,64),Image.Resampling.NEAREST)
+    raise ValueError(f"Unsupported or non-biped DBC UV dimensions: {w}x{h}")
 
 def modern_skin(image):
     legacy = legacy_skin(image).resize((64,32),Image.Resampling.NEAREST)
@@ -151,13 +162,6 @@ def panel(draw, rect, base, accent, metal, kind="panel"):
 def add_extras(atlas, actor_id):
     base,accent,metal,dark = STYLES[actor_id]
     draw=ImageDraw.Draw(atlas)
-    hair=shade(dark,1.0)
-    draw.rectangle((32,0,47,7),fill=(*hair,255))
-    draw.line((32,0,47,0),fill=(*shade(hair,1.3),255))
-    draw.line((32,7,47,7),fill=(*shade(hair,.58),255))
-    for i,x in enumerate((33,37,41,45)):
-        c=shade(hair,1.26 if i%2==0 else .67)
-        draw.polygon([(x,5),(x+2,0 if i%2==0 else 1),(x+4,5)],fill=(*c,255))
     panel(draw,(0,64,4,7),accent,metal,base,"energy")
     panel(draw,(5,64,4,7),accent,metal,base,"energy")
     panel(draw,(10,64,10,6),base,accent,metal)
@@ -264,8 +268,10 @@ def main():
         for race,path in RACES.items():
             source=Image.open(z.open(path)).convert("RGBA")
             skin=modern_skin(source)
+            race_tint=RACE_TINTS.get(race,(1.0,1.0,1.0))
             for era,factors in ERAS.items():
-                output=grade(skin,factors)
+                combined=tuple(factors[index]*race_tint[index] for index in range(3))
+                output=grade(skin,combined)
                 info=PngImagePlugin.PngInfo()
                 info.add_text("Source","DBC Reimagined V4")
                 info.add_text("SourceFile",path)
