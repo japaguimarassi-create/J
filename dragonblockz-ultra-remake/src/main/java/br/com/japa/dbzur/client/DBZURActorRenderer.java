@@ -219,12 +219,13 @@ public final class DBZURActorRenderer extends MobRenderer<ActorModule.ActorEntit
             halo.visible = profile.hasFeature("halo");
             energyCore.visible = profile.hasFeature("energy_core");
             String model = profile.modelProfile();
+            boolean bioAndroid = profile.id().equals("bio_android_stalker");
             shoulderGuards.visible = profile.hasFeature("armor") || model.equals("android") || model.equals("arcosian");
             belt.visible = profile.hasFeature("armor") || model.equals("android") || model.equals("saiyan");
-            backSpikes.visible = model.equals("arcosian") || model.equals("bio_android");
+            backSpikes.visible = model.equals("arcosian") || bioAndroid;
             headTentacle.visible = model.equals("majin");
             earFins.visible = model.equals("namekian") || model.equals("hera");
-            wingLeft.visible = model.equals("bio_android") || profile.hasFeature("wings");
+            wingLeft.visible = bioAndroid || profile.hasFeature("wings");
             wingRight.visible = wingLeft.visible;
             forearmRight.visible = profile.hasFeature("armor") || model.equals("android");
             forearmLeft.visible = forearmRight.visible;
