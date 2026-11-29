@@ -16,6 +16,12 @@ public final class ProgressionSyncPacket {
     private final String raceId;
     private final String classId;
     private final String activeFormId;
+    private final boolean appearanceEnabled;
+    private final int noseStyle;
+    private final int mouthStyle;
+    private final int eyeStyle;
+    private final int hairStyle;
+    private final int hairColor;
 
     public ProgressionSyncPacket(UUID playerId, ICharacterProgression progression) {
         this.playerId = playerId;
@@ -26,14 +32,28 @@ public final class ProgressionSyncPacket {
         this.raceId = progression.getRaceId();
         this.classId = progression.getClassId();
         this.activeFormId = progression.getActiveFormId();
+        this.appearanceEnabled = progression.isAppearanceEnabled();
+        this.noseStyle = progression.getNoseStyle();
+        this.mouthStyle = progression.getMouthStyle();
+        this.eyeStyle = progression.getEyeStyle();
+        this.hairStyle = progression.getHairStyle();
+        this.hairColor = progression.getHairColor();
     }
 
-    private ProgressionSyncPacket(UUID playerId, long[] values, String raceId, String classId, String activeFormId) {
+    private ProgressionSyncPacket(UUID playerId, long[] values, String raceId, String classId, String activeFormId,
+                                  boolean appearanceEnabled, int noseStyle, int mouthStyle, int eyeStyle,
+                                  int hairStyle, int hairColor) {
         this.playerId = playerId;
         this.values = values;
         this.raceId = raceId;
         this.classId = classId;
         this.activeFormId = activeFormId;
+        this.appearanceEnabled = appearanceEnabled;
+        this.noseStyle = noseStyle;
+        this.mouthStyle = mouthStyle;
+        this.eyeStyle = eyeStyle;
+        this.hairStyle = hairStyle;
+        this.hairColor = hairColor;
     }
 
     public void encode(FriendlyByteBuf buffer) {
@@ -45,6 +65,12 @@ public final class ProgressionSyncPacket {
         buffer.writeUtf(raceId, 128);
         buffer.writeUtf(classId, 128);
         buffer.writeUtf(activeFormId, 128);
+        buffer.writeBoolean(appearanceEnabled);
+        buffer.writeVarInt(noseStyle);
+        buffer.writeVarInt(mouthStyle);
+        buffer.writeVarInt(eyeStyle);
+        buffer.writeVarInt(hairStyle);
+        buffer.writeVarInt(hairColor);
     }
 
     public static ProgressionSyncPacket decode(FriendlyByteBuf buffer) {
@@ -62,7 +88,13 @@ public final class ProgressionSyncPacket {
             values,
             buffer.readUtf(128),
             buffer.readUtf(128),
-            buffer.readUtf(128)
+            buffer.readUtf(128),
+            buffer.readBoolean(),
+            buffer.readVarInt(),
+            buffer.readVarInt(),
+            buffer.readVarInt(),
+            buffer.readVarInt(),
+            buffer.readVarInt()
         );
     }
 
@@ -85,6 +117,13 @@ public final class ProgressionSyncPacket {
     public String activeFormId() {
         return activeFormId;
     }
+
+    public boolean appearanceEnabled() { return appearanceEnabled; }
+    public int noseStyle() { return noseStyle; }
+    public int mouthStyle() { return mouthStyle; }
+    public int eyeStyle() { return eyeStyle; }
+    public int hairStyle() { return hairStyle; }
+    public int hairColor() { return hairColor; }
 
     public static void handle(ProgressionSyncPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
         NetworkEvent.Context context = contextSupplier.get();
