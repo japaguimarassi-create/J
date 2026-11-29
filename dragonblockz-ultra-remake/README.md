@@ -4,7 +4,7 @@ Projeto fan-made e não oficial. Alvo: Minecraft Java 1.20.1, Forge 47.4.29, Jav
 
 O objetivo é entregar um único mod completo, com os sistemas principais integrados no mesmo JAR. Não haverá addons obrigatórios para raças, transformações, envelhecimento, combate, dimensões, planetas ou exploração espacial.
 
-> Estado atual: 0.2.0-alpha. A base de progressão, seleção inicial de raça, serviços de treino/Ki/formas/técnicas, ciclo de vida configurável, sincronização e catálogo de 896 definições datapack estão implementados no código e passaram no CI. Ainda não equivalem ao conjunto completo de sistemas nem substituem testes em cliente e servidor dedicado.
+> Estado atual: 0.2.0-alpha. A base de progressão, seleção inicial de raça, serviços de treino/Ki/formas/técnicas, ciclo de vida configurável, sincronização e catálogo de 896 definições datapack estão implementados no código. O ledger inicial das Esferas e seus testes foram adicionados depois da última execução CI e aguardam nova validação. Ainda não equivalem ao conjunto completo de sistemas nem substituem testes em cliente e servidor dedicado.
 
 ## Direção
 
@@ -22,6 +22,7 @@ Preservar a identidade de progressão e combate do DBC, modernizando a implement
 - Serviço inicial de técnicas executado no servidor, com verificação de alvo/alcance, custo, cooldown e dano escalonado.
 - Ciclo de vida com contagem de idade e opção de morte natural desativada por padrão. Quando habilitada, a expiração inicia uma nova geração: a idade biológica zera, o contador de geração aumenta, a forma ativa é removida e as reservas de Ki/stamina são restauradas; o tempo total de vida e os atributos acumulados permanecem.
 - Catálogo JSON com recarga de recursos e validação de categorias.
+- Ledger persistente das sete Esferas no Overworld, com ciclo, dimensão, posição, coleta única e registro do coletor. Registro administrativo e coleta por proximidade já possuem comandos; entidades físicas, radar e desejos ainda não.
 - Comandos iniciais para perfil, catálogo, raça, treino, transformação, técnica e concessão administrativa de TP.
 
 ## Catálogo de conteúdo
@@ -71,7 +72,7 @@ Não substituímos cegamente todos os int: coordenadas e APIs do Minecraft/Forge
 
 O GitHub Actions executou gradle clean build --no-daemon com JDK 17 e Gradle 8.8. O build incluiu testes unitários, a tarefa validateMechanicsCatalog e a geração do JAR.
 
-Validação mais recente: [workflow #12 — commit 84e1d93](https://github.com/japaguimarassi-create/J/actions/runs/46274807900). O log confirmou BUILD SUCCESSFUL e Validated 896 mechanics definitions across 12 categories. Artifact: [dbzur-forge-1.20.1](https://github.com/japaguimarassi-create/J/actions/runs/46274807900/artifacts/15315667845).
+Última validação CI confirmada: [workflow #12 — commit 84e1d93](https://github.com/japaguimarassi-create/J/actions/runs/46274807900). O log confirmou BUILD SUCCESSFUL e Validated 896 mechanics definitions across 12 categories. O ledger das Esferas e os novos testes foram adicionados depois desse workflow e ainda não têm build confirmado. Artifact: [dbzur-forge-1.20.1](https://github.com/japaguimarassi-create/J/actions/runs/46274807900/artifacts/15315667845).
 
 Isso comprova compilação, testes automatizados e validação de dados. Não comprova inicialização no cliente, servidor dedicado, sincronização multiplayer ou funcionamento visual. Esses testes continuam pendentes.
 
