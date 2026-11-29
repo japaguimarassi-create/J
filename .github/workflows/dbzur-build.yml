@@ -42,13 +42,13 @@ jobs:
         working-directory: dragonblockz-ultra-remake
         run: |
           python -m pip install --disable-pip-version-check Pillow
-          mkdir -p build/dbc-reference
+          mkdir -p dbc-reference-downloads
           curl --fail --location --retry 3 --retry-delay 2 \
             'https://cdn.modrinth.com/data/qLRD9dg3/versions/v1rPeIJ3/Diogo92%20-%20Dragon%20Block%20C.zip' \
-            -o build/dbc-reference/diogo92-hd.zip
+            -o dbc-reference-downloads/diogo92-hd.zip
           curl --fail --location --retry 3 --retry-delay 2 \
             'https://cdn.modrinth.com/data/nZdsLVQX/versions/ZeuCrViq/DBC%20Reimagined%20V4.zip' \
-            -o build/dbc-reference/dbc-reimagined-v4.zip
+            -o dbc-reference-downloads/dbc-reimagined-v4.zip
           python tools/inspect_dbc_reference_packs.py \
             build/dbc-reference/diogo92-hd.zip \
             build/dbc-reference/dbc-reimagined-v4.zip
@@ -67,7 +67,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dbzur-dbc-texture-source-audit
-          path: dragonblockz-ultra-remake/build/dbc-reference/REPORT.md
+          path: dragonblockz-ultra-remake/dbc-reference-audit/REPORT.md
           if-no-files-found: warn
 
       - name: Upload mod artifact
