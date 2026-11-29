@@ -124,7 +124,8 @@ def draw_actor(actor_id, palette):
     seam(105,19,118,19,metal)
     for _ in range(18):
         x, y = rng.randrange(20,48), rng.randrange(20,32)
-        draw.point((x,y), fill=(*metal if rng.random() < .6 else accent,255))
+        pigment = metal if rng.random() < .6 else accent
+        draw.point((x,y), fill=(*pigment,255))
     image.save(ACTORS / f"{actor_id}.png", optimize=True)
 
 for actor_id, palette in ACTOR_PALETTES.items():
