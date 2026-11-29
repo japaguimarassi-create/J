@@ -136,7 +136,7 @@ public final class CharacterAppearanceLayer extends RenderLayer<AbstractClientPl
 
         String race = RaceAppearanceCatalog.supportsRace(appearance.getRaceId())
             ? appearance.getRaceId() : "human";
-        ResourceLocation skinTexture = RaceAppearanceCatalog.skinTexture(race);
+        ResourceLocation skinTexture = RaceAppearanceCatalog.skinTexture(race, appearance.getAppearanceEra());
         getParentModel().copyPropertiesTo(raceModel);
         raceModel.setAllVisible(true);
         float[] eraTint = switch (appearance.getAppearanceEra()) {
