@@ -4,7 +4,7 @@
   "name": "Kai Scholar",
   "description": "Kai Scholar is an integrated actor profile with faction identity, combat parameters, dialogue and model features.",
   "parameters": {
-    "actor_role": "mentor",
+    "actor_role": "master",
     "faction": "kai",
     "race_family": "glind",
     "model_profile": "human",
@@ -17,6 +17,11 @@
     "dialogue": "Mortal strength is only one part of the greater order.",
     "visual_features": [
       "halo"
-    ]
+    ],
+    "training_stat": "willpower",
+    "training_units": 1,
+    "training_cost": 8,
+    "minimum_power": 0,
+    "visual_era": "super"
   }
 }
