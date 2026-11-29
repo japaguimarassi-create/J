@@ -103,12 +103,15 @@ O projeto agora inclui uma entidade visual de corpo planetário com malha esfér
 
 ## Aparência, texturas e criação de personagem
 
-O sistema visual adiciona atlas individuais para os 12 perfis de NPCs/inimigos/mentores, overlays para as 24 raças selecionáveis, retratos de raça e 36 combinações faciais (2 narizes × 3 bocas × 6 olhos). A camada do jogador aplica o tom racial às regiões de pele e acrescenta cabelo cúbico 3D com seis estilos e oito cores.
+O sistema visual adiciona atlas individuais para os 12 perfis de NPCs/inimigos/mentores, overlays para as 24 raças selecionáveis, retratos de raça por era e 36 combinações faciais (2 narizes × 3 bocas × 6 olhos). A camada do jogador aplica o tom racial, enquanto oito estilos de cabelo são construídos com peças cúbicas 3D e oito cores.
+
+Abra o criador visual dentro do mundo pressionando **K**. A tela mostra os 24 retratos raciais da era selecionada e aplica a escolha imediatamente.
 
 Comandos:
 - `/dbzur race <race_id>`
+- `/dbzur appearance era <classic|z|gt|super>`
 - `/dbzur appearance face <nose 1-2> <mouth 1-3> <eyes 1-6>`
-- `/dbzur appearance hair <style 1-6> <color 1-8>`
+- `/dbzur appearance hair <style 1-8> <color 1-8>`
 - `/dbzur appearance reset`
 
 Detalhes em `docs/CHARACTER_APPEARANCE.md`.
