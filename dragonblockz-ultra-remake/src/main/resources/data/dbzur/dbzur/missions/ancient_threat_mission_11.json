@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ancient threat — Contract 11",
+  "description": "A scan contract from the ancient threat arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "scan",
+    "target": "energy_signature",
+    "target_count": 3,
+    "minimum_power": 10271,
+    "reward_tp": 1181,
+    "reward_experience": 3212,
+    "difficulty": "challenging",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 24000,
+    "repeatable": false,
+    "prerequisites": [
+      "ancient_threat_mission_10"
+    ]
+  }
+}

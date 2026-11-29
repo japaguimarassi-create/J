@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Super Saiyan 3",
+  "description": "Super Saiyan 3 is a saiyan progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "saiyan",
+    "required_power": 25000,
+    "minimum_mastery": 30,
+    "power_multiplier": 4,
+    "ki_drain_per_second": 4,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "saiyan_power_and_mastery",
+    "visual_profile": "long_golden_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 1,
+    "resistance_bonus": 1
+  }
+}

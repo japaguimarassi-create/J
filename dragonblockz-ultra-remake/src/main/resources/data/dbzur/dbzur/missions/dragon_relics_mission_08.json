@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "dragon relics — Contract 8",
+  "description": "A defend contract from the dragon relics arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defend",
+    "target": "settlement",
+    "target_count": 8,
+    "minimum_power": 4043,
+    "reward_tp": 676,
+    "reward_experience": 1676,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 20400,
+    "repeatable": false,
+    "prerequisites": [
+      "dragon_relics_mission_07"
+    ]
+  }
+}

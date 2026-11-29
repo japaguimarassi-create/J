@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Afterimage Step — Rank 14",
+  "description": "Afterimage Step — Rank 14 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 303,
+    "stamina_cost": 21,
+    "cooldown_ticks": 20,
+    "range": 15.5,
+    "base_power": 189,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.535,
+    "effect": "healing",
+    "required_power": 208646,
+    "minimum_mastery": 39,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

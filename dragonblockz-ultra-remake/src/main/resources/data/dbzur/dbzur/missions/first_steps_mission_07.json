@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "first steps — Contract 7",
+  "description": "A scan contract from the first steps arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "scan",
+    "target": "energy_signature",
+    "target_count": 7,
+    "minimum_power": 465,
+    "reward_tp": 88,
+    "reward_experience": 212,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 19200,
+    "repeatable": false,
+    "prerequisites": [
+      "first_steps_mission_06"
+    ]
+  }
+}

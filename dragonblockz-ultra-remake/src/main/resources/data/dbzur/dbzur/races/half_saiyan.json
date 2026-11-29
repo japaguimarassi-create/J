@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Half-Saiyan",
+  "description": "Half-Saiyan physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "half_saiyan",
+    "lifespan_years": 100,
+    "base_stats": {
+      "strength": 10,
+      "dexterity": 10,
+      "constitution": 8,
+      "willpower": 8,
+      "mind": 11,
+      "concentration": 11
+    },
+    "ki_capacity": 1980,
+    "stamina_capacity": 950,
+    "ki_regeneration": 3,
+    "stamina_regeneration": 1,
+    "growth_rate": 0.9,
+    "gravity_tolerance": 1.4000000000000001,
+    "environmental_adaptation": "high_gravity",
+    "inheritance_profile": "half_saiyan_lineage_3"
+  }
+}

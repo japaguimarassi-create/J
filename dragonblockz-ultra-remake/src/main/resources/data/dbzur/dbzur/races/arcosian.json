@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Arcosian",
+  "description": "Arcosian physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "arcosian",
+    "lifespan_years": 160,
+    "base_stats": {
+      "strength": 16,
+      "dexterity": 9,
+      "constitution": 11,
+      "willpower": 8,
+      "mind": 9,
+      "concentration": 10
+    },
+    "ki_capacity": 1260,
+    "stamina_capacity": 1430,
+    "ki_regeneration": 2,
+    "stamina_regeneration": 1,
+    "growth_rate": 1.2000000000000002,
+    "gravity_tolerance": 1,
+    "environmental_adaptation": "energy_rich",
+    "inheritance_profile": "arcosian_lineage_2"
+  }
+}

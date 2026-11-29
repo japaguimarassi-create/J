@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Shock Counter — Rank 16",
+  "description": "Shock Counter — Rank 16 is a counter technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "counter",
+    "ki_cost": 552,
+    "stamina_cost": 29,
+    "cooldown_ticks": 18,
+    "range": 17.5,
+    "base_power": 344,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.525,
+    "effect": "slow",
+    "required_power": 930934,
+    "minimum_mastery": 45,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

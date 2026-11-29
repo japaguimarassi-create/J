@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Afterimage Step — Rank 3",
+  "description": "Afterimage Step — Rank 3 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 72,
+    "stamina_cost": 8,
+    "cooldown_ticks": 29,
+    "range": 10,
+    "base_power": 46,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.26,
+    "effect": "healing",
+    "required_power": 1682,
+    "minimum_mastery": 6,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

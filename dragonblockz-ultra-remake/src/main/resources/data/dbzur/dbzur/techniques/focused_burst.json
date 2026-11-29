@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Focused Burst",
+  "description": "Focused Burst is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 12,
+    "stamina_cost": 4,
+    "cooldown_ticks": 24,
+    "range": 8,
+    "base_power": 8,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.15,
+    "effect": "impact",
+    "required_power": 100,
+    "minimum_mastery": 0,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

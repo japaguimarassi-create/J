@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Aegis Guard — Rank 2",
+  "description": "Aegis Guard — Rank 2 is a defense technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "defense",
+    "ki_cost": 97,
+    "stamina_cost": 5,
+    "cooldown_ticks": 30,
+    "range": 8.5,
+    "base_power": 63,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.265,
+    "effect": "blind",
+    "required_power": 2480,
+    "minimum_mastery": 3,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "wishes",
+  "name": "Longevity Seal — Greater 2",
+  "description": "Longevity Seal is a dragon wish option with explicit eligibility, cooldown and server-side effect boundaries.",
+  "parameters": {
+    "requirements": {
+      "minimum_spheres": 7,
+      "minimum_power": 14000,
+      "story_flag": null
+    },
+    "effects": {
+      "effect": "extend_lifespan",
+      "magnitude": 2,
+      "scope": "player"
+    },
+    "category": "life",
+    "cooldown_days": 20,
+    "repeatable": false,
+    "cycle_reset": "earth",
+    "requires_consent": false
+  }
+}

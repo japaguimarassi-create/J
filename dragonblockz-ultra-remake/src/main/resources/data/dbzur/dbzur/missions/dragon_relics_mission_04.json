@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "dragon relics — Contract 4",
+  "description": "A defeat contract from the dragon relics arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defeat",
+    "target": "raider_squad",
+    "target_count": 4,
+    "minimum_power": 915,
+    "reward_tp": 252,
+    "reward_experience": 552,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 15600,
+    "repeatable": false,
+    "prerequisites": [
+      "dragon_relics_mission_03"
+    ]
+  }
+}

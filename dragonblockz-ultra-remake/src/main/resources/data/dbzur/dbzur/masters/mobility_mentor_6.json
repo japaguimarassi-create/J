@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Movement Teacher — Circle 6",
+  "description": "Movement Teacher teaches circle 6, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "mobility",
+    "tier": 6,
+    "lessons": [
+      "mobility_lesson_6_a",
+      "mobility_lesson_6_b"
+    ],
+    "minimum_power": 4556,
+    "affinity": "balanced",
+    "training_bonus": 0.09,
+    "location_hint": "island",
+    "trust_required": 35,
+    "lesson_cooldown_ticks": 3200
+  }
+}

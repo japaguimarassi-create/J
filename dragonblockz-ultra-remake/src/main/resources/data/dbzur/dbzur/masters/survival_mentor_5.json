@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Survival Trainer — Circle 5",
+  "description": "Survival Trainer teaches circle 5, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "survival",
+    "tier": 5,
+    "lessons": [
+      "survival_lesson_5_a",
+      "survival_lesson_5_b"
+    ],
+    "minimum_power": 4050,
+    "affinity": "guardian",
+    "training_bonus": 0.078,
+    "location_hint": "orbital_station",
+    "trust_required": 30,
+    "lesson_cooldown_ticks": 2800
+  }
+}

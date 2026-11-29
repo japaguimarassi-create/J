@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Healing Pulse — Rank 9",
+  "description": "Healing Pulse — Rank 9 is a healing technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "healing",
+    "ki_cost": 238,
+    "stamina_cost": 21,
+    "cooldown_ticks": 19,
+    "range": 15,
+    "base_power": 149,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.35,
+    "effect": "impact",
+    "required_power": 29984,
+    "minimum_mastery": 24,
+    "targeting": "self_or_ally",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

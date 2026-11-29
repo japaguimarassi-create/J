@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Super Saiyan God — Mastery 5",
+  "description": "Super Saiyan God — Mastery 5 is a saiyan progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "saiyan",
+    "required_power": 835210,
+    "minimum_mastery": 77,
+    "power_multiplier": 10.32,
+    "ki_drain_per_second": 12,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "saiyan_power_and_mastery",
+    "visual_profile": "divine_red_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 5,
+    "resistance_bonus": 1.24
+  }
+}

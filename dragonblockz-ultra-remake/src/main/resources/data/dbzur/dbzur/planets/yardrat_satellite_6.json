@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Yardrat — Satellite 6",
+  "description": "Yardrat — Satellite 6 is a navigable world record in Yardrat System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 2.08,
+    "temperature_c": -45,
+    "radiation": 0.13,
+    "oxygen": true,
+    "atmosphere": "thin",
+    "resources": [
+      "silica",
+      "gas"
+    ],
+    "radius_km": 7347,
+    "star_system": "Yardrat System",
+    "orbital_period_days": 157,
+    "has_moons": false,
+    "landing_difficulty": 5
+  }
+}

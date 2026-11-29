@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Beerus' World — Satellite 3",
+  "description": "Beerus' World — Satellite 3 is a navigable world record in Gods Domain. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.06,
+    "temperature_c": 46,
+    "radiation": 0.68,
+    "oxygen": false,
+    "atmosphere": "dense",
+    "resources": [
+      "divine_crystal",
+      "star_metal"
+    ],
+    "radius_km": 9722,
+    "star_system": "Gods Domain",
+    "orbital_period_days": 192,
+    "has_moons": false,
+    "landing_difficulty": 1
+  }
+}

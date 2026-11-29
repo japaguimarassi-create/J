@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Keen Senses — Tier 3",
+  "description": "Keen Senses reacts to hostile nearby and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "hostile_nearby",
+    "effects": {
+      "strength": 0.09,
+      "ki_efficiency": 0.045,
+      "stamina_efficiency": 0.03
+    },
+    "applies_to": "any",
+    "priority": 12,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 10,
+      "requires_combat": false
+    },
+    "visual_indicator": "none"
+  }
+}

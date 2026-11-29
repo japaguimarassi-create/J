@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ancient threat — Contract 5",
+  "description": "A defeat contract from the ancient threat arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defeat",
+    "target": "raider_squad",
+    "target_count": 5,
+    "minimum_power": 1105,
+    "reward_tp": 268,
+    "reward_experience": 607,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 16800,
+    "repeatable": true,
+    "prerequisites": [
+      "ancient_threat_mission_04"
+    ]
+  }
+}

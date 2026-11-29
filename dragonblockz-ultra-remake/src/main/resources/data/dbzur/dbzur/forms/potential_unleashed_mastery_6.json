@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Potential Unleashed — Mastery 6",
+  "description": "Potential Unleashed — Mastery 6 is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 35496,
+    "minimum_mastery": 50,
+    "power_multiplier": 4.75,
+    "ki_drain_per_second": 11,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "white_flare",
+    "maintenance_rule": "high_focus",
+    "tier": 6,
+    "resistance_bonus": 1.3
+  }
+}

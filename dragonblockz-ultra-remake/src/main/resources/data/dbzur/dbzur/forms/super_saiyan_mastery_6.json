@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Super Saiyan — Mastery 6",
+  "description": "Super Saiyan — Mastery 6 is a saiyan progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "saiyan",
+    "required_power": 14199,
+    "minimum_mastery": 45,
+    "power_multiplier": 3.8,
+    "ki_drain_per_second": 6,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "saiyan_power_and_mastery",
+    "visual_profile": "golden_aura",
+    "maintenance_rule": "high_focus",
+    "tier": 6,
+    "resistance_bonus": 1.3
+  }
+}

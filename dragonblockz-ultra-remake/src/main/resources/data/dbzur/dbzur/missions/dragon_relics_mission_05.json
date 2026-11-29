@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "dragon relics — Contract 5",
+  "description": "A collect contract from the dragon relics arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "collect",
+    "target": "ki_fragment",
+    "target_count": 5,
+    "minimum_power": 1326,
+    "reward_tp": 322,
+    "reward_experience": 729,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 16800,
+    "repeatable": true,
+    "prerequisites": [
+      "dragon_relics_mission_04"
+    ]
+  }
+}

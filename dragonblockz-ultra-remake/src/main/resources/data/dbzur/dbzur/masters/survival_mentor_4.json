@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Survival Trainer — Circle 4",
+  "description": "Survival Trainer teaches circle 4, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "survival",
+    "tier": 4,
+    "lessons": [
+      "survival_lesson_4_a",
+      "survival_lesson_4_b"
+    ],
+    "minimum_power": 2700,
+    "affinity": "balanced",
+    "training_bonus": 0.066,
+    "location_hint": "island",
+    "trust_required": 25,
+    "lesson_cooldown_ticks": 2400
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Super Saiyan God — Mastery 2",
+  "description": "Super Saiyan God — Mastery 2 is a saiyan progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "saiyan",
+    "required_power": 170000,
+    "minimum_mastery": 53,
+    "power_multiplier": 7.08,
+    "ki_drain_per_second": 7,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "saiyan_power_and_mastery",
+    "visual_profile": "divine_red_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 2,
+    "resistance_bonus": 1.06
+  }
+}

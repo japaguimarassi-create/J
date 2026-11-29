@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Afterimage Step — Rank 12",
+  "description": "Afterimage Step — Rank 12 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 261,
+    "stamina_cost": 19,
+    "cooldown_ticks": 22,
+    "range": 14.5,
+    "base_power": 163,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.485,
+    "effect": "healing",
+    "required_power": 86845,
+    "minimum_mastery": 33,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

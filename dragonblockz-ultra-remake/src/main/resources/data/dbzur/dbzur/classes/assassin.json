@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Assassin",
+  "description": "Assassin specializes in precision. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "precision",
+    "stat_modifiers": {
+      "strength": 1.2,
+      "dexterity": 0.8,
+      "constitution": 0.96,
+      "willpower": 1.12,
+      "mind": 1.28,
+      "concentration": 0.88
+    },
+    "training_discount": 0.02,
+    "technique_affinities": [
+      "melee",
+      "defense"
+    ],
+    "stamina_efficiency": 0.95,
+    "ki_control": 1.05
+  }
+}

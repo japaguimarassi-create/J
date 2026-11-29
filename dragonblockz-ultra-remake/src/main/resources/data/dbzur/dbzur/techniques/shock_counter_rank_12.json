@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Shock Counter — Rank 12",
+  "description": "Shock Counter — Rank 12 is a counter technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "counter",
+    "ki_cost": 418,
+    "stamina_cost": 23,
+    "cooldown_ticks": 20,
+    "range": 15.5,
+    "base_power": 261,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.425,
+    "effect": "slow",
+    "required_power": 161284,
+    "minimum_mastery": 33,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

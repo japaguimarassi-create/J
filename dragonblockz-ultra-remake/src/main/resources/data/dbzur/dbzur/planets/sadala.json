@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Sadala",
+  "description": "Sadala is a navigable world record in Sadala System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.57,
+    "temperature_c": -48,
+    "radiation": 0.68,
+    "oxygen": true,
+    "atmosphere": "humid",
+    "resources": [
+      "fertile_soil",
+      "water"
+    ],
+    "radius_km": 7962,
+    "star_system": "Sadala System",
+    "orbital_period_days": 142,
+    "has_moons": false,
+    "landing_difficulty": 2
+  }
+}

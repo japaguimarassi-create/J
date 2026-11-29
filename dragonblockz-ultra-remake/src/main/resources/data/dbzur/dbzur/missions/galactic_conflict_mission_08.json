@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "galactic conflict — Contract 8",
+  "description": "A scan contract from the galactic conflict arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "scan",
+    "target": "energy_signature",
+    "target_count": 8,
+    "minimum_power": 5391,
+    "reward_tp": 901,
+    "reward_experience": 2234,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 20400,
+    "repeatable": false,
+    "prerequisites": [
+      "galactic_conflict_mission_07"
+    ]
+  }
+}

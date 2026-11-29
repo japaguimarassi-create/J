@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Spiral Orb — Rank 6",
+  "description": "Spiral Orb — Rank 6 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 81,
+    "stamina_cost": 14,
+    "cooldown_ticks": 23,
+    "range": 12.5,
+    "base_power": 51,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.335,
+    "effect": "knockback",
+    "required_power": 2684,
+    "minimum_mastery": 15,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

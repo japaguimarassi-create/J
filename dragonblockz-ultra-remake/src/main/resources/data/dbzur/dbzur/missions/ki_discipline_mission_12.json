@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ki discipline — Contract 12",
+  "description": "A deliver contract from the ki discipline arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "deliver",
+    "target": "supply_capsule",
+    "target_count": 4,
+    "minimum_power": 8936,
+    "reward_tp": 907,
+    "reward_experience": 2544,
+    "difficulty": "challenging",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 25200,
+    "repeatable": false,
+    "prerequisites": [
+      "ki_discipline_mission_11"
+    ]
+  }
+}

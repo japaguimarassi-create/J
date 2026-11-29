@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Glind",
+  "description": "Glind physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "glind",
+    "lifespan_years": 150,
+    "base_stats": {
+      "strength": 14,
+      "dexterity": 9,
+      "constitution": 9,
+      "willpower": 9,
+      "mind": 8,
+      "concentration": 10
+    },
+    "ki_capacity": 1980,
+    "stamina_capacity": 1110,
+    "ki_regeneration": 2,
+    "stamina_regeneration": 2,
+    "growth_rate": 1.1,
+    "gravity_tolerance": 1.4000000000000001,
+    "environmental_adaptation": "arid",
+    "inheritance_profile": "glind_lineage_2"
+  }
+}

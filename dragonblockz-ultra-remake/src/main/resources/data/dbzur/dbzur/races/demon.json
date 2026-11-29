@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Demon",
+  "description": "Demon physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "demon",
+    "lifespan_years": 260,
+    "base_stats": {
+      "strength": 16,
+      "dexterity": 11,
+      "constitution": 9,
+      "willpower": 9,
+      "mind": 9,
+      "concentration": 8
+    },
+    "ki_capacity": 1800,
+    "stamina_capacity": 1110,
+    "ki_regeneration": 4,
+    "stamina_regeneration": 2,
+    "growth_rate": 1.2000000000000002,
+    "gravity_tolerance": 1.3,
+    "environmental_adaptation": "energy_rich",
+    "inheritance_profile": "demon_lineage_4"
+  }
+}

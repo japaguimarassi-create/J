@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Cereal — Satellite 3",
+  "description": "Cereal — Satellite 3 is a navigable world record in Cereal System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.57,
+    "temperature_c": -65,
+    "radiation": 0.35,
+    "oxygen": false,
+    "atmosphere": "none",
+    "resources": [
+      "cereal_stone",
+      "alloy"
+    ],
+    "radius_km": 7241,
+    "star_system": "Cereal System",
+    "orbital_period_days": 141,
+    "has_moons": false,
+    "landing_difficulty": 3
+  }
+}

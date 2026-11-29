@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "galactic conflict — Contract 10",
+  "description": "A defeat contract from the galactic conflict arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defeat",
+    "target": "raider_squad",
+    "target_count": 2,
+    "minimum_power": 11334,
+    "reward_tp": 1476,
+    "reward_experience": 3893,
+    "difficulty": "challenging",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 22800,
+    "repeatable": false,
+    "prerequisites": [
+      "galactic_conflict_mission_09"
+    ]
+  }
+}

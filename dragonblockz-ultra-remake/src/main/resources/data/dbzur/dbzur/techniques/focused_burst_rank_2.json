@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Focused Burst — Rank 2",
+  "description": "Focused Burst — Rank 2 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 20,
+    "stamina_cost": 5,
+    "cooldown_ticks": 23,
+    "range": 8.5,
+    "base_power": 13,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.175,
+    "effect": "impact",
+    "required_power": 155,
+    "minimum_mastery": 3,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

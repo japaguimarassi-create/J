@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "orbital frontier — Contract 6",
+  "description": "A defeat contract from the orbital frontier arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defeat",
+    "target": "raider_squad",
+    "target_count": 6,
+    "minimum_power": 1282,
+    "reward_tp": 275,
+    "reward_experience": 641,
+    "difficulty": "easy",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 18000,
+    "repeatable": false,
+    "prerequisites": [
+      "orbital_frontier_mission_05"
+    ]
+  }
+}

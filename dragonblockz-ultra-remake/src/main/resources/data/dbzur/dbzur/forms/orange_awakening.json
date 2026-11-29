@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Orange Awakening",
+  "description": "Orange Awakening is a namekian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "namekian",
+    "required_power": 250000,
+    "minimum_mastery": 60,
+    "power_multiplier": 7,
+    "ki_drain_per_second": 5,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "namekian_power_and_mastery",
+    "visual_profile": "orange_awakening",
+    "maintenance_rule": "steady_control",
+    "tier": 1,
+    "resistance_bonus": 1
+  }
+}

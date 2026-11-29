@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush — Rank 4",
+  "description": "Gravity Crush — Rank 4 is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 130,
+    "stamina_cost": 7,
+    "cooldown_ticks": 24,
+    "range": 9.5,
+    "base_power": 83,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.285,
+    "effect": "knockback",
+    "required_power": 4096,
+    "minimum_mastery": 9,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 3.7
+  }
+}

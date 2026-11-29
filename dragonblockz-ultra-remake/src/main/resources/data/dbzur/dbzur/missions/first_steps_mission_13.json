@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "first steps — Contract 13",
+  "description": "A defend contract from the first steps arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defend",
+    "target": "settlement",
+    "target_count": 5,
+    "minimum_power": 4319,
+    "reward_tp": 387,
+    "reward_experience": 1119,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 26400,
+    "repeatable": true,
+    "prerequisites": [
+      "first_steps_mission_12"
+    ]
+  }
+}

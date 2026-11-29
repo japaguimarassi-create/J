@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Healer",
+  "description": "Healer specializes in restoration. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "restoration",
+    "stat_modifiers": {
+      "strength": 1.12,
+      "dexterity": 1.28,
+      "constitution": 0.88,
+      "willpower": 1.04,
+      "mind": 1.2,
+      "concentration": 0.8
+    },
+    "training_discount": 0.095,
+    "technique_affinities": [
+      "support",
+      "healing"
+    ],
+    "stamina_efficiency": 0.9,
+    "ki_control": 1
+  }
+}

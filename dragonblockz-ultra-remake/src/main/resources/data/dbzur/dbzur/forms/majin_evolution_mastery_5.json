@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Majin Evolution — Mastery 5",
+  "description": "Majin Evolution — Mastery 5 is a majin progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "majin",
+    "required_power": 83521,
+    "minimum_mastery": 57,
+    "power_multiplier": 5.16,
+    "ki_drain_per_second": 7,
+    "stamina_drain_per_second": 4,
+    "unlock_condition": "majin_power_and_mastery",
+    "visual_profile": "pink_energy",
+    "maintenance_rule": "steady_control",
+    "tier": 5,
+    "resistance_bonus": 1.24
+  }
+}

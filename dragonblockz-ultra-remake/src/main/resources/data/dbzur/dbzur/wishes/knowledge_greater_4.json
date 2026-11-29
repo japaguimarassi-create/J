@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "wishes",
+  "name": "Ancient Knowledge — Greater 4",
+  "description": "Ancient Knowledge is a dragon wish option with explicit eligibility, cooldown and server-side effect boundaries.",
+  "parameters": {
+    "requirements": {
+      "minimum_spheres": 7,
+      "minimum_power": 32000,
+      "story_flag": "knowledge_unlocked"
+    },
+    "effects": {
+      "effect": "reveal_lore",
+      "magnitude": 4,
+      "scope": "world"
+    },
+    "category": "knowledge",
+    "cooldown_days": 24,
+    "repeatable": false,
+    "cycle_reset": "earth",
+    "requires_consent": false
+  }
+}

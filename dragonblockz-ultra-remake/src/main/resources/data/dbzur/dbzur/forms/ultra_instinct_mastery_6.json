@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Ultra Instinct — Mastery 6",
+  "description": "Ultra Instinct — Mastery 6 is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 70992850,
+    "minimum_mastery": 135,
+    "power_multiplier": 28.5,
+    "ki_drain_per_second": 8,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "silver_white_aura",
+    "maintenance_rule": "high_focus",
+    "tier": 6,
+    "resistance_bonus": 1.3
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Pulse Lance — Rank 2",
+  "description": "Pulse Lance — Rank 2 is a beam technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "beam",
+    "ki_cost": 26,
+    "stamina_cost": 6,
+    "cooldown_ticks": 24,
+    "range": 9.5,
+    "base_power": 17,
+    "scaling_stat": "strength",
+    "scale_factor": 0.205,
+    "effect": "pierce",
+    "required_power": 310,
+    "minimum_mastery": 3,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

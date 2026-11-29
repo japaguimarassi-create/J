@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "first steps — Contract 2",
+  "description": "A collect contract from the first steps arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "collect",
+    "target": "ki_fragment",
+    "target_count": 2,
+    "minimum_power": 73,
+    "reward_tp": 26,
+    "reward_experience": 53,
+    "difficulty": "novice",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 13200,
+    "repeatable": false,
+    "prerequisites": [
+      "first_steps_mission_01"
+    ]
+  }
+}

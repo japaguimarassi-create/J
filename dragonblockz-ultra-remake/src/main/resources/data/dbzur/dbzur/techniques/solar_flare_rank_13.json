@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Solar Flare — Rank 13",
+  "description": "Solar Flare — Rank 13 is a blind technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "blind",
+    "ki_cost": 367,
+    "stamina_cost": 32,
+    "cooldown_ticks": 18,
+    "range": 18,
+    "base_power": 229,
+    "scaling_stat": "strength",
+    "scale_factor": 0.48,
+    "effect": "pierce",
+    "required_power": 192300,
+    "minimum_mastery": 36,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Pulse Lance — Rank 8",
+  "description": "Pulse Lance — Rank 8 is a beam technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "beam",
+    "ki_cost": 88,
+    "stamina_cost": 14,
+    "cooldown_ticks": 21,
+    "range": 12.5,
+    "base_power": 56,
+    "scaling_stat": "strength",
+    "scale_factor": 0.355,
+    "effect": "pierce",
+    "required_power": 4299,
+    "minimum_mastery": 21,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

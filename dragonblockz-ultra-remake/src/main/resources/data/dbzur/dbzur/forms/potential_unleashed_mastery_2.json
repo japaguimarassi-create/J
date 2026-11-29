@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Potential Unleashed — Mastery 2",
+  "description": "Potential Unleashed — Mastery 2 is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 4250,
+    "minimum_mastery": 18,
+    "power_multiplier": 2.95,
+    "ki_drain_per_second": 5,
+    "stamina_drain_per_second": 1,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "white_flare",
+    "maintenance_rule": "steady_control",
+    "tier": 2,
+    "resistance_bonus": 1.06
+  }
+}

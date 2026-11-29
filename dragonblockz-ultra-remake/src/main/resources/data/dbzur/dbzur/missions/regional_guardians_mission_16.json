@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "regional guardians — Contract 16",
+  "description": "A defeat contract from the regional guardians arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defeat",
+    "target": "raider_squad",
+    "target_count": 8,
+    "minimum_power": 26334,
+    "reward_tp": 1623,
+    "reward_experience": 5149,
+    "difficulty": "master",
+    "recommended_group_size": 4,
+    "time_limit_ticks": 30000,
+    "repeatable": false,
+    "prerequisites": [
+      "regional_guardians_mission_15"
+    ]
+  }
+}

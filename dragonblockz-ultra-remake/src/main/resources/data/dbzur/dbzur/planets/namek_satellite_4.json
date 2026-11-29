@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Namek — Satellite 4",
+  "description": "Namek — Satellite 4 is a navigable world record in Namek System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 0.89,
+    "temperature_c": 60,
+    "radiation": 0.46,
+    "oxygen": true,
+    "atmosphere": "humid",
+    "resources": [
+      "herbs",
+      "water",
+      "fiber"
+    ],
+    "radius_km": 5898,
+    "star_system": "Namek System",
+    "orbital_period_days": 118,
+    "has_moons": true,
+    "landing_difficulty": 2
+  }
+}

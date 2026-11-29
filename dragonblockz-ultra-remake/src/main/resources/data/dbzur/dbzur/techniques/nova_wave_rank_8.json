@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Nova Wave — Rank 8",
+  "description": "Nova Wave — Rank 8 is a wave technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "wave",
+    "ki_cost": 124,
+    "stamina_cost": 19,
+    "cooldown_ticks": 22,
+    "range": 14.5,
+    "base_power": 78,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.415,
+    "effect": "stagger",
+    "required_power": 8598,
+    "minimum_mastery": 21,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

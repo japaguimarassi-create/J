@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Majin Evolution — Mastery 8",
+  "description": "Majin Evolution — Mastery 8 is a majin progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "majin",
+    "required_power": 410339,
+    "minimum_mastery": 81,
+    "power_multiplier": 6.78,
+    "ki_drain_per_second": 10,
+    "stamina_drain_per_second": 5,
+    "unlock_condition": "majin_power_and_mastery",
+    "visual_profile": "pink_energy",
+    "maintenance_rule": "high_focus",
+    "tier": 8,
+    "resistance_bonus": 1.42
+  }
+}

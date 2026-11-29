@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "regional guardians — Contract 9",
+  "description": "A collect contract from the regional guardians arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "collect",
+    "target": "ki_fragment",
+    "target_count": 1,
+    "minimum_power": 1954,
+    "reward_tp": 288,
+    "reward_experience": 737,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 21600,
+    "repeatable": true,
+    "prerequisites": [
+      "regional_guardians_mission_08"
+    ]
+  }
+}

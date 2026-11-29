@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "divine trials — Contract 8",
+  "description": "A deliver contract from the divine trials arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "deliver",
+    "target": "supply_capsule",
+    "target_count": 8,
+    "minimum_power": 4717,
+    "reward_tp": 788,
+    "reward_experience": 1955,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 20400,
+    "repeatable": false,
+    "prerequisites": [
+      "divine_trials_mission_07"
+    ]
+  }
+}

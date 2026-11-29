@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Golden Form",
+  "description": "Golden Form is a arcosian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "arcosian",
+    "required_power": 250000,
+    "minimum_mastery": 55,
+    "power_multiplier": 7.5,
+    "ki_drain_per_second": 5,
+    "stamina_drain_per_second": 1,
+    "unlock_condition": "arcosian_power_and_mastery",
+    "visual_profile": "golden_frost",
+    "maintenance_rule": "steady_control",
+    "tier": 1,
+    "resistance_bonus": 1
+  }
+}

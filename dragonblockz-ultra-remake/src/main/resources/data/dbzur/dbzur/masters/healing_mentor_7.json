@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Restoration Guide — Circle 7",
+  "description": "Restoration Guide teaches circle 7, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "healing",
+    "tier": 7,
+    "lessons": [
+      "healing_lesson_7_a",
+      "healing_lesson_7_b"
+    ],
+    "minimum_power": 5695,
+    "affinity": "balanced",
+    "training_bonus": 0.102,
+    "location_hint": "island",
+    "trust_required": 40,
+    "lesson_cooldown_ticks": 3600
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Majin Evolution — Mastery 4",
+  "description": "Majin Evolution — Mastery 4 is a majin progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "majin",
+    "required_power": 49130,
+    "minimum_mastery": 49,
+    "power_multiplier": 4.62,
+    "ki_drain_per_second": 6,
+    "stamina_drain_per_second": 3,
+    "unlock_condition": "majin_power_and_mastery",
+    "visual_profile": "pink_energy",
+    "maintenance_rule": "steady_control",
+    "tier": 4,
+    "resistance_bonus": 1.18
+  }
+}

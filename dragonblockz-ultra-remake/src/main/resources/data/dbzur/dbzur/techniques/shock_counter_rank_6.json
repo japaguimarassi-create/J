@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Shock Counter — Rank 6",
+  "description": "Shock Counter — Rank 6 is a counter technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "counter",
+    "ki_cost": 216,
+    "stamina_cost": 14,
+    "cooldown_ticks": 25,
+    "range": 12.5,
+    "base_power": 136,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.275,
+    "effect": "slow",
+    "required_power": 11631,
+    "minimum_mastery": 15,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

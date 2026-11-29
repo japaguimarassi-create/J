@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Cereal — Satellite 6",
+  "description": "Cereal — Satellite 6 is a navigable world record in Cereal System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 0.55,
+    "temperature_c": -8,
+    "radiation": 0.24,
+    "oxygen": false,
+    "atmosphere": "dense",
+    "resources": [
+      "cereal_stone",
+      "alloy"
+    ],
+    "radius_km": 8174,
+    "star_system": "Cereal System",
+    "orbital_period_days": 174,
+    "has_moons": false,
+    "landing_difficulty": 1
+  }
+}

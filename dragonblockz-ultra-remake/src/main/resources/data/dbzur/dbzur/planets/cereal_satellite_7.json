@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Cereal — Satellite 7",
+  "description": "Cereal — Satellite 7 is a navigable world record in Cereal System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 0.89,
+    "temperature_c": 11,
+    "radiation": 0.57,
+    "oxygen": true,
+    "atmosphere": "methane_trace",
+    "resources": [
+      "cereal_stone",
+      "alloy"
+    ],
+    "radius_km": 8485,
+    "star_system": "Cereal System",
+    "orbital_period_days": 185,
+    "has_moons": true,
+    "landing_difficulty": 2
+  }
+}

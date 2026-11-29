@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Divine Resonance — Tier 3",
+  "description": "Divine Resonance reacts to divine energy present and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "divine_energy_present",
+    "effects": {
+      "strength": 0.03,
+      "ki_efficiency": 0.045,
+      "stamina_efficiency": 0.03
+    },
+    "applies_to": "saiyan",
+    "priority": 12,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 10,
+      "requires_combat": true
+    },
+    "visual_indicator": "subtle_aura"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "regional guardians — Contract 6",
+  "description": "A scan contract from the regional guardians arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "scan",
+    "target": "energy_signature",
+    "target_count": 6,
+    "minimum_power": 641,
+    "reward_tp": 137,
+    "reward_experience": 321,
+    "difficulty": "easy",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 18000,
+    "repeatable": false,
+    "prerequisites": [
+      "regional_guardians_mission_05"
+    ]
+  }
+}

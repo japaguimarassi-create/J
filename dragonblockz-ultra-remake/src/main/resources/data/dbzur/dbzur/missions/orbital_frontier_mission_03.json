@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "orbital frontier — Contract 3",
+  "description": "A deliver contract from the orbital frontier arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "deliver",
+    "target": "supply_capsule",
+    "target_count": 3,
+    "minimum_power": 421,
+    "reward_tp": 131,
+    "reward_experience": 279,
+    "difficulty": "novice",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 14400,
+    "repeatable": false,
+    "prerequisites": [
+      "orbital_frontier_mission_02"
+    ]
+  }
+}

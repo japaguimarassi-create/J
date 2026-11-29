@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Namekian Warrior",
+  "description": "Namekian Warrior physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "namekian",
+    "lifespan_years": 180,
+    "base_stats": {
+      "strength": 12,
+      "dexterity": 11,
+      "constitution": 9,
+      "willpower": 9,
+      "mind": 12,
+      "concentration": 8
+    },
+    "ki_capacity": 900,
+    "stamina_capacity": 1110,
+    "ki_regeneration": 4,
+    "stamina_regeneration": 2,
+    "growth_rate": 1,
+    "gravity_tolerance": 0.8,
+    "environmental_adaptation": "aquatic",
+    "inheritance_profile": "namekian_lineage_4"
+  }
+}

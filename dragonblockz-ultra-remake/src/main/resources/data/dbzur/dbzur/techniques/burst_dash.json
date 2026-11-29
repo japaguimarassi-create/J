@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Burst Dash",
+  "description": "Burst Dash is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 54,
+    "stamina_cost": 8,
+    "cooldown_ticks": 30,
+    "range": 12,
+    "base_power": 36,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.21,
+    "effect": "healing",
+    "required_power": 1500,
+    "minimum_mastery": 0,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

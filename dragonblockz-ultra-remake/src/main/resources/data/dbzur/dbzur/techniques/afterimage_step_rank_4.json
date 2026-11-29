@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Afterimage Step — Rank 4",
+  "description": "Afterimage Step — Rank 4 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 93,
+    "stamina_cost": 9,
+    "cooldown_ticks": 28,
+    "range": 10.5,
+    "base_power": 59,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.285,
+    "effect": "healing",
+    "required_power": 2607,
+    "minimum_mastery": 9,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

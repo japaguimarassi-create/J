@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Binding Wave — Rank 16",
+  "description": "Binding Wave — Rank 16 is a control technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "control",
+    "ki_cost": 380,
+    "stamina_cost": 29,
+    "cooldown_ticks": 19,
+    "range": 17.5,
+    "base_power": 237,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.615,
+    "effect": "blind",
+    "required_power": 572882,
+    "minimum_mastery": 45,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

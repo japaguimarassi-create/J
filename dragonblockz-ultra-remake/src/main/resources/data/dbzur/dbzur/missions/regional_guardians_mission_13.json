@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "regional guardians — Contract 13",
+  "description": "A deliver contract from the regional guardians arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "deliver",
+    "target": "supply_capsule",
+    "target_count": 5,
+    "minimum_power": 8638,
+    "reward_tp": 774,
+    "reward_experience": 2239,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 26400,
+    "repeatable": true,
+    "prerequisites": [
+      "regional_guardians_mission_12"
+    ]
+  }
+}

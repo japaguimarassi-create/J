@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush — Rank 3",
+  "description": "Gravity Crush — Rank 3 is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 101,
+    "stamina_cost": 6,
+    "cooldown_ticks": 25,
+    "range": 9,
+    "base_power": 64,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.26,
+    "effect": "knockback",
+    "required_power": 2643,
+    "minimum_mastery": 6,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 3.3
+  }
+}

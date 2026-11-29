@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "wishes",
+  "name": "Revival Request",
+  "description": "Revival Request is a dragon wish option with explicit eligibility, cooldown and server-side effect boundaries.",
+  "parameters": {
+    "requirements": {
+      "minimum_spheres": 7,
+      "minimum_power": 2000,
+      "story_flag": null
+    },
+    "effects": {
+      "effect": "revive_eligible",
+      "magnitude": 1,
+      "scope": "player"
+    },
+    "category": "life",
+    "cooldown_days": 5,
+    "repeatable": true,
+    "cycle_reset": "namek",
+    "requires_consent": true
+  }
+}

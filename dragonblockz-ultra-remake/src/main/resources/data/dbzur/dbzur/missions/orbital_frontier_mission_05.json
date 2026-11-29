@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "orbital frontier — Contract 5",
+  "description": "A survive contract from the orbital frontier arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "survive",
+    "target": "hazard_zone",
+    "target_count": 5,
+    "minimum_power": 884,
+    "reward_tp": 215,
+    "reward_experience": 486,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 16800,
+    "repeatable": true,
+    "prerequisites": [
+      "orbital_frontier_mission_04"
+    ]
+  }
+}

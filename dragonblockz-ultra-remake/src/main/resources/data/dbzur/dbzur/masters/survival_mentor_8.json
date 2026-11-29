@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Survival Trainer — Circle 8",
+  "description": "Survival Trainer teaches circle 8, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "survival",
+    "tier": 8,
+    "lessons": [
+      "survival_lesson_8_a",
+      "survival_lesson_8_b"
+    ],
+    "minimum_power": 13669,
+    "affinity": "balanced",
+    "training_bonus": 0.114,
+    "location_hint": "island",
+    "trust_required": 45,
+    "lesson_cooldown_ticks": 4000
+  }
+}

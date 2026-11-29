@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Aegis Guard — Rank 9",
+  "description": "Aegis Guard — Rank 9 is a defense technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "defense",
+    "ki_cost": 376,
+    "stamina_cost": 12,
+    "cooldown_ticks": 25,
+    "range": 12,
+    "base_power": 236,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.44,
+    "effect": "blind",
+    "required_power": 53306,
+    "minimum_mastery": 24,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

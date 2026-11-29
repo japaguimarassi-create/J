@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "category": "recipes",
+  "name": "shipyard schematic 8",
+  "description": "A shipyard production recipe. Inputs, processing time and resulting utility item scale with schematic tier.",
+  "parameters": {
+    "inputs": [
+      {
+        "item": "namekian_fiber",
+        "count": 16
+      },
+      {
+        "item": "ki_residue",
+        "count": 8
+      }
+    ],
+    "output": {
+      "item": "ship_hull_plate",
+      "count": 2
+    },
+    "processing_ticks": 660,
+    "station": "shipyard",
+    "tier": 8,
+    "unlock_power": 4217,
+    "energy_cost": 200,
+    "byproducts": [
+      {
+        "item": "refined_scrap",
+        "chance": 0.24000000000000002
+      }
+    ]
+  }
+}

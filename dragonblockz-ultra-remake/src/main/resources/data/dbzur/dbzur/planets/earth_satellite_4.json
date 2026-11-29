@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Earth — Satellite 4",
+  "description": "Earth — Satellite 4 is a navigable world record in Sol. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.91,
+    "temperature_c": -14,
+    "radiation": 0.24,
+    "oxygen": false,
+    "atmosphere": "carbon_dioxide",
+    "resources": [
+      "iron",
+      "copper",
+      "crystal"
+    ],
+    "radius_km": 4244,
+    "star_system": "Sol",
+    "orbital_period_days": 84,
+    "has_moons": true,
+    "landing_difficulty": 5
+  }
+}

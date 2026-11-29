@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Ki Blade — Rank 15",
+  "description": "Ki Blade — Rank 15 is a melee technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "melee",
+    "ki_cost": 259,
+    "stamina_cost": 36,
+    "cooldown_ticks": 18,
+    "range": 3.5,
+    "base_power": 162,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.5,
+    "effect": "slow",
+    "required_power": 231001,
+    "minimum_mastery": 42,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

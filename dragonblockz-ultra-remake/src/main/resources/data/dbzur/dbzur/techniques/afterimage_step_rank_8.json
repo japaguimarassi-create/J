@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Afterimage Step — Rank 8",
+  "description": "Afterimage Step — Rank 8 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 177,
+    "stamina_cost": 14,
+    "cooldown_ticks": 25,
+    "range": 12.5,
+    "base_power": 111,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.385,
+    "effect": "healing",
+    "required_power": 15046,
+    "minimum_mastery": 21,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

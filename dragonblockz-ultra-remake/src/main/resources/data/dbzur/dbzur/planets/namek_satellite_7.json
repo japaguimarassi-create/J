@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Namek — Satellite 7",
+  "description": "Namek — Satellite 7 is a navigable world record in Namek System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.91,
+    "temperature_c": -63,
+    "radiation": 0.35,
+    "oxygen": true,
+    "atmosphere": "thin",
+    "resources": [
+      "herbs",
+      "water",
+      "fiber"
+    ],
+    "radius_km": 6831,
+    "star_system": "Namek System",
+    "orbital_period_days": 151,
+    "has_moons": true,
+    "landing_difficulty": 5
+  }
+}

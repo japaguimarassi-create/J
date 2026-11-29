@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ancient threat — Contract 1",
+  "description": "A defend contract from the ancient threat arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defend",
+    "target": "settlement",
+    "target_count": 1,
+    "minimum_power": 250,
+    "reward_tp": 100,
+    "reward_experience": 200,
+    "difficulty": "novice",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 12000,
+    "repeatable": true,
+    "prerequisites": []
+  }
+}

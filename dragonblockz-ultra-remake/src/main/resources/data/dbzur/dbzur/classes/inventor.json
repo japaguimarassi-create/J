@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Inventor",
+  "description": "Inventor specializes in crafting. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "crafting",
+    "stat_modifiers": {
+      "strength": 0.88,
+      "dexterity": 1.04,
+      "constitution": 1.2,
+      "willpower": 0.8,
+      "mind": 0.96,
+      "concentration": 1.12
+    },
+    "training_discount": 0.08,
+    "technique_affinities": [
+      "mobility",
+      "counter"
+    ],
+    "stamina_efficiency": 0.95,
+    "ki_control": 1.05
+  }
+}

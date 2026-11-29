@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "dragon relics — Contract 10",
+  "description": "A scan contract from the dragon relics arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "scan",
+    "target": "energy_signature",
+    "target_count": 2,
+    "minimum_power": 8500,
+    "reward_tp": 1107,
+    "reward_experience": 2920,
+    "difficulty": "challenging",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 22800,
+    "repeatable": false,
+    "prerequisites": [
+      "dragon_relics_mission_09"
+    ]
+  }
+}

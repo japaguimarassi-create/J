@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Binding Wave — Rank 3",
+  "description": "Binding Wave — Rank 3 is a control technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "control",
+    "ki_cost": 79,
+    "stamina_cost": 9,
+    "cooldown_ticks": 29,
+    "range": 11,
+    "base_power": 51,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.29,
+    "effect": "blind",
+    "required_power": 1922,
+    "minimum_mastery": 6,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

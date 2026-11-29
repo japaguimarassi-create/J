@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Spiral Orb — Rank 9",
+  "description": "Spiral Orb — Rank 9 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 119,
+    "stamina_cost": 18,
+    "cooldown_ticks": 21,
+    "range": 14,
+    "base_power": 74,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.41,
+    "effect": "knockback",
+    "required_power": 9995,
+    "minimum_mastery": 24,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

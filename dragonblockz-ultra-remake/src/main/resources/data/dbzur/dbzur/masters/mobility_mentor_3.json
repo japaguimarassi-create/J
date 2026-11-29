@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Movement Teacher — Circle 3",
+  "description": "Movement Teacher teaches circle 3, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "mobility",
+    "tier": 3,
+    "lessons": [
+      "mobility_lesson_3_a",
+      "mobility_lesson_3_b"
+    ],
+    "minimum_power": 1350,
+    "affinity": "guardian",
+    "training_bonus": 0.054,
+    "location_hint": "orbital_station",
+    "trust_required": 20,
+    "lesson_cooldown_ticks": 2000
+  }
+}

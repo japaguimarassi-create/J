@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Burst Dash — Rank 9",
+  "description": "Burst Dash — Rank 9 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 356,
+    "stamina_cost": 24,
+    "cooldown_ticks": 24,
+    "range": 16,
+    "base_power": 223,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.41,
+    "effect": "healing",
+    "required_power": 49974,
+    "minimum_mastery": 24,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "regional guardians — Contract 15",
+  "description": "A survive contract from the regional guardians arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "survive",
+    "target": "hazard_zone",
+    "target_count": 7,
+    "minimum_power": 18162,
+    "reward_tp": 1268,
+    "reward_experience": 3901,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 28800,
+    "repeatable": false,
+    "prerequisites": [
+      "regional_guardians_mission_14"
+    ]
+  }
+}

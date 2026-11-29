@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Speedster",
+  "description": "Speedster specializes in mobility. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "mobility",
+    "stat_modifiers": {
+      "strength": 1.28,
+      "dexterity": 0.88,
+      "constitution": 1.04,
+      "willpower": 1.2,
+      "mind": 0.8,
+      "concentration": 0.96
+    },
+    "training_discount": 0.02,
+    "technique_affinities": [
+      "mobility",
+      "counter"
+    ],
+    "stamina_efficiency": 0.9,
+    "ki_control": 1
+  }
+}

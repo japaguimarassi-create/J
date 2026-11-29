@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Final Form — Mastery 3",
+  "description": "Final Form — Mastery 3 is a arcosian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "arcosian",
+    "required_power": 43350,
+    "minimum_mastery": 36,
+    "power_multiplier": 4.352,
+    "ki_drain_per_second": 7,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "arcosian_power_and_mastery",
+    "visual_profile": "frosted_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 3,
+    "resistance_bonus": 1.12
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Kaioken",
+  "description": "Kaioken is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 500,
+    "minimum_mastery": 5,
+    "power_multiplier": 1.5,
+    "ki_drain_per_second": 2,
+    "stamina_drain_per_second": 1,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "red_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 1,
+    "resistance_bonus": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "first steps — Contract 4",
+  "description": "A explore contract from the first steps arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "explore",
+    "target": "survey_marker",
+    "target_count": 4,
+    "minimum_power": 152,
+    "reward_tp": 42,
+    "reward_experience": 92,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 15600,
+    "repeatable": false,
+    "prerequisites": [
+      "first_steps_mission_03"
+    ]
+  }
+}

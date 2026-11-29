@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Aegis Guard — Rank 10",
+  "description": "Aegis Guard — Rank 10 is a defense technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "defense",
+    "ki_cost": 416,
+    "stamina_cost": 13,
+    "cooldown_ticks": 24,
+    "range": 12.5,
+    "base_power": 260,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.465,
+    "effect": "blind",
+    "required_power": 82624,
+    "minimum_mastery": 27,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

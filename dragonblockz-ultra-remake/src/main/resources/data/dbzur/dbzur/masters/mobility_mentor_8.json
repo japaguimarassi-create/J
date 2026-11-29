@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Movement Teacher — Circle 8",
+  "description": "Movement Teacher teaches circle 8, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "mobility",
+    "tier": 8,
+    "lessons": [
+      "mobility_lesson_8_a",
+      "mobility_lesson_8_b"
+    ],
+    "minimum_power": 10252,
+    "affinity": "warrior",
+    "training_bonus": 0.114,
+    "location_hint": "dojo",
+    "trust_required": 45,
+    "lesson_cooldown_ticks": 4000
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Namekian Clan Member",
+  "description": "Namekian Clan Member physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "namekian",
+    "lifespan_years": 190,
+    "base_stats": {
+      "strength": 14,
+      "dexterity": 8,
+      "constitution": 10,
+      "willpower": 10,
+      "mind": 8,
+      "concentration": 9
+    },
+    "ki_capacity": 1080,
+    "stamina_capacity": 1270,
+    "ki_regeneration": 1,
+    "stamina_regeneration": 3,
+    "growth_rate": 1.1,
+    "gravity_tolerance": 0.9,
+    "environmental_adaptation": "arid",
+    "inheritance_profile": "namekian_lineage_1"
+  }
+}

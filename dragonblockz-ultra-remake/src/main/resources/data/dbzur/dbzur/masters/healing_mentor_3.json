@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Restoration Guide — Circle 3",
+  "description": "Restoration Guide teaches circle 3, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "healing",
+    "tier": 3,
+    "lessons": [
+      "healing_lesson_3_a",
+      "healing_lesson_3_b"
+    ],
+    "minimum_power": 1125,
+    "affinity": "balanced",
+    "training_bonus": 0.054,
+    "location_hint": "island",
+    "trust_required": 20,
+    "lesson_cooldown_ticks": 2000
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Shock Counter — Rank 4",
+  "description": "Shock Counter — Rank 4 is a counter technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "counter",
+    "ki_cost": 149,
+    "stamina_cost": 11,
+    "cooldown_ticks": 26,
+    "range": 11.5,
+    "base_power": 94,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.225,
+    "effect": "slow",
+    "required_power": 4841,
+    "minimum_mastery": 9,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

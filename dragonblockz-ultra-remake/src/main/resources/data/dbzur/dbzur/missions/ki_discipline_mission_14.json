@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ki discipline — Contract 14",
+  "description": "A survive contract from the ki discipline arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "survive",
+    "target": "hazard_zone",
+    "target_count": 6,
+    "minimum_power": 18788,
+    "reward_tp": 1486,
+    "reward_experience": 4432,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 27600,
+    "repeatable": false,
+    "prerequisites": [
+      "ki_discipline_mission_13"
+    ]
+  }
+}

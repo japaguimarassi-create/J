@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Vegeta — Satellite 4",
+  "description": "Vegeta — Satellite 4 is a navigable world record in Vegeta System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 2.42,
+    "temperature_c": 23,
+    "radiation": 0.35,
+    "oxygen": true,
+    "atmosphere": "inert",
+    "resources": [
+      "dilithium",
+      "rare_ore"
+    ],
+    "radius_km": 5071,
+    "star_system": "Vegeta System",
+    "orbital_period_days": 101,
+    "has_moons": true,
+    "landing_difficulty": 1
+  }
+}

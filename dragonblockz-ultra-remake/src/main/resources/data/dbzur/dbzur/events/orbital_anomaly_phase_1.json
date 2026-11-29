@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "orbital anomaly — Phase 1",
+  "description": "A world event phase triggered by orbital anomaly conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "space_weather",
+    "duration_ticks": 6000,
+    "difficulty": "low",
+    "reward_profile": {
+      "training_points": 400,
+      "experience": 800,
+      "drop_table": "orbital_anomaly_rewards_1"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 12000,
+      "repeat_interval_ticks": 24000
+    },
+    "minimum_players": 1,
+    "minimum_power": 400,
+    "region_scope": "local",
+    "can_overlap": true
+  }
+}

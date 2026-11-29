@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Focused Burst — Rank 8",
+  "description": "Focused Burst — Rank 8 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 71,
+    "stamina_cost": 11,
+    "cooldown_ticks": 20,
+    "range": 11.5,
+    "base_power": 44,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.325,
+    "effect": "impact",
+    "required_power": 2149,
+    "minimum_mastery": 21,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

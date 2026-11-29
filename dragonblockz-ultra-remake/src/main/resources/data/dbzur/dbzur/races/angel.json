@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Angel",
+  "description": "Angel physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "angel",
+    "lifespan_years": 10000,
+    "base_stats": {
+      "strength": 8,
+      "dexterity": 8,
+      "constitution": 10,
+      "willpower": 10,
+      "mind": 10,
+      "concentration": 9
+    },
+    "ki_capacity": 1980,
+    "stamina_capacity": 1270,
+    "ki_regeneration": 1,
+    "stamina_regeneration": 3,
+    "growth_rate": 0.8,
+    "gravity_tolerance": 1.4000000000000001,
+    "environmental_adaptation": "temperate",
+    "inheritance_profile": "angel_lineage_1"
+  }
+}

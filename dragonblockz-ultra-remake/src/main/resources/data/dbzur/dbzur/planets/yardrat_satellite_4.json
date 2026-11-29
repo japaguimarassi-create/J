@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Yardrat — Satellite 4",
+  "description": "Yardrat — Satellite 4 is a navigable world record in Yardrat System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.4,
+    "temperature_c": -83,
+    "radiation": 0.57,
+    "oxygen": false,
+    "atmosphere": "none",
+    "resources": [
+      "silica",
+      "gas"
+    ],
+    "radius_km": 6725,
+    "star_system": "Yardrat System",
+    "orbital_period_days": 135,
+    "has_moons": true,
+    "landing_difficulty": 3
+  }
+}

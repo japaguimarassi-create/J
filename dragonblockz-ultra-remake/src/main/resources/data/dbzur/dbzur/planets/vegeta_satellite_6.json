@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Vegeta — Satellite 6",
+  "description": "Vegeta — Satellite 6 is a navigable world record in Vegeta System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.06,
+    "temperature_c": 61,
+    "radiation": 1.01,
+    "oxygen": false,
+    "atmosphere": "none",
+    "resources": [
+      "dilithium",
+      "rare_ore"
+    ],
+    "radius_km": 5693,
+    "star_system": "Vegeta System",
+    "orbital_period_days": 123,
+    "has_moons": false,
+    "landing_difficulty": 3
+  }
+}

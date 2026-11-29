@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Tactician",
+  "description": "Tactician specializes in support. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "support",
+    "stat_modifiers": {
+      "strength": 1.2,
+      "dexterity": 0.8,
+      "constitution": 0.96,
+      "willpower": 1.12,
+      "mind": 1.28,
+      "concentration": 0.88
+    },
+    "training_discount": 0.095,
+    "technique_affinities": [
+      "ki_blast",
+      "beam"
+    ],
+    "stamina_efficiency": 0.85,
+    "ki_control": 0.95
+  }
+}

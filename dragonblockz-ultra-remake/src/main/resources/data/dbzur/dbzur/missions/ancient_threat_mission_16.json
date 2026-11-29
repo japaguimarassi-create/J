@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ancient threat — Contract 16",
+  "description": "A explore contract from the ancient threat arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "explore",
+    "target": "survey_marker",
+    "target_count": 8,
+    "minimum_power": 65835,
+    "reward_tp": 4056,
+    "reward_experience": 12872,
+    "difficulty": "master",
+    "recommended_group_size": 4,
+    "time_limit_ticks": 30000,
+    "repeatable": false,
+    "prerequisites": [
+      "ancient_threat_mission_15"
+    ]
+  }
+}

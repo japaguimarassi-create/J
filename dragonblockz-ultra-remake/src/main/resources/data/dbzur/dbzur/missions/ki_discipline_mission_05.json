@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ki discipline — Contract 5",
+  "description": "A scan contract from the ki discipline arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "scan",
+    "target": "energy_signature",
+    "target_count": 5,
+    "minimum_power": 663,
+    "reward_tp": 161,
+    "reward_experience": 364,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 16800,
+    "repeatable": true,
+    "prerequisites": [
+      "ki_discipline_mission_04"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Ki Blade — Rank 7",
+  "description": "Ki Blade — Rank 7 is a melee technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "melee",
+    "ki_cost": 125,
+    "stamina_cost": 20,
+    "cooldown_ticks": 24,
+    "range": 3.5,
+    "base_power": 78,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.3,
+    "effect": "slow",
+    "required_power": 6934,
+    "minimum_mastery": 18,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

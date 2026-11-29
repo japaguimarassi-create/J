@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Restoration Guide — Circle 6",
+  "description": "Restoration Guide teaches circle 6, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "healing",
+    "tier": 6,
+    "lessons": [
+      "healing_lesson_6_a",
+      "healing_lesson_6_b"
+    ],
+    "minimum_power": 3797,
+    "affinity": "spiritualist",
+    "training_bonus": 0.09,
+    "location_hint": "mountain",
+    "trust_required": 35,
+    "lesson_cooldown_ticks": 3200
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ancient threat — Contract 15",
+  "description": "A train contract from the ancient threat arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "train",
+    "target": "training_dummy",
+    "target_count": 7,
+    "minimum_power": 45404,
+    "reward_tp": 3169,
+    "reward_experience": 9751,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 28800,
+    "repeatable": false,
+    "prerequisites": [
+      "ancient_threat_mission_14"
+    ]
+  }
+}

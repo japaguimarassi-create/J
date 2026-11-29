@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Binding Wave — Rank 7",
+  "description": "Binding Wave — Rank 7 is a control technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "control",
+    "ki_cost": 172,
+    "stamina_cost": 15,
+    "cooldown_ticks": 26,
+    "range": 13,
+    "base_power": 108,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.39,
+    "effect": "blind",
+    "required_power": 11094,
+    "minimum_mastery": 18,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

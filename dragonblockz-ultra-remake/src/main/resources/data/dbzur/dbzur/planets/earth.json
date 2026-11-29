@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Earth",
+  "description": "Earth is a navigable world record in Sol. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 0.55,
+    "temperature_c": -90,
+    "radiation": 0.02,
+    "oxygen": true,
+    "atmosphere": "nitrogen_oxygen",
+    "resources": [
+      "iron",
+      "copper",
+      "crystal"
+    ],
+    "radius_km": 3000,
+    "star_system": "Sol",
+    "orbital_period_days": 40,
+    "has_moons": false,
+    "landing_difficulty": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Quick Recovery — Tier 1",
+  "description": "Quick Recovery reacts to combat ended and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "combat_ended",
+    "effects": {
+      "strength": 0.02,
+      "ki_efficiency": 0.015,
+      "stamina_efficiency": 0.01
+    },
+    "applies_to": "saiyan",
+    "priority": 10,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 0,
+      "requires_combat": true
+    },
+    "visual_indicator": "none"
+  }
+}

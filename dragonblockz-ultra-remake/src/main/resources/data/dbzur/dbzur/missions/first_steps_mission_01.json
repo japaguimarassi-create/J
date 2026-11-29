@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "first steps — Contract 1",
+  "description": "A defeat contract from the first steps arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defeat",
+    "target": "raider_squad",
+    "target_count": 1,
+    "minimum_power": 50,
+    "reward_tp": 20,
+    "reward_experience": 40,
+    "difficulty": "novice",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 12000,
+    "repeatable": true,
+    "prerequisites": []
+  }
+}

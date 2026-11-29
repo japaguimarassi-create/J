@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Nova Wave — Rank 13",
+  "description": "Nova Wave — Rank 13 is a wave technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "wave",
+    "ki_cost": 197,
+    "stamina_cost": 28,
+    "cooldown_ticks": 19,
+    "range": 17,
+    "base_power": 123,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.54,
+    "effect": "stagger",
+    "required_power": 76920,
+    "minimum_mastery": 36,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Spiritual Human",
+  "description": "Spiritual Human physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "human",
+    "lifespan_years": 90,
+    "base_stats": {
+      "strength": 12,
+      "dexterity": 10,
+      "constitution": 10,
+      "willpower": 10,
+      "mind": 12,
+      "concentration": 11
+    },
+    "ki_capacity": 1260,
+    "stamina_capacity": 1270,
+    "ki_regeneration": 3,
+    "stamina_regeneration": 3,
+    "growth_rate": 1,
+    "gravity_tolerance": 1,
+    "environmental_adaptation": "aquatic",
+    "inheritance_profile": "human_lineage_3"
+  }
+}

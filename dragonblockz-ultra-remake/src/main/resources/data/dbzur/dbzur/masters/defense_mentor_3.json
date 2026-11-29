@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Defense Master — Circle 3",
+  "description": "Defense Master teaches circle 3, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "defense",
+    "tier": 3,
+    "lessons": [
+      "defense_lesson_3_a",
+      "defense_lesson_3_b"
+    ],
+    "minimum_power": 900,
+    "affinity": "spiritualist",
+    "training_bonus": 0.054,
+    "location_hint": "mountain",
+    "trust_required": 20,
+    "lesson_cooldown_ticks": 2000
+  }
+}

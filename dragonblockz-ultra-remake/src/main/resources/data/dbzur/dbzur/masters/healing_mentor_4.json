@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Restoration Guide — Circle 4",
+  "description": "Restoration Guide teaches circle 4, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "healing",
+    "tier": 4,
+    "lessons": [
+      "healing_lesson_4_a",
+      "healing_lesson_4_b"
+    ],
+    "minimum_power": 1688,
+    "affinity": "guardian",
+    "training_bonus": 0.066,
+    "location_hint": "orbital_station",
+    "trust_required": 25,
+    "lesson_cooldown_ticks": 2400
+  }
+}

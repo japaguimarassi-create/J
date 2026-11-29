@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Calm Mind — Tier 8",
+  "description": "Calm Mind reacts to ki regenerated and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "ki_regenerated",
+    "effects": {
+      "strength": 0.24,
+      "ki_efficiency": 0.12,
+      "stamina_efficiency": 0.08
+    },
+    "applies_to": "namekian",
+    "priority": 17,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 35,
+      "requires_combat": true
+    },
+    "visual_indicator": "none"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "orbital frontier — Contract 10",
+  "description": "A defend contract from the orbital frontier arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defend",
+    "target": "settlement",
+    "target_count": 2,
+    "minimum_power": 5667,
+    "reward_tp": 738,
+    "reward_experience": 1947,
+    "difficulty": "challenging",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 22800,
+    "repeatable": false,
+    "prerequisites": [
+      "orbital_frontier_mission_09"
+    ]
+  }
+}

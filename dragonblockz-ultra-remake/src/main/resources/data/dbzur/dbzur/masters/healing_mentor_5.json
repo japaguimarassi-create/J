@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Restoration Guide — Circle 5",
+  "description": "Restoration Guide teaches circle 5, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "healing",
+    "tier": 5,
+    "lessons": [
+      "healing_lesson_5_a",
+      "healing_lesson_5_b"
+    ],
+    "minimum_power": 2531,
+    "affinity": "warrior",
+    "training_bonus": 0.078,
+    "location_hint": "dojo",
+    "trust_required": 30,
+    "lesson_cooldown_ticks": 2800
+  }
+}

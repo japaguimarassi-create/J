@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Focused Burst — Rank 4",
+  "description": "Focused Burst — Rank 4 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 37,
+    "stamina_cost": 7,
+    "cooldown_ticks": 22,
+    "range": 9.5,
+    "base_power": 24,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.225,
+    "effect": "impact",
+    "required_power": 372,
+    "minimum_mastery": 9,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

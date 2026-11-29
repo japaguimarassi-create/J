@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "galactic conflict — Contract 6",
+  "description": "A defend contract from the galactic conflict arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defend",
+    "target": "settlement",
+    "target_count": 6,
+    "minimum_power": 2564,
+    "reward_tp": 550,
+    "reward_experience": 1282,
+    "difficulty": "easy",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 18000,
+    "repeatable": false,
+    "prerequisites": [
+      "galactic_conflict_mission_05"
+    ]
+  }
+}

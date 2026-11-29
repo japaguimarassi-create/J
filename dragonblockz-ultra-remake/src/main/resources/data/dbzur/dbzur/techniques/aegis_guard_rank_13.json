@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Aegis Guard — Rank 13",
+  "description": "Aegis Guard — Rank 13 is a defense technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "defense",
+    "ki_cost": 536,
+    "stamina_cost": 16,
+    "cooldown_ticks": 22,
+    "range": 14,
+    "base_power": 334,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.54,
+    "effect": "blind",
+    "required_power": 307681,
+    "minimum_mastery": 36,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

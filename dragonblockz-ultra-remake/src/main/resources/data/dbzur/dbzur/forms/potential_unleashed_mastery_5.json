@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Potential Unleashed — Mastery 5",
+  "description": "Potential Unleashed — Mastery 5 is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 20880,
+    "minimum_mastery": 42,
+    "power_multiplier": 4.3,
+    "ki_drain_per_second": 10,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "white_flare",
+    "maintenance_rule": "steady_control",
+    "tier": 5,
+    "resistance_bonus": 1.24
+  }
+}

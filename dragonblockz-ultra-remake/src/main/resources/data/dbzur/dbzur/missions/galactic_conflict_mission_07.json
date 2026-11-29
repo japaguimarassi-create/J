@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "galactic conflict — Contract 7",
+  "description": "A deliver contract from the galactic conflict arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "deliver",
+    "target": "supply_capsule",
+    "target_count": 7,
+    "minimum_power": 3718,
+    "reward_tp": 704,
+    "reward_experience": 1693,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 19200,
+    "repeatable": false,
+    "prerequisites": [
+      "galactic_conflict_mission_06"
+    ]
+  }
+}

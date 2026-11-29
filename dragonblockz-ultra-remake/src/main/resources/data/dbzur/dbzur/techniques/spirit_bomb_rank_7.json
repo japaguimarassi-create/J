@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Spirit Bomb — Rank 7",
+  "description": "Spirit Bomb — Rank 7 is a charged area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "charged_area",
+    "ki_cost": 234,
+    "stamina_cost": 13,
+    "cooldown_ticks": 23,
+    "range": 12,
+    "base_power": 147,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.39,
+    "effect": "stagger",
+    "required_power": 16641,
+    "minimum_mastery": 18,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 4.9
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ki discipline — Contract 8",
+  "description": "A collect contract from the ki discipline arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "collect",
+    "target": "ki_fragment",
+    "target_count": 8,
+    "minimum_power": 2021,
+    "reward_tp": 338,
+    "reward_experience": 838,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 20400,
+    "repeatable": false,
+    "prerequisites": [
+      "ki_discipline_mission_07"
+    ]
+  }
+}

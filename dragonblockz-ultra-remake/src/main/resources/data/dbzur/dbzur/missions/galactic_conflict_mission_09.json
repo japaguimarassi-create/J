@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "galactic conflict — Contract 9",
+  "description": "A survive contract from the galactic conflict arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "survive",
+    "target": "hazard_zone",
+    "target_count": 1,
+    "minimum_power": 7816,
+    "reward_tp": 1153,
+    "reward_experience": 2949,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 21600,
+    "repeatable": true,
+    "prerequisites": [
+      "galactic_conflict_mission_08"
+    ]
+  }
+}

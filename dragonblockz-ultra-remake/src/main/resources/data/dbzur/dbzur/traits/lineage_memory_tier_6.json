@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Lineage Memory — Tier 6",
+  "description": "Lineage Memory reacts to generation created and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "generation_created",
+    "effects": {
+      "strength": 0.12,
+      "ki_efficiency": 0.09,
+      "stamina_efficiency": 0.06
+    },
+    "applies_to": "saiyan",
+    "priority": 15,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 25,
+      "requires_combat": false
+    },
+    "visual_indicator": "none"
+  }
+}

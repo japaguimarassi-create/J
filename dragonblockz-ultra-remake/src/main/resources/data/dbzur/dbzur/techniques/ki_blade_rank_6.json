@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Ki Blade — Rank 6",
+  "description": "Ki Blade — Rank 6 is a melee technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "melee",
+    "ki_cost": 108,
+    "stamina_cost": 18,
+    "cooldown_ticks": 25,
+    "range": 3.5,
+    "base_power": 68,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.275,
+    "effect": "slow",
+    "required_power": 4473,
+    "minimum_mastery": 15,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Melee Instructor — Circle 2",
+  "description": "Melee Instructor teaches circle 2, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "melee",
+    "tier": 2,
+    "lessons": [
+      "melee_lesson_2_a",
+      "melee_lesson_2_b"
+    ],
+    "minimum_power": 150,
+    "affinity": "spiritualist",
+    "training_bonus": 0.042,
+    "location_hint": "mountain",
+    "trust_required": 15,
+    "lesson_cooldown_ticks": 1600
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush — Rank 11",
+  "description": "Gravity Crush — Rank 11 is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 336,
+    "stamina_cost": 14,
+    "cooldown_ticks": 20,
+    "range": 13,
+    "base_power": 210,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.46,
+    "effect": "knockback",
+    "required_power": 88046,
+    "minimum_mastery": 30,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 6.5
+  }
+}

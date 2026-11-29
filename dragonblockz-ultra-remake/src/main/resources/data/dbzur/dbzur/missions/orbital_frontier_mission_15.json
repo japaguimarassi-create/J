@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "orbital frontier — Contract 15",
+  "description": "A collect contract from the orbital frontier arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "collect",
+    "target": "ki_fragment",
+    "target_count": 7,
+    "minimum_power": 36323,
+    "reward_tp": 2535,
+    "reward_experience": 7801,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 28800,
+    "repeatable": false,
+    "prerequisites": [
+      "orbital_frontier_mission_14"
+    ]
+  }
+}

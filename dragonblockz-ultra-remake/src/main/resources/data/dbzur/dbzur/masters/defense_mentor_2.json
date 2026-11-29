@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Defense Master — Circle 2",
+  "description": "Defense Master teaches circle 2, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "defense",
+    "tier": 2,
+    "lessons": [
+      "defense_lesson_2_a",
+      "defense_lesson_2_b"
+    ],
+    "minimum_power": 600,
+    "affinity": "warrior",
+    "training_bonus": 0.042,
+    "location_hint": "dojo",
+    "trust_required": 15,
+    "lesson_cooldown_ticks": 1600
+  }
+}

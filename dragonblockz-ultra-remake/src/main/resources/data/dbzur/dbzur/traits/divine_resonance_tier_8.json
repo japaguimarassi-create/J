@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Divine Resonance — Tier 8",
+  "description": "Divine Resonance reacts to divine energy present and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "divine_energy_present",
+    "effects": {
+      "strength": 0.08,
+      "ki_efficiency": 0.12,
+      "stamina_efficiency": 0.08
+    },
+    "applies_to": "namekian",
+    "priority": 17,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 35,
+      "requires_combat": true
+    },
+    "visual_indicator": "subtle_aura"
+  }
+}

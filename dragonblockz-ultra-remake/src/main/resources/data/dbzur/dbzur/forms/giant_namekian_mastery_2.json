@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Giant Namekian — Mastery 2",
+  "description": "Giant Namekian — Mastery 2 is a namekian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "namekian",
+    "required_power": 8500,
+    "minimum_mastery": 23,
+    "power_multiplier": 2.596,
+    "ki_drain_per_second": 8,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "namekian_power_and_mastery",
+    "visual_profile": "green_growth",
+    "maintenance_rule": "steady_control",
+    "tier": 2,
+    "resistance_bonus": 1.06
+  }
+}

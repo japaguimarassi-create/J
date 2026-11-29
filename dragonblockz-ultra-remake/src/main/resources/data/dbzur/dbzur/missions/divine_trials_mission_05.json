@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "divine trials — Contract 5",
+  "description": "A train contract from the divine trials arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "train",
+    "target": "training_dummy",
+    "target_count": 5,
+    "minimum_power": 1547,
+    "reward_tp": 376,
+    "reward_experience": 850,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 16800,
+    "repeatable": true,
+    "prerequisites": [
+      "divine_trials_mission_04"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "galactic invasion — Phase 4",
+  "description": "A world event phase triggered by galactic invasion conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "faction_presence",
+    "duration_ticks": 24000,
+    "difficulty": "extreme",
+    "reward_profile": {
+      "training_points": 3200,
+      "experience": 6400,
+      "drop_table": "galactic_invasion_rewards_4"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 19200,
+      "repeat_interval_ticks": 96000
+    },
+    "minimum_players": 4,
+    "minimum_power": 3277,
+    "region_scope": "system",
+    "can_overlap": false
+  }
+}

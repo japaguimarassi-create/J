@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Focused Burst — Rank 7",
+  "description": "Focused Burst — Rank 7 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 62,
+    "stamina_cost": 10,
+    "cooldown_ticks": 20,
+    "range": 11,
+    "base_power": 39,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.3,
+    "effect": "impact",
+    "required_power": 1387,
+    "minimum_mastery": 18,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

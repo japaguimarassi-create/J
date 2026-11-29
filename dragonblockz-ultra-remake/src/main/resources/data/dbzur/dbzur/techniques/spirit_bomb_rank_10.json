@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Spirit Bomb — Rank 10",
+  "description": "Spirit Bomb — Rank 10 is a charged area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "charged_area",
+    "ki_cost": 329,
+    "stamina_cost": 16,
+    "cooldown_ticks": 21,
+    "range": 13.5,
+    "base_power": 206,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.465,
+    "effect": "stagger",
+    "required_power": 61968,
+    "minimum_mastery": 27,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 6.1
+  }
+}

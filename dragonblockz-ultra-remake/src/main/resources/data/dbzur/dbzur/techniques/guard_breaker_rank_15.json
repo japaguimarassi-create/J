@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Guard Breaker — Rank 15",
+  "description": "Guard Breaker — Rank 15 is a strike technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "strike",
+    "ki_cost": 292,
+    "stamina_cost": 18,
+    "cooldown_ticks": 19,
+    "range": 15,
+    "base_power": 182,
+    "scaling_stat": "strength",
+    "scale_factor": 0.53,
+    "effect": "shield_break",
+    "required_power": 277201,
+    "minimum_mastery": 42,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

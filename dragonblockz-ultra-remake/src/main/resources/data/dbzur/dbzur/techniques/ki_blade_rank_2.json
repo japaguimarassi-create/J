@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Ki Blade — Rank 2",
+  "description": "Ki Blade — Rank 2 is a melee technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "melee",
+    "ki_cost": 41,
+    "stamina_cost": 10,
+    "cooldown_ticks": 27,
+    "range": 3.5,
+    "base_power": 26,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.175,
+    "effect": "slow",
+    "required_power": 775,
+    "minimum_mastery": 3,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

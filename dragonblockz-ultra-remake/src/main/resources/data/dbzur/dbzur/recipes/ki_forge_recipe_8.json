@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "category": "recipes",
+  "name": "ki forge schematic 8",
+  "description": "A ki forge production recipe. Inputs, processing time and resulting utility item scale with schematic tier.",
+  "parameters": {
+    "inputs": [
+      {
+        "item": "copper_ingot",
+        "count": 16
+      },
+      {
+        "item": "ki_residue",
+        "count": 8
+      }
+    ],
+    "output": {
+      "item": "ki_control_orb",
+      "count": 2
+    },
+    "processing_ticks": 660,
+    "station": "ki_forge",
+    "tier": 8,
+    "unlock_power": 2108,
+    "energy_cost": 200,
+    "byproducts": [
+      {
+        "item": "refined_scrap",
+        "chance": 0.24000000000000002
+      }
+    ]
+  }
+}

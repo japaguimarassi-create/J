@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Duelist",
+  "description": "Duelist specializes in single target. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "single_target",
+    "stat_modifiers": {
+      "strength": 1.2,
+      "dexterity": 0.8,
+      "constitution": 0.96,
+      "willpower": 1.12,
+      "mind": 1.28,
+      "concentration": 0.88
+    },
+    "training_discount": 0.035,
+    "technique_affinities": [
+      "support",
+      "healing"
+    ],
+    "stamina_efficiency": 1.05,
+    "ki_control": 0.9
+  }
+}

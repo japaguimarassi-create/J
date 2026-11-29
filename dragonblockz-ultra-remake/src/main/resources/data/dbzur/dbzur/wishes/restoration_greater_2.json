@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "wishes",
+  "name": "World Restoration — Greater 2",
+  "description": "World Restoration is a dragon wish option with explicit eligibility, cooldown and server-side effect boundaries.",
+  "parameters": {
+    "requirements": {
+      "minimum_spheres": 7,
+      "minimum_power": 2000,
+      "story_flag": null
+    },
+    "effects": {
+      "effect": "restore_region",
+      "magnitude": 2,
+      "scope": "player"
+    },
+    "category": "world",
+    "cooldown_days": 8,
+    "repeatable": false,
+    "cycle_reset": "earth",
+    "requires_consent": false
+  }
+}

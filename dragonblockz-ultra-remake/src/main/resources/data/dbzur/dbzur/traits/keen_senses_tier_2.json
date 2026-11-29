@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Keen Senses — Tier 2",
+  "description": "Keen Senses reacts to hostile nearby and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "hostile_nearby",
+    "effects": {
+      "strength": 0.06,
+      "ki_efficiency": 0.03,
+      "stamina_efficiency": 0.02
+    },
+    "applies_to": "human",
+    "priority": 11,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 5,
+      "requires_combat": false
+    },
+    "visual_indicator": "none"
+  }
+}

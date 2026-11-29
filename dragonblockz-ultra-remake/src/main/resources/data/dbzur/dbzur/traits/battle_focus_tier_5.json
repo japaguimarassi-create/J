@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Battle Focus — Tier 5",
+  "description": "Battle Focus reacts to combat started and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "combat_started",
+    "effects": {
+      "strength": 0.1,
+      "ki_efficiency": 0.075,
+      "stamina_efficiency": 0.05
+    },
+    "applies_to": "namekian",
+    "priority": 14,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 20,
+      "requires_combat": false
+    },
+    "visual_indicator": "none"
+  }
+}

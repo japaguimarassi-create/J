@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Spiral Orb — Rank 13",
+  "description": "Spiral Orb — Rank 13 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 169,
+    "stamina_cost": 24,
+    "cooldown_ticks": 18,
+    "range": 16,
+    "base_power": 106,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.51,
+    "effect": "knockback",
+    "required_power": 57690,
+    "minimum_mastery": 36,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

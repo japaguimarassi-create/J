@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Defense Master — Circle 6",
+  "description": "Defense Master teaches circle 6, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "defense",
+    "tier": 6,
+    "lessons": [
+      "defense_lesson_6_a",
+      "defense_lesson_6_b"
+    ],
+    "minimum_power": 3038,
+    "affinity": "warrior",
+    "training_bonus": 0.09,
+    "location_hint": "dojo",
+    "trust_required": 35,
+    "lesson_cooldown_ticks": 3200
+  }
+}

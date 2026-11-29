@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "divine trials — Contract 12",
+  "description": "A collect contract from the divine trials arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "collect",
+    "target": "ki_fragment",
+    "target_count": 4,
+    "minimum_power": 20850,
+    "reward_tp": 2116,
+    "reward_experience": 5936,
+    "difficulty": "challenging",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 25200,
+    "repeatable": false,
+    "prerequisites": [
+      "divine_trials_mission_11"
+    ]
+  }
+}

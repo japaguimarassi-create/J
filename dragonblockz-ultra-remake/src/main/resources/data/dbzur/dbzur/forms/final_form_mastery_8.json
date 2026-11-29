@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Final Form — Mastery 8",
+  "description": "Final Form — Mastery 8 is a arcosian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "arcosian",
+    "required_power": 615508,
+    "minimum_mastery": 76,
+    "power_multiplier": 7.232,
+    "ki_drain_per_second": 14,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "arcosian_power_and_mastery",
+    "visual_profile": "frosted_aura",
+    "maintenance_rule": "high_focus",
+    "tier": 8,
+    "resistance_bonus": 1.42
+  }
+}

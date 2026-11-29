@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Melee Instructor — Circle 4",
+  "description": "Melee Instructor teaches circle 4, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "melee",
+    "tier": 4,
+    "lessons": [
+      "melee_lesson_4_a",
+      "melee_lesson_4_b"
+    ],
+    "minimum_power": 338,
+    "affinity": "guardian",
+    "training_bonus": 0.066,
+    "location_hint": "orbital_station",
+    "trust_required": 25,
+    "lesson_cooldown_ticks": 2400
+  }
+}

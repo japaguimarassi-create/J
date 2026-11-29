@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Adaptive Physiology — Tier 6",
+  "description": "Adaptive Physiology reacts to damage taken and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "damage_taken",
+    "effects": {
+      "strength": 0.06,
+      "ki_efficiency": 0.09,
+      "stamina_efficiency": 0.06
+    },
+    "applies_to": "namekian",
+    "priority": 15,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 25,
+      "requires_combat": true
+    },
+    "visual_indicator": "subtle_aura"
+  }
+}

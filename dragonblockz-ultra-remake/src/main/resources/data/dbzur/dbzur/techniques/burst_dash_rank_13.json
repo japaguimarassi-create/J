@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Burst Dash — Rank 13",
+  "description": "Burst Dash — Rank 13 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 508,
+    "stamina_cost": 32,
+    "cooldown_ticks": 21,
+    "range": 18,
+    "base_power": 317,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.51,
+    "effect": "healing",
+    "required_power": 288451,
+    "minimum_mastery": 36,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

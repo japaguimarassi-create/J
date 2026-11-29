@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Kaioken — Mastery 6",
+  "description": "Kaioken — Mastery 6 is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 7099,
+    "minimum_mastery": 45,
+    "power_multiplier": 2.85,
+    "ki_drain_per_second": 6,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "red_aura",
+    "maintenance_rule": "high_focus",
+    "tier": 6,
+    "resistance_bonus": 1.3
+  }
+}

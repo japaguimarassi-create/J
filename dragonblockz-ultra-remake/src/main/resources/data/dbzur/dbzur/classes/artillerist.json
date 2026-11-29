@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Ki Artillerist",
+  "description": "Ki Artillerist specializes in ranged. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "ranged",
+    "stat_modifiers": {
+      "strength": 0.8,
+      "dexterity": 0.96,
+      "constitution": 1.12,
+      "willpower": 1.28,
+      "mind": 0.88,
+      "concentration": 1.04
+    },
+    "training_discount": 0.035,
+    "technique_affinities": [
+      "support",
+      "healing"
+    ],
+    "stamina_efficiency": 0.95,
+    "ki_control": 1.05
+  }
+}

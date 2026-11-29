@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Balanced Adept",
+  "description": "Balanced Adept specializes in hybrid. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "hybrid",
+    "stat_modifiers": {
+      "strength": 0.8,
+      "dexterity": 0.96,
+      "constitution": 1.12,
+      "willpower": 1.28,
+      "mind": 0.88,
+      "concentration": 1.04
+    },
+    "training_discount": 0.02,
+    "technique_affinities": [
+      "melee",
+      "defense"
+    ],
+    "stamina_efficiency": 0.85,
+    "ki_control": 0.95
+  }
+}

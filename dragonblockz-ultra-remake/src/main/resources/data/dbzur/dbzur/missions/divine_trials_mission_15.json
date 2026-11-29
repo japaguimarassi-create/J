@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "divine trials — Contract 15",
+  "description": "A defend contract from the divine trials arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defend",
+    "target": "settlement",
+    "target_count": 7,
+    "minimum_power": 63565,
+    "reward_tp": 4437,
+    "reward_experience": 13652,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 28800,
+    "repeatable": false,
+    "prerequisites": [
+      "divine_trials_mission_14"
+    ]
+  }
+}

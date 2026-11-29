@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "ancient beast — Phase 4",
+  "description": "A world event phase triggered by ancient beast conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "regional_entity",
+    "duration_ticks": 24000,
+    "difficulty": "extreme",
+    "reward_profile": {
+      "training_points": 2000,
+      "experience": 4000,
+      "drop_table": "ancient_beast_rewards_4"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 19200,
+      "repeat_interval_ticks": 96000
+    },
+    "minimum_players": 4,
+    "minimum_power": 2048,
+    "region_scope": "system",
+    "can_overlap": false
+  }
+}

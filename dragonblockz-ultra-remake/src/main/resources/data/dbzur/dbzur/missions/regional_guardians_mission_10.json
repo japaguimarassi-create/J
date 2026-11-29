@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "regional guardians — Contract 10",
+  "description": "A train contract from the regional guardians arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "train",
+    "target": "training_dummy",
+    "target_count": 2,
+    "minimum_power": 2833,
+    "reward_tp": 369,
+    "reward_experience": 973,
+    "difficulty": "challenging",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 22800,
+    "repeatable": false,
+    "prerequisites": [
+      "regional_guardians_mission_09"
+    ]
+  }
+}

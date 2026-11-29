@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Super Saiyan — Mastery 5",
+  "description": "Super Saiyan — Mastery 5 is a saiyan progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "saiyan",
+    "required_power": 8352,
+    "minimum_mastery": 37,
+    "power_multiplier": 3.44,
+    "ki_drain_per_second": 5,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "saiyan_power_and_mastery",
+    "visual_profile": "golden_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 5,
+    "resistance_bonus": 1.24
+  }
+}

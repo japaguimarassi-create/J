@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Giant Namekian — Mastery 7",
+  "description": "Giant Namekian — Mastery 7 is a namekian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "namekian",
+    "required_power": 120688,
+    "minimum_mastery": 63,
+    "power_multiplier": 4.576,
+    "ki_drain_per_second": 19,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "namekian_power_and_mastery",
+    "visual_profile": "green_growth",
+    "maintenance_rule": "high_focus",
+    "tier": 7,
+    "resistance_bonus": 1.36
+  }
+}

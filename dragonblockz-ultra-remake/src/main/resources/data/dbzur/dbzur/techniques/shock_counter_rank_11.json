@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Shock Counter — Rank 11",
+  "description": "Shock Counter — Rank 11 is a counter technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "counter",
+    "ki_cost": 384,
+    "stamina_cost": 21,
+    "cooldown_ticks": 21,
+    "range": 15,
+    "base_power": 240,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.4,
+    "effect": "slow",
+    "required_power": 104054,
+    "minimum_mastery": 30,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush — Rank 6",
+  "description": "Gravity Crush — Rank 6 is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 189,
+    "stamina_cost": 9,
+    "cooldown_ticks": 23,
+    "range": 10.5,
+    "base_power": 119,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.335,
+    "effect": "knockback",
+    "required_power": 9841,
+    "minimum_mastery": 15,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 4.5
+  }
+}

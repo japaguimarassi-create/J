@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "divine trials — Contract 1",
+  "description": "A scan contract from the divine trials arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "scan",
+    "target": "energy_signature",
+    "target_count": 1,
+    "minimum_power": 350,
+    "reward_tp": 140,
+    "reward_experience": 280,
+    "difficulty": "novice",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 12000,
+    "repeatable": true,
+    "prerequisites": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "category": "recipes",
+  "name": "capsule bench schematic 5",
+  "description": "A capsule bench production recipe. Inputs, processing time and resulting utility item scale with schematic tier.",
+  "parameters": {
+    "inputs": [
+      {
+        "item": "energy_crystal",
+        "count": 10
+      },
+      {
+        "item": "ki_residue",
+        "count": 5
+      }
+    ],
+    "output": {
+      "item": "capsule_component",
+      "count": 1
+    },
+    "processing_ticks": 420,
+    "station": "capsule_bench",
+    "tier": 5,
+    "unlock_power": 1152,
+    "energy_cost": 125,
+    "byproducts": [
+      {
+        "item": "refined_scrap",
+        "chance": 0.18
+      }
+    ]
+  }
+}

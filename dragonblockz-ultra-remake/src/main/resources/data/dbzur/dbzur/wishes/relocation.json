@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "wishes",
+  "name": "Safe Relocation",
+  "description": "Safe Relocation is a dragon wish option with explicit eligibility, cooldown and server-side effect boundaries.",
+  "parameters": {
+    "requirements": {
+      "minimum_spheres": 7,
+      "minimum_power": 6000,
+      "story_flag": null
+    },
+    "effects": {
+      "effect": "relocate_party",
+      "magnitude": 1,
+      "scope": "player"
+    },
+    "category": "travel",
+    "cooldown_days": 13,
+    "repeatable": true,
+    "cycle_reset": "super",
+    "requires_consent": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Super Saiyan Blue — Mastery 7",
+  "description": "Super Saiyan Blue — Mastery 7 is a saiyan progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "saiyan",
+    "required_power": 12068784,
+    "minimum_mastery": 113,
+    "power_multiplier": 16.64,
+    "ki_drain_per_second": 19,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "saiyan_power_and_mastery",
+    "visual_profile": "divine_blue_aura",
+    "maintenance_rule": "high_focus",
+    "tier": 7,
+    "resistance_bonus": 1.36
+  }
+}

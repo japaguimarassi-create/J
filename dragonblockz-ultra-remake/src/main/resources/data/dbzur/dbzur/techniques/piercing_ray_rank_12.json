@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Piercing Ray — Rank 12",
+  "description": "Piercing Ray — Rank 12 is a beam technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "beam",
+    "ki_cost": 444,
+    "stamina_cost": 26,
+    "cooldown_ticks": 21,
+    "range": 16.5,
+    "base_power": 277,
+    "scaling_stat": "strength",
+    "scale_factor": 0.455,
+    "effect": "shield_break",
+    "required_power": 173691,
+    "minimum_mastery": 33,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

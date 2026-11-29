@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush — Rank 2",
+  "description": "Gravity Crush — Rank 2 is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 71,
+    "stamina_cost": 5,
+    "cooldown_ticks": 25,
+    "range": 8.5,
+    "base_power": 46,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.235,
+    "effect": "knockback",
+    "required_power": 1705,
+    "minimum_mastery": 3,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 2.9
+  }
+}

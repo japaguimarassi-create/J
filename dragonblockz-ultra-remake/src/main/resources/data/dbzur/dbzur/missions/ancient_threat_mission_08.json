@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ancient threat — Contract 8",
+  "description": "A explore contract from the ancient threat arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "explore",
+    "target": "survey_marker",
+    "target_count": 8,
+    "minimum_power": 3369,
+    "reward_tp": 563,
+    "reward_experience": 1397,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 20400,
+    "repeatable": false,
+    "prerequisites": [
+      "ancient_threat_mission_07"
+    ]
+  }
+}

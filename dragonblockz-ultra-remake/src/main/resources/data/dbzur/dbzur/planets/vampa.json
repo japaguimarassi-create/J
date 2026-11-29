@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Vampa",
+  "description": "Vampa is a navigable world record in Vampa System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.06,
+    "temperature_c": -85,
+    "radiation": 0.57,
+    "oxygen": true,
+    "atmosphere": "inert",
+    "resources": [
+      "volcanic_glass",
+      "carbon"
+    ],
+    "radius_km": 7135,
+    "star_system": "Vampa System",
+    "orbital_period_days": 125,
+    "has_moons": false,
+    "landing_difficulty": 1
+  }
+}

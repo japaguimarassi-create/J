@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Ki Control Mentor — Circle 2",
+  "description": "Ki Control Mentor teaches circle 2, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "ki_control",
+    "tier": 2,
+    "lessons": [
+      "ki_control_lesson_2_a",
+      "ki_control_lesson_2_b"
+    ],
+    "minimum_power": 300,
+    "affinity": "balanced",
+    "training_bonus": 0.042,
+    "location_hint": "island",
+    "trust_required": 15,
+    "lesson_cooldown_ticks": 1600
+  }
+}

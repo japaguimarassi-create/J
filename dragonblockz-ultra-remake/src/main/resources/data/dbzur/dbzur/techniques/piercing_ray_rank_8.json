@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Piercing Ray — Rank 8",
+  "description": "Piercing Ray — Rank 8 is a beam technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "beam",
+    "ki_cost": 301,
+    "stamina_cost": 19,
+    "cooldown_ticks": 24,
+    "range": 14.5,
+    "base_power": 189,
+    "scaling_stat": "strength",
+    "scale_factor": 0.355,
+    "effect": "shield_break",
+    "required_power": 30092,
+    "minimum_mastery": 21,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

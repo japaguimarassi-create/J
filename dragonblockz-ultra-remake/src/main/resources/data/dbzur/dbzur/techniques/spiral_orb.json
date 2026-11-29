@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Spiral Orb",
+  "description": "Spiral Orb is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 18,
+    "stamina_cost": 6,
+    "cooldown_ticks": 26,
+    "range": 10,
+    "base_power": 12,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.21,
+    "effect": "knockback",
+    "required_power": 300,
+    "minimum_mastery": 0,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

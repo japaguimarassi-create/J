@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Nova Wave",
+  "description": "Nova Wave is a wave technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "wave",
+    "ki_cost": 21,
+    "stamina_cost": 7,
+    "cooldown_ticks": 27,
+    "range": 11,
+    "base_power": 14,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.24,
+    "effect": "stagger",
+    "required_power": 400,
+    "minimum_mastery": 0,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

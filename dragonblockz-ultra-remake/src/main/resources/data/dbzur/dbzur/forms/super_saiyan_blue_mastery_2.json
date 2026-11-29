@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Super Saiyan Blue — Mastery 2",
+  "description": "Super Saiyan Blue — Mastery 2 is a saiyan progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "saiyan",
+    "required_power": 850000,
+    "minimum_mastery": 73,
+    "power_multiplier": 9.44,
+    "ki_drain_per_second": 8,
+    "stamina_drain_per_second": 1,
+    "unlock_condition": "saiyan_power_and_mastery",
+    "visual_profile": "divine_blue_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 2,
+    "resistance_bonus": 1.06
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Afterimage Step — Rank 10",
+  "description": "Afterimage Step — Rank 10 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 219,
+    "stamina_cost": 16,
+    "cooldown_ticks": 23,
+    "range": 13.5,
+    "base_power": 137,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.435,
+    "effect": "healing",
+    "required_power": 36148,
+    "minimum_mastery": 27,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

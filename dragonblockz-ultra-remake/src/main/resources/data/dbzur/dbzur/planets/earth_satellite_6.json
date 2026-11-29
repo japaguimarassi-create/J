@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Earth — Satellite 6",
+  "description": "Earth — Satellite 6 is a navigable world record in Sol. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 0.55,
+    "temperature_c": 24,
+    "radiation": 0.9,
+    "oxygen": true,
+    "atmosphere": "humid",
+    "resources": [
+      "iron",
+      "copper",
+      "crystal"
+    ],
+    "radius_km": 4866,
+    "star_system": "Sol",
+    "orbital_period_days": 106,
+    "has_moons": false,
+    "landing_difficulty": 2
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Vegeta",
+  "description": "Vegeta is a navigable world record in Vegeta System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.06,
+    "temperature_c": -53,
+    "radiation": 0.13,
+    "oxygen": true,
+    "atmosphere": "thin",
+    "resources": [
+      "dilithium",
+      "rare_ore"
+    ],
+    "radius_km": 3827,
+    "star_system": "Vegeta System",
+    "orbital_period_days": 57,
+    "has_moons": false,
+    "landing_difficulty": 2
+  }
+}

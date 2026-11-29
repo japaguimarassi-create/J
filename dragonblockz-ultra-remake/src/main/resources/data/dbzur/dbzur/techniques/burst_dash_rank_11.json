@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Burst Dash — Rank 11",
+  "description": "Burst Dash — Rank 11 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 432,
+    "stamina_cost": 28,
+    "cooldown_ticks": 23,
+    "range": 17,
+    "base_power": 270,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.46,
+    "effect": "healing",
+    "required_power": 120063,
+    "minimum_mastery": 30,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "category": "recipes",
+  "name": "dragon altar schematic 6",
+  "description": "A dragon altar production recipe. Inputs, processing time and resulting utility item scale with schematic tier.",
+  "parameters": {
+    "inputs": [
+      {
+        "item": "dragon_fragment",
+        "count": 12
+      },
+      {
+        "item": "ki_residue",
+        "count": 6
+      }
+    ],
+    "output": {
+      "item": "wish_offering",
+      "count": 2
+    },
+    "processing_ticks": 500,
+    "station": "dragon_altar",
+    "tier": 6,
+    "unlock_power": 4303,
+    "energy_cost": 150,
+    "byproducts": [
+      {
+        "item": "refined_scrap",
+        "chance": 0.2
+      }
+    ]
+  }
+}

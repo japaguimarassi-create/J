@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ki discipline — Contract 15",
+  "description": "A defeat contract from the ki discipline arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defeat",
+    "target": "raider_squad",
+    "target_count": 7,
+    "minimum_power": 27242,
+    "reward_tp": 1901,
+    "reward_experience": 5851,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 28800,
+    "repeatable": false,
+    "prerequisites": [
+      "ki_discipline_mission_14"
+    ]
+  }
+}

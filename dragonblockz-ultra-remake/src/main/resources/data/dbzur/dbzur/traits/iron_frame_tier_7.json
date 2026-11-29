@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Iron Frame — Tier 7",
+  "description": "Iron Frame reacts to damage received and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "damage_received",
+    "effects": {
+      "strength": 0.07,
+      "ki_efficiency": 0.105,
+      "stamina_efficiency": 0.07
+    },
+    "applies_to": "namekian",
+    "priority": 16,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 30,
+      "requires_combat": false
+    },
+    "visual_indicator": "subtle_aura"
+  }
+}

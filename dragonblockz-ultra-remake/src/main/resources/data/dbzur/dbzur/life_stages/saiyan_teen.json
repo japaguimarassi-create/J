@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "life_stages",
+  "name": "saiyan teen",
+  "description": "The teen stage for saiyan. Age thresholds use the race profile and configurable game calendar.",
+  "parameters": {
+    "stage": "teen",
+    "minimum_years": 8,
+    "maximum_years": 17,
+    "growth_modifier": 1.08,
+    "stat_modifiers": {
+      "strength": 0.75,
+      "dexterity": 0.95,
+      "constitution": 0.85,
+      "mind": 0.95
+    },
+    "hitbox_scale": 0.88,
+    "natural_death_allowed": false,
+    "family_lifespan_factor": 1
+  }
+}

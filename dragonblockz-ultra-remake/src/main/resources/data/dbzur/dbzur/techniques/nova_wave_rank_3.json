@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Nova Wave — Rank 3",
+  "description": "Nova Wave — Rank 3 is a wave technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "wave",
+    "ki_cost": 50,
+    "stamina_cost": 11,
+    "cooldown_ticks": 26,
+    "range": 12,
+    "base_power": 32,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.29,
+    "effect": "stagger",
+    "required_power": 961,
+    "minimum_mastery": 6,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

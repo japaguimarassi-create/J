@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Survivor",
+  "description": "Survivor specializes in adaptation. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "adaptation",
+    "stat_modifiers": {
+      "strength": 0.8,
+      "dexterity": 0.96,
+      "constitution": 1.12,
+      "willpower": 1.28,
+      "mind": 0.88,
+      "concentration": 1.04
+    },
+    "training_discount": 0.065,
+    "technique_affinities": [
+      "ki_blast",
+      "beam"
+    ],
+    "stamina_efficiency": 0.9,
+    "ki_control": 1
+  }
+}

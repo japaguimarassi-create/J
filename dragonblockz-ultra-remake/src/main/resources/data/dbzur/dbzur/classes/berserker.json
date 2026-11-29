@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Berserker",
+  "description": "Berserker specializes in rage. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "rage",
+    "stat_modifiers": {
+      "strength": 0.88,
+      "dexterity": 1.04,
+      "constitution": 1.2,
+      "willpower": 0.8,
+      "mind": 0.96,
+      "concentration": 1.12
+    },
+    "training_discount": 0.065,
+    "technique_affinities": [
+      "support",
+      "healing"
+    ],
+    "stamina_efficiency": 0.85,
+    "ki_control": 0.95
+  }
+}

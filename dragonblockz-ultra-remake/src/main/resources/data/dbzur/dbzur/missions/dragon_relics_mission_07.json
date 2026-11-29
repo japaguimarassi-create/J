@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "dragon relics — Contract 7",
+  "description": "A explore contract from the dragon relics arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "explore",
+    "target": "survey_marker",
+    "target_count": 7,
+    "minimum_power": 2788,
+    "reward_tp": 528,
+    "reward_experience": 1270,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 19200,
+    "repeatable": false,
+    "prerequisites": [
+      "dragon_relics_mission_06"
+    ]
+  }
+}

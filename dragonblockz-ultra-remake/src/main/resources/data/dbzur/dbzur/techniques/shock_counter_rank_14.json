@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Shock Counter — Rank 14",
+  "description": "Shock Counter — Rank 14 is a counter technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "counter",
+    "ki_cost": 485,
+    "stamina_cost": 26,
+    "cooldown_ticks": 19,
+    "range": 16.5,
+    "base_power": 302,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.475,
+    "effect": "slow",
+    "required_power": 387485,
+    "minimum_mastery": 39,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

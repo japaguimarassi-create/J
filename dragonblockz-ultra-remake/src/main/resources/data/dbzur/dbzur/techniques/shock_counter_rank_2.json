@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Shock Counter — Rank 2",
+  "description": "Shock Counter — Rank 2 is a counter technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "counter",
+    "ki_cost": 82,
+    "stamina_cost": 8,
+    "cooldown_ticks": 27,
+    "range": 10.5,
+    "base_power": 53,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.175,
+    "effect": "slow",
+    "required_power": 2015,
+    "minimum_mastery": 3,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

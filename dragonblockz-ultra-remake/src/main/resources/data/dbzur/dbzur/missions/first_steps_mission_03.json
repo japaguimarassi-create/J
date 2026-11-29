@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "first steps — Contract 3",
+  "description": "A train contract from the first steps arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "train",
+    "target": "training_dummy",
+    "target_count": 3,
+    "minimum_power": 105,
+    "reward_tp": 33,
+    "reward_experience": 70,
+    "difficulty": "novice",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 14400,
+    "repeatable": false,
+    "prerequisites": [
+      "first_steps_mission_02"
+    ]
+  }
+}

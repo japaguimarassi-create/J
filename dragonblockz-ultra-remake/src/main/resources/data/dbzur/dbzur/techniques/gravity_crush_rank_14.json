@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush — Rank 14",
+  "description": "Gravity Crush — Rank 14 is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 424,
+    "stamina_cost": 17,
+    "cooldown_ticks": 18,
+    "range": 14.5,
+    "base_power": 265,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.535,
+    "effect": "knockback",
+    "required_power": 327872,
+    "minimum_mastery": 39,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 7.7
+  }
+}

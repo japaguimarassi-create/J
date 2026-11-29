@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "category": "recipes",
+  "name": "orbital fabricator schematic 3",
+  "description": "A orbital fabricator production recipe. Inputs, processing time and resulting utility item scale with schematic tier.",
+  "parameters": {
+    "inputs": [
+      {
+        "item": "healing_herb",
+        "count": 6
+      },
+      {
+        "item": "ki_residue",
+        "count": 3
+      }
+    ],
+    "output": {
+      "item": "navigation_core",
+      "count": 1
+    },
+    "processing_ticks": 260,
+    "station": "orbital_fabricator",
+    "tier": 3,
+    "unlock_power": 1372,
+    "energy_cost": 75,
+    "byproducts": [
+      {
+        "item": "refined_scrap",
+        "chance": 0.14
+      }
+    ]
+  }
+}

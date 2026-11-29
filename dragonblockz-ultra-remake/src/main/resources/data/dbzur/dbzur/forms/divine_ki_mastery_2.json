@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Divine Ki — Mastery 2",
+  "description": "Divine Ki — Mastery 2 is a glind progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "glind",
+    "required_power": 170000,
+    "minimum_mastery": 48,
+    "power_multiplier": 5.31,
+    "ki_drain_per_second": 3,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "glind_power_and_mastery",
+    "visual_profile": "divine_white_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 2,
+    "resistance_bonus": 1.06
+  }
+}

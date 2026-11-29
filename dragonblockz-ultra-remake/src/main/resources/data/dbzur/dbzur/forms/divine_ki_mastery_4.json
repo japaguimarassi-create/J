@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Divine Ki — Mastery 4",
+  "description": "Divine Ki — Mastery 4 is a glind progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "glind",
+    "required_power": 491300,
+    "minimum_mastery": 64,
+    "power_multiplier": 6.93,
+    "ki_drain_per_second": 4,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "glind_power_and_mastery",
+    "visual_profile": "divine_white_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 4,
+    "resistance_bonus": 1.18
+  }
+}

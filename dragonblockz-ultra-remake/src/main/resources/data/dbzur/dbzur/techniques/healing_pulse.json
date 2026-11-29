@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Healing Pulse",
+  "description": "Healing Pulse is a healing technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "healing",
+    "ki_cost": 36,
+    "stamina_cost": 7,
+    "cooldown_ticks": 24,
+    "range": 11,
+    "base_power": 24,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.15,
+    "effect": "impact",
+    "required_power": 900,
+    "minimum_mastery": 0,
+    "targeting": "self_or_ally",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

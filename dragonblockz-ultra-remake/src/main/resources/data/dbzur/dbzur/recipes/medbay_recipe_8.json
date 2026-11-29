@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "category": "recipes",
+  "name": "medbay schematic 8",
+  "description": "A medbay production recipe. Inputs, processing time and resulting utility item scale with schematic tier.",
+  "parameters": {
+    "inputs": [
+      {
+        "item": "star_metal",
+        "count": 16
+      },
+      {
+        "item": "ki_residue",
+        "count": 8
+      }
+    ],
+    "output": {
+      "item": "medical_kit",
+      "count": 2
+    },
+    "processing_ticks": 660,
+    "station": "medbay",
+    "tier": 8,
+    "unlock_power": 5271,
+    "energy_cost": 200,
+    "byproducts": [
+      {
+        "item": "refined_scrap",
+        "chance": 0.24000000000000002
+      }
+    ]
+  }
+}

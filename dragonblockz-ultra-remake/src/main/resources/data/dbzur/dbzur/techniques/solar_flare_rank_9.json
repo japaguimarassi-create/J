@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Solar Flare — Rank 9",
+  "description": "Solar Flare — Rank 9 is a blind technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "blind",
+    "ki_cost": 257,
+    "stamina_cost": 24,
+    "cooldown_ticks": 20,
+    "range": 16,
+    "base_power": 161,
+    "scaling_stat": "strength",
+    "scale_factor": 0.38,
+    "effect": "pierce",
+    "required_power": 33316,
+    "minimum_mastery": 24,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

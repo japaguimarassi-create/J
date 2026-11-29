@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Orange Awakening — Mastery 6",
+  "description": "Orange Awakening — Mastery 6 is a namekian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "namekian",
+    "required_power": 3549642,
+    "minimum_mastery": 100,
+    "power_multiplier": 13.3,
+    "ki_drain_per_second": 14,
+    "stamina_drain_per_second": 4,
+    "unlock_condition": "namekian_power_and_mastery",
+    "visual_profile": "orange_awakening",
+    "maintenance_rule": "high_focus",
+    "tier": 6,
+    "resistance_bonus": 1.3
+  }
+}

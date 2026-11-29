@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Healing Pulse — Rank 7",
+  "description": "Healing Pulse — Rank 7 is a healing technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "healing",
+    "ki_cost": 187,
+    "stamina_cost": 18,
+    "cooldown_ticks": 20,
+    "range": 14,
+    "base_power": 118,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.3,
+    "effect": "impact",
+    "required_power": 12481,
+    "minimum_mastery": 18,
+    "targeting": "self_or_ally",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

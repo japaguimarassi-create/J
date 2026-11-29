@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Adaptive Physiology — Tier 7",
+  "description": "Adaptive Physiology reacts to damage taken and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "damage_taken",
+    "effects": {
+      "strength": 0.07,
+      "ki_efficiency": 0.105,
+      "stamina_efficiency": 0.07
+    },
+    "applies_to": "human",
+    "priority": 16,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 30,
+      "requires_combat": true
+    },
+    "visual_indicator": "subtle_aura"
+  }
+}

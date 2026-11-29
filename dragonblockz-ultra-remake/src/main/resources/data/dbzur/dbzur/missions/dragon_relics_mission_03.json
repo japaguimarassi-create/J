@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "dragon relics — Contract 3",
+  "description": "A survive contract from the dragon relics arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "survive",
+    "target": "hazard_zone",
+    "target_count": 3,
+    "minimum_power": 631,
+    "reward_tp": 197,
+    "reward_experience": 418,
+    "difficulty": "novice",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 14400,
+    "repeatable": false,
+    "prerequisites": [
+      "dragon_relics_mission_02"
+    ]
+  }
+}

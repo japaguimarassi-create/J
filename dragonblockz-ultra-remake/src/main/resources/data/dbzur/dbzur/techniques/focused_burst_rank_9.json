@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Focused Burst — Rank 9",
+  "description": "Focused Burst — Rank 9 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 79,
+    "stamina_cost": 12,
+    "cooldown_ticks": 19,
+    "range": 12,
+    "base_power": 50,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.35,
+    "effect": "impact",
+    "required_power": 3332,
+    "minimum_mastery": 24,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

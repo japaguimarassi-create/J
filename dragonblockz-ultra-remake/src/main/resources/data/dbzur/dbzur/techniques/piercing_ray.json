@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Piercing Ray",
+  "description": "Piercing Ray is a beam technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "beam",
+    "ki_cost": 51,
+    "stamina_cost": 7,
+    "cooldown_ticks": 29,
+    "range": 11,
+    "base_power": 34,
+    "scaling_stat": "strength",
+    "scale_factor": 0.18,
+    "effect": "shield_break",
+    "required_power": 1400,
+    "minimum_mastery": 0,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

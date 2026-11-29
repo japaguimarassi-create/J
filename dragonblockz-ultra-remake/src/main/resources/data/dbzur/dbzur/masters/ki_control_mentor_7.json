@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Ki Control Mentor — Circle 7",
+  "description": "Ki Control Mentor teaches circle 7, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "ki_control",
+    "tier": 7,
+    "lessons": [
+      "ki_control_lesson_7_a",
+      "ki_control_lesson_7_b"
+    ],
+    "minimum_power": 2278,
+    "affinity": "guardian",
+    "training_bonus": 0.102,
+    "location_hint": "orbital_station",
+    "trust_required": 40,
+    "lesson_cooldown_ticks": 3600
+  }
+}

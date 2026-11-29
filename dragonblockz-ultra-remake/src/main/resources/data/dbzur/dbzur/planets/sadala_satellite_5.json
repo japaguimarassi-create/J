@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Sadala — Satellite 5",
+  "description": "Sadala — Satellite 5 is a navigable world record in Sadala System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.23,
+    "temperature_c": 47,
+    "radiation": 0.13,
+    "oxygen": true,
+    "atmosphere": "methane_trace",
+    "resources": [
+      "fertile_soil",
+      "water"
+    ],
+    "radius_km": 9517,
+    "star_system": "Sadala System",
+    "orbital_period_days": 197,
+    "has_moons": true,
+    "landing_difficulty": 2
+  }
+}

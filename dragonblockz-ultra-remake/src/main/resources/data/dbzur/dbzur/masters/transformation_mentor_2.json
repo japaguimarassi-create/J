@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Form Sage — Circle 2",
+  "description": "Form Sage teaches circle 2, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "transformation",
+    "tier": 2,
+    "lessons": [
+      "transformation_lesson_2_a",
+      "transformation_lesson_2_b"
+    ],
+    "minimum_power": 1050,
+    "affinity": "guardian",
+    "training_bonus": 0.042,
+    "location_hint": "orbital_station",
+    "trust_required": 15,
+    "lesson_cooldown_ticks": 1600
+  }
+}

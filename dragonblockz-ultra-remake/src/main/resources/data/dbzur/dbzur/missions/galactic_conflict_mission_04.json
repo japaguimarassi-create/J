@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "galactic conflict — Contract 4",
+  "description": "A train contract from the galactic conflict arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "train",
+    "target": "training_dummy",
+    "target_count": 4,
+    "minimum_power": 1219,
+    "reward_tp": 336,
+    "reward_experience": 736,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 15600,
+    "repeatable": false,
+    "prerequisites": [
+      "galactic_conflict_mission_03"
+    ]
+  }
+}

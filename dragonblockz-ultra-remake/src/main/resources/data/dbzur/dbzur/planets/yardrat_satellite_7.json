@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Yardrat — Satellite 7",
+  "description": "Yardrat — Satellite 7 is a navigable world record in Yardrat System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 2.42,
+    "temperature_c": -26,
+    "radiation": 0.46,
+    "oxygen": false,
+    "atmosphere": "dense",
+    "resources": [
+      "silica",
+      "gas"
+    ],
+    "radius_km": 7658,
+    "star_system": "Yardrat System",
+    "orbital_period_days": 168,
+    "has_moons": true,
+    "landing_difficulty": 1
+  }
+}

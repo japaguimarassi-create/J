@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Perfect Absorption — Mastery 5",
+  "description": "Perfect Absorption — Mastery 5 is a bio_android progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "bio_android",
+    "required_power": 167042,
+    "minimum_mastery": 67,
+    "power_multiplier": 6.536,
+    "ki_drain_per_second": 14,
+    "stamina_drain_per_second": 4,
+    "unlock_condition": "bio_android_power_and_mastery",
+    "visual_profile": "bio_cellular_glow",
+    "maintenance_rule": "steady_control",
+    "tier": 5,
+    "resistance_bonus": 1.24
+  }
+}

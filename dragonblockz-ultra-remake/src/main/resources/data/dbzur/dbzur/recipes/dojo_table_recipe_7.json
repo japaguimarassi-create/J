@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "category": "recipes",
+  "name": "dojo table schematic 7",
+  "description": "A dojo table production recipe. Inputs, processing time and resulting utility item scale with schematic tier.",
+  "parameters": {
+    "inputs": [
+      {
+        "item": "redstone",
+        "count": 14
+      },
+      {
+        "item": "ki_residue",
+        "count": 7
+      }
+    ],
+    "output": {
+      "item": "focus_charm",
+      "count": 2
+    },
+    "processing_ticks": 580,
+    "station": "dojo_table",
+    "tier": 7,
+    "unlock_power": 4518,
+    "energy_cost": 175,
+    "byproducts": [
+      {
+        "item": "refined_scrap",
+        "chance": 0.22
+      }
+    ]
+  }
+}

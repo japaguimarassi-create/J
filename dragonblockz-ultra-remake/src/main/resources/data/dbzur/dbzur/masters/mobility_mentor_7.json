@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Movement Teacher — Circle 7",
+  "description": "Movement Teacher teaches circle 7, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "mobility",
+    "tier": 7,
+    "lessons": [
+      "mobility_lesson_7_a",
+      "mobility_lesson_7_b"
+    ],
+    "minimum_power": 6834,
+    "affinity": "guardian",
+    "training_bonus": 0.102,
+    "location_hint": "orbital_station",
+    "trust_required": 40,
+    "lesson_cooldown_ticks": 3600
+  }
+}

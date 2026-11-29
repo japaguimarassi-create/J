@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Vampa — Satellite 4",
+  "description": "Vampa — Satellite 4 is a navigable world record in Vampa System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 2.42,
+    "temperature_c": -9,
+    "radiation": 0.79,
+    "oxygen": true,
+    "atmosphere": "thin",
+    "resources": [
+      "volcanic_glass",
+      "carbon"
+    ],
+    "radius_km": 8379,
+    "star_system": "Vampa System",
+    "orbital_period_days": 169,
+    "has_moons": true,
+    "landing_difficulty": 5
+  }
+}

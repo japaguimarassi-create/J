@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Shock Counter — Rank 3",
+  "description": "Shock Counter — Rank 3 is a counter technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "counter",
+    "ki_cost": 115,
+    "stamina_cost": 9,
+    "cooldown_ticks": 27,
+    "range": 11,
+    "base_power": 74,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.2,
+    "effect": "slow",
+    "required_power": 3123,
+    "minimum_mastery": 6,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

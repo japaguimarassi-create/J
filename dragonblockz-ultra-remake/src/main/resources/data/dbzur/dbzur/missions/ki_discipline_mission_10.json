@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ki discipline — Contract 10",
+  "description": "A explore contract from the ki discipline arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "explore",
+    "target": "survey_marker",
+    "target_count": 2,
+    "minimum_power": 4250,
+    "reward_tp": 553,
+    "reward_experience": 1460,
+    "difficulty": "challenging",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 22800,
+    "repeatable": false,
+    "prerequisites": [
+      "ki_discipline_mission_09"
+    ]
+  }
+}

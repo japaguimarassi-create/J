@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Defense Master — Circle 1",
+  "description": "Defense Master teaches circle 1, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "defense",
+    "tier": 1,
+    "lessons": [
+      "defense_lesson_1_a",
+      "defense_lesson_1_b"
+    ],
+    "minimum_power": 400,
+    "affinity": "guardian",
+    "training_bonus": 0.03,
+    "location_hint": "orbital_station",
+    "trust_required": 10,
+    "lesson_cooldown_ticks": 1200
+  }
+}

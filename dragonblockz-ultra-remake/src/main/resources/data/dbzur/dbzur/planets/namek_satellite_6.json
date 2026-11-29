@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Namek — Satellite 6",
+  "description": "Namek — Satellite 6 is a navigable world record in Namek System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.57,
+    "temperature_c": -82,
+    "radiation": 0.02,
+    "oxygen": true,
+    "atmosphere": "nitrogen_oxygen",
+    "resources": [
+      "herbs",
+      "water",
+      "fiber"
+    ],
+    "radius_km": 6520,
+    "star_system": "Namek System",
+    "orbital_period_days": 140,
+    "has_moons": false,
+    "landing_difficulty": 4
+  }
+}

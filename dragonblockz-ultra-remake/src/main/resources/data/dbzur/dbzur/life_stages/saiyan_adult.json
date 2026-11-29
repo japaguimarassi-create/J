@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "life_stages",
+  "name": "saiyan adult",
+  "description": "The adult stage for saiyan. Age thresholds use the race profile and configurable game calendar.",
+  "parameters": {
+    "stage": "adult",
+    "minimum_years": 18,
+    "maximum_years": 59,
+    "growth_modifier": 1,
+    "stat_modifiers": {
+      "strength": 1,
+      "dexterity": 1,
+      "constitution": 1,
+      "mind": 1
+    },
+    "hitbox_scale": 1,
+    "natural_death_allowed": false,
+    "family_lifespan_factor": 1
+  }
+}

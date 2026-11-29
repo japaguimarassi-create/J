@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Yardrat — Satellite 3",
+  "description": "Yardrat — Satellite 3 is a navigable world record in Yardrat System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.06,
+    "temperature_c": 78,
+    "radiation": 0.24,
+    "oxygen": true,
+    "atmosphere": "humid",
+    "resources": [
+      "silica",
+      "gas"
+    ],
+    "radius_km": 6414,
+    "star_system": "Yardrat System",
+    "orbital_period_days": 124,
+    "has_moons": false,
+    "landing_difficulty": 2
+  }
+}

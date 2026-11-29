@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Ascetic",
+  "description": "Ascetic specializes in mastery. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "mastery",
+    "stat_modifiers": {
+      "strength": 0.96,
+      "dexterity": 1.12,
+      "constitution": 1.28,
+      "willpower": 0.88,
+      "mind": 1.04,
+      "concentration": 1.2
+    },
+    "training_discount": 0.095,
+    "technique_affinities": [
+      "support",
+      "healing"
+    ],
+    "stamina_efficiency": 1,
+    "ki_control": 0.85
+  }
+}

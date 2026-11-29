@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Melee Instructor — Circle 3",
+  "description": "Melee Instructor teaches circle 3, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "melee",
+    "tier": 3,
+    "lessons": [
+      "melee_lesson_3_a",
+      "melee_lesson_3_b"
+    ],
+    "minimum_power": 225,
+    "affinity": "balanced",
+    "training_bonus": 0.054,
+    "location_hint": "island",
+    "trust_required": 20,
+    "lesson_cooldown_ticks": 2000
+  }
+}

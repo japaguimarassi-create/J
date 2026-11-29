@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "orbital anomaly — Phase 4",
+  "description": "A world event phase triggered by orbital anomaly conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "space_weather",
+    "duration_ticks": 24000,
+    "difficulty": "extreme",
+    "reward_profile": {
+      "training_points": 1600,
+      "experience": 3200,
+      "drop_table": "orbital_anomaly_rewards_4"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 19200,
+      "repeat_interval_ticks": 96000
+    },
+    "minimum_players": 4,
+    "minimum_power": 1638,
+    "region_scope": "system",
+    "can_overlap": false
+  }
+}

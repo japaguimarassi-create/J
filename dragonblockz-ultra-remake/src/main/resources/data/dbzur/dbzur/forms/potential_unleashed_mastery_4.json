@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Potential Unleashed — Mastery 4",
+  "description": "Potential Unleashed — Mastery 4 is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 12282,
+    "minimum_mastery": 34,
+    "power_multiplier": 3.85,
+    "ki_drain_per_second": 8,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "white_flare",
+    "maintenance_rule": "steady_control",
+    "tier": 4,
+    "resistance_bonus": 1.18
+  }
+}

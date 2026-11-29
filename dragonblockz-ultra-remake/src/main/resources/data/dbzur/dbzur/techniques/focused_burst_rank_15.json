@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Focused Burst — Rank 15",
+  "description": "Focused Burst — Rank 15 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 130,
+    "stamina_cost": 18,
+    "cooldown_ticks": 16,
+    "range": 15,
+    "base_power": 81,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.5,
+    "effect": "impact",
+    "required_power": 46200,
+    "minimum_mastery": 42,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Quick Recovery — Tier 3",
+  "description": "Quick Recovery reacts to combat ended and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "combat_ended",
+    "effects": {
+      "strength": 0.06,
+      "ki_efficiency": 0.045,
+      "stamina_efficiency": 0.03
+    },
+    "applies_to": "human",
+    "priority": 12,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 10,
+      "requires_combat": true
+    },
+    "visual_indicator": "none"
+  }
+}

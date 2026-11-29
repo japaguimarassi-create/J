@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Burst Dash — Rank 2",
+  "description": "Burst Dash — Rank 2 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 92,
+    "stamina_cost": 10,
+    "cooldown_ticks": 29,
+    "range": 12.5,
+    "base_power": 59,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.235,
+    "effect": "healing",
+    "required_power": 2325,
+    "minimum_mastery": 3,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

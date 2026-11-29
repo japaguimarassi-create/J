@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Ki Blade — Rank 4",
+  "description": "Ki Blade — Rank 4 is a melee technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "melee",
+    "ki_cost": 74,
+    "stamina_cost": 14,
+    "cooldown_ticks": 26,
+    "range": 3.5,
+    "base_power": 47,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.225,
+    "effect": "slow",
+    "required_power": 1862,
+    "minimum_mastery": 9,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

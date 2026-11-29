@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Ki Blade — Rank 11",
+  "description": "Ki Blade — Rank 11 is a melee technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "melee",
+    "ki_cost": 192,
+    "stamina_cost": 28,
+    "cooldown_ticks": 21,
+    "range": 3.5,
+    "base_power": 120,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.4,
+    "effect": "slow",
+    "required_power": 40021,
+    "minimum_mastery": 30,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

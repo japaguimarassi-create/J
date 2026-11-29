@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush — Rank 10",
+  "description": "Gravity Crush — Rank 10 is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 307,
+    "stamina_cost": 13,
+    "cooldown_ticks": 20,
+    "range": 12.5,
+    "base_power": 192,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.435,
+    "effect": "knockback",
+    "required_power": 56804,
+    "minimum_mastery": 27,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 6.1
+  }
+}

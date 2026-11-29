@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "life_stages",
+  "name": "majin child",
+  "description": "The child stage for majin. Age thresholds use the race profile and configurable game calendar.",
+  "parameters": {
+    "stage": "child",
+    "minimum_years": 0,
+    "maximum_years": 7,
+    "growth_modifier": 1,
+    "stat_modifiers": {
+      "strength": 0.45,
+      "dexterity": 0.7,
+      "constitution": 0.55,
+      "mind": 0.8
+    },
+    "hitbox_scale": 0.65,
+    "natural_death_allowed": false,
+    "family_lifespan_factor": 1
+  }
+}

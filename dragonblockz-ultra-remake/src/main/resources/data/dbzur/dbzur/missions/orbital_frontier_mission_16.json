@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "orbital frontier — Contract 16",
+  "description": "A train contract from the orbital frontier arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "train",
+    "target": "training_dummy",
+    "target_count": 8,
+    "minimum_power": 52668,
+    "reward_tp": 3245,
+    "reward_experience": 10297,
+    "difficulty": "master",
+    "recommended_group_size": 4,
+    "time_limit_ticks": 30000,
+    "repeatable": false,
+    "prerequisites": [
+      "orbital_frontier_mission_15"
+    ]
+  }
+}

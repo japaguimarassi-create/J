@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "wishes",
+  "name": "Resource Fortune — Greater 2",
+  "description": "Resource Fortune is a dragon wish option with explicit eligibility, cooldown and server-side effect boundaries.",
+  "parameters": {
+    "requirements": {
+      "minimum_spheres": 7,
+      "minimum_power": 10000,
+      "story_flag": null
+    },
+    "effects": {
+      "effect": "grant_supplies",
+      "magnitude": 2,
+      "scope": "player"
+    },
+    "category": "resources",
+    "cooldown_days": 16,
+    "repeatable": false,
+    "cycle_reset": "namek",
+    "requires_consent": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ki discipline — Contract 9",
+  "description": "A train contract from the ki discipline arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "train",
+    "target": "training_dummy",
+    "target_count": 1,
+    "minimum_power": 2931,
+    "reward_tp": 432,
+    "reward_experience": 1106,
+    "difficulty": "standard",
+    "recommended_group_size": 2,
+    "time_limit_ticks": 21600,
+    "repeatable": true,
+    "prerequisites": [
+      "ki_discipline_mission_08"
+    ]
+  }
+}

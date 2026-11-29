@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Kaioken — Mastery 4",
+  "description": "Kaioken — Mastery 4 is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 2456,
+    "minimum_mastery": 29,
+    "power_multiplier": 2.31,
+    "ki_drain_per_second": 4,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "red_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 4,
+    "resistance_bonus": 1.18
+  }
+}

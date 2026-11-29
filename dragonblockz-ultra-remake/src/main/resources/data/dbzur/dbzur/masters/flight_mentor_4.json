@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Flight Mentor — Circle 4",
+  "description": "Flight Mentor teaches circle 4, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "flight",
+    "tier": 4,
+    "lessons": [
+      "flight_lesson_4_a",
+      "flight_lesson_4_b"
+    ],
+    "minimum_power": 1013,
+    "affinity": "spiritualist",
+    "training_bonus": 0.066,
+    "location_hint": "mountain",
+    "trust_required": 25,
+    "lesson_cooldown_ticks": 2400
+  }
+}

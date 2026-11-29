@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Vampa — Satellite 5",
+  "description": "Vampa — Satellite 5 is a navigable world record in Vampa System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 0.72,
+    "temperature_c": 10,
+    "radiation": 0.02,
+    "oxygen": false,
+    "atmosphere": "dense",
+    "resources": [
+      "volcanic_glass",
+      "carbon"
+    ],
+    "radius_km": 8690,
+    "star_system": "Vampa System",
+    "orbital_period_days": 180,
+    "has_moons": true,
+    "landing_difficulty": 1
+  }
+}

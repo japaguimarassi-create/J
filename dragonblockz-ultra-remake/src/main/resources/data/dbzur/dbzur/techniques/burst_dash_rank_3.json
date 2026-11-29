@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Burst Dash — Rank 3",
+  "description": "Burst Dash — Rank 3 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 130,
+    "stamina_cost": 12,
+    "cooldown_ticks": 29,
+    "range": 13,
+    "base_power": 83,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.26,
+    "effect": "healing",
+    "required_power": 3604,
+    "minimum_mastery": 6,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

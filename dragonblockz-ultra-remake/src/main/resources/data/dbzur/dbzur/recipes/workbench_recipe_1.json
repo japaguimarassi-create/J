@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "category": "recipes",
+  "name": "workbench schematic 1",
+  "description": "A workbench production recipe. Inputs, processing time and resulting utility item scale with schematic tier.",
+  "parameters": {
+    "inputs": [
+      {
+        "item": "iron_ingot",
+        "count": 2
+      },
+      {
+        "item": "ki_residue",
+        "count": 1
+      }
+    ],
+    "output": {
+      "item": "training_weights",
+      "count": 1
+    },
+    "processing_ticks": 100,
+    "station": "workbench",
+    "tier": 1,
+    "unlock_power": 100,
+    "energy_cost": 25,
+    "byproducts": [
+      {
+        "item": "refined_scrap",
+        "chance": 0.1
+      }
+    ]
+  }
+}

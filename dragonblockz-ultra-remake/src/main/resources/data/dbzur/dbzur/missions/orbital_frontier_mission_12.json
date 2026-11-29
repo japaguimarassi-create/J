@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "orbital frontier — Contract 12",
+  "description": "A scan contract from the orbital frontier arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "scan",
+    "target": "energy_signature",
+    "target_count": 4,
+    "minimum_power": 11915,
+    "reward_tp": 1209,
+    "reward_experience": 3392,
+    "difficulty": "challenging",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 25200,
+    "repeatable": false,
+    "prerequisites": [
+      "orbital_frontier_mission_11"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ancient threat — Contract 4",
+  "description": "A survive contract from the ancient threat arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "survive",
+    "target": "hazard_zone",
+    "target_count": 4,
+    "minimum_power": 762,
+    "reward_tp": 210,
+    "reward_experience": 460,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 15600,
+    "repeatable": false,
+    "prerequisites": [
+      "ancient_threat_mission_03"
+    ]
+  }
+}

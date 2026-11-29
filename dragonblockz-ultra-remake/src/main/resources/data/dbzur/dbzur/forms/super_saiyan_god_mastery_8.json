@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Super Saiyan God — Mastery 8",
+  "description": "Super Saiyan God — Mastery 8 is a saiyan progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "saiyan",
+    "required_power": 4103387,
+    "minimum_mastery": 101,
+    "power_multiplier": 13.56,
+    "ki_drain_per_second": 17,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "saiyan_power_and_mastery",
+    "visual_profile": "divine_red_aura",
+    "maintenance_rule": "high_focus",
+    "tier": 8,
+    "resistance_bonus": 1.42
+  }
+}

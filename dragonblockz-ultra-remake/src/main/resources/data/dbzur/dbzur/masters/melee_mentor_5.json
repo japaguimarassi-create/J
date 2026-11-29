@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Melee Instructor — Circle 5",
+  "description": "Melee Instructor teaches circle 5, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "melee",
+    "tier": 5,
+    "lessons": [
+      "melee_lesson_5_a",
+      "melee_lesson_5_b"
+    ],
+    "minimum_power": 506,
+    "affinity": "warrior",
+    "training_bonus": 0.078,
+    "location_hint": "dojo",
+    "trust_required": 30,
+    "lesson_cooldown_ticks": 2800
+  }
+}

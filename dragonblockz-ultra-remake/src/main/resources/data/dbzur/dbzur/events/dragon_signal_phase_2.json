@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "dragon signal — Phase 2",
+  "description": "A world event phase triggered by dragon signal conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "dragon_radar",
+    "duration_ticks": 12000,
+    "difficulty": "normal",
+    "reward_profile": {
+      "training_points": 1200,
+      "experience": 2400,
+      "drop_table": "dragon_signal_rewards_2"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 14400,
+      "repeat_interval_ticks": 48000
+    },
+    "minimum_players": 2,
+    "minimum_power": 960,
+    "region_scope": "biome",
+    "can_overlap": false
+  }
+}

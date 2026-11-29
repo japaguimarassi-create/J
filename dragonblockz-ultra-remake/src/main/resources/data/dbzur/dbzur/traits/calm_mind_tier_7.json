@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Calm Mind — Tier 7",
+  "description": "Calm Mind reacts to ki regenerated and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "ki_regenerated",
+    "effects": {
+      "strength": 0.21,
+      "ki_efficiency": 0.105,
+      "stamina_efficiency": 0.07
+    },
+    "applies_to": "saiyan",
+    "priority": 16,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 30,
+      "requires_combat": true
+    },
+    "visual_indicator": "none"
+  }
+}

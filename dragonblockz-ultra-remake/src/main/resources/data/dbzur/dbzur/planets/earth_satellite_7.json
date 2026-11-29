@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Earth — Satellite 7",
+  "description": "Earth — Satellite 7 is a navigable world record in Sol. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 0.89,
+    "temperature_c": 43,
+    "radiation": 0.13,
+    "oxygen": false,
+    "atmosphere": "none",
+    "resources": [
+      "iron",
+      "copper",
+      "crystal"
+    ],
+    "radius_km": 5177,
+    "star_system": "Sol",
+    "orbital_period_days": 117,
+    "has_moons": true,
+    "landing_difficulty": 3
+  }
+}

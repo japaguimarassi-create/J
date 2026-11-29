@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Super Saiyan 3 — Mastery 8",
+  "description": "Super Saiyan 3 — Mastery 8 is a saiyan progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "saiyan",
+    "required_power": 1025847,
+    "minimum_mastery": 86,
+    "power_multiplier": 9.04,
+    "ki_drain_per_second": 14,
+    "stamina_drain_per_second": 5,
+    "unlock_condition": "saiyan_power_and_mastery",
+    "visual_profile": "long_golden_aura",
+    "maintenance_rule": "high_focus",
+    "tier": 8,
+    "resistance_bonus": 1.42
+  }
+}

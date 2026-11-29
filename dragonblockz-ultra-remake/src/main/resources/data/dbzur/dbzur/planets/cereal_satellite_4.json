@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Cereal — Satellite 4",
+  "description": "Cereal — Satellite 4 is a navigable world record in Cereal System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.91,
+    "temperature_c": -46,
+    "radiation": 0.68,
+    "oxygen": true,
+    "atmosphere": "nitrogen_oxygen",
+    "resources": [
+      "cereal_stone",
+      "alloy"
+    ],
+    "radius_km": 7552,
+    "star_system": "Cereal System",
+    "orbital_period_days": 152,
+    "has_moons": true,
+    "landing_difficulty": 4
+  }
+}

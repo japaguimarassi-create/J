@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Human",
+  "description": "Human physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "human",
+    "lifespan_years": 80,
+    "base_stats": {
+      "strength": 8,
+      "dexterity": 8,
+      "constitution": 8,
+      "willpower": 8,
+      "mind": 10,
+      "concentration": 9
+    },
+    "ki_capacity": 900,
+    "stamina_capacity": 950,
+    "ki_regeneration": 1,
+    "stamina_regeneration": 1,
+    "growth_rate": 0.8,
+    "gravity_tolerance": 0.8,
+    "environmental_adaptation": "temperate",
+    "inheritance_profile": "human_lineage_1"
+  }
+}

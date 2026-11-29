@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush",
+  "description": "Gravity Crush is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 42,
+    "stamina_cost": 4,
+    "cooldown_ticks": 26,
+    "range": 8,
+    "base_power": 28,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.21,
+    "effect": "knockback",
+    "required_power": 1100,
+    "minimum_mastery": 0,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 2.5
+  }
+}

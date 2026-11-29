@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Shock Counter",
+  "description": "Shock Counter is a counter technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "counter",
+    "ki_cost": 48,
+    "stamina_cost": 6,
+    "cooldown_ticks": 28,
+    "range": 10,
+    "base_power": 32,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.15,
+    "effect": "slow",
+    "required_power": 1300,
+    "minimum_mastery": 0,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.5,
+    "area_radius": 0
+  }
+}

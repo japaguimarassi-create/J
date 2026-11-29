@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Burst Dash — Rank 6",
+  "description": "Burst Dash — Rank 6 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 243,
+    "stamina_cost": 18,
+    "cooldown_ticks": 26,
+    "range": 14.5,
+    "base_power": 153,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.335,
+    "effect": "healing",
+    "required_power": 13420,
+    "minimum_mastery": 15,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

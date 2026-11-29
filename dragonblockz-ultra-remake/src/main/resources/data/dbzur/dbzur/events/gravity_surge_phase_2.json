@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "gravity surge — Phase 2",
+  "description": "A world event phase triggered by gravity surge conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "gravity_field",
+    "duration_ticks": 12000,
+    "difficulty": "normal",
+    "reward_profile": {
+      "training_points": 1400,
+      "experience": 2800,
+      "drop_table": "gravity_surge_rewards_2"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 14400,
+      "repeat_interval_ticks": 48000
+    },
+    "minimum_players": 2,
+    "minimum_power": 1120,
+    "region_scope": "biome",
+    "can_overlap": false
+  }
+}

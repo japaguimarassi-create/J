@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Kaioken — Mastery 3",
+  "description": "Kaioken — Mastery 3 is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 1445,
+    "minimum_mastery": 21,
+    "power_multiplier": 2.04,
+    "ki_drain_per_second": 3,
+    "stamina_drain_per_second": 1,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "red_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 3,
+    "resistance_bonus": 1.12
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Healing Pulse — Rank 6",
+  "description": "Healing Pulse — Rank 6 is a healing technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "healing",
+    "ki_cost": 162,
+    "stamina_cost": 16,
+    "cooldown_ticks": 21,
+    "range": 13.5,
+    "base_power": 102,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.275,
+    "effect": "impact",
+    "required_power": 8052,
+    "minimum_mastery": 15,
+    "targeting": "self_or_ally",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

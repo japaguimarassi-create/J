@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "first steps — Contract 16",
+  "description": "A survive contract from the first steps arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "survive",
+    "target": "hazard_zone",
+    "target_count": 8,
+    "minimum_power": 13167,
+    "reward_tp": 811,
+    "reward_experience": 2574,
+    "difficulty": "master",
+    "recommended_group_size": 4,
+    "time_limit_ticks": 30000,
+    "repeatable": false,
+    "prerequisites": [
+      "first_steps_mission_15"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Namek — Satellite 5",
+  "description": "Namek — Satellite 5 is a navigable world record in Namek System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.23,
+    "temperature_c": 79,
+    "radiation": 0.79,
+    "oxygen": false,
+    "atmosphere": "none",
+    "resources": [
+      "herbs",
+      "water",
+      "fiber"
+    ],
+    "radius_km": 6209,
+    "star_system": "Namek System",
+    "orbital_period_days": 129,
+    "has_moons": true,
+    "landing_difficulty": 3
+  }
+}

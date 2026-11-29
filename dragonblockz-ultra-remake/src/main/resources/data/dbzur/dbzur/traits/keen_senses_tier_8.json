@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Keen Senses — Tier 8",
+  "description": "Keen Senses reacts to hostile nearby and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "hostile_nearby",
+    "effects": {
+      "strength": 0.24,
+      "ki_efficiency": 0.12,
+      "stamina_efficiency": 0.08
+    },
+    "applies_to": "saiyan",
+    "priority": 17,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 35,
+      "requires_combat": false
+    },
+    "visual_indicator": "none"
+  }
+}

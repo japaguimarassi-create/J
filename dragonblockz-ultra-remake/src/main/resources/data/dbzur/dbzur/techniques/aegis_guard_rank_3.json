@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Aegis Guard — Rank 3",
+  "description": "Aegis Guard — Rank 3 is a defense technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "defense",
+    "ki_cost": 137,
+    "stamina_cost": 6,
+    "cooldown_ticks": 29,
+    "range": 9,
+    "base_power": 87,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.29,
+    "effect": "blind",
+    "required_power": 3844,
+    "minimum_mastery": 6,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

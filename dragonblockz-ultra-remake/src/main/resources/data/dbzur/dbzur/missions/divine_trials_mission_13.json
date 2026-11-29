@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "divine trials — Contract 13",
+  "description": "A train contract from the divine trials arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "train",
+    "target": "training_dummy",
+    "target_count": 5,
+    "minimum_power": 30233,
+    "reward_tp": 2708,
+    "reward_experience": 7835,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 26400,
+    "repeatable": true,
+    "prerequisites": [
+      "divine_trials_mission_12"
+    ]
+  }
+}

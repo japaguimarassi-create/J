@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "dojo tournament — Phase 3",
+  "description": "A world event phase triggered by dojo tournament conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "player_activity",
+    "duration_ticks": 18000,
+    "difficulty": "high",
+    "reward_profile": {
+      "training_points": 900,
+      "experience": 1800,
+      "drop_table": "dojo_tournament_rewards_3"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 16800,
+      "repeat_interval_ticks": 72000
+    },
+    "minimum_players": 3,
+    "minimum_power": 768,
+    "region_scope": "dimension",
+    "can_overlap": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Ultra Instinct Sign — Mastery 3",
+  "description": "Ultra Instinct Sign — Mastery 3 is a any progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "any",
+    "required_power": 2890000,
+    "minimum_mastery": 96,
+    "power_multiplier": 13.6,
+    "ki_drain_per_second": 3,
+    "stamina_drain_per_second": 3,
+    "unlock_condition": "any_power_and_mastery",
+    "visual_profile": "silver_instinct_aura",
+    "maintenance_rule": "steady_control",
+    "tier": 3,
+    "resistance_bonus": 1.12
+  }
+}

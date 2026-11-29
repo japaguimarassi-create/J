@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Defense Master — Circle 5",
+  "description": "Defense Master teaches circle 5, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "defense",
+    "tier": 5,
+    "lessons": [
+      "defense_lesson_5_a",
+      "defense_lesson_5_b"
+    ],
+    "minimum_power": 2025,
+    "affinity": "guardian",
+    "training_bonus": 0.078,
+    "location_hint": "orbital_station",
+    "trust_required": 30,
+    "lesson_cooldown_ticks": 2800
+  }
+}

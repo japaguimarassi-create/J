@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "first steps — Contract 14",
+  "description": "A deliver contract from the first steps arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "deliver",
+    "target": "supply_capsule",
+    "target_count": 6,
+    "minimum_power": 6263,
+    "reward_tp": 495,
+    "reward_experience": 1477,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 27600,
+    "repeatable": false,
+    "prerequisites": [
+      "first_steps_mission_13"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "meteor shower — Phase 2",
+  "description": "A world event phase triggered by meteor shower conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "world_time",
+    "duration_ticks": 12000,
+    "difficulty": "normal",
+    "reward_profile": {
+      "training_points": 200,
+      "experience": 400,
+      "drop_table": "meteor_shower_rewards_2"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 14400,
+      "repeat_interval_ticks": 48000
+    },
+    "minimum_players": 2,
+    "minimum_power": 160,
+    "region_scope": "biome",
+    "can_overlap": false
+  }
+}

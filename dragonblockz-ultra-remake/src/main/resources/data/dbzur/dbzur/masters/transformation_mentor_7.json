@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Form Sage — Circle 7",
+  "description": "Form Sage teaches circle 7, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "transformation",
+    "tier": 7,
+    "lessons": [
+      "transformation_lesson_7_a",
+      "transformation_lesson_7_b"
+    ],
+    "minimum_power": 7973,
+    "affinity": "warrior",
+    "training_bonus": 0.102,
+    "location_hint": "dojo",
+    "trust_required": 40,
+    "lesson_cooldown_ticks": 3600
+  }
+}

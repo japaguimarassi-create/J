@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Afterimage Step — Rank 6",
+  "description": "Afterimage Step — Rank 6 is a mobility technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "mobility",
+    "ki_cost": 135,
+    "stamina_cost": 11,
+    "cooldown_ticks": 26,
+    "range": 11.5,
+    "base_power": 85,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.335,
+    "effect": "healing",
+    "required_power": 6263,
+    "minimum_mastery": 15,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

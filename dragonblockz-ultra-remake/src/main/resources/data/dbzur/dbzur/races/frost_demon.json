@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Frost Demon",
+  "description": "Frost Demon physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "arcosian",
+    "lifespan_years": 220,
+    "base_stats": {
+      "strength": 8,
+      "dexterity": 10,
+      "constitution": 12,
+      "willpower": 9,
+      "mind": 10,
+      "concentration": 11
+    },
+    "ki_capacity": 1440,
+    "stamina_capacity": 1590,
+    "ki_regeneration": 3,
+    "stamina_regeneration": 2,
+    "growth_rate": 0.8,
+    "gravity_tolerance": 1.1,
+    "environmental_adaptation": "temperate",
+    "inheritance_profile": "arcosian_lineage_3"
+  }
+}

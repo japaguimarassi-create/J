@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "ancient beast — Phase 2",
+  "description": "A world event phase triggered by ancient beast conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "regional_entity",
+    "duration_ticks": 12000,
+    "difficulty": "normal",
+    "reward_profile": {
+      "training_points": 1000,
+      "experience": 2000,
+      "drop_table": "ancient_beast_rewards_2"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 14400,
+      "repeat_interval_ticks": 48000
+    },
+    "minimum_players": 2,
+    "minimum_power": 800,
+    "region_scope": "biome",
+    "can_overlap": false
+  }
+}

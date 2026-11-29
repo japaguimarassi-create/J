@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Majin Evolution",
+  "description": "Majin Evolution is a majin progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "majin",
+    "required_power": 10000,
+    "minimum_mastery": 25,
+    "power_multiplier": 3,
+    "ki_drain_per_second": 3,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "majin_power_and_mastery",
+    "visual_profile": "pink_energy",
+    "maintenance_rule": "steady_control",
+    "tier": 1,
+    "resistance_bonus": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Nova Wave — Rank 10",
+  "description": "Nova Wave — Rank 10 is a wave technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "wave",
+    "ki_cost": 153,
+    "stamina_cost": 23,
+    "cooldown_ticks": 21,
+    "range": 15.5,
+    "base_power": 96,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.465,
+    "effect": "stagger",
+    "required_power": 20656,
+    "minimum_mastery": 27,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

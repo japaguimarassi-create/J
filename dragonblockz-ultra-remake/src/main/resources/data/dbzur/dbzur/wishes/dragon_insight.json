@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "wishes",
+  "name": "Dragon Insight",
+  "description": "Dragon Insight is a dragon wish option with explicit eligibility, cooldown and server-side effect boundaries.",
+  "parameters": {
+    "requirements": {
+      "minimum_spheres": 7,
+      "minimum_power": 8000,
+      "story_flag": null
+    },
+    "effects": {
+      "effect": "reveal_coordinates",
+      "magnitude": 1,
+      "scope": "player"
+    },
+    "category": "exploration",
+    "cooldown_days": 17,
+    "repeatable": true,
+    "cycle_reset": "namek",
+    "requires_consent": false
+  }
+}

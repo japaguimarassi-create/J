@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Hera Clan",
+  "description": "Hera Clan physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "hera",
+    "lifespan_years": 140,
+    "base_stats": {
+      "strength": 14,
+      "dexterity": 10,
+      "constitution": 8,
+      "willpower": 8,
+      "mind": 8,
+      "concentration": 11
+    },
+    "ki_capacity": 1620,
+    "stamina_capacity": 950,
+    "ki_regeneration": 3,
+    "stamina_regeneration": 1,
+    "growth_rate": 1.1,
+    "gravity_tolerance": 1.2000000000000002,
+    "environmental_adaptation": "arid",
+    "inheritance_profile": "hera_lineage_3"
+  }
+}

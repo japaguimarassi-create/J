@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Divine Ki — Mastery 6",
+  "description": "Divine Ki — Mastery 6 is a glind progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "glind",
+    "required_power": 1419857,
+    "minimum_mastery": 80,
+    "power_multiplier": 8.55,
+    "ki_drain_per_second": 6,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "glind_power_and_mastery",
+    "visual_profile": "divine_white_aura",
+    "maintenance_rule": "high_focus",
+    "tier": 6,
+    "resistance_bonus": 1.3
+  }
+}

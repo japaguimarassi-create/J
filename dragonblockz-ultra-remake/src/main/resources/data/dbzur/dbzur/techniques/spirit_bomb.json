@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Spirit Bomb",
+  "description": "Spirit Bomb is a charged area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "charged_area",
+    "ki_cost": 45,
+    "stamina_cost": 5,
+    "cooldown_ticks": 27,
+    "range": 9,
+    "base_power": 30,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.24,
+    "effect": "stagger",
+    "required_power": 1200,
+    "minimum_mastery": 0,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 2.5
+  }
+}

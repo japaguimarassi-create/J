@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Spirit Bomb — Rank 12",
+  "description": "Spirit Bomb — Rank 12 is a charged area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "charged_area",
+    "ki_cost": 391,
+    "stamina_cost": 19,
+    "cooldown_ticks": 20,
+    "range": 14.5,
+    "base_power": 245,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.515,
+    "effect": "stagger",
+    "required_power": 148878,
+    "minimum_mastery": 33,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 6.9
+  }
+}

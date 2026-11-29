@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Lineage Memory — Tier 1",
+  "description": "Lineage Memory reacts to generation created and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "generation_created",
+    "effects": {
+      "strength": 0.02,
+      "ki_efficiency": 0.015,
+      "stamina_efficiency": 0.01
+    },
+    "applies_to": "any",
+    "priority": 10,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 0,
+      "requires_combat": false
+    },
+    "visual_indicator": "none"
+  }
+}

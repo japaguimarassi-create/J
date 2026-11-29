@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Bio-Android",
+  "description": "Bio-Android physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "bio_android",
+    "lifespan_years": 200,
+    "base_stats": {
+      "strength": 12,
+      "dexterity": 8,
+      "constitution": 8,
+      "willpower": 8,
+      "mind": 12,
+      "concentration": 9
+    },
+    "ki_capacity": 1800,
+    "stamina_capacity": 950,
+    "ki_regeneration": 1,
+    "stamina_regeneration": 1,
+    "growth_rate": 1,
+    "gravity_tolerance": 1.3,
+    "environmental_adaptation": "aquatic",
+    "inheritance_profile": "bio_android_lineage_1"
+  }
+}

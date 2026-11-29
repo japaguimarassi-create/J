@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Healing Pulse — Rank 14",
+  "description": "Healing Pulse — Rank 14 is a healing technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "healing",
+    "ki_cost": 364,
+    "stamina_cost": 30,
+    "cooldown_ticks": 16,
+    "range": 17.5,
+    "base_power": 227,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.475,
+    "effect": "impact",
+    "required_power": 268259,
+    "minimum_mastery": 39,
+    "targeting": "self_or_ally",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

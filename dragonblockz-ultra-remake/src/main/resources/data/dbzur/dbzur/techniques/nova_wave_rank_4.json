@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Nova Wave — Rank 4",
+  "description": "Nova Wave — Rank 4 is a wave technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "wave",
+    "ki_cost": 65,
+    "stamina_cost": 12,
+    "cooldown_ticks": 25,
+    "range": 12.5,
+    "base_power": 41,
+    "scaling_stat": "willpower",
+    "scale_factor": 0.315,
+    "effect": "stagger",
+    "required_power": 1490,
+    "minimum_mastery": 9,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

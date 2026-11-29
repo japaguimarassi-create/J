@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush — Rank 9",
+  "description": "Gravity Crush — Rank 9 is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 277,
+    "stamina_cost": 12,
+    "cooldown_ticks": 21,
+    "range": 12,
+    "base_power": 174,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.41,
+    "effect": "knockback",
+    "required_power": 36648,
+    "minimum_mastery": 24,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 5.7
+  }
+}

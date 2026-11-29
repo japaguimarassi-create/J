@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Golden Form — Mastery 4",
+  "description": "Golden Form — Mastery 4 is a arcosian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "arcosian",
+    "required_power": 1228250,
+    "minimum_mastery": 79,
+    "power_multiplier": 11.55,
+    "ki_drain_per_second": 10,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "arcosian_power_and_mastery",
+    "visual_profile": "golden_frost",
+    "maintenance_rule": "steady_control",
+    "tier": 4,
+    "resistance_bonus": 1.18
+  }
+}

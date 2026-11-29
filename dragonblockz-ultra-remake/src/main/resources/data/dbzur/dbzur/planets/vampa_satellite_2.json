@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Vampa — Satellite 2",
+  "description": "Vampa — Satellite 2 is a navigable world record in Vampa System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.74,
+    "temperature_c": -47,
+    "radiation": 0.13,
+    "oxygen": false,
+    "atmosphere": "none",
+    "resources": [
+      "volcanic_glass",
+      "carbon"
+    ],
+    "radius_km": 7757,
+    "star_system": "Vampa System",
+    "orbital_period_days": 147,
+    "has_moons": true,
+    "landing_difficulty": 3
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Ki Control Mentor — Circle 3",
+  "description": "Ki Control Mentor teaches circle 3, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "ki_control",
+    "tier": 3,
+    "lessons": [
+      "ki_control_lesson_3_a",
+      "ki_control_lesson_3_b"
+    ],
+    "minimum_power": 450,
+    "affinity": "guardian",
+    "training_bonus": 0.054,
+    "location_hint": "orbital_station",
+    "trust_required": 20,
+    "lesson_cooldown_ticks": 2000
+  }
+}

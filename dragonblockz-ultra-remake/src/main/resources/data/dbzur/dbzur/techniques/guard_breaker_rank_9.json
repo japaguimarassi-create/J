@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Guard Breaker — Rank 9",
+  "description": "Guard Breaker — Rank 9 is a strike technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "strike",
+    "ki_cost": 178,
+    "stamina_cost": 12,
+    "cooldown_ticks": 23,
+    "range": 12,
+    "base_power": 112,
+    "scaling_stat": "strength",
+    "scale_factor": 0.38,
+    "effect": "shield_break",
+    "required_power": 19990,
+    "minimum_mastery": 24,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

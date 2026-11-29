@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Earth — Satellite 3",
+  "description": "Earth — Satellite 3 is a navigable world record in Sol. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 1.57,
+    "temperature_c": -33,
+    "radiation": 1.01,
+    "oxygen": true,
+    "atmosphere": "methane_trace",
+    "resources": [
+      "iron",
+      "copper",
+      "crystal"
+    ],
+    "radius_km": 3933,
+    "star_system": "Sol",
+    "orbital_period_days": 73,
+    "has_moons": false,
+    "landing_difficulty": 4
+  }
+}

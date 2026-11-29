@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Cerealian",
+  "description": "Cerealian physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "cerealian",
+    "lifespan_years": 110,
+    "base_stats": {
+      "strength": 10,
+      "dexterity": 8,
+      "constitution": 12,
+      "willpower": 9,
+      "mind": 11,
+      "concentration": 9
+    },
+    "ki_capacity": 1260,
+    "stamina_capacity": 1590,
+    "ki_regeneration": 1,
+    "stamina_regeneration": 2,
+    "growth_rate": 0.9,
+    "gravity_tolerance": 1,
+    "environmental_adaptation": "high_gravity",
+    "inheritance_profile": "cerealian_lineage_1"
+  }
+}

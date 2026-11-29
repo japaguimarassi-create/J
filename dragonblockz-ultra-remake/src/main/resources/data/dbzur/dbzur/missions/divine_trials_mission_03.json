@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "divine trials — Contract 3",
+  "description": "A defeat contract from the divine trials arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defeat",
+    "target": "raider_squad",
+    "target_count": 3,
+    "minimum_power": 736,
+    "reward_tp": 229,
+    "reward_experience": 488,
+    "difficulty": "novice",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 14400,
+    "repeatable": false,
+    "prerequisites": [
+      "divine_trials_mission_02"
+    ]
+  }
+}

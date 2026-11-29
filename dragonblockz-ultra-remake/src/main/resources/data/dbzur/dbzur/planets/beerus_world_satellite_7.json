@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Beerus' World — Satellite 7",
+  "description": "Beerus' World — Satellite 7 is a navigable world record in Gods Domain. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 2.42,
+    "temperature_c": -58,
+    "radiation": 0.9,
+    "oxygen": true,
+    "atmosphere": "humid",
+    "resources": [
+      "divine_crystal",
+      "star_metal"
+    ],
+    "radius_km": 10966,
+    "star_system": "Gods Domain",
+    "orbital_period_days": 236,
+    "has_moons": true,
+    "landing_difficulty": 5
+  }
+}

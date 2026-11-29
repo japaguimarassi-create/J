@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "dragon signal — Phase 4",
+  "description": "A world event phase triggered by dragon signal conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "dragon_radar",
+    "duration_ticks": 24000,
+    "difficulty": "extreme",
+    "reward_profile": {
+      "training_points": 2400,
+      "experience": 4800,
+      "drop_table": "dragon_signal_rewards_4"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 19200,
+      "repeat_interval_ticks": 96000
+    },
+    "minimum_players": 4,
+    "minimum_power": 2458,
+    "region_scope": "system",
+    "can_overlap": false
+  }
+}

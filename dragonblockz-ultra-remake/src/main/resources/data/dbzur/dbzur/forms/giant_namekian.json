@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Giant Namekian",
+  "description": "Giant Namekian is a namekian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "namekian",
+    "required_power": 5000,
+    "minimum_mastery": 15,
+    "power_multiplier": 2.2,
+    "ki_drain_per_second": 6,
+    "stamina_drain_per_second": 0,
+    "unlock_condition": "namekian_power_and_mastery",
+    "visual_profile": "green_growth",
+    "maintenance_rule": "steady_control",
+    "tier": 1,
+    "resistance_bonus": 1
+  }
+}

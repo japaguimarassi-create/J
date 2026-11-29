@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Pulse Lance — Rank 13",
+  "description": "Pulse Lance — Rank 13 is a beam technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "beam",
+    "ki_cost": 141,
+    "stamina_cost": 20,
+    "cooldown_ticks": 18,
+    "range": 15,
+    "base_power": 88,
+    "scaling_stat": "strength",
+    "scale_factor": 0.48,
+    "effect": "pierce",
+    "required_power": 38460,
+    "minimum_mastery": 36,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

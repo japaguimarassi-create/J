@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "life_stages",
+  "name": "majin elder",
+  "description": "The elder stage for majin. Age thresholds use the race profile and configurable game calendar.",
+  "parameters": {
+    "stage": "elder",
+    "minimum_years": 60,
+    "maximum_years": 999,
+    "growth_modifier": 0.92,
+    "stat_modifiers": {
+      "strength": 0.9,
+      "dexterity": 0.85,
+      "constitution": 0.88,
+      "mind": 1.1
+    },
+    "hitbox_scale": 0.98,
+    "natural_death_allowed": true,
+    "family_lifespan_factor": 1
+  }
+}

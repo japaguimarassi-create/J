@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "regional guardians — Contract 4",
+  "description": "A defend contract from the regional guardians arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defend",
+    "target": "settlement",
+    "target_count": 4,
+    "minimum_power": 305,
+    "reward_tp": 84,
+    "reward_experience": 184,
+    "difficulty": "easy",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 15600,
+    "repeatable": false,
+    "prerequisites": [
+      "regional_guardians_mission_03"
+    ]
+  }
+}

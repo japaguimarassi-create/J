@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "category": "wishes",
+  "name": "Potential Awakening — Greater 4",
+  "description": "Potential Awakening is a dragon wish option with explicit eligibility, cooldown and server-side effect boundaries.",
+  "parameters": {
+    "requirements": {
+      "minimum_spheres": 7,
+      "minimum_power": 24000,
+      "story_flag": "potential_unlocked"
+    },
+    "effects": {
+      "effect": "unlock_potential",
+      "magnitude": 4,
+      "scope": "world"
+    },
+    "category": "progression",
+    "cooldown_days": 22,
+    "repeatable": false,
+    "cycle_reset": "super",
+    "requires_consent": false
+  }
+}

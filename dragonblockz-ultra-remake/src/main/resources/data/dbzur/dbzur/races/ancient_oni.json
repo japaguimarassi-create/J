@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "category": "races",
+  "name": "Ancient Oni",
+  "description": "Ancient Oni physiology defines a distinct growth curve, energy reserve and training profile. Its data supports lineage-aware progression and configurable longevity.",
+  "parameters": {
+    "family": "demon",
+    "lifespan_years": 700,
+    "base_stats": {
+      "strength": 10,
+      "dexterity": 9,
+      "constitution": 11,
+      "willpower": 8,
+      "mind": 11,
+      "concentration": 10
+    },
+    "ki_capacity": 900,
+    "stamina_capacity": 1430,
+    "ki_regeneration": 2,
+    "stamina_regeneration": 1,
+    "growth_rate": 0.9,
+    "gravity_tolerance": 0.8,
+    "environmental_adaptation": "high_gravity",
+    "inheritance_profile": "demon_lineage_2"
+  }
+}

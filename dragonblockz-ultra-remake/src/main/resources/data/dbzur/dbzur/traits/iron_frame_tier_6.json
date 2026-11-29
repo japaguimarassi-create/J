@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Iron Frame — Tier 6",
+  "description": "Iron Frame reacts to damage received and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "damage_received",
+    "effects": {
+      "strength": 0.06,
+      "ki_efficiency": 0.09,
+      "stamina_efficiency": 0.06
+    },
+    "applies_to": "saiyan",
+    "priority": 15,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 25,
+      "requires_combat": false
+    },
+    "visual_indicator": "subtle_aura"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "regional guardians — Contract 11",
+  "description": "A explore contract from the regional guardians arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "explore",
+    "target": "survey_marker",
+    "target_count": 3,
+    "minimum_power": 4108,
+    "reward_tp": 472,
+    "reward_experience": 1285,
+    "difficulty": "challenging",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 24000,
+    "repeatable": false,
+    "prerequisites": [
+      "regional_guardians_mission_10"
+    ]
+  }
+}

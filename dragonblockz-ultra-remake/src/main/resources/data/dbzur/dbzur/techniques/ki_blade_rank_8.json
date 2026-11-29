@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Ki Blade — Rank 8",
+  "description": "Ki Blade — Rank 8 is a melee technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "melee",
+    "ki_cost": 142,
+    "stamina_cost": 22,
+    "cooldown_ticks": 23,
+    "range": 3.5,
+    "base_power": 89,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.325,
+    "effect": "slow",
+    "required_power": 10747,
+    "minimum_mastery": 21,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

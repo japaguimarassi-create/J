@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Movement Teacher — Circle 5",
+  "description": "Movement Teacher teaches circle 5, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "mobility",
+    "tier": 5,
+    "lessons": [
+      "mobility_lesson_5_a",
+      "mobility_lesson_5_b"
+    ],
+    "minimum_power": 3038,
+    "affinity": "spiritualist",
+    "training_bonus": 0.078,
+    "location_hint": "mountain",
+    "trust_required": 30,
+    "lesson_cooldown_ticks": 2800
+  }
+}

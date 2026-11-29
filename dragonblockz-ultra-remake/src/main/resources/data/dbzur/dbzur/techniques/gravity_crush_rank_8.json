@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Gravity Crush — Rank 8",
+  "description": "Gravity Crush — Rank 8 is a area technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "area",
+    "ki_cost": 248,
+    "stamina_cost": 11,
+    "cooldown_ticks": 21,
+    "range": 11.5,
+    "base_power": 155,
+    "scaling_stat": "concentration",
+    "scale_factor": 0.385,
+    "effect": "knockback",
+    "required_power": 23644,
+    "minimum_mastery": 21,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 5.300000000000001
+  }
+}

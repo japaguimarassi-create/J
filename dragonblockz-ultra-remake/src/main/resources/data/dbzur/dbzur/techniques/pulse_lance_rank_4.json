@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Pulse Lance — Rank 4",
+  "description": "Pulse Lance — Rank 4 is a beam technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "beam",
+    "ki_cost": 46,
+    "stamina_cost": 9,
+    "cooldown_ticks": 23,
+    "range": 10.5,
+    "base_power": 30,
+    "scaling_stat": "strength",
+    "scale_factor": 0.255,
+    "effect": "pierce",
+    "required_power": 745,
+    "minimum_mastery": 9,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 1.15,
+    "area_radius": 0
+  }
+}

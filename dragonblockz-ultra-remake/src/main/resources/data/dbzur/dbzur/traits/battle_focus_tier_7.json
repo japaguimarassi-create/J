@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "traits",
+  "name": "Battle Focus — Tier 7",
+  "description": "Battle Focus reacts to combat started and modifies a defined biological or combat rule. Higher tiers deepen its behavior with controlled scaling.",
+  "parameters": {
+    "trigger": "combat_started",
+    "effects": {
+      "strength": 0.14,
+      "ki_efficiency": 0.105,
+      "stamina_efficiency": 0.07
+    },
+    "applies_to": "any",
+    "priority": 16,
+    "stack_rule": "highest_tier",
+    "condition": {
+      "minimum_level": 30,
+      "requires_combat": false
+    },
+    "visual_indicator": "none"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Healing Pulse — Rank 3",
+  "description": "Healing Pulse — Rank 3 is a healing technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "healing",
+    "ki_cost": 86,
+    "stamina_cost": 11,
+    "cooldown_ticks": 23,
+    "range": 12,
+    "base_power": 55,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.2,
+    "effect": "impact",
+    "required_power": 2162,
+    "minimum_mastery": 6,
+    "targeting": "self_or_ally",
+    "projectile_speed": 1.8499999999999999,
+    "area_radius": 0
+  }
+}

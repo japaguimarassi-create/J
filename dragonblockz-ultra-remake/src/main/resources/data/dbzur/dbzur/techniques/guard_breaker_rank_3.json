@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Guard Breaker — Rank 3",
+  "description": "Guard Breaker — Rank 3 is a strike technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "strike",
+    "ki_cost": 65,
+    "stamina_cost": 6,
+    "cooldown_ticks": 28,
+    "range": 9,
+    "base_power": 41,
+    "scaling_stat": "strength",
+    "scale_factor": 0.23,
+    "effect": "shield_break",
+    "required_power": 1442,
+    "minimum_mastery": 6,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

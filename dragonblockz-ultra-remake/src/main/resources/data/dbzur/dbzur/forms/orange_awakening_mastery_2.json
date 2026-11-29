@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "category": "forms",
+  "name": "Orange Awakening — Mastery 2",
+  "description": "Orange Awakening — Mastery 2 is a namekian progression state with a defined unlock threshold, scalable output, visual profile and ongoing energy upkeep.",
+  "parameters": {
+    "race_family": "namekian",
+    "required_power": 425000,
+    "minimum_mastery": 68,
+    "power_multiplier": 8.26,
+    "ki_drain_per_second": 7,
+    "stamina_drain_per_second": 2,
+    "unlock_condition": "namekian_power_and_mastery",
+    "visual_profile": "orange_awakening",
+    "maintenance_rule": "steady_control",
+    "tier": 2,
+    "resistance_bonus": 1.06
+  }
+}

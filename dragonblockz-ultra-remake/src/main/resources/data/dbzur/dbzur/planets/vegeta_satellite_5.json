@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "planets",
+  "name": "Vegeta — Satellite 5",
+  "description": "Vegeta — Satellite 5 is a navigable world record in Vegeta System. Its environmental parameters describe gravity, survivability, resources and future surface generation.",
+  "parameters": {
+    "gravity": 0.72,
+    "temperature_c": 42,
+    "radiation": 0.68,
+    "oxygen": true,
+    "atmosphere": "humid",
+    "resources": [
+      "dilithium",
+      "rare_ore"
+    ],
+    "radius_km": 5382,
+    "star_system": "Vegeta System",
+    "orbital_period_days": 112,
+    "has_moons": true,
+    "landing_difficulty": 2
+  }
+}

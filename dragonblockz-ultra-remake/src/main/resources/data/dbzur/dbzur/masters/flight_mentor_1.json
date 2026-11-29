@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "category": "masters",
+  "name": "Flight Mentor — Circle 1",
+  "description": "Flight Mentor teaches circle 1, focusing on technique practice, energy management and measurable mastery requirements.",
+  "parameters": {
+    "discipline": "flight",
+    "tier": 1,
+    "lessons": [
+      "flight_lesson_1_a",
+      "flight_lesson_1_b"
+    ],
+    "minimum_power": 300,
+    "affinity": "balanced",
+    "training_bonus": 0.03,
+    "location_hint": "island",
+    "trust_required": 10,
+    "lesson_cooldown_ticks": 1200
+  }
+}

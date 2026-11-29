@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Focused Burst — Rank 11",
+  "description": "Focused Burst — Rank 11 is a projectile technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "projectile",
+    "ki_cost": 96,
+    "stamina_cost": 14,
+    "cooldown_ticks": 18,
+    "range": 13,
+    "base_power": 60,
+    "scaling_stat": "power_level",
+    "scale_factor": 0.4,
+    "effect": "impact",
+    "required_power": 8004,
+    "minimum_mastery": 30,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 0.8,
+    "area_radius": 0
+  }
+}

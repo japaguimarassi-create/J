@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "bandit raid — Phase 3",
+  "description": "A world event phase triggered by bandit raid conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "hostile_count",
+    "duration_ticks": 18000,
+    "difficulty": "high",
+    "reward_profile": {
+      "training_points": 600,
+      "experience": 1200,
+      "drop_table": "bandit_raid_rewards_3"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 16800,
+      "repeat_interval_ticks": 72000
+    },
+    "minimum_players": 3,
+    "minimum_power": 512,
+    "region_scope": "dimension",
+    "can_overlap": false
+  }
+}

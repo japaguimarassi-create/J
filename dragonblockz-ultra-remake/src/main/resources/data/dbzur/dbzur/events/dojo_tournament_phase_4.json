@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "events",
+  "name": "dojo tournament — Phase 4",
+  "description": "A world event phase triggered by dojo tournament conditions. It defines its activation window, challenge intensity and reward schedule.",
+  "parameters": {
+    "trigger": "player_activity",
+    "duration_ticks": 24000,
+    "difficulty": "extreme",
+    "reward_profile": {
+      "training_points": 1200,
+      "experience": 2400,
+      "drop_table": "dojo_tournament_rewards_4"
+    },
+    "activation_window": {
+      "start_tick": 0,
+      "end_tick": 19200,
+      "repeat_interval_ticks": 96000
+    },
+    "minimum_players": 4,
+    "minimum_power": 1229,
+    "region_scope": "system",
+    "can_overlap": false
+  }
+}

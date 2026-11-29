@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "category": "techniques",
+  "name": "Solar Flare — Rank 2",
+  "description": "Solar Flare — Rank 2 is a blind technique with a defined resource profile, target envelope, cooldown and stat scaling contract.",
+  "parameters": {
+    "kind": "blind",
+    "ki_cost": 66,
+    "stamina_cost": 10,
+    "cooldown_ticks": 24,
+    "range": 12.5,
+    "base_power": 43,
+    "scaling_stat": "strength",
+    "scale_factor": 0.205,
+    "effect": "pierce",
+    "required_power": 1550,
+    "minimum_mastery": 3,
+    "targeting": "nearest_valid_hostile",
+    "projectile_speed": 2.2,
+    "area_radius": 0
+  }
+}

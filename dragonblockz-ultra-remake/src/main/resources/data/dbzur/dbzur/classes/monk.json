@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "category": "classes",
+  "name": "Monk",
+  "description": "Monk specializes in control. Its modifiers shape training efficiency and technique affinity without preventing cross-discipline development.",
+  "parameters": {
+    "role": "control",
+    "stat_modifiers": {
+      "strength": 0.8,
+      "dexterity": 0.96,
+      "constitution": 1.12,
+      "willpower": 1.28,
+      "mind": 0.88,
+      "concentration": 1.04
+    },
+    "training_discount": 0.05,
+    "technique_affinities": [
+      "mobility",
+      "counter"
+    ],
+    "stamina_efficiency": 1.05,
+    "ki_control": 0.9
+  }
+}

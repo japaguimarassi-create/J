@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "orbital frontier — Contract 14",
+  "description": "A defeat contract from the orbital frontier arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "defeat",
+    "target": "raider_squad",
+    "target_count": 6,
+    "minimum_power": 25050,
+    "reward_tp": 1981,
+    "reward_experience": 5910,
+    "difficulty": "elite",
+    "recommended_group_size": 3,
+    "time_limit_ticks": 27600,
+    "repeatable": false,
+    "prerequisites": [
+      "orbital_frontier_mission_13"
+    ]
+  }
+}

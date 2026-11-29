@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "category": "missions",
+  "name": "ancient threat — Contract 2",
+  "description": "A deliver contract from the ancient threat arc. Complete its objective and target count for tier-scaled training points and experience.",
+  "parameters": {
+    "objective": "deliver",
+    "target": "supply_capsule",
+    "target_count": 2,
+    "minimum_power": 363,
+    "reward_tp": 128,
+    "reward_experience": 264,
+    "difficulty": "novice",
+    "recommended_group_size": 1,
+    "time_limit_ticks": 13200,
+    "repeatable": false,
+    "prerequisites": [
+      "ancient_threat_mission_01"
+    ]
+  }
+}
