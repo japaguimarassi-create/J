@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "category": "actors",
+  "name": "Saiyan Vanguard",
+  "description": "A recruitable Saiyan fighter who follows the assigned player and joins nearby battles.",
+  "parameters": {
+    "actor_role": "ally",
+    "faction": "saiyan_resistance",
+    "race_family": "saiyan",
+    "model_profile": "saiyan",
+    "hostile": false,
+    "max_health": 105,
+    "attack_damage": 8,
+    "movement_speed": 0.32,
+    "follow_range": 32,
+    "armor": 7,
+    "dialogue": "I fight at your side. Lead the way.",
+    "visual_era": "z",
+    "visual_features": [
+      "tail",
+      "spiky_hair",
+      "armor"
+    ]
+  }
+}
