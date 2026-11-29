@@ -1,13 +1,23 @@
 # Character appearance system
 
-The appearance assets use original pixel-art atlases and cubic geometry. Visual cues span the classic martial-arts/fantasy era, Z-era armor and bio-organic silhouettes, GT-inspired bestial and machine-mutant forms, and Super-inspired divine, angelic and tournament palettes. Official animation cels, reference sheets and extracted DBC/DMZ assets are not reused.
+The appearance system uses original pixel-art textures and cubic geometry. Its four visual eras are separate selectable asset sets:
 
-Every selectable race has a 64x64 player-UV skin overlay and a separate 64x64 selection portrait. Twelve actor profiles have individual 128x128 atlases. Face customization provides 2 noses, 3 mouths and 6 eye styles, for 36 combinations. Six cubic hairstyles and eight hair colors are available.
+- **Classic:** martial-arts uniforms, warm cloth palettes, simple insignia and expressive silhouettes
+- **Z:** Saiyan-style battle armor language, military uniforms, darker contrast, scouters and bio-organic accents
+- **GT:** darker saturated materials, machine-mutant and bestial accents, metallic trims and tail-focused silhouettes
+- **Super:** celestial blues, bright golds, refined armor and divine/angelic accents
+
+These are original designs inspired by broad visual themes. No anime cels, official model sheets, DBC/DMZ textures, or game-ripped assets are reused.
+
+Every one of the 24 selectable races has four 64x64 UV skin atlases and four 64x64 selection portraits: 96 race skins plus 96 era portraits. The active era selects both the player texture and portrait resource. Twelve NPC/enemy/mentor profiles each have an individual 128x128 texture atlas. The face system contains 36 transparent 64x64 decals from 2 noses × 3 mouths × 6 eye styles. Hair uses eight cubic 3D styles with eight tint colors.
 
 Commands:
 - `/dbzur race <race_id>`
+- `/dbzur appearance era <classic|z|gt|super>`
 - `/dbzur appearance face <1-2> <1-3> <1-6>`
-- `/dbzur appearance hair <1-6> <1-8>`
+- `/dbzur appearance hair <1-8> <1-8>`
 - `/dbzur appearance reset`
 
-Appearance choices are saved in the progression capability and synchronized from server to client. Race selection activates the race overlay. Namekian antennae, Arcosian/Demon horns, Majin head tentacle, divine halos and Saiyan tails are separate model parts.
+The player appearance is stored in the progression capability and synchronized by the server. Race-specific geometry includes Namekian antennae, Arcosian/Demon horns, Majin head tentacles, divine halos and Saiyan tails. Asset generation is deterministic and runs before Gradle; `validateVisualAssets` verifies the expected PNG counts and dimensions.
+
+Counts: 12 actor atlases, 96 race skin atlases, 96 portraits, 36 face decals and one 64x64 hair atlas (241 original PNG resources).
