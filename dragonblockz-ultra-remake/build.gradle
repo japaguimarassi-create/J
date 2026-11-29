@@ -50,7 +50,7 @@ tasks.register('validateMechanicsCatalog') {
     def expected = [
         races: 24, classes: 24, forms: 128, techniques: 256,
         planets: 64, missions: 128, masters: 64, traits: 64,
-        wishes: 32, life_stages: 16, recipes: 64, events: 32, actors: 13
+        wishes: 32, life_stages: 16, recipes: 64, events: 32, actors: 15
     ]
     def required = [
         races: ['family','lifespan_years','base_stats','ki_capacity','stamina_capacity','ki_regeneration','stamina_regeneration'],
@@ -101,7 +101,16 @@ tasks.register('validateMechanicsCatalog') {
                         Double.isFinite((p[k] as Number).doubleValue()) && (p[k] as Number).doubleValue() >= 0.0d }
                     def texts = ['actor_role','faction','race_family','model_profile','dialogue']
                     def validTexts = texts.every { k -> p[k] instanceof String && !p[k].trim().isEmpty() }
+                    def validRole = p.actor_role in ['enemy','master','mentor','ally']
+                    def validEra = p.visual_era == null || p.visual_era in ['classic','z','gt','super']
+                    def validHostility = (p.actor_role == 'enemy') == (p.hostile == true)
+                    def validMaster = !(p.actor_role in ['master','mentor']) ||
+                        (p.training_stat in ['strength','dexterity','constitution','willpower','mind','concentration'] &&
+                         p.training_units instanceof Number && (p.training_units as Number).longValue() > 0L &&
+                         p.training_cost instanceof Number && (p.training_cost as Number).longValue() > 0L &&
+                         p.minimum_power instanceof Number && (p.minimum_power as Number).longValue() >= 0L)
                     if (!validNumbers || !validTexts || !(p.hostile instanceof Boolean) ||
+                        !validRole || !validEra || !validHostility || !validMaster ||
                         !(p.visual_features instanceof List) || p.visual_features.isEmpty() ||
                         !p.visual_features.every { it instanceof String && !it.trim().isEmpty() } ||
                         (p.max_health as Number).doubleValue() <= 0.0d ||
@@ -114,7 +123,7 @@ tasks.register('validateMechanicsCatalog') {
         }
         def unexpected = root.listFiles()?.findAll { it.isDirectory() && !expected.containsKey(it.name) } ?: []
         if (!unexpected.isEmpty()) throw new GradleException("Unexpected catalog categories: ${unexpected*.name}")
-        if (total != 909) throw new GradleException("Expected 909 definitions, found ${total}")
+        if (total != 911) throw new GradleException("Expected 911 definitions, found ${total}")
         logger.lifecycle("Validated ${total} definitions across ${expected.size()} categories.")
     }
 }
@@ -124,7 +133,7 @@ tasks.register('validateVisualAssets') {
     group = 'verification'
     description = 'Validates all actor, race, face and hair texture resources.'
     def specs = [
-        [path: 'textures/entity/actors', count: 13, width: 128, height: 128],
+        [path: 'textures/entity/actors', count: 60, width: 128, height: 128],
         [path: 'textures/entity/races', count: 96, width: 64, height: 64],
         [path: 'textures/entity/faces', count: 36, width: 64, height: 64],
         [path: 'textures/entity/hair', count: 1, width: 64, height: 64],
