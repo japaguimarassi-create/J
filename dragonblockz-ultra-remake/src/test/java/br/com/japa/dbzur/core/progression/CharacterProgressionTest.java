@@ -16,6 +16,25 @@ final class CharacterProgressionTest {
         assertEquals("saiyan", progression.getRaceId());
         assertEquals("warrior", progression.getClassId());
         assertEquals("super_saiyan", progression.getActiveFormId());
+        assertEquals(0, progression.getNoseStyle());
+        assertEquals(0, progression.getMouthStyle());
+        assertEquals(0, progression.getEyeStyle());
+    }
+
+    @Test
+    void clampsAppearanceOptions() {
+        CharacterProgression progression = new CharacterProgression();
+        progression.setNoseStyle(7);
+        progression.setMouthStyle(-2);
+        progression.setEyeStyle(99);
+        progression.setHairStyle(-3);
+        progression.setHairColor(90);
+
+        assertEquals(1, progression.getNoseStyle());
+        assertEquals(0, progression.getMouthStyle());
+        assertEquals(5, progression.getEyeStyle());
+        assertEquals(0, progression.getHairStyle());
+        assertEquals(7, progression.getHairColor());
     }
 
     @Test
@@ -25,6 +44,12 @@ final class CharacterProgressionTest {
         original.setClassId("spiritualist");
         original.setActiveFormId("potential_unleashed");
         original.setValue(LongStat.POWER_LEVEL, 9_000_000_000L);
+        original.setAppearanceEnabled(true);
+        original.setNoseStyle(1);
+        original.setMouthStyle(2);
+        original.setEyeStyle(5);
+        original.setHairStyle(4);
+        original.setHairColor(7);
 
         CompoundTag saved = original.serializeNBT();
         CharacterProgression restored = new CharacterProgression();
@@ -34,5 +59,11 @@ final class CharacterProgressionTest {
         assertEquals("spiritualist", restored.getClassId());
         assertEquals("potential_unleashed", restored.getActiveFormId());
         assertEquals(9_000_000_000L, restored.getValue(LongStat.POWER_LEVEL));
+        org.junit.jupiter.api.Assertions.assertTrue(restored.isAppearanceEnabled());
+        assertEquals(1, restored.getNoseStyle());
+        assertEquals(2, restored.getMouthStyle());
+        assertEquals(5, restored.getEyeStyle());
+        assertEquals(4, restored.getHairStyle());
+        assertEquals(7, restored.getHairColor());
     }
 }
