@@ -149,7 +149,7 @@ def panel(draw, rect, base, accent, metal, kind="panel"):
             draw.point((x2-2,y2-2),fill=(*metal,255))
 
 def add_extras(atlas, actor_id):
-    accent,metal,base,dark = STYLES[actor_id]
+    base,accent,metal,dark = STYLES[actor_id]
     draw=ImageDraw.Draw(atlas)
     hair=shade(dark,1.0)
     draw.rectangle((32,0,47,7),fill=(*hair,255))
@@ -286,6 +286,12 @@ def main():
                 portrait.alpha_composite(hair,(18,8))
                 portrait.save(root/"gui"/"races"/f"{race}_{era}.png",optimize=True,pnginfo=info)
                 report["races"][f"{race}_{era}"]={"source":path,"size":[64,64]}
+    face_dir=root/"entity"/"faces"
+    for nose in range(1,3):
+        for mouth in range(1,4):
+            for eyes in range(1,7):
+                face_texture(nose,mouth,eyes).save(face_dir/f"nose_{nose}_mouth_{mouth}_eyes_{eyes}.png",optimize=True)
+    hair_texture().save(root/"entity"/"hair"/"hair_base.png",optimize=True)
     for folder,count,size in [
         ("entity/actors",60,(128,128)),
         ("entity/races",96,(64,64)),
@@ -300,12 +306,6 @@ def main():
                 if image.mode!="RGBA" or image.size!=size or image.getchannel("A").getbbox() is None:
                     raise SystemExit(f"Invalid or blank visual asset: {path} {image.mode} {image.size}")
         report["dimensions"][folder]={"count":count,"size":list(size)}
-    face_dir=root/"entity"/"faces"
-    for nose in range(1,3):
-        for mouth in range(1,4):
-            for eyes in range(1,7):
-                face_texture(nose,mouth,eyes).save(face_dir/f"nose_{nose}_mouth_{mouth}_eyes_{eyes}.png",optimize=True)
-    hair_texture().save(root/"entity"/"hair"/"hair_base.png",optimize=True)
     report_path=Path(args.report)
     report_path.parent.mkdir(parents=True,exist_ok=True)
     report_path.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
