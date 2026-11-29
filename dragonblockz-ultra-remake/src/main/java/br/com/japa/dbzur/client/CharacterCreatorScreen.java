@@ -86,6 +86,7 @@ public final class CharacterCreatorScreen extends Screen {
 
         graphics.drawCenteredString(font, Component.translatable("screen.dbzur.character_creator"), width / 2, panelY + 10, 0xFFF4F7FF);
         graphics.drawString(font, Component.translatable("screen.dbzur.choose_race"), panelX + 12, panelY + 45, 0xFFB9CBE0);
+        graphics.drawString(font, Component.literal(RaceAppearanceCatalog.displayName(selectedRace)), panelX + 112, panelY + 45, 0xFF7DD6F4);
 
         renderEraTabs(graphics);
         renderRaceGrid(graphics, mouseX, mouseY);
@@ -131,14 +132,28 @@ public final class CharacterCreatorScreen extends Screen {
 
             ResourceLocation portrait = RaceAppearanceCatalog.portraitTexture(race, selectedEra);
             int imageX = x + (cellWidth - 2 - imageSize) / 2;
-            int imageY = y + Math.max(1, (cellHeight - imageSize) / 2);
+            int imageY = y + (cellHeight >= 48
+                ? Math.max(1, (cellHeight - imageSize - 11) / 2)
+                : Math.max(1, (cellHeight - imageSize) / 2));
             graphics.blit(portrait, imageX, imageY, 0, 0, imageSize, imageSize, 64, 64);
+            if (cellHeight >= 48) {
+                String label = compactName(RaceAppearanceCatalog.displayName(race));
+                graphics.drawCenteredString(font, label, x + (cellWidth - 2) / 2,
+                    y + cellHeight - 11, selected ? 0xFFFFFFFF : 0xFFB8C7D8);
+            }
 
             if (hovered || selected) {
                 String name = RaceAppearanceCatalog.displayName(race);
                 graphics.renderTooltip(font, Component.literal(name), mouseX, mouseY);
             }
         }
+    }
+
+    private static String compactName(String name) {
+        if (name.length() <= 13) {
+            return name;
+        }
+        return name.substring(0, 12) + "…";
     }
 
     private void renderAppearanceOptions(GuiGraphics graphics) {
