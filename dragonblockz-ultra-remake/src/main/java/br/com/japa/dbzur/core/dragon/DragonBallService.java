@@ -2,7 +2,6 @@ package br.com.japa.dbzur.core.dragon;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
 
 public final class DragonBallService {
