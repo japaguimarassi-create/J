@@ -10,5 +10,17 @@ public interface ICharacterProgression extends INBTSerializable<CompoundTag> {
 
     long addValue(LongStat stat, long delta);
 
+    String getRaceId();
+
+    void setRaceId(String raceId);
+
+    String getClassId();
+
+    void setClassId(String classId);
+
+    String getActiveFormId();
+
+    void setActiveFormId(String formId);
+
     void copyFrom(ICharacterProgression source);
 }
