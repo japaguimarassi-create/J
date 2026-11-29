@@ -33,13 +33,27 @@ public final class RaceAppearanceCatalog {
     }
 
     public static ResourceLocation texture(String raceId) {
+        return texture(raceId, "z");
+    }
+
+    public static ResourceLocation texture(String raceId, String era) {
         String key = RACE_IDS.contains(raceId) ? raceId : "human";
-        return new ResourceLocation("dbzur", "textures/entity/races/" + key + ".png");
+        String style = supportsEra(era) ? era : "z";
+        return new ResourceLocation("dbzur", "textures/entity/races/" + key + "_" + style + ".png");
     }
 
     public static ResourceLocation skinTexture(String raceId) {
+        return texture(raceId, "z");
+    }
+
+    public static ResourceLocation skinTexture(String raceId, String era) {
+        return texture(raceId, era);
+    }
+
+    public static ResourceLocation portraitTexture(String raceId, String era) {
         String key = RACE_IDS.contains(raceId) ? raceId : "human";
-        return new ResourceLocation("dbzur", "textures/entity/races/" + key + ".png");
+        String style = supportsEra(era) ? era : "z";
+        return new ResourceLocation("dbzur", "textures/gui/races/" + key + "_" + style + ".png");
     }
 
     public static String displayName(String raceId) {
