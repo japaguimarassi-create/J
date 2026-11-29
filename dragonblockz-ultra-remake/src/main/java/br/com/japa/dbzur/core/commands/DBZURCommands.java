@@ -10,6 +10,8 @@ import br.com.japa.dbzur.core.progression.ProgressionCapability;
 import br.com.japa.dbzur.core.progression.TrainingService;
 import br.com.japa.dbzur.core.races.RaceSelectionService;
 import br.com.japa.dbzur.core.techniques.TechniqueService;
+import br.com.japa.dbzur.network.DBZURNetwork;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.Commands;
@@ -67,6 +69,56 @@ public final class DBZURCommands {
                                     ? "Race selected: " + result.displayName() + " | Power: " + data.getValue(LongStat.POWER_LEVEL)
                                     : "Race selection rejected: " + result.reason()
                             ));
+                            if (result.success()) DBZURNetwork.sync(player, data);
+                        });
+                        return 1;
+                    })))
+                .then(Commands.literal("appearance")
+                    .then(Commands.literal("face")
+                        .then(Commands.argument("nose", IntegerArgumentType.integer(1, 2))
+                            .then(Commands.argument("mouth", IntegerArgumentType.integer(1, 3))
+                                .then(Commands.argument("eyes", IntegerArgumentType.integer(1, 6))
+                                    .executes(context -> {
+                                        ServerPlayer player = context.getSource().getPlayerOrException();
+                                        int nose = IntegerArgumentType.getInteger(context, "nose") - 1;
+                                        int mouth = IntegerArgumentType.getInteger(context, "mouth") - 1;
+                                        int eyes = IntegerArgumentType.getInteger(context, "eyes") - 1;
+                                        player.getCapability(ProgressionCapability.PLAYER).ifPresent(data -> {
+                                            data.setAppearanceEnabled(true);
+                                            data.setNoseStyle(nose);
+                                            data.setMouthStyle(mouth);
+                                            data.setEyeStyle(eyes);
+                                            DBZURNetwork.sync(player, data);
+                                            player.sendSystemMessage(Component.literal("Face updated: nose " + (nose + 1) + ", mouth " + (mouth + 1) + ", eyes " + (eyes + 1) + "."));
+                                        });
+                                        return 1;
+                                    })))))
+                    .then(Commands.literal("hair")
+                        .then(Commands.argument("style", IntegerArgumentType.integer(1, 6))
+                            .then(Commands.argument("color", IntegerArgumentType.integer(1, 8))
+                                .executes(context -> {
+                                    ServerPlayer player = context.getSource().getPlayerOrException();
+                                    int style = IntegerArgumentType.getInteger(context, "style") - 1;
+                                    int color = IntegerArgumentType.getInteger(context, "color") - 1;
+                                    player.getCapability(ProgressionCapability.PLAYER).ifPresent(data -> {
+                                        data.setAppearanceEnabled(true);
+                                        data.setHairStyle(style);
+                                        data.setHairColor(color);
+                                        DBZURNetwork.sync(player, data);
+                                        player.sendSystemMessage(Component.literal("Hair updated: style " + (style + 1) + ", color " + (color + 1) + "."));
+                                    });
+                                    return 1;
+                                })))))
+                    .then(Commands.literal("reset").executes(context -> {
+                        ServerPlayer player = context.getSource().getPlayerOrException();
+                        player.getCapability(ProgressionCapability.PLAYER).ifPresent(data -> {
+                            data.setNoseStyle(0);
+                            data.setMouthStyle(0);
+                            data.setEyeStyle(0);
+                            data.setHairStyle(1);
+                            data.setHairColor(0);
+                            DBZURNetwork.sync(player, data);
+                            player.sendSystemMessage(Component.literal("Appearance reset."));
                         });
                         return 1;
                     })))
