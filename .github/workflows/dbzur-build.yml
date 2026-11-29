@@ -50,8 +50,8 @@ jobs:
             'https://cdn.modrinth.com/data/nZdsLVQX/versions/ZeuCrViq/DBC%20Reimagined%20V4.zip' \
             -o dbc-reference-downloads/dbc-reimagined-v4.zip
           python tools/inspect_dbc_reference_packs.py \
-            build/dbc-reference/diogo92-hd.zip \
-            build/dbc-reference/dbc-reimagined-v4.zip
+            dbc-reference-downloads/diogo92-hd.zip \
+            dbc-reference-downloads/dbc-reimagined-v4.zip
 
       - name: Generate and validate visual assets
         working-directory: dragonblockz-ultra-remake
