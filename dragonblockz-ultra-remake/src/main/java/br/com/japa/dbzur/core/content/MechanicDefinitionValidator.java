@@ -67,7 +67,7 @@ public final class MechanicDefinitionValidator {
     }
 
     private static void validateActor(JsonObject parameters, ResourceLocation id) {
-        for (String key : List.of("actor_role", "faction", "race_family", "model_profile", "dialogue", "visual_era")) {
+        for (String key : List.of("actor_role", "faction", "race_family", "model_profile", "dialogue")) {
             JsonElement value = parameters.get(key);
             if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString() ||
                 value.getAsString().isBlank()) {
@@ -78,7 +78,7 @@ public final class MechanicDefinitionValidator {
         if (!List.of("enemy", "master", "mentor", "ally").contains(role)) {
             throw new IllegalArgumentException("unsupported actor role '" + role + "': " + id);
         }
-        String era = parameters.get("visual_era").getAsString();
+        String era = parameters.has("visual_era") ? parameters.get("visual_era").getAsString() : "z";
         if (!List.of("classic", "z", "gt", "super").contains(era)) {
             throw new IllegalArgumentException("unsupported actor visual era: " + id);
         }
