@@ -119,7 +119,46 @@ tasks.register('validateMechanicsCatalog') {
     }
 }
 
-tasks.named('check') { dependsOn 'validateMechanicsCatalog' }
+
+tasks.register('validateVisualAssets') {
+    group = 'verification'
+    description = 'Validates all actor, race, face and hair texture resources.'
+    def specs = [
+        [path: 'textures/entity/actors', count: 12, width: 128, height: 128],
+        [path: 'textures/entity/races', count: 24, width: 64, height: 64],
+        [path: 'textures/entity/faces', count: 36, width: 64, height: 64],
+        [path: 'textures/entity/hair', count: 1, width: 64, height: 64],
+        [path: 'textures/gui/races', count: 24, width: 64, height: 64]
+    ]
+    doLast {
+        def assetRoot = file('src/main/resources/assets/dbzur')
+        int total = 0
+        specs.each { spec ->
+            def directory = new File(assetRoot, spec.path)
+            def pngs = fileTree(directory).matching { include '**/*.png' }.files
+            if (pngs.size() != spec.count) {
+                throw new GradleException("Visual assets ${spec.path}: expected ${spec.count}, found ${pngs.size()}")
+            }
+            pngs.each { png ->
+                byte[] bytes = png.bytes
+                byte[] signature = [(byte)0x89, (byte)0x50, (byte)0x4e, (byte)0x47,
+                                    (byte)0x0d, (byte)0x0a, (byte)0x1a, (byte)0x0a] as byte[]
+                if (bytes.length < 24 || !java.util.Arrays.equals(java.util.Arrays.copyOfRange(bytes, 0, 8), signature)) {
+                    throw new GradleException("Invalid PNG file: ${png}")
+                }
+                int width = java.nio.ByteBuffer.wrap(bytes).getInt(16)
+                int height = java.nio.ByteBuffer.wrap(bytes).getInt(20)
+                if (width != spec.width || height != spec.height) {
+                    throw new GradleException("Invalid dimensions for ${png}: ${width}x${height}")
+                }
+                total++
+            }
+        }
+        logger.lifecycle("Validated ${total} original visual textures across 5 resource groups.")
+    }
+}
+
+tasks.named('check') { dependsOn 'validateMechanicsCatalog', 'validateVisualAssets' }
 tasks.named('test') { useJUnitPlatform() }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 tasks.named('jar') {
