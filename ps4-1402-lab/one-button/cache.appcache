@@ -1,0 +1,14 @@
+CACHE MANIFEST
+# JBherePS4 offline research lab v1.7.0
+
+CACHE:
+./
+./index.html
+./main.js
+./probe.js
+./sw.js
+./manifest.webmanifest
+./evidence.json
+
+NETWORK:
+*
