@@ -22,6 +22,7 @@ Um único mod Forge e um único JAR. Os domínios abaixo são módulos internos,
 | Story | sagas, eventos, mestres, missões, NPCs e chefes |
 | Social | grupos, alianças, rivalidades e multiplayer |
 | Client | HUD, telas, animações, modelos, renderização e efeitos |
+| ServerServices | homes, warps, spawn, TPA, viagens seguras e políticas administrativas configuráveis |
 | Compatibility | adaptadores opcionais sem dependências obrigatórias |
 
 ## Estado do jogador
@@ -30,9 +31,9 @@ A Capability do jogador é a fonte persistente de verdade. Estatísticas de prog
 
 ## Mecânicas orientadas a dados
 
-As definições JSON ficam em data/dbzur/dbzur/<categoria>/<id>.json. Um listener de recarga de recursos Forge valida cada definição e publica snapshots imutáveis indexados por categoria e ResourceLocation. As categorias atuais são raças, classes, formas, técnicas, planetas, missões, mestres, traços, desejos, etapas de vida, receitas e eventos.
+As definições JSON ficam em data/dbzur/dbzur/<categoria>/<id>.json. Um listener de recarga de recursos Forge valida cada definição e publica snapshots imutáveis indexados por categoria e ResourceLocation. As 13 categorias atuais são raças, classes, formas, técnicas, planetas, missões, mestres, traços, desejos, etapas de vida, receitas, eventos e atores.
 
-A tarefa Gradle validateMechanicsCatalog verifica 896 definições não vazias, contagens por categoria, campos necessários e a estrutura principal. Um registro de dados é um contrato de conteúdo: ele não significa que a entidade, gerador de dimensão, interface ou agendador correspondente esteja concluído.
+O catálogo atual contém 911 definições preenchidas: 24 raças, 24 classes, 128 formas, 256 técnicas, 64 planetas, 128 missões, 64 mestres, 64 traços, 32 desejos, 16 etapas de vida, 64 receitas, 32 eventos e 15 perfis de atores. A tarefa Gradle validateMechanicsCatalog verifica as contagens, categorias e campos obrigatórios. A validação estrutural não substitui a validação semântica de todos os intervalos e referências cruzadas. Um registro de dados é um contrato de conteúdo: ele não significa que a entidade, gerador de dimensão, interface ou agendador correspondente esteja concluído.
 
 ## Autoridade do gameplay
 
@@ -63,6 +64,6 @@ Cada conjunto terá um identificador de ciclo, origem e sete posições/entidade
 
 ## Modelos e atores integrados
 
-O domínio de atores mantém uma entidade persistente orientada a perfis para mestres, NPCs, aliados e inimigos. O perfil define identidade, facção, raça, modelo, atributos, hostilidade, diálogo e recursos anatômicos. O renderer cliente mantém geometria articulada e animações compartilhadas; novos tipos de anatomia devem ser adicionados como partes do rig e ativados por perfil, evitando duplicação de IA e entidades.
+O domínio de atores mantém uma entidade persistente orientada a perfis para mestres, NPCs, aliados e inimigos. Atores devem alimentar objetivos de missões, diálogos, facções, combate e eventos por identificadores estáveis. O perfil define identidade, facção, raça, modelo, atributos, hostilidade, diálogo e recursos anatômicos. O renderer cliente mantém geometria articulada e animações compartilhadas; novos tipos de anatomia devem ser adicionados como partes do rig e ativados por perfil, evitando duplicação de IA e entidades.
 
 Corpos planetários visuais usam uma entidade sincronizada própria e uma malha esférica UV procedural no renderer cliente. O identificador do planeta é persistido e sincronizado, e seleciona material e escala. Esse objeto visual não deve ser confundido com dimensão jogável, geração de terreno ou simulação orbital, que precisam ser integradas ao domínio Universe/World.
