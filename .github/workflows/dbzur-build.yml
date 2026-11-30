@@ -54,7 +54,7 @@ jobs:
       - name: Publish generated texture assets
         if: github.event_name != 'pull_request'
         env:
-          BRANCH_NAME: \${{ github.ref_name }}
+          BRANCH_NAME: ${{ github.ref_name }}
         working-directory: dragonblockz-ultra-remake
         run: |
           git config user.name "github-actions[bot]"
@@ -62,7 +62,7 @@ jobs:
           git add src/main/resources/assets/dbzur/textures
           if ! git diff --cached --quiet; then
             git commit -m "art: generate original low-resolution textures [skip ci]"
-            git push origin "HEAD:\${BRANCH_NAME}"
+            git push origin "HEAD:${BRANCH_NAME}"
           fi
 
       - name: Upload mod artifact
