@@ -18,9 +18,9 @@ def load_config(path: Path) -> ForgeConfig:
 
 def batch_from_memmap(data: np.memmap, batch_size: int, sequence_length: int, device: torch.device):
     starts = np.random.randint(0, len(data) - sequence_length - 1, size=batch_size)
-    x = np.stack([data[start : start + sequence_length] for start in starts]).astype(np.int64)
-    y = np.stack([data[start + 1 : start + sequence_length + 1] for start in starts]).astype(np.int64)
-    return torch.from_numpy(x).to(device), torch.from_numpy(y).to(device)
+    tokens = np.stack([data[start : start + sequence_length + 1] for start in starts]).astype(np.int64)
+    token_tensor = torch.from_numpy(tokens).to(device)
+    return token_tensor, token_tensor
 
 
 def main():

@@ -69,7 +69,7 @@ def read_project(root: Path, max_file_bytes: int):
     for path in root.rglob("*"):
         if not path.is_file() or any(part in EXCLUDED_PARTS for part in path.parts):
             continue
-        if path.name.lower() in {".env", ".env.local", ".npmrc", "credentials.json", "secrets.json"}:
+        if path.name.lower().startswith(".env") or path.name.lower() in {".npmrc", "credentials.json", "secrets.json"}:
             continue
         if path.suffix.lower() not in CODE_EXTENSIONS or path.stat().st_size > max_file_bytes:
             continue
