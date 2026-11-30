@@ -28,7 +28,7 @@ RAW = {
     "dragonkin":"80a66f,233629,4c6540,d7ae51,1b2a1f",
     "elite_saiyan":"b88a69,191a22,2b3a53,dcb452,161d2b",
     "frost_demon":"dee8f5,253152,5576b1,b167c1,202946",
-    "glind":"97b9db,222d5b,466298,d cbb5a,1b254d",
+    "glind":"97b9db,222d5b,466298,dcbb5a,1b254d",
     "half_saiyan":"c9997c,261f1e,3a4865,dab052,1e1a1d",
     "hera":"a997be,27223e,4d4b70,dcae4f,1d1a30",
     "human":"c1916f,2e221d,bf4634,4a80a9,241a18",
@@ -43,7 +43,7 @@ RAW = {
     "tuffle":"b1ab9d,28323b,506672,bc643e,1e272e",
     "yardratian":"85b29d,232d3c,4c5b6b,c66076,1a2430",
 }
-RACES = {k: tuple(tuple(bytes.fromhex(v[i:i+6])) for i in range(0,30,6)) for k,v in RAW.items()}
+RACES = {k: tuple(tuple(bytes.fromhex(color)) for color in v.split(",")) for k,v in RAW.items()}
 ACTORS = {
     "android_sentinel":"human","arcosian_guard":"arcosian","bio_android_stalker":"bio_android",
     "cerealian_sniper":"cerealian","demon_raider":"demon","galactic_soldier":"human",
