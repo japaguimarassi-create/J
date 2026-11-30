@@ -100,7 +100,7 @@ def face(d,x,y,skin,hair):
 
 def era_colors(race, era):
     skin,hair,cloth,accent,dark=RACES[race]
-    ecloth,eaccent,metal=(tuple(bytes.fromhex(c[i:i+2] for i in range(0,6,2))) for c in ERAS[era])
+    ecloth,eaccent,metal=(tuple(int(c[i:i+2],16) for i in (0,2,4)) for c in ERAS[era])
     return skin,hair,blend(cloth,ecloth),blend(accent,eaccent),blend(metal,accent,.24),dark
 
 def skin_texture(race,era):
