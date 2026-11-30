@@ -1,39 +1,30 @@
 # Limites de propriedade intelectual
 
-Este repositório público contém uma implementação independente.
+Este repositório contém uma implementação independente, fan-made e não oficial.
 
-## DBC e JRMCore
+## Dragon Block C e JRMCore
 
-Os JARs DBC 1.4.85 e JRMCore 1.3.51 fornecidos como referência contêm LICENSE.TXT. O texto limita modificação e redistribuição de código/binários sem permissão escrita e proíbe o uso de código, texturas, sons e outros recursos como base de mods. O uso privado de referência não equivale a autorização de publicação.
+Os termos publicados pela JinGames restringem o uso dos mods e recursos como base de outros mods e a redistribuição sem autorização. Portanto, este projeto não inclui código extraído/decompilado, classes adaptadas, texturas, modelos, sons, animações, binários ou recursos JBRA de DBC/JRMCore.
 
-A página atual de termos da JinGames também informa que seus mods/recursos não podem ser usados como base de outros mods e restringe redistribuição. Portanto, este repositório não inclui:
-- código extraído ou decompilado de DBC/JRMCore;
-- classes copiadas ou adaptadas dos JARs;
-- texturas, modelos, sons, animações ou outros assets do DBC;
-- arquivos binários originais ou modificados;
-- recursos JBRA ou de addons sem licença/autorização compatível.
+Uma portação literal baseada nesses recursos exige autorização escrita dos titulares. Sem essa autorização, o projeto implementa mecânicas gerais de forma própria, orientada por documentação pública e observação da experiência de jogo.
 
-Uma portação literal baseada no código original exige autorização escrita dos titulares. Sem essa autorização, o projeto segue uma implementação independente baseada em funcionalidades gerais descritas em documentação pública.
+## DragonMineZ, DMZ e addons
 
-## DMZ e addons
+Os JARs enviados foram inspecionados como referências. Nenhum código, classe, recurso, textura, modelo, som, animação, mixin ou arquivo binário desses mods é incorporado. A inspeção de dimensões/paletas/estrutura não equivale a autorização de reutilização.
 
-DMZ, DMZ Plus, Generations, DBC Additions, DBC Reforged e outros projetos são referências de funcionalidades. Nenhum código, modelo, textura, som ou arquivo de seus repositórios/JARs será incorporado sem verificar a licença específica e respeitar seus termos.
+## Resource packs
+
+DBC Reimagined V4 e outros packs foram considerados apenas como referência de linguagem visual. Os PNGs atuais são gerados pelo próprio `tools/generate_visual_assets.py`; não são conversões, recolorações ou adaptações de arquivos externos. O workflow não baixa packs de terceiros.
+
+## Bibliotecas
+
+GeckoLib, TerraBlender, FTB, ExtraLib e demais bibliotecas permanecem referências ou possíveis integrações opcionais. O core não depende delas e não copia seu código.
 
 ## Identidade
 
-Este é um projeto fan-made e não oficial. Não existe afiliação, aprovação ou patrocínio dos titulares de Dragon Ball, JinGames, DragonMineZ, Mojang ou Microsoft.
+Este projeto não é afiliado, aprovado ou patrocinado por JinGames, DragonMineZ, Mojang, Microsoft ou titulares de Dragon Ball.
 
-## Fontes legais
-
-- Termos atuais JinGames: https://main.jingames.net/license/
-- Página oficial do DBC: https://main.jingames.net/minecraft-mods/dragon-block-c/
-- Página DBC no CurseForge (All Rights Reserved): https://www.curseforge.com/minecraft/mc-mods/jingames-dragon-block-c/license
-
-
-## Uploaded reference mods and libraries
-
-The uploaded DragonMineZ, DMZ Super, ExtraQuests, ExtraLib, FTB, GeckoLib and TerraBlender JARs were inspected as reference materials only. Their code, classes, binaries, models, textures, sounds, animations, mixins and other resources are not copied or adapted into this project.
-
-The inspected metadata identifies different terms across these projects: DragonMineZ and DMZ Super use GPL-family licensing; FTB Quests, Teams, Chunks, Essentials and Library identify All Rights Reserved terms; ExtraQuests and ExtraLib identify MIT; GeckoLib identifies MIT; TerraBlender identifies LGPL-3.0-only. Exact version and dependency details are recorded in `docs/REFERENCE_MODS_AUDIT.md`.
-
-The Ultra Remake continues to target one JAR with no required gameplay mods beyond Forge. A future optional compatibility adapter may call a supported external API when that mod is installed, but the core gameplay must continue to work without it. Optional integration does not authorize copying the other project's source or assets.
+Fontes legais:
+- Termos JinGames: https://main.jingames.net/license/
+- DBC oficial: https://main.jingames.net/minecraft-mods/dragon-block-c/
+- Licença DBC no CurseForge: https://www.curseforge.com/minecraft/mc-mods/jingames-dragon-block-c/license

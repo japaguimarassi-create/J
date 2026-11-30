@@ -114,3 +114,28 @@ Fontes:
 6. Usar long em quantidades persistentes que crescem.
 7. Tornar espaço e planetas parte do gameplay principal.
 8. Projetar multiplayer e servidor dedicado desde a primeira versão.
+
+
+## 6. Pesquisa visual — texturas-base DBC e DragonMineZ
+
+Esta seção separa a pesquisa externa da inspeção dos JARs fornecidos.
+
+### DBC
+
+O projeto DBC Reimagined é apresentado no Modrinth como um resource pack **16×** para a experiência clássica do Dragon Block C. A página mostra uma linguagem visual de Minecraft com volumes simples, paletas contidas, silhuetas fortes e texturas de roupas, NPCs, itens e equipamentos. Foi usado como referência de resolução e leitura em jogo, não como fonte de arquivos: https://modrinth.com/resourcepack/dbc-reimagined. <Cite refs={["turn102768search4","turn102768image0"]}/>
+
+### DragonMineZ
+
+A inspeção local do JAR DragonMineZ 2.0.2 enviado encontrou forte presença de mapas de entidade em 64×64 e 128×128, além de imagens menores em 16×16 e 32×32 para recursos compactos. Isso sustenta uma base 64×64 para skins e 128×128 para o rig de atores, sem necessidade de ampliar tudo para alta resolução. Os tamanhos foram observados nos arquivos enviados, não inferidos de screenshots.
+
+A variante comunitária chamada DMZ HD Texturepack é anunciada como 512× ou superior. Ela não representa o alvo deste projeto: https://www.curseforge.com/minecraft/texture-packs/dmz-hd-texturepack. <Cite refs={["turn102768search2"]}/>
+
+### Decisão visual DBZUR
+
+- Skins UV do jogador: 64×64.
+- Retratos, decalques faciais e atlas de cabelo: 64×64.
+- NPCs/atores e fallbacks do renderer: 128×128.
+- Pixel art com paletas limitadas, sombras por face, detalhes em clusters pequenos e sem filtros de suavização.
+- Nenhuma textura do DBC, DMZ ou resource pack externo é importada ou adaptada.
+
+A escolha favorece compatibilidade com os UVs, leitura em tela pequena e baixo custo de memória. O teste final de qualidade precisa ocorrer dentro do cliente Forge, porque um atlas validado em PNG ainda pode revelar erros de UV, escala ou sobreposição no renderer.

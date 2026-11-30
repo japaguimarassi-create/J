@@ -11,9 +11,10 @@ on:
     paths:
       - 'dragonblockz-ultra-remake/**'
       - '.github/workflows/dbzur-build.yml'
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -21,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -38,34 +41,29 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Download and import licensed DBC Reimagined textures
+      - name: Generate and validate original low-resolution textures
         working-directory: dragonblockz-ultra-remake
         run: |
           python -m pip install --disable-pip-version-check Pillow
-          python tools/audit_dbc_pack_assets.py --out audit/dbc-pack-audit
           python tools/generate_visual_assets.py
-          python tools/import_dbc_reimagined_assets.py \
-            --archive audit/dbc-pack-audit/dbc-reimagined-v4-source.zip \
-            --resources src/main/resources/assets/dbzur/textures \
-            --report audit/dbc-texture-import-report.json
 
-      - name: Build and test
+      - name: Build and run tests
         working-directory: dragonblockz-ultra-remake
         run: gradle clean build --no-daemon
 
-      - name: Upload DBC source audit
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dbzur-dbc-texture-source-audit
-          path: |
-            dragonblockz-ultra-remake/audit/dbc-pack-audit/AUDIT.txt
-            dragonblockz-ultra-remake/audit/dbc-pack-audit/asset-inventory.json
-            dragonblockz-ultra-remake/audit/dbc-pack-audit/archive-index.txt
-            dragonblockz-ultra-remake/audit/dbc-pack-audit/contact-sheets/
-            dragonblockz-ultra-remake/audit/dbc-pack-audit/source-notices/
-            dragonblockz-ultra-remake/audit/dbc-texture-import-report.json
-          if-no-files-found: warn
+      - name: Publish generated texture assets
+        if: github.event_name != 'pull_request'
+        env:
+          BRANCH_NAME: \${{ github.ref_name }}
+        working-directory: dragonblockz-ultra-remake
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main/resources/assets/dbzur/textures
+          if ! git diff --cached --quiet; then
+            git commit -m "art: generate original low-resolution textures [skip ci]"
+            git push origin "HEAD:\${BRANCH_NAME}"
+          fi
 
       - name: Upload mod artifact
         if: success()
@@ -74,3 +72,4 @@ jobs:
           name: dbzur-forge-1.20.1
           path: dragonblockz-ultra-remake/build/libs/*.jar
           if-no-files-found: error
+          retention-days: 14
