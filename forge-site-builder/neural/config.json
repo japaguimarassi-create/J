@@ -1,0 +1,14 @@
+{
+  "model_type": "forge_decoder_deepnorm",
+  "layers": 256,
+  "hidden_size": 512,
+  "attention_heads": 8,
+  "intermediate_size": 1024,
+  "vocab_size": 16384,
+  "max_sequence_length": 4096,
+  "dropout": 0.0,
+  "layer_norm_epsilon": 1e-5,
+  "rope_theta": 10000.0,
+  "gradient_checkpointing": true,
+  "special_tokens": ["<pad>", "<unk>", "<bos>", "<eos>", "<fim_prefix>", "<fim_middle>", "<fim_suffix>"]
+}
