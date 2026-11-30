@@ -1,23 +1,60 @@
 # FORGE Neural Core
 
-Trainable decoder-only Transformer specialized for software-engineering text. The Python engine is separate from Vercel's static UI and is not executed inside a Vercel Serverless Function.
+## Scope
 
-Architecture: 256 decoder blocks, hidden width 512, 8 causal attention heads, 1,024-unit GELU feed-forward layers, RoPE, LayerNorm, DeepNorm initialization, 16,384-token BPE vocabulary, tied input/output embeddings, and 4,096-token context.
+A 256-block decoder-only Transformer architecture with deterministic, depth-scaled initialization. This is an experimental neural-network core, not a trained programming model and not the active website generator. FORGE continues to use its configured Gemini endpoint to create sites.
 
-Input is a tokenizer ID mapped through an embedding table with 16,384 rows and 512 columns. The output has 16,384 logits per position, one score per next-token candidate. This is the standard next-token language-model interface.
+No optimizer, dataset training run, learned checkpoint, or claim of programming knowledge is included. Changing initialization values can improve numerical stability, but cannot teach programming syntax, semantics, frameworks, or natural language. Untrained logits are not useful code completions.
 
-The selected architecture has about 546 million trainable parameters. FP32 weights alone require about 2.0 GiB; mixed-precision weights about 1.0 GiB. Gradients, optimizer states, and activations need several more GiB. This is not a small mobile model; practical training needs a CUDA GPU with substantial VRAM.
+## Architecture
 
-DeepNorm initialization uses alpha=(2M)^(1/4) and beta=(8M)^(-1/4) for a decoder with M blocks. This stabilizes initialization but does not teach programming. No trained weights or checkpoint are included. Training requires a large licensed corpus, deduplication, secret and personal-data removal, held-out tests, and human review. Perfect weights cannot be guaranteed.
+- 256 decoder blocks, each with hidden width 512.
+- 8 query heads and 4 key/value heads (grouped-query attention).
+- 64 dimensions per attention head.
+- 1,024-unit GELU feed-forward network per block.
+- Pre-LayerNorm residual blocks.
+- Q/K RMSNorm and rotary positional embeddings (RoPE).
+- Causal scaled dot-product attention.
+- Shared token embedding and output projection.
+- 16,384 token IDs and a 4,096-token context.
+- Deterministic initialization seed 2026.
 
-Prepare data:
-    python -m pip install -r requirements.txt
-    python prepare_data.py --input ./corpus.jsonl --output ./data
+## Initialization
 
-Train on CUDA:
-    python train.py --config config.json --data ./data --output ./checkpoints --steps 10000 --batch-size 1 --sequence-length 1024 --gradient-accumulation 16
+Embedding, Q/K/V, and feed-forward input matrices use a zero-mean normal distribution with standard deviation 0.02.
 
-Generate:
-    python generate.py --checkpoint ./checkpoints/step-10000.pt --tokenizer ./data/tokenizer.json --prompt "Create a tested Python CLI"
+Attention output and feed-forward output matrices use 0.02 / sqrt(2 × 256), approximately 0.0008838835. Normalization scales start at 1; normalization biases start at 0. Initialization runs in a forked RNG context so it does not modify the caller's global random state. The output projection is tied to the input embedding matrix.
 
-JSONL rows may contain text, prompt plus completion, or messages. A project folder can also be used as a private reference corpus, but one project alone cannot teach general programming. Use only data you own or are licensed to use. Start by testing the model with a tiny ForgeConfig before attempting full training.
+The residual-output scaling keeps each block close to an identity transformation at initialization. Pre-normalization protects the residual stream from repeated post-normalization rescaling. Grouped-query attention reduces key/value projection parameters while retaining eight query heads.
+
+## Input and output
+
+Input: integer token IDs with shape [batch, sequence], where each ID is in [0, 16383].
+
+Output: logits with shape [batch, sequence, 16384]. Every output position scores the next-token vocabulary. This is a language-model interface, not a direct HTML/CSS/JavaScript compiler.
+
+## Parameter count and memory
+
+The configured architecture has exactly 478,708,736 parameters:
+
+- FP32 weights: 1.78 GiB.
+- FP16/BF16 weights: 0.89 GiB.
+- Runtime memory is larger due to activations, temporary attention tensors, and framework overhead.
+
+The full 256 × 512 model is not practical to run in a Vercel Serverless Function or on a low-memory phone. The web app uses Gemini for code generation; this experimental core remains separate.
+
+## Validation
+
+Run:
+
+    python -m pip install torch
+    python test_model.py
+
+The test suite checks forward shape and finite logits, next-token loss shape, causal masking, deterministic initialization, invalid-input rejection, gradient flow through a 256-block reduced-width stress model (without an optimizer step), and the exact parameter/memory estimate for the full configuration.
+
+## Boundaries
+
+- Stable initialization is not training.
+- A nonzero gradient check is a numerical test, not a model update.
+- No programming capability is claimed without learned weights and held-out task evaluations.
+- "Perfect weights" cannot be derived from layer count or hand-picked constants alone.

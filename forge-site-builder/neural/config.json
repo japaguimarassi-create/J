@@ -1,14 +1,17 @@
 {
-  "model_type": "forge_decoder_deepnorm",
+  "model_type": "forge_decoder_prenorm_gqa",
   "layers": 256,
   "hidden_size": 512,
   "attention_heads": 8,
+  "key_value_heads": 4,
   "intermediate_size": 1024,
   "vocab_size": 16384,
   "max_sequence_length": 4096,
   "dropout": 0.0,
-  "layer_norm_epsilon": 1e-5,
+  "norm_epsilon": 0.00001,
   "rope_theta": 10000.0,
+  "init_std": 0.02,
+  "init_seed": 2026,
   "gradient_checkpointing": true,
   "special_tokens": ["<pad>", "<unk>", "<bos>", "<eos>", "<fim_prefix>", "<fim_middle>", "<fim_suffix>"]
 }
