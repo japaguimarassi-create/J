@@ -16,6 +16,7 @@ function normalizeFiles(files) {
     const file = String(entry.file || "").replace(/\\/g, "/").replace(/^\/+/, "");
     const parts = file.split("/");
     if (!file || file.length > 240 || parts.some((part) => !part || part === "." || part === "..") || /[\u0000-\u001f]/.test(file)) throw new Error(`Caminho de arquivo inválido: ${file.slice(0, 80)}`);
+    if (/(^|\/)(\.env(?:\..*)?|secrets?\.(?:json|ya?ml)|credentials?\.json)$/i.test(file)) throw new Error("Arquivos de credenciais não podem ser publicados.");
     if (paths.has(file)) throw new Error(`Arquivo duplicado: ${file}`);
     paths.add(file);
     if (typeof entry.data !== "string" || !["utf-8", "base64"].includes(entry.encoding || "utf-8")) throw new Error(`Conteúdo inválido: ${file}`);
@@ -54,11 +55,11 @@ async function vercelFetch(path, token, options = {}) {
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "Método não permitido." });
-  const token = req.headers["x-vercel-token"];
-  if (typeof token !== "string" || token.length < 12 || token.length > 500) return res.status(401).json({ error: "Conecte sua conta Vercel primeiro." });
+  const token = process.env.VERCEL_ACCESS_TOKEN || req.headers["x-vercel-token"];
+  if (typeof token !== "string" || token.length < 12 || token.length > 500) return res.status(401).json({ error: "Conexão persistente ausente. Configure VERCEL_ACCESS_TOKEN nas variáveis de ambiente do projeto Vercel." });
   const body = req.body || {};
   const projectName = String(body.projectName || "").toLowerCase();
-  const teamId = body.teamId || "";
+  const teamId = body.teamId || process.env.VERCEL_TEAM_ID || "";
   if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(projectName)) return res.status(400).json({ error: "Nome do projeto inválido." });
   if (!validTeamId(teamId)) return res.status(400).json({ error: "Team ID inválido." });
   let files;
@@ -83,34 +84,12 @@ module.exports = async function handler(req, res) {
       return res.status(existing.response.status).json({ error: existing.data.error?.message || "Não foi possível consultar o projeto na Vercel." });
     }
     const target = body.target === "preview" ? "preview" : "production";
-    const deploymentBody = {
-      name: projectName,
-      project: project.id || project.projectId || projectName,
-      files,
-      target,
-      cleanUrls: true,
-      trailingSlash: false
-    };
-    if (created) {
-      deploymentBody.projectSettings = {
-        framework,
-        buildCommand: null,
-        devCommand: null,
-        installCommand: null,
-        outputDirectory: null
-      };
-    }
+    const deploymentBody = { name: projectName, project: project.id || project.projectId || projectName, files, target, cleanUrls: true, trailingSlash: false };
+    if (created) deploymentBody.projectSettings = { framework, buildCommand: null, devCommand: null, installCommand: null, outputDirectory: null };
     const deployQuery = `${query ? `${query}&` : "?"}skipAutoDetectionConfirmation=1`;
     const deployed = await vercelFetch(`/v13/deployments${deployQuery}`, token, { method: "POST", body: JSON.stringify(deploymentBody) });
     if (!deployed.response.ok) return res.status(deployed.response.status).json({ error: deployed.data.error?.message || "A Vercel não conseguiu iniciar o deploy." });
-    return res.status(200).json({
-      id: deployed.data.id || deployed.data.uid,
-      url: deployed.data.url,
-      state: deployed.data.readyState || deployed.data.status || "BUILDING",
-      projectId: project.id || null,
-      projectCreated: created,
-      target
-    });
+    return res.status(200).json({ id: deployed.data.id || deployed.data.uid, url: deployed.data.url, state: deployed.data.readyState || deployed.data.status || "BUILDING", projectId: project.id || null, projectCreated: created, target });
   } catch {
     return res.status(502).json({ error: "Falha de comunicação com a Vercel. Tente novamente." });
   }

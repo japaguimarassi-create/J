@@ -3,10 +3,10 @@ const VERCEL_API = "https://api.vercel.com";
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "GET") return res.status(405).json({ error: "Método não permitido." });
-  const token = req.headers["x-vercel-token"];
+  const token = process.env.VERCEL_ACCESS_TOKEN || req.headers["x-vercel-token"];
   const id = String(req.query.id || "");
-  const teamId = String(req.query.teamId || "");
-  if (typeof token !== "string" || token.length < 12) return res.status(401).json({ error: "Token Vercel ausente." });
+  const teamId = String(req.query.teamId || process.env.VERCEL_TEAM_ID || "");
+  if (typeof token !== "string" || token.length < 12) return res.status(401).json({ error: "Conexão Vercel ausente." });
   if (!/^[A-Za-z0-9_-]{8,120}$/.test(id)) return res.status(400).json({ error: "ID de deploy inválido." });
   if (teamId && !/^team_[A-Za-z0-9]+$/.test(teamId)) return res.status(400).json({ error: "Team ID inválido." });
   try {
