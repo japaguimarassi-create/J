@@ -42,12 +42,12 @@ jobs:
         working-directory: dragonblockz-ultra-remake
         run: |
           python -m pip install --disable-pip-version-check Pillow
-          python tools/audit_dbc_pack_assets.py --out build/dbc-pack-audit
+          python tools/audit_dbc_pack_assets.py --out audit/dbc-pack-audit
           python tools/generate_visual_assets.py
           python tools/import_dbc_reimagined_assets.py \
-            --archive build/dbc-pack-audit/dbc-reimagined-v4-source.zip \
+            --archive audit/dbc-pack-audit/dbc-reimagined-v4-source.zip \
             --resources src/main/resources/assets/dbzur/textures \
-            --report build/dbc-texture-import-report.json
+            --report audit/dbc-texture-import-report.json
 
       - name: Build and test
         working-directory: dragonblockz-ultra-remake
@@ -59,12 +59,12 @@ jobs:
         with:
           name: dbzur-dbc-texture-source-audit
           path: |
-            dragonblockz-ultra-remake/build/dbc-pack-audit/AUDIT.txt
-            dragonblockz-ultra-remake/build/dbc-pack-audit/asset-inventory.json
-            dragonblockz-ultra-remake/build/dbc-pack-audit/archive-index.txt
-            dragonblockz-ultra-remake/build/dbc-pack-audit/contact-sheets/
-            dragonblockz-ultra-remake/build/dbc-pack-audit/source-notices/
-            dragonblockz-ultra-remake/build/dbc-texture-import-report.json
+            dragonblockz-ultra-remake/audit/dbc-pack-audit/AUDIT.txt
+            dragonblockz-ultra-remake/audit/dbc-pack-audit/asset-inventory.json
+            dragonblockz-ultra-remake/audit/dbc-pack-audit/archive-index.txt
+            dragonblockz-ultra-remake/audit/dbc-pack-audit/contact-sheets/
+            dragonblockz-ultra-remake/audit/dbc-pack-audit/source-notices/
+            dragonblockz-ultra-remake/audit/dbc-texture-import-report.json
           if-no-files-found: warn
 
       - name: Upload mod artifact
