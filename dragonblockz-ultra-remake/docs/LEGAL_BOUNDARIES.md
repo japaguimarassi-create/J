@@ -28,3 +28,12 @@ Este é um projeto fan-made e não oficial. Não existe afiliação, aprovação
 - Termos atuais JinGames: https://main.jingames.net/license/
 - Página oficial do DBC: https://main.jingames.net/minecraft-mods/dragon-block-c/
 - Página DBC no CurseForge (All Rights Reserved): https://www.curseforge.com/minecraft/mc-mods/jingames-dragon-block-c/license
+
+
+## Uploaded reference mods and libraries
+
+The uploaded DragonMineZ, DMZ Super, ExtraQuests, ExtraLib, FTB, GeckoLib and TerraBlender JARs were inspected as reference materials only. Their code, classes, binaries, models, textures, sounds, animations, mixins and other resources are not copied or adapted into this project.
+
+The inspected metadata identifies different terms across these projects: DragonMineZ and DMZ Super use GPL-family licensing; FTB Quests, Teams, Chunks, Essentials and Library identify All Rights Reserved terms; ExtraQuests and ExtraLib identify MIT; GeckoLib identifies MIT; TerraBlender identifies LGPL-3.0-only. Exact version and dependency details are recorded in `docs/REFERENCE_MODS_AUDIT.md`.
+
+The Ultra Remake continues to target one JAR with no required gameplay mods beyond Forge. A future optional compatibility adapter may call a supported external API when that mod is installed, but the core gameplay must continue to work without it. Optional integration does not authorize copying the other project's source or assets.

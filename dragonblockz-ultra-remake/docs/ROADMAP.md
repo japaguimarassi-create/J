@@ -17,8 +17,8 @@
 - [x] Consumo e regeneração básicos de Ki/stamina, com intervalo configurável.
 - [x] Seleção de raça por catálogo, atributos-base, reservas e recálculo de poder.
 - [x] Definições de raça, classe, forma e técnica em datapack.
-- [ ] Revisão técnica e teste em cliente/servidor dedicado.
-- [ ] Persistência e sincronização após morte, relog e viagem dimensional.
+- [ ] Revisão técnica do ciclo completo e teste real em cliente/servidor dedicado após morte, relog e viagem dimensional.
+- [x] Implementação no código de persistência e hooks de sincronização para login, respawn, troca de dimensão e atualizações periódicas.
 - [ ] Tela completa de criação e aparência.
 
 ## Fase 2 — Combate e transformações
@@ -95,10 +95,11 @@
 
 ## Validação automatizada mais recente
 
-- Commit: 84e1d93a64c79748033cddd66a204fd396003bbe
-- Workflow: https://github.com/japaguimarassi-create/J/actions/runs/46274807900
+- Commit: 82a834b6054f2dfa8c7beb3dacc26aa4fd229b76
+- Workflow #119: https://github.com/japaguimarassi-create/J/actions/runs/46306597148
 - Resultado: BUILD SUCCESSFUL
-- Catálogo: 896 definições verificadas em 12 categorias.
-- Artifact: https://github.com/japaguimarassi-create/J/actions/runs/46274807900/artifacts/15315667845
+- Catálogo: 911 definições verificadas em 13 categorias, incluindo 15 perfis de atores.
+- Recursos visuais: 289 arquivos verificados em cinco grupos.
+- Artifact: https://github.com/japaguimarassi-create/J/actions/runs/46306597148/artifacts/15328530680
 - Teste dentro do cliente Minecraft e servidor dedicado: ainda pendente.
-- Ledger de Esferas: implementação inicial adicionada; build desta revisão ainda pendente.
+- Ledger de Esferas e testes unitários: incluídos na execução #119 e aprovados pela CI.

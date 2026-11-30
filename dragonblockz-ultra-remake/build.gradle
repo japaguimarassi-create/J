@@ -163,7 +163,7 @@ tasks.register('validateVisualAssets') {
                 total++
             }
         }
-        logger.lifecycle("Validated ${total} original visual textures across 5 resource groups.")
+        logger.lifecycle("Validated ${total} visual files across 5 resource groups.")
     }
 }
 

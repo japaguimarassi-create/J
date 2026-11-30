@@ -16,9 +16,9 @@
 - Comandos de perfil, catálogo, raça, treino, transformação, técnica, ciclo de Esferas e concessão administrativa de TP.
 - Ledger persistente das sete Esferas no SavedData do Overworld: ciclo, dimensão, posição, coleta única e UUID do coletor.
 - Coleta de esfera validada pelo servidor por dimensão e proximidade; avanço de ciclo bloqueado até as sete coletas.
-- Testes unitários de ciclo, coleta duplicada, IDs inválidos e restauração NBT adicionados; aguardam execução no CI.
+- Testes unitários de ciclo, coleta duplicada, IDs inválidos e restauração NBT executados com sucesso na CI #119.
 - Parser, validador, catálogo imutável e recarga de definições datapack.
-- 896 definições JSON preenchidas e validador Gradle de contagem, categorias e campos obrigatórios.
+- 911 definições JSON preenchidas em 13 categorias, incluindo 15 perfis de atores; o validador Gradle verifica contagens, categorias e campos obrigatórios.
 
 ## Conteúdo somente em dados
 
@@ -47,6 +47,6 @@ A existência de JSON não significa que o sistema completo já seja jogável:
 
 ## Política de validação
 
-A execução GitHub Actions #12, commit 84e1d93a64c79748033cddd66a204fd396003bbe, concluiu com sucesso antes da implementação do ledger. O novo código e os testes de Esferas ainda aguardam confirmação de uma execução CI. O log confirma BUILD SUCCESSFUL, testes unitários aprovados e Validated 896 mechanics definitions across 12 categories. O JAR foi enviado como artifact dbzur-forge-1.20.1.
+A execução GitHub Actions #119, commit 82a834b6054f2dfa8c7beb3dacc26aa4fd229b76, concluiu com sucesso depois da implementação do ledger. O log confirma BUILD SUCCESSFUL, testes automatizados aprovados, 911 definições em 13 categorias e 289 arquivos visuais validados. O JAR foi enviado como artifact dbzur-forge-1.20.1: https://github.com/japaguimarassi-create/J/actions/runs/46306597148. Isso comprova compilação e testes automatizados, mas não inicialização dentro do cliente nem servidor dedicado.
 
 Um build Gradle bem-sucedido valida compilação e testes automatizados. O gate do catálogo valida quantidade e formato JSON. Nenhum dos dois prova funcionamento dentro do Minecraft. Cliente e servidor dedicado precisam ser iniciados e exercitados antes de marcar esses sistemas como testados no jogo.
