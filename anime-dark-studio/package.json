@@ -1,0 +1,9 @@
+{
+  "name": "anime-dark-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js && node --check api/connect.js && node --check api/session.js && node --check api/disconnect.js && node --check api/generate.js && node --check api/narration.js && node --check api/task.js && node --check api/download.js"
+  }
+}

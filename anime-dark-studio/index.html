@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Crie vídeos dark de anime a partir de um prompt com cenas cinematográficas geradas por IA.">
+  <title>Anime Dark Studio</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Anime Dark Studio">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>ANIME DARK</strong><small>STUDIO</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="create"><span class="nav-icon">✦</span><span>Novo vídeo</span></button>
+      <button class="nav-item" data-view="history"><span class="nav-icon">◷</span><span>Histórico</span><span class="nav-count" id="historyCount">0</span></button>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <div class="connection-top"><span class="status-dot" id="connectionDot"></span><span id="connectionLabel">Runway desconectado</span></div>
+          <p>Conecte sua chave para gerar vídeos reais.</p>
+          <button class="text-button" id="openSettings">Configurar conexão <span>↗</span></button>
+        </div>
+        <div class="sidebar-foot"><span class="tiny-mark">AD</span><span>Versão 0.1 · Preview</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark small"><span></span><span></span><span></span></span><strong>ANIME DARK</strong></div>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumbCurrent">Criar vídeo</strong></div>
+        <div class="topbar-actions"><span class="secure-label"><span>⌁</span> Sessão protegida</span><button class="icon-button" id="topSettings" aria-label="Configurações">⚙</button></div>
+      </header>
+
+      <section class="view active" id="createView">
+        <div class="hero-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> IA PARA ANIME DARK <span class="eyebrow-dot"></span> CRIAÇÃO CINEMATOGRÁFICA</div>
+            <h1>Transforme ideias em<br><span>histórias sombrias.</span></h1>
+            <p class="hero-copy">Um prompt. Cinco cenas conectadas. Uma atmosfera que prende até o último segundo.</p>
+          </div>
+          <div class="hero-stamp"><span class="stamp-orbit"></span><strong>AI</strong><small>VIDEO<br>ENGINE</small></div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="panel editor-panel">
+            <div class="panel-heading"><div><span class="step-label">01 / CONCEITO</span><h2>Descreva seu vídeo</h2></div><span class="panel-icon">✧</span></div>
+            <label class="field-label" for="promptInput">PROMPT PRINCIPAL <span>OBRIGATÓRIO</span></label>
+            <textarea id="promptInput" maxlength="1600" placeholder="Ex.: Uma teoria sombria sobre o verdadeiro potencial de Sukuna, revelando o detalhe que todos ignoraram..." required></textarea>
+            <div class="textarea-foot"><span>Seja específico sobre o anime, personagem, teoria ou acontecimento.</span><span id="promptCount">0 / 1600</span></div>
+            <div class="prompt-chips"><button type="button" class="prompt-chip" data-prompt="Uma teoria sombria que muda a forma de enxergar o personagem principal">Teoria sombria</button><button type="button" class="prompt-chip" data-prompt="E se o personagem tivesse escolhido o caminho oposto? Mostre as consequências">E se...? </button><button type="button" class="prompt-chip" data-prompt="A origem esquecida de um vilão e o segredo que explica suas ações">Origem do vilão</button><button type="button" class="prompt-chip" data-prompt="Uma batalha hipotética com tensão crescente e um desfecho inesperado">Batalha hipotética</button></div>
+
+            <div class="section-divider"></div>
+            <div class="panel-heading compact"><div><span class="step-label">02 / DIREÇÃO</span><h2>Configure o resultado</h2></div></div>
+            <div class="option-grid">
+              <div class="option-block">
+                <label class="field-label">DURAÇÃO</label>
+                <div class="segmented" id="durationOptions"><button type="button" data-value="5">5s</button><button type="button" data-value="10">10s</button><button type="button" class="selected" data-value="15">15s</button></div>
+                <span class="field-hint">Até 5 cenas automáticas</span>
+              </div>
+              <div class="option-block">
+                <label class="field-label">FORMATO</label>
+                <div class="select-wrap"><select id="ratioSelect"><option value="720:1280">9:16 · Shorts / Reels</option><option value="1280:720">16:9 · YouTube</option><option value="960:960">1:1 · Quadrado</option></select><span class="select-arrow">⌄</span></div>
+                <span class="field-hint">Vertical recomendado para dark</span>
+              </div>
+            </div>
+            <div class="audio-option"><div class="audio-copy"><span class="audio-symbol">♫</span><div><strong>Áudio cinematográfico</strong><small>Ambiência e sons gerados junto com as cenas</small></div></div><label class="switch"><input type="checkbox" id="audioToggle" checked><span></span></label></div>
+
+            <div class="section-divider"></div>
+            <div class="panel-heading compact"><div><span class="step-label">03 / NARRAÇÃO</span><h2>Adicione uma voz</h2><span class="optional-tag">OPCIONAL</span></div></div>
+            <label class="field-label" for="narrationInput">TEXTO DA NARRAÇÃO <span>ATÉ 2.000 CARACTERES</span></label>
+            <textarea class="narration-area" id="narrationInput" maxlength="2000" placeholder="Cole o roteiro que deseja narrar em português. O áudio será gerado separadamente em MP3 para sincronizar no editor."></textarea>
+            <div class="narration-foot"><span>Voz masculina profunda · português</span><span id="narrationCount">0 / 2000</span></div>
+
+            <div class="action-row"><div class="cost-note"><span class="cost-dot"></span><span>O Runway pode cobrar créditos por geração.</span></div><button class="primary-button" id="generateButton"><span class="button-icon">✦</span><span>Gerar vídeo</span><span class="button-arrow">↗</span></button></div>
+            <p class="form-error" id="formError" role="alert"></p>
+          </section>
+
+          <section class="panel preview-panel">
+            <div class="preview-heading"><div><span class="step-label">OUTPUT / PREVIEW</span><h2>Seu próximo projeto</h2></div><span class="live-pill"><i></i> READY</span></div>
+            <div class="preview-stage" id="previewStage">
+              <div class="stage-grid"></div><div class="stage-glow"></div><div class="stage-rings"><span></span><span></span><span></span></div>
+              <div class="stage-center"><div class="play-emblem"><span>▶</span></div><span class="stage-caption">YOUR STORY STARTS HERE</span><strong>ANIME <em>DARK</em></strong><small>5 SHOTS · CINEMATIC AI</small></div>
+              <div class="stage-corner top-left">AD / 001</div><div class="stage-corner top-right">09:16</div><div class="stage-corner bottom-left">WAITING FOR PROMPT</div><div class="stage-corner bottom-right">● REC</div>
+            </div>
+            <div class="generation-progress hidden" id="generationProgress"><div class="progress-top"><span id="progressTitle">Preparando geração</span><span id="progressPercent">0%</span></div><div class="progress-track"><span id="progressBar"></span></div><p id="progressDetail">Enviando prompt para o motor de vídeo...</p></div>
+            <div class="result-area hidden" id="resultArea">
+              <div class="result-top"><div><span class="step-label">GERAÇÃO CONCLUÍDA</span><strong>Seu vídeo está pronto</strong></div><span class="success-mark">✓</span></div>
+              <video id="outputVideo" controls playsinline preload="metadata"></video>
+              <div class="result-actions"><a class="download-button" id="downloadVideo" href="#" download>↓ Baixar MP4</a><button class="subtle-button" id="newVideoButton">Novo vídeo</button></div>
+            </div>
+            <div class="narration-result hidden" id="narrationResult"><div class="narration-result-head"><span>♫</span><div><strong>Narração gerada</strong><small>Faixa MP3 separada</small></div><a id="downloadNarration" href="#" download>Baixar MP3 ↗</a></div><audio id="narrationAudio" controls></audio></div>
+            <div class="preview-meta"><div><span class="meta-icon">▣</span><span><strong>5 cenas</strong><small>Sequência automática</small></span></div><div><span class="meta-icon">◉</span><span><strong>Anime dark</strong><small>Direção visual</small></span></div><div><span class="meta-icon">↗</span><span><strong>MP4</strong><small>Download direto</small></span></div></div>
+            <div class="provider-note"><span>ⓘ</span><p>Vídeos são gerados pelo Runway. O link de origem expira; baixe o MP4 assim que a geração terminar.</p></div>
+          </section>
+        </div>
+        <footer class="page-footer"><span>ANIME DARK STUDIO <i>©</i> 2026</span><span>FEITO PARA HISTÓRIAS QUE NÃO SAEM DA CABEÇA.</span></footer>
+      </section>
+
+      <section class="view history-view" id="historyView">
+        <div class="history-header"><div><div class="eyebrow"><span class="eyebrow-line"></span> BIBLIOTECA LOCAL</div><h1>Seus <span>projetos.</span></h1><p>As gerações ficam registradas neste navegador. Baixe os vídeos assim que estiverem prontos.</p></div><button class="outline-button" id="backToCreate">＋ Novo projeto</button></div>
+        <div class="history-list" id="historyList"></div>
+        <div class="empty-history" id="emptyHistory"><div class="empty-icon">◷</div><strong>Nenhum projeto ainda</strong><p>Suas criações aparecerão aqui depois da primeira geração.</p><button class="primary-button" id="emptyCreate">Criar primeiro vídeo ↗</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" id="closeSettings" aria-label="Fechar">×</button>
+      <div class="modal-icon">⌁</div><span class="step-label">CONEXÃO DO PROVEDOR</span><h2 id="settingsTitle">Conecte o Runway</h2><p>Use uma chave de API do Runway Dev. Ela será enviada por HTTPS e mantida apenas em um cookie HttpOnly de sessão, sem ser salva no histórico ou em banco de dados.</p>
+      <label class="field-label" for="apiKeyInput">RUNWAY API KEY</label><input id="apiKeyInput" type="password" autocomplete="off" placeholder="Cole sua chave de API aqui">
+      <div class="key-actions"><a href="https://dev.runwayml.com/" target="_blank" rel="noopener noreferrer">Criar chave no Runway Dev ↗</a><button class="primary-button" id="saveKeyButton">Conectar ↗</button></div>
+      <div class="connected-actions hidden" id="connectedActions"><span><i></i> Chave conectada nesta sessão</span><button class="text-button danger" id="disconnectButton">Desconectar</button></div>
+      <p class="modal-footnote">A geração de vídeo e a narração podem consumir créditos da conta Runway. O app não oferece créditos gratuitos nem armazena sua chave.</p>
+      <p class="form-error" id="settingsError" role="alert"></p>
+    </section>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

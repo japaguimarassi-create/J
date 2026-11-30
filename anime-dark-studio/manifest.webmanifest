@@ -1,0 +1,11 @@
+{
+  "name": "Anime Dark Studio",
+  "short_name": "Anime Dark",
+  "description": "Crie vídeos dark de anime a partir de prompts.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
+  "icons": []
+}
