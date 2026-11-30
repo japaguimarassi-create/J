@@ -41,7 +41,12 @@ def test_causal_mask():
     with torch.no_grad():
         output_first = model(first)["logits"]
         output_second = model(second)["logits"]
-    assert torch.allclose(output_first[:, :3], output_second[:, :3], atol=1e-5, rtol=1e-5)
+    assert torch.allclose(
+        output_first[:, :3],
+        output_second[:, :3],
+        atol=1e-5,
+        rtol=1e-5,
+    )
 
 
 def test_reproducible_initialization():
@@ -54,6 +59,14 @@ def test_reproducible_initialization():
         second.blocks[0].attention.query.weight,
     )
     assert first.parameter_count() == second.parameter_count()
+
+
+def test_global_rng_is_preserved():
+    torch.manual_seed(891)
+    before = torch.random.get_rng_state()
+    ForgeCodeModel(make_config())
+    after = torch.random.get_rng_state()
+    assert torch.equal(before, after)
 
 
 def test_invalid_inputs():
@@ -71,6 +84,22 @@ def test_invalid_inputs():
         pass
     else:
         raise AssertionError("Floating-point token IDs were accepted")
+
+    try:
+        model(torch.tensor([[4]], dtype=torch.long), torch.tensor([[4]], dtype=torch.long))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("A one-token labeled sequence was accepted")
+
+
+def test_bfloat16_inference():
+    model = ForgeCodeModel(make_config()).eval().to(torch.bfloat16)
+    tokens = torch.randint(0, 128, (1, 16), dtype=torch.long)
+    with torch.no_grad():
+        logits = model(tokens)["logits"]
+    assert logits.dtype == torch.bfloat16
+    assert torch.isfinite(logits).all()
 
 
 def test_256_layer_gradient_flow():
@@ -96,13 +125,56 @@ def test_256_layer_gradient_flow():
     assert first_gradient.norm().item() > 0
     assert last_gradient.norm().item() > 0
 
-    report = {
+    return {
         "first_query_gradient_norm": first_gradient.norm().item(),
         "last_query_gradient_norm": last_gradient.norm().item(),
         "output_loss": loss.item(),
     }
-    del model
-    return report
+
+
+def test_256_layer_activation_stability():
+    reports = []
+    for seed in (2026, 2027, 2028):
+        config = make_config(
+            vocab_size=96,
+            hidden_size=128,
+            layers=256,
+            attention_heads=8,
+            key_value_heads=4,
+            intermediate_size=256,
+            max_sequence_length=16,
+            init_seed=seed,
+        )
+        model = ForgeCodeModel(config).eval()
+        layer_rms = []
+        hooks = [
+            block.register_forward_hook(
+                lambda module, inputs, output: layer_rms.append(
+                    float(output.detach().float().square().mean().sqrt())
+                )
+            )
+            for block in model.blocks
+        ]
+        tokens = torch.randint(0, config.vocab_size, (1, 16), dtype=torch.long)
+        with torch.no_grad():
+            logits = model(tokens)["logits"]
+        for hook in hooks:
+            hook.remove()
+
+        assert len(layer_rms) == 256
+        assert torch.isfinite(logits).all()
+        assert min(layer_rms) > 0.005
+        assert max(layer_rms) < 0.1
+
+        reports.append({
+            "seed": seed,
+            "layers_measured": len(layer_rms),
+            "minimum_hidden_rms": min(layer_rms),
+            "maximum_hidden_rms": max(layer_rms),
+        })
+        del model
+
+    return reports
 
 
 def test_full_architecture_parameter_estimate():
@@ -126,18 +198,30 @@ def run():
         test_output_and_loss,
         test_causal_mask,
         test_reproducible_initialization,
+        test_global_rng_is_preserved,
         test_invalid_inputs,
+        test_bfloat16_inference,
     ]
     results = []
     for check in checks:
         check()
         results.append({"test": check.__name__, "passed": True})
 
-    gradient_report = test_256_layer_gradient_flow()
-    results.append({"test": "test_256_layer_gradient_flow", "passed": True, **gradient_report})
-
-    architecture_report = test_full_architecture_parameter_estimate()
-    results.append({"test": "test_full_architecture_parameter_estimate", "passed": True, **architecture_report})
+    results.append({
+        "test": "test_256_layer_gradient_flow",
+        "passed": True,
+        **test_256_layer_gradient_flow(),
+    })
+    results.append({
+        "test": "test_256_layer_activation_stability",
+        "passed": True,
+        "seeds": test_256_layer_activation_stability(),
+    })
+    results.append({
+        "test": "test_full_architecture_parameter_estimate",
+        "passed": True,
+        **test_full_architecture_parameter_estimate(),
+    })
 
     print({"status": "passed", "tests": results})
 

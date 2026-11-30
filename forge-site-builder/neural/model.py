@@ -290,6 +290,10 @@ class ForgeCodeModel(nn.Module):
             raise TypeError("input_ids must use int32 or int64")
         if labels is not None and labels.shape != input_ids.shape:
             raise ValueError("labels must have the same shape as input_ids")
+        if labels is not None and input_ids.shape[1] < 2:
+            raise ValueError("at least two tokens are required when labels are supplied")
+        if labels is not None and labels.dtype != torch.int64:
+            raise TypeError("labels must use int64")
 
         sequence = input_ids.shape[1]
         cosine, sine = self.rotary(

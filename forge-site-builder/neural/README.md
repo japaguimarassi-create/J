@@ -50,7 +50,7 @@ Run:
     python -m pip install torch
     python test_model.py
 
-The test suite checks forward shape and finite logits, next-token loss shape, causal masking, deterministic initialization, invalid-input rejection, gradient flow through a 256-block reduced-width stress model (without an optimizer step), and the exact parameter/memory estimate for the full configuration.
+The test suite checks forward shape and finite logits, next-token loss shape, causal masking, deterministic initialization without changing the caller's RNG state, invalid-input handling, BF16 inference, gradient flow through a 256-block reduced-width stress model (without an optimizer step), and activation stability across all 256 blocks for three initialization seeds. A full-width 256 × 512 CPU forward pass was also run with a reduced 128-token vocabulary; it returned finite logits. The default vocabulary's exact parameter count and memory estimate are computed separately.
 
 ## Boundaries
 
