@@ -165,7 +165,7 @@ def score_records(
             item["rank"] = rank
         variants[variant] = {
             "candidate_count": len(ranking),
-            "question_count_per_candidate": len(expected_questions),
+            "question_count_per_candidate": len(common_question_ids),
             "question_ids": sorted(common_question_ids),
             "ranking": ranking,
         }
