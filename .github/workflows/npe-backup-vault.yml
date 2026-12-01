@@ -1,0 +1,157 @@
+name: NPE Backup Vault
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Source branch, tag or commit to back up
+        required: false
+        default: npe/cloud-platform-research-2026
+  schedule:
+    - cron: "17 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: npe-backup-vault
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE_REF: ${{ inputs.source_ref || 'npe/cloud-platform-research-2026' }}
+    steps:
+      - name: Checkout selected source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || 'npe/cloud-platform-research-2026' }}
+          path: source
+          persist-credentials: false
+
+      - name: Checkout backup branch
+        uses: actions/checkout@v4
+        with:
+          ref: npe/backup-vault
+          path: vault
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create source snapshot and manifest
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          source_commit="$(git -C source rev-parse HEAD)"
+          source_branch="$SOURCE_REF"
+          timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          snapshot_id="source-$timestamp-${source_commit:0:12}"
+          snapshot_dir="vault/npe-backups/snapshots/$snapshot_id"
+          mkdir -p "$snapshot_dir/files"
+
+          copy_path() {
+            local item="$1"
+            if [[ -e "source/$item" ]]; then
+              mkdir -p "$snapshot_dir/files/$(dirname "$item")"
+              cp -a "source/$item" "$snapshot_dir/files/$item"
+            fi
+          }
+
+          copy_path README.md
+          copy_path npe-cloud
+          copy_path npe
+
+          find "$snapshot_dir/files" -type d \( \
+            -name .git -o -name node_modules -o -name .venv -o -name venv \
+            -o -name __pycache__ -o -name .cache -o -name checkpoints \
+            -o -name datasets -o -name runs -o -name logs -o -name artifacts \
+            -o -name dist -o -name build \
+          \) -prune -exec rm -rf {} +
+
+          find "$snapshot_dir/files" -type f \( \
+            -name '.env' -o -name '.env.*' -o -name '*.pem' -o -name '*.key' \
+            -o -name '*.p12' -o -name '*.pfx' -o -name '*.tfstate' \
+            -o -name '*.tfstate.*' -o -name '*.safetensors' -o -name '*.ckpt' \
+            -o -name '*.pt' -o -name '*.pth' -o -name '*.bin' \
+            -o -name '*.tar' -o -name '*.tar.gz' -o -name '*.zip' \
+            -o -name '*.sqlite' -o -name '*.db' \
+          \) -delete
+
+          if [[ -z "$(find "$snapshot_dir/files" -type f -print -quit)" ]]; then
+            echo "No allowlisted source files found; refusing empty snapshot."
+            exit 1
+          fi
+
+          python3 - "$snapshot_dir" "$source_branch" "$source_commit" "$snapshot_id" <<'PY'
+          import hashlib
+          import json
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          source_ref, source_commit, backup_id = sys.argv[2:]
+          base = root / "files"
+          artifacts = []
+
+          for path in sorted(p for p in base.rglob("*") if p.is_file()):
+              data = path.read_bytes()
+              relative = path.relative_to(base).as_posix()
+              git_header = b"blob " + str(len(data)).encode("ascii") + b"\\0"
+              artifacts.append({
+                  "path": relative,
+                  "size_bytes": len(data),
+                  "git_blob_sha1": hashlib.sha1(git_header + data).hexdigest(),
+                  "sha256": hashlib.sha256(data).hexdigest(),
+                  "storage": "github_branch"
+              })
+
+          manifest = {
+              "schema_version": 1,
+              "backup_id": backup_id,
+              "created_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+              "kind": "source_snapshot",
+              "source": {
+                  "repository": "japaguimarassi-create/J",
+                  "branch": source_ref,
+                  "commit": source_commit
+              },
+              "artifacts": artifacts,
+              "verification": {
+                  "status": "verified",
+                  "method": "SHA-256 and Git blob SHA-1 calculated for every copied file"
+              },
+              "omitted": [
+                  {"path": "model weights, datasets, caches and secrets", "reason": "excluded by backup policy"}
+              ]
+          }
+          (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+          (root / "SHA256SUMS").write_text(
+              "".join(f"{item['sha256']}  files/{item['path']}\\n" for item in artifacts),
+              encoding="utf-8"
+          )
+          print(f"Created {backup_id} with {len(artifacts)} files")
+          PY
+
+      - name: Verify snapshot checksums
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          snapshot_dir="$(find vault/npe-backups/snapshots -mindepth 1 -maxdepth 1 -type d -name 'source-*' | sort | tail -n 1)"
+          test -n "$snapshot_dir"
+          (cd "$snapshot_dir" && sha256sum --check SHA256SUMS)
+
+      - name: Commit snapshot to backup branch
+        shell: bash
+        working-directory: vault
+        run: |
+          set -Eeuo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add npe-backups/snapshots
+          if git diff --cached --quiet; then
+            echo "No new snapshot changes."
+            exit 0
+          fi
+          git commit -m "NPE source backup $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push origin HEAD:npe/backup-vault
