@@ -21,13 +21,11 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      SOURCE_REF: ${{ inputs.source_ref || 'npe/cloud-platform-research-2026' }}
     steps:
       - name: Checkout selected source
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.source_ref || 'npe/cloud-platform-research-2026' }}
+          ref: \${{ inputs.source_ref || 'npe/cloud-platform-research-2026' }}
           path: source
           persist-credentials: false
 
@@ -36,92 +34,156 @@ jobs:
         with:
           ref: npe/backup-vault
           path: vault
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: \${{ secrets.GITHUB_TOKEN }}
 
-      - name: Create source snapshot and manifest
+      - name: Create filtered source snapshot
+        id: snapshot
+        env:
+          SOURCE_REF: \${{ inputs.source_ref || 'npe/cloud-platform-research-2026' }}
         shell: bash
         run: |
           set -Eeuo pipefail
           source_commit="$(git -C source rev-parse HEAD)"
-          source_branch="$SOURCE_REF"
-          if grep -Fq "\"commit\": \"$source_commit\"" vault/npe-backups/registry/index.json 2>/dev/null; then
-            echo "This exact source commit is already backed up; skipping duplicate snapshot."
-            exit 0
-          fi
-          timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
-          snapshot_id="source-$timestamp-${source_commit:0:12}"
-          snapshot_dir="vault/npe-backups/snapshots/$snapshot_id"
-          mkdir -p "$snapshot_dir/files"
-
-          copy_path() {
-            local item="$1"
-            if [[ -e "source/$item" ]]; then
-              mkdir -p "$snapshot_dir/files/$(dirname "$item")"
-              cp -a "source/$item" "$snapshot_dir/files/$item"
-            fi
-          }
-
-          copy_path README.md
-          copy_path npe-cloud
-          copy_path npe
-
-          find "$snapshot_dir/files" -type d \( \
-            -name .git -o -name node_modules -o -name .venv -o -name venv \
-            -o -name __pycache__ -o -name .cache -o -name checkpoints \
-            -o -name datasets -o -name runs -o -name logs -o -name artifacts \
-            -o -name dist -o -name build \
-          \) -prune -exec rm -rf {} +
-
-          find "$snapshot_dir/files" -type f \( \
-            -name '.env' -o -name '.env.*' -o -name '*.pem' -o -name '*.key' \
-            -o -name '*.p12' -o -name '*.pfx' -o -name '*.tfstate' \
-            -o -name '*.tfstate.*' -o -name '*.safetensors' -o -name '*.ckpt' \
-            -o -name '*.pt' -o -name '*.pth' -o -name '*.bin' \
-            -o -name '*.tar' -o -name '*.tar.gz' -o -name '*.zip' \
-            -o -name '*.sqlite' -o -name '*.db' \
-          \) -delete
-
-          if [[ -z "$(find "$snapshot_dir/files" -type f -print -quit)" ]]; then
-            echo "No allowlisted source files found; refusing empty snapshot."
-            exit 1
-          fi
-
-          python3 - "$snapshot_dir" "$source_branch" "$source_commit" "$snapshot_id" <<'PY'
+          python3 - "$source_commit" "$SOURCE_REF" <<'PY'
           import hashlib
           import json
+          import os
           import re
+          import shutil
           import sys
           from datetime import datetime, timezone
           from pathlib import Path
 
-          root = Path(sys.argv[1])
-          source_ref, source_commit, backup_id = sys.argv[2:]
-          base = root / "files"
-          artifacts = []
+          source_commit, source_ref = sys.argv[1:]
+          source_root = Path("source").resolve(strict=True)
+          vault_root = Path("vault").resolve(strict=True)
+          index_path = vault_root / "npe-backups/registry/index.json"
+          index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.is_file() else {
+              "schema_version": 1,
+              "repository": "japaguimarassi-create/J",
+              "branch": "npe/backup-vault",
+              "snapshots": [],
+              "external_artifacts": [],
+              "notes": ["Large binary artifacts are stored outside ordinary Git."]
+          }
 
+          for entry in index.get("snapshots", []):
+              if entry.get("source", {}).get("commit") == source_commit:
+                  print("Exact source commit already has a backup; no duplicate snapshot created.")
+                  Path(os.environ["GITHUB_OUTPUT"]).write_text("snapshot_id=SKIPPED\n", encoding="utf-8")
+                  raise SystemExit(0)
+
+          allowed_roots = ("README.md", "npe-cloud", "npe")
+          allowed_suffixes = {
+              ".md", ".txt", ".json", ".jsonl", ".yaml", ".yml", ".toml",
+              ".py", ".sh", ".js", ".jsx", ".ts", ".tsx", ".html", ".css",
+              ".sql", ".xml", ".ini", ".cfg", ".lock"
+          }
+          allowed_names = {".gitignore", "Dockerfile", "Makefile", "LICENSE"}
+          skipped_dirs = {
+              ".git", ".venv", "venv", "node_modules", "__pycache__", ".cache",
+              "cache", "datasets", "data", "checkpoints", "runs", "logs",
+              "artifacts", "dist", "build"
+          }
+          secret_name = re.compile(
+              r"(^|[/_.-])(?:\.env(?:$|[._-])|id_rsa|id_ed25519|credentials?|secrets?|"
+              r"tokens?|private[-_]?key|passwords?|service[-_]?accounts?)(?:[/_.-]|$)",
+              re.I
+          )
           secret_patterns = [
               re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
               re.compile(rb"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
               re.compile(rb"\bAKIA[0-9A-Z]{16}\b"),
-              re.compile(rb"""(?i)\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\b\s*[:=]\s*['"][^'"]{12,}['"]"""),
+              re.compile(rb"""(?i)\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\b\s*[:=]\s*['"][^'"]{12,}['"]""")
           ]
-          secret_names = re.compile(r"(^|[/_.-])(.env($|[._-])|id_rsa|id_ed25519|credentials?|secrets?|private[-_]?key|passwords?)([/_.-]|$)", re.I)
+          max_file_bytes = 2 * 1024 * 1024
+          max_total_bytes = 50 * 1024 * 1024
+          included = []
+          omitted = {}
+          total_bytes = 0
+          snapshot_time = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+          backup_id = f"source-{snapshot_time}-{source_commit[:12]}"
+          snapshot_dir = vault_root / "npe-backups/snapshots" / backup_id
+          files_root = snapshot_dir / "files"
+          files_root.mkdir(parents=True, exist_ok=False)
 
-          for path in sorted(p for p in base.rglob("*") if p.is_file()):
-              relative = path.relative_to(base).as_posix()
-              if secret_names.search(relative):
-                  raise SystemExit(f"Refusing snapshot: sensitive filename detected: {relative}")
-              data = path.read_bytes()
+          def omit(reason):
+              omitted[reason] = omitted.get(reason, 0) + 1
+
+          candidates = []
+          for root_name in allowed_roots:
+              root = source_root / root_name
+              if not root.exists() or root.is_symlink():
+                  continue
+              if root.is_file():
+                  candidates.append(root)
+                  continue
+              for current, dirs, names in os.walk(root, topdown=True, followlinks=False):
+                  current_path = Path(current)
+                  safe_dirs = []
+                  for name in sorted(dirs):
+                      child = current_path / name
+                      if child.is_symlink():
+                          omit("symlink-directory")
+                      elif name not in skipped_dirs:
+                          safe_dirs.append(name)
+                      else:
+                          omit("excluded-directory")
+                  dirs[:] = safe_dirs
+                  for name in sorted(names):
+                      candidates.append(current_path / name)
+
+          for source_path in sorted(candidates):
+              try:
+                  relative_source = source_path.relative_to(source_root)
+              except ValueError:
+                  omit("outside-source-root")
+                  continue
+              relative = relative_source.as_posix()
+              if source_path.is_symlink():
+                  omit("symlink-file")
+                  continue
+              if secret_name.search(relative):
+                  omit("sensitive-filename")
+                  continue
+              if source_path.name not in allowed_names and source_path.suffix.lower() not in allowed_suffixes:
+                  omit("non-text-or-unapproved-extension")
+                  continue
+              size = source_path.stat().st_size
+              if size > max_file_bytes:
+                  omit("file-over-2-MiB")
+                  continue
+              data = source_path.read_bytes()
               if any(pattern.search(data) for pattern in secret_patterns):
-                  raise SystemExit(f"Refusing snapshot: possible secret content in {relative}; value was not printed")
+                  omit("suspected-secret-content")
+                  continue
+              if total_bytes + len(data) > max_total_bytes:
+                  omit("snapshot-over-50-MiB")
+                  continue
+
+              target = files_root / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
               git_header = b"blob " + str(len(data)).encode("ascii") + b"\0"
-              artifacts.append({
+              included.append({
                   "path": relative,
                   "size_bytes": len(data),
                   "git_blob_sha1": hashlib.sha1(git_header + data).hexdigest(),
                   "sha256": hashlib.sha256(data).hexdigest(),
                   "storage": "github_branch"
               })
+              total_bytes += len(data)
+
+          if not included:
+              shutil.rmtree(snapshot_dir, ignore_errors=True)
+              raise SystemExit("No eligible NPE source files found; refusing to create an empty backup.")
+
+          for artifact in included:
+              target = files_root / artifact["path"]
+              data = target.read_bytes()
+              git_header = b"blob " + str(len(data)).encode("ascii") + b"\0"
+              if len(data) != artifact["size_bytes"] or hashlib.sha256(data).hexdigest() != artifact["sha256"] or hashlib.sha1(git_header + data).hexdigest() != artifact["git_blob_sha1"]:
+                  raise SystemExit("Snapshot read-back verification failed; source was not committed.")
 
           manifest = {
               "schema_version": 1,
@@ -133,74 +195,92 @@ jobs:
                   "branch": source_ref,
                   "commit": source_commit
               },
-              "artifacts": artifacts,
+              "artifacts": included,
               "verification": {
                   "status": "verified",
-                  "method": "SHA-256 and Git blob SHA-1 calculated for every copied file"
+                  "method": "Every copied file was read back and checked by byte size, SHA-256 and Git blob SHA-1."
               },
-              "omitted": [
-                  {"path": "model weights, datasets, caches and secrets", "reason": "excluded by backup policy"}
-              ]
+              "omitted_summary": omitted
           }
-          (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-          (root / "SHA256SUMS").write_text(
-              "".join(f"{item['sha256']}  files/{item['path']}\n" for item in artifacts),
-              encoding="utf-8"
-          )
+          (snapshot_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
-          index_path = Path("vault/npe-backups/registry/index.json")
-          if index_path.is_file():
-              index = json.loads(index_path.read_text(encoding="utf-8"))
-          else:
-              index = {
-                  "schema_version": 1,
-                  "repository": "japaguimarassi-create/J",
-                  "branch": "npe/backup-vault",
-                  "snapshots": [],
-                  "external_artifacts": [],
-                  "notes": ["Large binary artifacts are stored outside ordinary Git."]
-              }
           index.setdefault("snapshots", [])
-          index["snapshots"] = [item for item in index["snapshots"] if item.get("backup_id") != backup_id]
           index["snapshots"].append({
               "backup_id": backup_id,
               "kind": "source_snapshot",
               "status": "stored_in_github_branch",
               "manifest": f"npe-backups/snapshots/{backup_id}/manifest.json",
-              "description": "Automated NPE source, configuration and documentation snapshot.",
+              "description": "Filtered source/configuration snapshot; sensitive, binary and oversized files were omitted.",
               "source": {
                   "repository": "japaguimarassi-create/J",
                   "branch": source_ref,
                   "commit": source_commit
               },
-              "artifact_count": len(artifacts),
+              "artifact_count": len(included),
+              "total_bytes": total_bytes,
+              "omitted_counts": omitted,
               "includes_model_weights": False,
               "includes_datasets": False
           })
           index["updated_at_utc"] = datetime.now(timezone.utc).date().isoformat()
-          index_path.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
-          print(f"Created {backup_id} with {len(artifacts)} files")
+          temporary_index = index_path.with_name(index_path.name + ".tmp")
+          temporary_index.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+          os.replace(temporary_index, index_path)
+          Path(os.environ["GITHUB_OUTPUT"]).write_text(f"snapshot_id={backup_id}\n", encoding="utf-8")
+          print(f"Created {backup_id}: {len(included)} files, {total_bytes} bytes")
+          print(f"Omitted counts: {json.dumps(omitted, sort_keys=True)}")
           PY
 
-      - name: Verify snapshot checksums
+      - name: Verify source snapshot from manifest
+        if: steps.snapshot.outputs.snapshot_id != 'SKIPPED'
+        env:
+          SNAPSHOT_ID: \${{ steps.snapshot.outputs.snapshot_id }}
         shell: bash
         run: |
           set -Eeuo pipefail
-          snapshot_dir="$(find vault/npe-backups/snapshots -mindepth 1 -maxdepth 1 -type d -name 'source-*' | sort | tail -n 1)"
-          test -n "$snapshot_dir"
-          (cd "$snapshot_dir" && sha256sum --check SHA256SUMS)
+          python3 - "$SNAPSHOT_ID" <<'PY'
+          import hashlib
+          import json
+          import sys
+          from pathlib import Path, PurePosixPath
+
+          backup_id = sys.argv[1]
+          snapshot = Path("vault/npe-backups/snapshots") / backup_id
+          manifest = json.loads((snapshot / "manifest.json").read_text(encoding="utf-8"))
+          checked = 0
+          for item in manifest["artifacts"]:
+              rel = PurePosixPath(item["path"])
+              if rel.is_absolute() or any(part in ("", ".", "..") for part in rel.parts):
+                  raise SystemExit(f"Unsafe manifest path: {item['path']}")
+              path = snapshot / "files" / Path(*rel.parts)
+              if path.is_symlink() or not path.is_file():
+                  raise SystemExit(f"Missing or unsafe snapshot file: {item['path']}")
+              data = path.read_bytes()
+              git_header = b"blob " + str(len(data)).encode("ascii") + b"\0"
+              if len(data) != item["size_bytes"]:
+                  raise SystemExit(f"Size mismatch: {item['path']}")
+              if hashlib.sha256(data).hexdigest() != item["sha256"]:
+                  raise SystemExit(f"SHA-256 mismatch: {item['path']}")
+              if hashlib.sha1(git_header + data).hexdigest() != item["git_blob_sha1"]:
+                  raise SystemExit(f"Git blob SHA-1 mismatch: {item['path']}")
+              checked += 1
+          print(f"Verified {checked} source files for {backup_id}")
+          PY
 
       - name: Commit snapshot to backup branch
+        if: steps.snapshot.outputs.snapshot_id != 'SKIPPED'
+        env:
+          SNAPSHOT_ID: \${{ steps.snapshot.outputs.snapshot_id }}
         shell: bash
         working-directory: vault
         run: |
           set -Eeuo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add npe-backups/snapshots npe-backups/registry/index.json
+          git add -- "npe-backups/snapshots/$SNAPSHOT_ID" "npe-backups/registry/index.json"
           if git diff --cached --quiet; then
-            echo "No new snapshot changes."
+            echo "No changes to commit."
             exit 0
           fi
-          git commit -m "NPE source backup $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git commit -m "NPE source backup $SNAPSHOT_ID"
           git push origin HEAD:npe/backup-vault
