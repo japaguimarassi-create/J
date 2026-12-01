@@ -278,7 +278,6 @@ def command_plan_initial(args) -> None:
         population[variant] = entries
     result = {
         "schema_version": 1,
-        "created_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "generation": generation,
         "seed": args.seed,
         "population_size_per_variant": POPULATION_SIZE,
