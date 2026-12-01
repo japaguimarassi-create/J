@@ -95,12 +95,20 @@ def main() -> int:
         raise ValueError("backup verification failed: " + verify.stderr.strip())
 
     remote_url = run_git(["remote", "get-url", args.remote], repo_root)
-    author_name = run_git(["config", "user.name"], repo_root)
-    author_email = run_git(["config", "user.email"], repo_root)
-    if not author_name or not author_email:
+    author_name_result = subprocess.run(
+        ["git", "config", "user.name"], cwd=repo_root,
+        text=True, capture_output=True, check=False
+    )
+    author_email_result = subprocess.run(
+        ["git", "config", "user.email"], cwd=repo_root,
+        text=True, capture_output=True, check=False
+    )
+    author_name = author_name_result.stdout.strip() if author_name_result.returncode == 0 else ""
+    author_email = author_email_result.stdout.strip() if author_email_result.returncode == 0 else ""
+    if args.publish and (not author_name or not author_email):
         raise ValueError("configure git user.name and user.email in repo-root before publishing")
     parsed = urlparse(remote_url)
-    if parsed.username or parsed.password:
+    if parsed.scheme in ("http", "https") and (parsed.username or parsed.password):
         raise ValueError("remote URL contains embedded credentials; use Git Credential Manager or SSH instead")
     branch_ref = f"refs/heads/{args.branch}"
     remote_branch = run_git(["ls-remote", "--heads", args.remote, branch_ref], repo_root)
