@@ -117,17 +117,22 @@ def main() -> int:
         external = index.setdefault("external_artifacts", [])
         if any(item.get("backup_id") == backup_id for item in external):
             raise FileExistsError(f"backup ID already exists in registry: {backup_id}")
+        remote_verified = (
+            manifest["storage"]["upload_status"] == "verified"
+            and manifest["storage"]["remote_readback_verified"] is True
+            and manifest.get("verification", {}).get("status") == "remote_verified"
+        )
         external.append({
             "backup_id": backup_id,
             "kind": "external_artifact",
-            "status": "manifest_only_upload_pending",
+            "status": "remote_verified" if remote_verified else "manifest_only_upload_pending",
             "manifest": destination,
             "variant": manifest["checkpoint"]["variant"],
             "artifact_count": len(manifest["artifacts"]),
             "total_bytes": sum(item["size_bytes"] for item in manifest["artifacts"]),
             "storage_provider": manifest["storage"]["provider"],
             "object_prefix": manifest["storage"]["object_prefix"],
-            "remote_readback_verified": False,
+            "remote_readback_verified": remote_verified,
         })
         index["updated_at_utc"] = utc_date()
         index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
