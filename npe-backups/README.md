@@ -75,3 +75,35 @@ For portable archive backups, the tool creates a TAR.GZ bundle and SHA-256 manif
 ## Current status
 
 The initial source snapshot has been copied into this branch. No model weights, datasets or trained checkpoints currently exist in this backup vault. No cloud object store has been provisioned or uploaded to. The backup scripts are a local utility; they do not create cloud resources or spend money.
+
+## Commands
+
+Verify the initial GitHub snapshot after cloning the branch:
+
+```bash
+python3 npe-backups/tools/npe_backup.py verify-git \
+  --manifest npe-backups/snapshots/infra-2026-12-01/manifest.json \
+  --repo-root .
+```
+
+Create a small source-only archive from a project directory:
+
+```bash
+python3 npe-backups/tools/npe_backup.py pack \
+  --source ./project \
+  --output ./backup-output \
+  --backup-id project-source-001
+```
+
+Verify it before restoring:
+
+```bash
+python3 npe-backups/tools/npe_backup.py verify \
+  --manifest ./backup-output/project-source-001.manifest.json
+
+python3 npe-backups/tools/npe_backup.py restore \
+  --manifest ./backup-output/project-source-001.manifest.json \
+  --destination ./restored-project
+```
+
+The pack command only includes approved text/source files, omits sensitive paths and non-text or large artifacts, limits each file to 5 MiB and each bundle to 25 MiB, and reports omissions. It is not a model-weight backup tool.
