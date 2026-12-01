@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "project": "NPE",
+  "run_policy": {
+    "run_once": true,
+    "total_deadline_hours": 6,
+    "final_fusion_count": 1,
+    "hard_stop": true,
+    "never_promote_incomplete_stage": true,
+    "paid_compute_default": false
+  },
+  "model_policy": {
+    "starting_point": "pretrained_base_model",
+    "same_architecture_and_tokenizer": true,
+    "base_weights_frozen_during_population_search": true,
+    "independent_trainable_adapters": true,
+    "communication_between_candidates": false,
+    "optimizer_state_independent": true
+  },
+  "variants": {
+    "conversation": {
+      "prefix": "C",
+      "agents_per_generation": 64,
+      "evaluation_focus": ["factuality", "instruction_following", "coherence", "context", "clarity", "calibrated_uncertainty"]
+    },
+    "programming": {
+      "prefix": "P",
+      "agents_per_generation": 64,
+      "evaluation_focus": ["compilation", "hidden_tests", "requirements", "edge_cases", "maintainability", "security"]
+    },
+    "reasoning": {
+      "prefix": "R",
+      "agents_per_generation": 64,
+      "evaluation_focus": ["mathematics", "logic", "multi_step", "consistency", "verification", "generalization"]
+    }
+  },
+  "population": {
+    "candidate_count_per_variant": 64,
+    "total_candidate_count": 192,
+    "successive_halving": [
+      {"active_candidates": 64, "additional_questions_per_candidate": 100, "survivors": 32},
+      {"active_candidates": 32, "additional_questions_per_candidate": 150, "survivors": 16},
+      {"active_candidates": 16, "additional_questions_per_candidate": 250, "survivors": 8},
+      {"active_candidates": 8, "additional_questions_per_candidate": 500, "survivors": 8}
+    ],
+    "questions_completed_by_each_finalist": 1000,
+    "candidate_question_evaluations_per_variant_per_generation": 19200,
+    "candidate_question_evaluations_all_variants_per_generation": 57600,
+    "all_candidates_receive_same_questions_within_a_stage": true,
+    "question_sets_disjoint_between_stages": true
+  },
+  "scoring": {
+    "rating_min": 1,
+    "rating_max": 10,
+    "approval_threshold": 7,
+    "initial_official_score": 0.0,
+    "approval_delta": 0.001,
+    "rejection_delta": -0.001,
+    "official_score_formula": "sum(+0.001 when rating >= 7, otherwise -0.001)",
+    "fitness": {
+      "approval_rate": 0.5,
+      "average_rating_normalized": 0.25,
+      "objective_test_pass_rate": 0.25,
+      "objective_rate_fallback": "approval_rate_when_no_independent_objective_test_exists"
+    },
+    "conversation_evaluators": 3,
+    "conversation_rating_aggregation": "median",
+    "blind_candidate_identity": true,
+    "randomize_answer_order": true
+  },
+  "next_generation": {
+    "elite_immutable": 8,
+    "crossover_children": 32,
+    "mutation_children": 16,
+    "fresh_adapter_children": 8,
+    "total": 64,
+    "crossover_same_variant_only": true,
+    "crossover_space": "adapter_delta_relative_to_frozen_base",
+    "mutation_levels_relative_to_adapter_update_norm": [0.005, 0.01, 0.02],
+    "mutation_requires_regression_tests": true,
+    "fresh_adapters_reuse_same_frozen_base": true,
+    "reproducibility_seed_required": true
+  },
+  "training": {
+    "supervised_fine_tuning": "SFT",
+    "preference_optimization": "DPO",
+    "verifiable_reward_optimization": "GRPO_or_RLVR_only_when_a_reliable_verifier_exists",
+    "optimizer_candidate": "AdamW",
+    "gradient_clipping_norm": 1.0,
+    "checkpoint_interval_minutes": 10,
+    "checkpoint_at_every_generation_boundary": true
+  },
+  "mutation_acceptance": {
+    "verify_parameter_shapes_and_finite_values": true,
+    "run_smoke_tests_before_evaluation": true,
+    "preserve_parent_checkpoints": true,
+    "compare_against_best_parent": true,
+    "require_no_regression_in_protected_benchmarks": true,
+    "reject_nan_inf_or_corrupted_checkpoints": true
+  },
+  "final_fusion": {
+    "run_exactly_once": true,
+    "specialists": ["conversation", "programming", "reasoning"],
+    "method": "BTX_inspired_mixture_of_experts",
+    "preserve_specialist_feed_forward_parameters": true,
+    "train_router_on_mixed_task_examples": true,
+    "blind_weight_averaging_forbidden": true,
+    "require_post_fusion_benchmark": true,
+    "require_all_three_specialist_gates": true
+  },
+  "backup": {
+    "github_branch": "npe/backup-vault",
+    "github_stores": ["source", "configs", "schemas", "manifests", "scores", "lineage", "reports"],
+    "object_storage_stores": ["model_weights", "adapters", "tokenizer_files", "optimizer_state_when_resume_is_required", "datasets_when_license_and_access_allow"],
+    "read_back_sha256_required": true,
+    "delete_source_only_after_remote_verification": true
+  }
+}
