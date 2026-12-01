@@ -125,7 +125,7 @@ The workflow uses the repository-provided `GITHUB_TOKEN` with contents-write per
 
 The workflow has been committed, but its first scheduled or manually triggered run has not yet been observed. Do not treat automation as verified until the first run reports success and a new timestamped snapshot appears in this branch.
 
-Publish a verified bundle smaller than 5 MiB to this GitHub backup branch. The first command only checks the bundle and remote branch; it does not push:
+Publish a verified bundle smaller than 1 MiB to this GitHub backup branch. The first command only checks the bundle and remote branch; it does not push:
 
 ```bash
 python3 npe-backups/tools/publish_small_backup.py \
