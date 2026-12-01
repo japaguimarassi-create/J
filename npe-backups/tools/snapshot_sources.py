@@ -271,13 +271,17 @@ def verify_snapshot(vault_root: Path, backup_id: str) -> dict:
         if git_blob_sha1(data) != item.get("git_blob_sha1"):
             raise ValueError(f"snapshot Git blob SHA-1 mismatch: {relative}")
         checked += 1
-    actual = {
-        path.relative_to(snapshot_dir / "files").as_posix()
-        for path in (snapshot_dir / "files").rglob("*")
-        if path.is_file() and not path.is_symlink()
-    }
+    files_root = snapshot_dir / "files"
+    actual = set()
+    for path in files_root.rglob("*"):
+        if path.is_symlink():
+            raise ValueError(f"snapshot contains a symlink: {path.relative_to(files_root)}")
+        if path.is_file():
+            actual.add(path.relative_to(files_root).as_posix())
     if actual != expected:
-        raise ValueError("snapshot file inventory does not exactly match the manifest")
+        missing = sorted(expected - actual)
+        extra = sorted(actual - expected)
+        raise ValueError(f"snapshot inventory mismatch; missing={missing[:10]}, extra={extra[:10]}")
     return {"status": "verified", "backup_id": backup_id, "files_checked": checked}
 
 
