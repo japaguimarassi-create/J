@@ -44,6 +44,10 @@ jobs:
           set -Eeuo pipefail
           source_commit="$(git -C source rev-parse HEAD)"
           source_branch="$SOURCE_REF"
+          if grep -Fq "\"commit\": \"$source_commit\"" vault/npe-backups/registry/index.json 2>/dev/null; then
+            echo "This exact source commit is already backed up; skipping duplicate snapshot."
+            exit 0
+          fi
           timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
           snapshot_id="source-$timestamp-${source_commit:0:12}"
           snapshot_dir="vault/npe-backups/snapshots/$snapshot_id"
