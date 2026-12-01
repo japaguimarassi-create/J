@@ -81,6 +81,9 @@ def main() -> int:
     sidecar = bundle_dir / (archive_name + ".sha256")
     if not sidecar.is_file():
         raise ValueError("SHA-256 sidecar is missing")
+    expected_sidecar = archive_info.get("sha256", "") + "  " + archive_name
+    if sidecar.read_text(encoding="ascii").strip() != expected_sidecar:
+        raise ValueError("SHA-256 sidecar does not match the backup manifest")
 
     verify = subprocess.run(
         [sys.executable, str(tool), "verify", "--manifest", str(manifest_path)],
@@ -117,7 +120,7 @@ def main() -> int:
         worktree = Path(temporary) / "repo"
         clone = subprocess.run(
             ["git", "clone", "--quiet", "--depth", "1", "--single-branch",
-             "--branch", args.branch, args.remote, str(worktree)],
+             "--branch", args.branch, remote_url, str(worktree)],
             cwd=repo_root,
             text=True,
             capture_output=True,
