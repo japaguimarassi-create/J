@@ -54,6 +54,14 @@ class EvolutionScoreboardTests(unittest.TestCase):
         self.assertEqual(winner["official_score"], 0.003)
         self.assertEqual(winner["questions_answered"], 3)
 
+    def test_expected_cumulative_question_count_is_enforced(self):
+        self.write_answers(candidate_count=8, question_count=5)
+        rows = evolution_scoreboard.load_jsonl(self.input)
+        valid = evolution_scoreboard.score_records(rows, expected_candidates=8, expected_questions=5)
+        self.assertEqual(valid["variants"]["conversation"]["question_count_per_candidate"], 5)
+        with self.assertRaisesRegex(ValueError, "expected 6 cumulative questions"):
+            evolution_scoreboard.score_records(rows, expected_candidates=8, expected_questions=6)
+
     def test_unbalanced_exam_is_rejected(self):
         self.write_answers()
         rows = evolution_scoreboard.load_jsonl(self.input)
