@@ -162,6 +162,7 @@ class OciCheckpointStorageTests(unittest.TestCase):
         digest = hashlib.sha256(b"adapter-weights").hexdigest()
         self.manifest = {
             "backup_id": "npe-programming-g001",
+            "storage": {"object_prefix": "oci://namespace/bucket/npe/checkpoints"},
             "artifacts": [{
                 "path": "adapter.safetensors",
                 "size_bytes": len(b"adapter-weights"),
