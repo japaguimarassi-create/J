@@ -112,6 +112,26 @@ class CheckpointManifestTests(unittest.TestCase):
                 self.checkpoint, "oci://namespace/bucket/npe", "npe-conversation-g001"
             )
 
+    def test_secret_in_python_source_is_rejected(self):
+        (self.checkpoint / "settings.py").write_text(
+            "API_KEY = 'abcdefghijklmnop1234567890'\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(ValueError, "secret content"):
+            checkpoint_manifest.scan_checkpoint(
+                self.checkpoint, "oci://namespace/bucket/npe", "npe-conversation-g001"
+            )
+
+    def test_bearer_token_in_yaml_is_rejected(self):
+        (self.checkpoint / "service.yaml").write_text(
+            "authorization: Bearer abcdefghijklmnopqrstuvwxyz0123456789\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(ValueError, "secret content"):
+            checkpoint_manifest.scan_checkpoint(
+                self.checkpoint, "oci://namespace/bucket/npe", "npe-conversation-g001"
+            )
+
 
 class FakeRaw:
     def __init__(self, data):
