@@ -124,3 +124,24 @@ The workflow `.github/workflows/npe-backup-vault.yml` is installed on the reposi
 The workflow uses the repository-provided `GITHUB_TOKEN` with contents-write permission. It does not need Oracle credentials and does not start GPU workers.
 
 The workflow has been committed, but its first scheduled or manually triggered run has not yet been observed. Do not treat automation as verified until the first run reports success and a new timestamped snapshot appears in this branch.
+
+Publish a verified bundle smaller than 5 MiB to this GitHub backup branch. The first command only checks the bundle and remote branch; it does not push:
+
+```bash
+python3 npe-backups/tools/publish_small_backup.py \
+  --repo-root . \
+  --bundle-dir ./backup-output \
+  --backup-id project-source-001
+```
+
+Only publish after reviewing the dry-run output:
+
+```bash
+python3 npe-backups/tools/publish_small_backup.py \
+  --repo-root . \
+  --bundle-dir ./backup-output \
+  --backup-id project-source-001 \
+  --publish
+```
+
+The publisher uses the local Git credential helper or SSH agent, clones the dedicated backup branch into a temporary directory, checks the archive and sidecar, adds the manifest/archive to the registry, verifies the copied bundle, commits, and pushes. It refuses duplicate IDs, embedded credentials in the remote URL, archives above 5 MiB, and non-verified manifests. It does not modify the current working tree.
