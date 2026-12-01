@@ -38,6 +38,7 @@ SECRET_CONTENT = [
     re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     re.compile(rb"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
     re.compile(rb"\bAKIA[0-9A-Z]{16}\b"),
+    re.compile(rb"(?i)\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\b\s*[:=]\s*['\"][^'\"]{12,}['\"]"),
 ]
 
 
@@ -147,6 +148,9 @@ def verify_bundle(manifest_path: Path) -> dict:
     if not archive_path.is_file() or archive_path.is_symlink():
         raise ValueError("archive file is missing or unsafe")
 
+    archive_size = archive_path.stat().st_size
+    if archive_size > MAX_ARCHIVE_BYTES:
+        raise ValueError("archive exceeds the 25 MiB safety limit")
     archive_bytes = archive_path.read_bytes()
     if len(archive_bytes) != archive_info.get("size_bytes"):
         raise ValueError("archive size does not match manifest")
@@ -161,6 +165,7 @@ def verify_bundle(manifest_path: Path) -> dict:
         expected[rel] = item
 
     actual = set()
+    total_verified = 0
     with tarfile.open(archive_path, "r:gz") as bundle:
         for member in bundle.getmembers():
             rel = safe_relative_path(member.name).as_posix()
@@ -170,15 +175,32 @@ def verify_bundle(manifest_path: Path) -> dict:
                 raise ValueError(f"non-regular archive member rejected: {rel}")
             if rel not in expected:
                 raise ValueError(f"unexpected archive member: {rel}")
+            item = expected[rel]
+            expected_size = item.get("size_bytes")
+            if not isinstance(expected_size, int) or expected_size < 0 or expected_size > MAX_FILE_BYTES:
+                raise ValueError(f"manifest file size exceeds safety limit: {rel}")
+            if member.size != expected_size:
+                raise ValueError(f"archive header size mismatch: {rel}")
             stream = bundle.extractfile(member)
             if stream is None:
                 raise ValueError(f"cannot read archive member: {rel}")
-            data = stream.read()
-            item = expected[rel]
-            if len(data) != item.get("size_bytes"):
+            digest = hashlib.sha256()
+            byte_count = 0
+            while True:
+                chunk = stream.read(1024 * 1024)
+                if not chunk:
+                    break
+                byte_count += len(chunk)
+                if byte_count > MAX_FILE_BYTES:
+                    raise ValueError(f"archive member exceeds safety limit: {rel}")
+                digest.update(chunk)
+            if byte_count != expected_size:
                 raise ValueError(f"file size mismatch: {rel}")
-            if sha256_bytes(data) != item.get("sha256"):
+            if digest.hexdigest() != item.get("sha256"):
                 raise ValueError(f"file SHA-256 mismatch: {rel}")
+            total_verified += byte_count
+            if total_verified > MAX_ARCHIVE_BYTES:
+                raise ValueError("uncompressed files exceed the 25 MiB safety limit")
             actual.add(rel)
 
     if actual != set(expected):
