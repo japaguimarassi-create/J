@@ -5,7 +5,8 @@
   "kind": "source_snapshot",
   "source": {
     "repository": "japaguimarassi-create/J",
-    "branch": "npe/cloud-platform-research-2026"
+    "branch": "npe/cloud-platform-research-2026",
+    "commit": "c03f3d5757dd6f8d77c96f02cb6ef2d33426fdfd"
   },
   "artifacts": [
     {
@@ -51,7 +52,7 @@
   ],
   "verification": {
     "status": "verified",
-    "method": "All five copied files were re-fetched from this backup branch; each Git blob SHA-1 and byte size matched the source branch manifest.",
+    "method": "All five copied files were re-fetched from the backup branch; each Git blob SHA-1 and byte size matched the source branch at the recorded commit.",
     "verified_at_utc": "2026-12-01T19:38:52.972Z"
   }
 }
