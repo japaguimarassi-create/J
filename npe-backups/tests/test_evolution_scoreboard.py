@@ -73,7 +73,7 @@ class EvolutionScoreboardTests(unittest.TestCase):
         self.assertEqual(rating, 8.0)
 
     def test_survivor_selection_and_next_population_are_exact(self):
-        self.write_answers(candidate_count=8, question_count=3)
+        self.write_answers(candidate_count=8, question_count=1000)
         ranking = evolution_scoreboard.score_records(evolution_scoreboard.load_jsonl(self.input))
         evolution_scoreboard.atomic_json(self.ranking, ranking)
         selection = self.run_tool("select", "--ranking", self.ranking, "--survivors", "8", "--output", self.root / "selected.json")
@@ -92,7 +92,7 @@ class EvolutionScoreboardTests(unittest.TestCase):
             self.assertEqual(operations.count("fresh_adapter"), 8)
 
     def test_plan_is_deterministic_for_same_seed(self):
-        self.write_answers(candidate_count=8, question_count=2)
+        self.write_answers(candidate_count=8, question_count=1000)
         ranking = evolution_scoreboard.score_records(evolution_scoreboard.load_jsonl(self.input))
         first = evolution_scoreboard.plan_next if hasattr(evolution_scoreboard, "plan_next") else None
         self.assertIsNone(first)
