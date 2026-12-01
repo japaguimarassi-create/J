@@ -96,9 +96,9 @@ jobs:
 
           secret_patterns = [
               re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
-              re.compile(rb"\\bgh[pousr]_[A-Za-z0-9]{20,}\\b"),
-              re.compile(rb"\\bAKIA[0-9A-Z]{16}\\b"),
-              re.compile(rb"(?i)\\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\\b\\s*[:=]\\s*['\\\"][^'\\\"]{12,}['\\\"]"),
+              re.compile(rb"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
+              re.compile(rb"\bAKIA[0-9A-Z]{16}\b"),
+              re.compile(rb"""(?i)\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\b\s*[:=]\s*['"][^'"]{12,}['"]"""),
           ]
           secret_names = re.compile(r"(^|[/_.-])(.env($|[._-])|id_rsa|id_ed25519|credentials?|secrets?|private[-_]?key|passwords?)([/_.-]|$)", re.I)
 
