@@ -253,16 +253,18 @@ def command_plan_next(args) -> None:
         elite = data["ranking"][:ELITE_COUNT]
         if len(elite) < ELITE_COUNT:
             raise ValueError(f"{variant}: requires at least {ELITE_COUNT} fully evaluated parents")
+        if data.get("candidate_count") != ELITE_COUNT or data.get("question_count_per_candidate") != 1000:
+            raise ValueError(f"{variant}: breeding requires exactly 8 finalists that completed all 1,000 questions")
         prefix = {"conversation": "C", "programming": "P", "reasoning": "R"}[variant]
         entries = []
         for index, parent in enumerate(elite, 1):
             entries.append({
-                "agent_id": parent["agent_id"],
+                "agent_id": f"{prefix}-G{next_generation:03d}-E{index:02d}",
                 "variant": variant,
                 "generation": next_generation,
                 "operation": "elite_carryover",
                 "parent_ids": [parent["agent_id"]],
-                "checkpoint_immutable": True,
+                "source_checkpoint_immutable": True,
             })
         for index in range(1, CROSSOVER_COUNT + 1):
             first = weighted_parent(rng, elite)
