@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import fnmatch
 import hashlib
 import io
 import json
@@ -117,7 +116,9 @@ def collect_files(source: Path) -> tuple[list[tuple[str, bytes]], list[dict[str,
 
 
 def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
 
 
 def load_manifest(path: Path) -> dict:
@@ -306,25 +307,48 @@ def command_restore(args: argparse.Namespace) -> None:
     root = destination.resolve()
 
     with tarfile.open(archive_path, "r:gz") as bundle:
-        for member in bundle.getmembers():
+        members = bundle.getmembers()
+        planned = []
+        for member in members:
             rel = safe_relative_path(member.name)
+            if not member.isfile():
+                raise ValueError(f"refusing non-regular archive member: {member.name}")
             target = root.joinpath(*rel.parts)
             resolved = target.resolve()
             if root != resolved and root not in resolved.parents:
                 raise ValueError(f"restore path escapes destination: {member.name}")
             if target.exists() and not args.overwrite:
                 raise FileExistsError(f"target already exists: {target}")
+            cursor = root
+            for part in rel.parts[:-1]:
+                cursor = cursor / part
+                if cursor.is_symlink():
+                    raise ValueError(f"refusing symlink parent: {cursor}")
             if target.is_symlink():
                 raise ValueError(f"refusing to overwrite symlink: {target}")
+            planned.append((member, target))
+
+        for member, target in planned:
             target.parent.mkdir(parents=True, exist_ok=True)
             stream = bundle.extractfile(member)
             if stream is None:
                 raise ValueError(f"cannot read archive member: {member.name}")
-            temporary = target.with_name(target.name + ".npe-restore.tmp")
-            with temporary.open("wb") as output:
-                shutil.copyfileobj(stream, output)
-            os.replace(temporary, target)
-            target.chmod(0o644)
+            temporary_path = None
+            try:
+                with tempfile.NamedTemporaryFile(
+                    mode="wb",
+                    prefix=target.name + ".npe-",
+                    suffix=".tmp",
+                    dir=target.parent,
+                    delete=False
+                ) as output:
+                    temporary_path = Path(output.name)
+                    shutil.copyfileobj(stream, output)
+                os.replace(temporary_path, target)
+                target.chmod(0o644)
+            finally:
+                if temporary_path is not None:
+                    temporary_path.unlink(missing_ok=True)
 
     print(json.dumps({
         "status": "restored",
