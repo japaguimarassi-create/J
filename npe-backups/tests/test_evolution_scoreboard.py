@@ -72,6 +72,27 @@ class EvolutionScoreboardTests(unittest.TestCase):
         rating = evolution_scoreboard.normalized_rating({"ratings": [10, 4, 8]})
         self.assertEqual(rating, 8.0)
 
+    def test_initial_population_is_192_and_reproducible(self):
+        first = self.run_tool("plan-initial", "--output", self.root / "initial-one.json", "--seed", "123")
+        second = self.run_tool("plan-initial", "--output", self.root / "initial-two.json", "--seed", "123")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertEqual(second.returncode, 0, second.stderr)
+        one = json.loads((self.root / "initial-one.json").read_text(encoding="utf-8"))
+        two = json.loads((self.root / "initial-two.json").read_text(encoding="utf-8"))
+        self.assertEqual(one, two)
+        self.assertEqual(one["total_candidates"], 192)
+        for variant in ("conversation", "programming", "reasoning"):
+            self.assertEqual(len(one["variants"][variant]), 64)
+            self.assertTrue(all(item["parent_ids"] == [] for item in one["variants"][variant]))
+
+    def test_next_generation_rejects_incomplete_final_exams(self):
+        self.write_answers(candidate_count=8, question_count=100)
+        ranking = evolution_scoreboard.score_records(evolution_scoreboard.load_jsonl(self.input))
+        evolution_scoreboard.atomic_json(self.ranking, ranking)
+        planned = self.run_tool("plan-next", "--ranking", self.ranking, "--output", self.next_plan, "--seed", "2026")
+        self.assertNotEqual(planned.returncode, 0)
+        self.assertIn("1,000 questions", planned.stderr)
+
     def test_survivor_selection_and_next_population_are_exact(self):
         self.write_answers(candidate_count=8, question_count=1000)
         ranking = evolution_scoreboard.score_records(evolution_scoreboard.load_jsonl(self.input))
@@ -94,8 +115,6 @@ class EvolutionScoreboardTests(unittest.TestCase):
     def test_plan_is_deterministic_for_same_seed(self):
         self.write_answers(candidate_count=8, question_count=1000)
         ranking = evolution_scoreboard.score_records(evolution_scoreboard.load_jsonl(self.input))
-        first = evolution_scoreboard.plan_next if hasattr(evolution_scoreboard, "plan_next") else None
-        self.assertIsNone(first)
         evolution_scoreboard.atomic_json(self.ranking, ranking)
         one = self.run_tool("plan-next", "--ranking", self.ranking, "--output", self.root / "one.json", "--seed", "7")
         two = self.run_tool("plan-next", "--ranking", self.ranking, "--output", self.root / "two.json", "--seed", "7")
