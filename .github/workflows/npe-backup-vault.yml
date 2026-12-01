@@ -89,6 +89,7 @@ jobs:
           python3 - "$snapshot_dir" "$source_branch" "$source_commit" "$snapshot_id" <<'PY'
           import hashlib
           import json
+          import re
           import sys
           from datetime import datetime, timezone
           from pathlib import Path
@@ -143,7 +144,7 @@ jobs:
           }
           (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
           (root / "SHA256SUMS").write_text(
-              "".join(f"{item['sha256']}  files/{item['path']}\\n" for item in artifacts),
+              "".join(f"{item['sha256']}  files/{item['path']}\n" for item in artifacts),
               encoding="utf-8"
           )
 
@@ -177,7 +178,7 @@ jobs:
               "includes_datasets": False
           })
           index["updated_at_utc"] = datetime.now(timezone.utc).date().isoformat()
-          index_path.write_text(json.dumps(index, indent=2) + "\\n", encoding="utf-8")
+          index_path.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
           print(f"Created {backup_id} with {len(artifacts)} files")
           PY
 
