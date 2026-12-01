@@ -117,6 +117,39 @@ class BackupToolTests(unittest.TestCase):
             self.assertNotEqual(second.returncode, 0)
             self.assertIn("target already exists", second.stderr)
 
+    def test_git_snapshot_verification(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.txt"
+            data = b"verified snapshot\\n"
+            source_file.write_bytes(data)
+            manifest = {
+                "schema_version": 1,
+                "backup_id": "npe-git-test-001",
+                "kind": "source_snapshot",
+                "artifacts": [{
+                    "path": "source.txt",
+                    "size_bytes": len(data),
+                    "git_blob_sha1": npe_backup.git_blob_sha1(data)
+                }]
+            }
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            good = self.run_tool(
+                "verify-git", "--manifest", manifest_path,
+                "--repo-root", root
+            )
+            self.assertEqual(good.returncode, 0, good.stderr)
+
+            source_file.write_bytes(b"modified\\n")
+            bad = self.run_tool(
+                "verify-git", "--manifest", manifest_path,
+                "--repo-root", root
+            )
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn("Git blob SHA-1 mismatch", bad.stderr)
+
     def test_path_traversal_is_rejected(self):
         for value in ("../escape", "/absolute/path", "folder/../../escape"):
             with self.subTest(value=value):
