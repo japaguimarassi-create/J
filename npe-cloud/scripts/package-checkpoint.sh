@@ -11,6 +11,11 @@ output_dir="$(realpath -m "$2")"
 label="${3:-checkpoint}"
 timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
 
+if [[ ! "$label" =~ ^[A-Za-z0-9._-]+$ ]]; then
+  printf 'Label may contain only letters, numbers, dots, underscores and hyphens.\n' >&2
+  exit 2
+fi
+
 if [[ ! -d "$source_dir" ]]; then
   printf 'Checkpoint directory does not exist: %s\n' "$source_dir" >&2
   exit 1
