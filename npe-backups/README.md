@@ -145,3 +145,17 @@ python3 npe-backups/tools/publish_small_backup.py \
 ```
 
 The publisher uses the local Git credential helper or SSH agent, clones the dedicated backup branch into a temporary directory, checks the archive and sidecar, adds the manifest/archive to the registry, verifies the copied bundle, commits, and pushes. It refuses duplicate IDs, embedded credentials in the remote URL, archives above 5 MiB, and non-verified manifests. It does not modify the current working tree.
+
+
+## External checkpoint backup utility
+
+Large NPE checkpoints are now recorded with a separate manifest generator:
+
+- Tool: npe-backups/tools/checkpoint_manifest.py
+- Publisher: npe-backups/tools/publish_checkpoint_manifest.py
+- Schema: npe-backups/registry/checkpoint-manifest.schema.json
+- Guide: npe-backups/policy/external-checkpoints.md
+
+Create and verify checkpoint metadata with streaming SHA-256. The manifest records variant, generation, base model, tokenizer, artifact sizes and non-secret object URIs. It intentionally does not upload weights or claim a remote backup exists.
+
+The publisher defaults to dry-run. A real publish stores only the manifest and registry entry in npe/backup-vault, using the local Git credential helper or SSH agent. Upload the actual checkpoint to object storage and verify remote read-back separately before relying on the backup.
