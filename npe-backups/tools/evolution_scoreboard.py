@@ -62,7 +62,11 @@ def normalized_rating(record: dict) -> float:
     return float(value)
 
 
-def score_records(records: list[dict], expected_candidates: int | None = None) -> dict:
+def score_records(
+    records: list[dict],
+    expected_candidates: int | None = None,
+    expected_questions: int | None = None,
+) -> dict:
     grouped = defaultdict(dict)
     generations = set()
     for index, record in enumerate(records, 1):
@@ -110,9 +114,14 @@ def score_records(records: list[dict], expected_candidates: int | None = None) -
         if expected_candidates is not None and len(candidates) != expected_candidates:
             raise ValueError(f"{variant}: expected {expected_candidates} candidates, found {len(candidates)}")
         question_sets = [set(answers) for _, answers in candidates]
-        expected_questions = question_sets[0]
+        common_question_ids = question_sets[0]
+        if expected_questions is not None and len(common_question_ids) != expected_questions:
+            raise ValueError(
+                f"{variant}: expected {expected_questions} cumulative questions per candidate, "
+                f"found {len(common_question_ids)}"
+            )
         for agent_id, question_set in zip((item[0] for item in candidates), question_sets):
-            if question_set != expected_questions:
+            if question_set != common_question_ids:
                 raise ValueError(f"{variant}/{agent_id}: incomplete or unbalanced question set")
         ranking = []
         for agent_id, answers in candidates:
@@ -157,7 +166,7 @@ def score_records(records: list[dict], expected_candidates: int | None = None) -
         variants[variant] = {
             "candidate_count": len(ranking),
             "question_count_per_candidate": len(expected_questions),
-            "question_ids": sorted(expected_questions),
+            "question_ids": sorted(common_question_ids),
             "ranking": ranking,
         }
 
@@ -180,7 +189,11 @@ def score_records(records: list[dict], expected_candidates: int | None = None) -
 
 
 def command_score(args) -> None:
-    ranking = score_records(load_jsonl(Path(args.input).resolve(strict=True)), args.expected_candidates)
+    ranking = score_records(
+        load_jsonl(Path(args.input).resolve(strict=True)),
+        args.expected_candidates,
+        args.expected_questions,
+    )
     atomic_json(Path(args.output).resolve(), ranking)
     print(json.dumps({
         "status": "scored",
@@ -377,6 +390,7 @@ def build_parser():
     score.add_argument("--input", required=True)
     score.add_argument("--output", required=True)
     score.add_argument("--expected-candidates", type=int)
+    score.add_argument("--expected-questions", type=int)
     score.set_defaults(func=command_score)
 
     select = sub.add_parser("select", help="Select top candidates independently per variant")
