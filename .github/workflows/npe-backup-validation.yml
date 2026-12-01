@@ -42,6 +42,7 @@ jobs:
           python -m json.tool npe-backups/registry/checkpoint-manifest.schema.json > /dev/null
           python -m json.tool npe-backups/registry/evolution-config.json > /dev/null
           python -m json.tool npe-backups/registry/evolution-run.schema.json > /dev/null
+          python -m json.tool npe-backups/registry/exam-answer.schema.json > /dev/null
           python -m json.tool npe-backups/snapshots/infra-2026-12-01/manifest.json > /dev/null
 
       - name: Run backup and evolution unit tests
