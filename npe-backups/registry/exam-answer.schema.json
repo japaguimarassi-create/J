@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:npe:exam-answer:v1",
+  "title": "NPE Candidate Exam Answer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["variant", "generation", "agent_id", "question_id"],
+  "properties": {
+    "variant": {"enum": ["conversation", "programming", "reasoning"]},
+    "generation": {"type": "integer", "minimum": 1},
+    "agent_id": {"type": "string", "minLength": 1, "maxLength": 100},
+    "question_id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "rating": {"type": "integer", "minimum": 1, "maximum": 10},
+    "ratings": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"type": "integer", "minimum": 1, "maximum": 10}
+    },
+    "objective_pass": {"type": ["boolean", "null"]},
+    "difficulty": {"enum": ["foundation", "intermediate", "advanced", "expert", "adversarial"]},
+    "evaluator_version": {"type": "string"},
+    "benchmark_version": {"type": "string"},
+    "response_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "oneOf": [
+    {
+      "required": ["rating"],
+      "not": {"required": ["ratings"]}
+    },
+    {
+      "required": ["ratings"],
+      "not": {"required": ["rating"]}
+    }
+  ]
+}
