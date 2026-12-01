@@ -49,9 +49,16 @@ def safe_storage_uri(value: str) -> str:
         raise ValueError("storage URI must not contain credentials")
     if parsed.query or parsed.fragment:
         raise ValueError("storage URI must not contain query strings or fragments")
-    if not parsed.path or any(part in (".", "..") for part in PurePosixPath(parsed.path).parts):
+    parts = [part for part in parsed.path.split("/") if part]
+    if len(parts) < 2 or any(part in (".", "..") for part in parts):
         raise ValueError("storage URI must identify a bucket and safe object prefix")
     return value.rstrip("/")
+
+
+def parse_object_uri(value: str) -> tuple[str, str, str]:
+    parsed = urlsplit(safe_storage_uri(value))
+    parts = [part for part in parsed.path.split("/") if part]
+    return parsed.netloc, parts[0], "/".join(parts[1:])
 
 
 def sha256_file(path: Path) -> tuple[str, int]:
@@ -108,39 +115,62 @@ def scan_checkpoint(root: Path, prefix: str, backup_id: str) -> list[dict]:
 
 
 def validate_manifest(manifest: dict) -> None:
-    if manifest.get("schema_version") != SCHEMA_VERSION:
+    if not isinstance(manifest, dict) or manifest.get("schema_version") != SCHEMA_VERSION:
         raise ValueError("unsupported manifest schema version")
     backup_id = str(manifest.get("backup_id", ""))
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{2,79}", backup_id):
         raise ValueError("invalid backup_id")
     if manifest.get("kind") != "external_artifact":
         raise ValueError("manifest kind must be external_artifact")
-    checkpoint = manifest.get("checkpoint", {})
-    if checkpoint.get("variant") not in VARIANTS:
+    checkpoint = manifest.get("checkpoint")
+    if not isinstance(checkpoint, dict) or checkpoint.get("variant") not in VARIANTS:
         raise ValueError("invalid checkpoint variant")
-    if not isinstance(checkpoint.get("generation"), int) or checkpoint["generation"] < 0:
+    generation = checkpoint.get("generation")
+    if not isinstance(generation, int) or isinstance(generation, bool) or generation < 0:
         raise ValueError("generation must be a non-negative integer")
-    if not isinstance(manifest.get("source"), dict) or not manifest["source"].get("repository"):
+    for key in ("base_model", "tokenizer"):
+        if not isinstance(checkpoint.get(key), str) or not checkpoint[key].strip():
+            raise ValueError(f"checkpoint.{key} is required")
+    source = manifest.get("source")
+    if not isinstance(source, dict) or not isinstance(source.get("repository"), str) or not source["repository"]:
         raise ValueError("source.repository is required")
-    storage = manifest.get("storage", {})
-    safe_storage_uri(str(storage.get("object_prefix", "")))
+    storage = manifest.get("storage")
+    if not isinstance(storage, dict):
+        raise ValueError("storage metadata is required")
+    prefix = safe_storage_uri(str(storage.get("object_prefix", "")))
+    if storage.get("provider") != urlsplit(prefix).scheme:
+        raise ValueError("storage provider does not match object_prefix")
     if storage.get("upload_status") not in {"pending", "uploaded", "verified", "failed"}:
         raise ValueError("invalid upload_status")
+    if not isinstance(storage.get("remote_readback_verified"), bool):
+        raise ValueError("remote_readback_verified must be boolean")
+    expected_parts = parse_object_uri(f"{prefix}/{backup_id}/placeholder")
+    expected_prefix = expected_parts[2].rsplit("/", 1)[0] + f"/{backup_id}/"
     if not isinstance(manifest.get("artifacts"), list) or not manifest["artifacts"]:
         raise ValueError("artifacts must be a non-empty list")
     seen = set()
     for item in manifest["artifacts"]:
+        if not isinstance(item, dict):
+            raise ValueError("artifact entry must be an object")
         relative = safe_relative(str(item.get("path", ""))).as_posix()
         if relative in seen:
             raise ValueError(f"duplicate artifact: {relative}")
         seen.add(relative)
-        if not isinstance(item.get("size_bytes"), int) or item["size_bytes"] < 0:
+        size = item.get("size_bytes")
+        if not isinstance(size, int) or isinstance(size, bool) or size < 0:
             raise ValueError(f"invalid size: {relative}")
-        if not re.fullmatch(r"[a-f0-9]{64}", str(item.get("sha256", ""))):
+        digest = str(item.get("sha256", ""))
+        if not re.fullmatch(r"[a-f0-9]{64}", digest):
             raise ValueError(f"invalid SHA-256: {relative}")
         if item.get("storage") != "external_object_storage":
             raise ValueError(f"invalid storage type: {relative}")
-        safe_storage_uri(str(item.get("storage_uri", "")))
+        uri = str(item.get("storage_uri", ""))
+        namespace, bucket, object_name = parse_object_uri(uri)
+        prefix_namespace, prefix_bucket, _ = parse_object_uri(prefix)
+        if (namespace, bucket) != (prefix_namespace, prefix_bucket):
+            raise ValueError(f"artifact object is outside the declared bucket: {relative}")
+        if not object_name.startswith(expected_prefix):
+            raise ValueError(f"artifact object is outside the backup prefix: {relative}")
 
 
 def load_manifest(path: Path) -> dict:
@@ -152,6 +182,35 @@ def load_manifest(path: Path) -> dict:
     return manifest
 
 
+def verify_checkpoint_directory(manifest: dict, root: Path) -> int:
+    prefix = safe_storage_uri(str(manifest["storage"]["object_prefix"]))
+    current = scan_checkpoint(root, prefix, manifest["backup_id"])
+    expected_by_path = {item["path"]: item for item in manifest["artifacts"]}
+    current_by_path = {item["path"]: item for item in current}
+    missing = sorted(set(expected_by_path) - set(current_by_path))
+    extra = sorted(set(current_by_path) - set(expected_by_path))
+    if missing:
+        raise ValueError(f"checkpoint is missing files: {missing[:10]}")
+    if extra:
+        raise ValueError(f"checkpoint contains files not recorded in manifest: {extra[:10]}")
+    for relative, expected in expected_by_path.items():
+        actual = current_by_path[relative]
+        if actual["size_bytes"] != expected["size_bytes"]:
+            raise ValueError(f"size mismatch: {relative}")
+        if actual["sha256"] != expected["sha256"]:
+            raise ValueError(f"SHA-256 mismatch: {relative}")
+        if actual["storage_uri"] != expected["storage_uri"]:
+            raise ValueError(f"object URI mismatch: {relative}")
+    return len(expected_by_path)
+
+
+def atomic_write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
+
+
 def command_create(args: argparse.Namespace) -> None:
     root = Path(args.checkpoint_dir).resolve(strict=True)
     if not root.is_dir():
@@ -161,8 +220,15 @@ def command_create(args: argparse.Namespace) -> None:
         raise ValueError("manifest output must be outside checkpoint-dir")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{2,79}", args.backup_id):
         raise ValueError("backup_id must contain 3-80 safe characters")
+    if args.generation < 0:
+        raise ValueError("generation must be non-negative")
     prefix = safe_storage_uri(args.storage_uri)
     artifacts = scan_checkpoint(root, prefix, args.backup_id)
+    config_sha = sha256_file(Path(args.training_config).resolve(strict=True))[0] if args.training_config else ""
+    evaluation_sha = sha256_file(Path(args.evaluation_report).resolve(strict=True))[0] if args.evaluation_report else ""
+    parent_ids = [value.strip() for value in args.parent_ids.split(",") if value.strip()]
+    if len(parent_ids) != len(set(parent_ids)):
+        raise ValueError("parent IDs must be unique")
     manifest = {
         "schema_version": SCHEMA_VERSION,
         "backup_id": args.backup_id,
@@ -176,17 +242,23 @@ def command_create(args: argparse.Namespace) -> None:
         "checkpoint": {
             "variant": args.variant,
             "generation": args.generation,
+            "agent_id": args.agent_id,
             "base_model": args.base_model,
             "base_model_revision": args.base_model_revision,
             "tokenizer": args.tokenizer,
             "tokenizer_revision": args.tokenizer_revision,
         },
+        "lineage": {
+            "parent_ids": parent_ids,
+            "mutation_id": args.mutation_id,
+            "selection_score": args.selection_score,
+        },
         "training": {
             "run_id": args.run_id,
-            "config_sha256": sha256_file(Path(args.training_config).resolve(strict=True))[0] if args.training_config else "",
+            "config_sha256": config_sha,
         },
         "evaluation": {
-            "report_sha256": sha256_file(Path(args.evaluation_report).resolve(strict=True))[0] if args.evaluation_report else "",
+            "report_sha256": evaluation_sha,
         },
         "storage": {
             "provider": prefix.split(":", 1)[0],
@@ -197,14 +269,13 @@ def command_create(args: argparse.Namespace) -> None:
         "artifacts": artifacts,
         "verification": {
             "status": "local_files_hashed",
-            "method": "Streaming SHA-256 and byte-size verification for each regular file.",
+            "method": "Streaming SHA-256 and exact file-set verification.",
         },
     }
     validate_manifest(manifest)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    temporary = output.with_name(output.name + ".tmp")
-    temporary.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(temporary, output)
+    if verify_checkpoint_directory(manifest, root) != len(artifacts):
+        raise ValueError("checkpoint verification failed immediately after manifest creation")
+    atomic_write_json(output, manifest)
     print(json.dumps({
         "status": "manifest_created",
         "backup_id": args.backup_id,
@@ -218,22 +289,12 @@ def command_create(args: argparse.Namespace) -> None:
 def command_verify(args: argparse.Namespace) -> None:
     manifest = load_manifest(Path(args.manifest).resolve(strict=True))
     root = Path(args.checkpoint_dir).resolve(strict=True)
-    checked = 0
-    for item in manifest["artifacts"]:
-        relative = safe_relative(item["path"])
-        path = root.joinpath(*relative.parts)
-        if path.is_symlink() or not path.is_file():
-            raise ValueError(f"checkpoint file missing or unsafe: {relative}")
-        digest, size = sha256_file(path)
-        if size != item["size_bytes"]:
-            raise ValueError(f"size mismatch: {relative}")
-        if digest != item["sha256"]:
-            raise ValueError(f"SHA-256 mismatch: {relative}")
-        checked += 1
+    checked = verify_checkpoint_directory(manifest, root)
     print(json.dumps({
         "status": "local_checkpoint_verified",
         "backup_id": manifest["backup_id"],
         "files_checked": checked,
+        "exact_file_set": True,
     }, indent=2))
 
 
@@ -247,6 +308,10 @@ def build_parser() -> argparse.ArgumentParser:
     create.add_argument("--storage-uri", required=True)
     create.add_argument("--variant", required=True, choices=sorted(VARIANTS))
     create.add_argument("--generation", required=True, type=int)
+    create.add_argument("--agent-id", default="")
+    create.add_argument("--parent-ids", default="")
+    create.add_argument("--mutation-id", default="")
+    create.add_argument("--selection-score", type=float)
     create.add_argument("--base-model", required=True)
     create.add_argument("--base-model-revision", default="")
     create.add_argument("--tokenizer", required=True)
