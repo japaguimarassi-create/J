@@ -126,3 +126,19 @@ Do not claim a winner if a candidate did not complete the required exam. Use a f
 ## Deployment status
 
 This repository contains the researched architecture and deployment plan only. No cloud account was accessed, no VM was provisioned, no GPU was rented and no charge was created. Deployment requires the account owner's Oracle/Kaggle/compute-provider setup and explicit approval for any paid service.
+
+
+## Parallel worker budget for the three-variant run
+
+For a controlled six-hour run, the preferred paid layout is three GPU workers, one dedicated worker for each independent specialty. This avoids having conversation, programming and reasoning jobs wait behind one another. The A100 PCIe 80 GB Community Cloud starting rate listed by Runpod is $1.19/GPU-hour; three workers for six hours therefore have an indicative compute-only floor of $21.42. Using the $2.09/GPU-hour Secure Cloud rate shown on the main pricing page, the corresponding estimate is $37.62. These are estimates, not quotes; verify the selected GPU, region, availability, storage, taxes and billing rules before launch.
+
+A single A100 worker is the cheaper prototype configuration. It must not be assumed to finish the complete 192-candidate tournament in six hours. Measure model loading, tokens/second, adapter switching, training steps, evaluator throughput and checkpoint upload before accepting the full schedule.
+
+The run controller must enforce:
+- exactly one six-hour execution window;
+- one GPU worker per specialty when the three-worker plan is explicitly approved;
+- hard stop at the time limit;
+- no automatic retries that extend paid GPU time;
+- checkpoint upload at least every 10 minutes;
+- no fusion unless all three winning checkpoints pass integrity and evaluation gates;
+- no claim of a completed tournament when a stage is incomplete.
