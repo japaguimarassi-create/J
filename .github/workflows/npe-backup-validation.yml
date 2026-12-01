@@ -32,8 +32,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Compile backup utility
-        run: python -m py_compile npe-backups/tools/npe_backup.py
+      - name: Compile backup utilities
+        run: python -m py_compile npe-backups/tools/npe_backup.py npe-backups/tools/publish_small_backup.py
 
       - name: Run backup unit tests
         run: python -m unittest discover -s npe-backups/tests -v
