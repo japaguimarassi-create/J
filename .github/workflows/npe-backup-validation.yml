@@ -1,0 +1,45 @@
+name: NPE backup validation
+
+on:
+  push:
+    branches:
+      - npe/backup-vault
+    paths:
+      - "npe-backups/**"
+      - ".github/workflows/npe-backup-validation.yml"
+  pull_request:
+    branches:
+      - npe/backup-vault
+    paths:
+      - "npe-backups/**"
+      - ".github/workflows/npe-backup-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile backup utility
+        run: python -m py_compile npe-backups/tools/npe_backup.py
+
+      - name: Run backup unit tests
+        run: python -m unittest discover -s npe-backups/tests -v
+
+      - name: Verify committed GitHub snapshot
+        run: |
+          python npe-backups/tools/npe_backup.py verify-git \
+            --manifest npe-backups/snapshots/infra-2026-12-01/manifest.json \
+            --repo-root .
