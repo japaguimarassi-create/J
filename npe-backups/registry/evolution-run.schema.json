@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:npe:evolution-run:v1",
+  "title": "NPE One-Time Evolution Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "started_at_utc", "execution", "variants", "generation", "selection", "fusion"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 3, "maxLength": 80},
+    "started_at_utc": {"type": "string", "format": "date-time"},
+    "execution": {
+      "type": "object",
+      "required": ["run_once", "deadline_hours", "hard_stopped", "completed"],
+      "properties": {
+        "run_once": {"const": true},
+        "deadline_hours": {"const": 6},
+        "hard_stopped": {"type": "boolean"},
+        "completed": {"type": "boolean"},
+        "actual_duration_seconds": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "variants": {
+      "type": "object",
+      "required": ["conversation", "programming", "reasoning"],
+      "properties": {
+        "conversation": {"$ref": "#/$defs/variant_result"},
+        "programming": {"$ref": "#/$defs/variant_result"},
+        "reasoning": {"$ref": "#/$defs/variant_result"}
+      },
+      "additionalProperties": false
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "selection": {
+      "type": "object",
+      "required": ["rating_threshold", "score_step", "champions"],
+      "properties": {
+        "rating_threshold": {"const": 7},
+        "score_step": {"const": 0.001},
+        "champions": {
+          "type": "object",
+          "required": ["conversation", "programming", "reasoning"],
+          "properties": {
+            "conversation": {"$ref": "#/$defs/champion"},
+            "programming": {"$ref": "#/$defs/champion"},
+            "reasoning": {"$ref": "#/$defs/champion"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "fusion": {
+      "type": "object",
+      "required": ["attempted", "attempt_count", "method", "post_fusion_gates"],
+      "properties": {
+        "attempted": {"type": "boolean"},
+        "attempt_count": {"maximum": 1, "minimum": 0},
+        "method": {"enum": ["BTX_inspired_moe", "none"]},
+        "final_checkpoint_manifest": {"type": "string"},
+        "post_fusion_gates": {
+          "type": "object",
+          "properties": {
+            "conversation": {"type": "boolean"},
+            "programming": {"type": "boolean"},
+            "reasoning": {"type": "boolean"},
+            "mixed_tasks": {"type": "boolean"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "variant_result": {
+      "type": "object",
+      "required": ["candidate_count", "finalist_question_count", "winner_agent_id", "winner_manifest"],
+      "properties": {
+        "candidate_count": {"const": 64},
+        "finalist_question_count": {"const": 1000},
+        "winner_agent_id": {"type": "string"},
+        "winner_manifest": {"type": "string"},
+        "winner_fitness": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "champion": {
+      "type": "object",
+      "required": ["agent_id", "generation", "manifest", "final_score"],
+      "properties": {
+        "agent_id": {"type": "string"},
+        "generation": {"type": "integer", "minimum": 1},
+        "manifest": {"type": "string"},
+        "final_score": {"type": "number", "minimum": -1, "maximum": 1},
+        "approval_rate": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    }
+  }
+}
