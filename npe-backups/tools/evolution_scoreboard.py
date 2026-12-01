@@ -242,8 +242,51 @@ def weighted_parent(rng: random.Random, elite: list[dict]) -> dict:
     return rng.choices(elite, weights=weights, k=1)[0]
 
 
+def command_plan_initial(args) -> None:
+    rng = random.Random(args.seed)
+    generation = args.generation
+    if generation < 1:
+        raise ValueError("initial generation must be at least 1")
+    population = {}
+    for variant in VARIANTS:
+        prefix = {"conversation": "C", "programming": "P", "reasoning": "R"}[variant]
+        entries = []
+        for index in range(1, POPULATION_SIZE + 1):
+            entries.append({
+                "agent_id": f"{prefix}-G{generation:03d}-I{index:03d}",
+                "variant": variant,
+                "generation": generation,
+                "operation": "fresh_adapter",
+                "parent_ids": [],
+                "adapter_seed": rng.randrange(0, 2**31),
+                "base_model_reused": True,
+                "trainable_adapter_independent": True,
+            })
+        population[variant] = entries
+    result = {
+        "schema_version": 1,
+        "created_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "generation": generation,
+        "seed": args.seed,
+        "population_size_per_variant": POPULATION_SIZE,
+        "total_candidates": POPULATION_SIZE * len(VARIANTS),
+        "variants": population,
+        "note": "Initialization plan only; it does not instantiate adapters or train model weights.",
+    }
+    atomic_json(Path(args.output).resolve(), result)
+    print(json.dumps({
+        "status": "initial_population_planned",
+        "generation": generation,
+        "population_per_variant": POPULATION_SIZE,
+        "total_candidates": result["total_candidates"],
+        "output": str(Path(args.output).resolve()),
+    }, indent=2))
+
+
 def command_plan_next(args) -> None:
     ranking = load_ranking(Path(args.ranking).resolve(strict=True))
+    if set(ranking["variants"]) != set(VARIANTS):
+        raise ValueError("breeding requires rankings for conversation, programming and reasoning")
     next_generation = args.next_generation or (ranking["generation"] + 1)
     if next_generation <= ranking["generation"]:
         raise ValueError("next generation must be greater than the ranked generation")
@@ -341,6 +384,12 @@ def build_parser():
     select.add_argument("--survivors", required=True, type=int)
     select.add_argument("--output", required=True)
     select.set_defaults(func=command_select)
+
+    initial = sub.add_parser("plan-initial", help="Create the initial independent 192-adapter population plan")
+    initial.add_argument("--output", required=True)
+    initial.add_argument("--seed", required=True, type=int)
+    initial.add_argument("--generation", type=int, default=1)
+    initial.set_defaults(func=command_plan_initial)
 
     breed = sub.add_parser("plan-next", help="Create a reproducible 64-agent next-generation lineage plan")
     breed.add_argument("--ranking", required=True)
