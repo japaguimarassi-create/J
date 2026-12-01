@@ -97,7 +97,7 @@ jobs:
           for path in sorted(p for p in base.rglob("*") if p.is_file()):
               data = path.read_bytes()
               relative = path.relative_to(base).as_posix()
-              git_header = b"blob " + str(len(data)).encode("ascii") + b"\\0"
+              git_header = b"blob " + str(len(data)).encode("ascii") + b"\0"
               artifacts.append({
                   "path": relative,
                   "size_bytes": len(data),
@@ -125,7 +125,7 @@ jobs:
                   {"path": "model weights, datasets, caches and secrets", "reason": "excluded by backup policy"}
               ]
           }
-          (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+          (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
           (root / "SHA256SUMS").write_text(
               "".join(f"{item['sha256']}  files/{item['path']}\\n" for item in artifacts),
               encoding="utf-8"
