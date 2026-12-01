@@ -94,9 +94,21 @@ jobs:
           base = root / "files"
           artifacts = []
 
+          secret_patterns = [
+              re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+              re.compile(rb"\\bgh[pousr]_[A-Za-z0-9]{20,}\\b"),
+              re.compile(rb"\\bAKIA[0-9A-Z]{16}\\b"),
+              re.compile(rb"(?i)\\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\\b\\s*[:=]\\s*['\\\"][^'\\\"]{12,}['\\\"]"),
+          ]
+          secret_names = re.compile(r"(^|[/_.-])(.env($|[._-])|id_rsa|id_ed25519|credentials?|secrets?|private[-_]?key|passwords?)([/_.-]|$)", re.I)
+
           for path in sorted(p for p in base.rglob("*") if p.is_file()):
-              data = path.read_bytes()
               relative = path.relative_to(base).as_posix()
+              if secret_names.search(relative):
+                  raise SystemExit(f"Refusing snapshot: sensitive filename detected: {relative}")
+              data = path.read_bytes()
+              if any(pattern.search(data) for pattern in secret_patterns):
+                  raise SystemExit(f"Refusing snapshot: possible secret content in {relative}; value was not printed")
               git_header = b"blob " + str(len(data)).encode("ascii") + b"\0"
               artifacts.append({
                   "path": relative,
@@ -130,6 +142,38 @@ jobs:
               "".join(f"{item['sha256']}  files/{item['path']}\\n" for item in artifacts),
               encoding="utf-8"
           )
+
+          index_path = Path("vault/npe-backups/registry/index.json")
+          if index_path.is_file():
+              index = json.loads(index_path.read_text(encoding="utf-8"))
+          else:
+              index = {
+                  "schema_version": 1,
+                  "repository": "japaguimarassi-create/J",
+                  "branch": "npe/backup-vault",
+                  "snapshots": [],
+                  "external_artifacts": [],
+                  "notes": ["Large binary artifacts are stored outside ordinary Git."]
+              }
+          index.setdefault("snapshots", [])
+          index["snapshots"] = [item for item in index["snapshots"] if item.get("backup_id") != backup_id]
+          index["snapshots"].append({
+              "backup_id": backup_id,
+              "kind": "source_snapshot",
+              "status": "stored_in_github_branch",
+              "manifest": f"npe-backups/snapshots/{backup_id}/manifest.json",
+              "description": "Automated NPE source, configuration and documentation snapshot.",
+              "source": {
+                  "repository": "japaguimarassi-create/J",
+                  "branch": source_ref,
+                  "commit": source_commit
+              },
+              "artifact_count": len(artifacts),
+              "includes_model_weights": False,
+              "includes_datasets": False
+          })
+          index["updated_at_utc"] = datetime.now(timezone.utc).date().isoformat()
+          index_path.write_text(json.dumps(index, indent=2) + "\\n", encoding="utf-8")
           print(f"Created {backup_id} with {len(artifacts)} files")
           PY
 
@@ -148,7 +192,7 @@ jobs:
           set -Eeuo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add npe-backups/snapshots
+          git add npe-backups/snapshots npe-backups/registry/index.json
           if git diff --cached --quiet; then
             echo "No new snapshot changes."
             exit 0
