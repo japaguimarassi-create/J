@@ -51,9 +51,16 @@ providers:
     enabled: false
     role: optional-one-time-final-training
     gpu_candidate: NVIDIA_A100_PCIe_80GB
+    gpu_workers: 3
+    worker_assignment:
+      - conversation
+      - programming
+      - reasoning
     community_starting_price_usd_per_hour: 1.19
+    secure_cloud_reference_price_usd_per_hour: 2.09
     planned_max_hours: 6
-    estimated_compute_only_usd: 7.14
+    estimated_compute_only_community_usd: 21.42
+    estimated_compute_only_secure_usd: 37.62
     require_live_quote: true
     require_explicit_paid_approval: true
     require_auto_shutdown: true
