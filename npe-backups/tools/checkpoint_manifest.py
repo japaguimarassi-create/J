@@ -23,8 +23,15 @@ SECRET_CONTENT = [
     re.compile(rb"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
     re.compile(rb"\bAKIA[0-9A-Z]{16}\b"),
     re.compile(rb"""(?i)\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\b\s*[:=]\s*['"][^'"]{16,}['"]"""),
+    re.compile(rb"""(?i)\bauthorization\b\s*[:=]\s*['"]?bearer\s+[A-Za-z0-9._~+/=-]{20,}"""),
+    re.compile(rb"""(?i)\bbearer\s+[A-Za-z0-9._~+/=-]{24,}\b"""),
+    re.compile(rb"""https?://[^/\s:@]+:[^@\s]+@"""),
 ]
-TEXT_SUFFIXES = {".json", ".jsonl", ".yaml", ".yml", ".toml", ".txt", ".md", ".ini", ".cfg"}
+TEXT_SUFFIXES = {
+    ".json", ".jsonl", ".yaml", ".yml", ".toml", ".txt", ".md", ".ini", ".cfg",
+    ".py", ".sh", ".js", ".jsx", ".ts", ".tsx", ".sql", ".xml", ".lock",
+    ".conf", ".properties"
+}
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".cache", "tmp", "temp", "datasets", "data", "runs", "logs", "artifacts", "training_logs"}
 VARIANTS = {"conversation", "programming", "reasoning", "unified"}
 
