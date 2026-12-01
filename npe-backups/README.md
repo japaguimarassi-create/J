@@ -164,3 +164,116 @@ The publisher defaults to dry-run. A real publish stores only the manifest and r
 ## Repository visibility
 
 The parent GitHub repository is public, so every file committed to this branch is publicly readable. Store only non-sensitive source snapshots and metadata approved for public release. Never publish private datasets, personal information, private source code, signed URLs, credentials, or checkpoint metadata that reveals confidential project details. Keep actual model weights in a private object-storage bucket; use a private GitHub repository for manifests that should not be public.
+
+
+## OCI Object Storage: real checkpoint transfer
+
+Install the optional Oracle SDK:
+
+~~~bash
+python3 -m pip install -r npe-backups/requirements-oci.txt
+~~~
+
+The object prefix format is \`oci://NAMESPACE/BUCKET/PREFIX\`. The bucket must be private and the OCI identity must have least-privilege object read/write access. Authentication can use \`~/.oci/config\` or an OCI instance principal.
+
+Create a manifest and record the evolutionary lineage:
+
+~~~bash
+python3 npe-backups/tools/checkpoint_manifest.py create \
+  --checkpoint-dir ./checkpoint \
+  --output ./backup-output/P-G003-X07.manifest.json \
+  --backup-id npe-programming-g003-x07 \
+  --storage-uri oci://NAMESPACE/BUCKET/npe/checkpoints \
+  --variant programming \
+  --generation 3 \
+  --agent-id P-G003-X07 \
+  --parent-ids P-G002-X02,P-G002-X05 \
+  --mutation-id mutate-001 \
+  --base-model MODEL_ID_OR_PATH \
+  --tokenizer TOKENIZER_ID_OR_PATH \
+  --run-id npe-run-once
+~~~
+
+Verify local files before transfer:
+
+~~~bash
+python3 npe-backups/tools/checkpoint_manifest.py verify \
+  --manifest ./backup-output/P-G003-X07.manifest.json \
+  --checkpoint-dir ./checkpoint
+~~~
+
+Upload with remote read-back verification:
+
+~~~bash
+python3 npe-backups/tools/oci_checkpoint_storage.py upload \
+  --manifest ./backup-output/P-G003-X07.manifest.json \
+  --checkpoint-dir ./checkpoint
+~~~
+
+The uploader uses multipart transfer for large objects, refuses to overwrite existing object keys, streams every object back and checks the SHA-256 and byte size. The local manifest is marked verified only after all objects pass read-back. Instance principals are supported with \`--auth-mode instance-principal\`.
+
+Verify later:
+
+~~~bash
+python3 npe-backups/tools/oci_checkpoint_storage.py verify-remote \
+  --manifest ./backup-output/P-G003-X07.manifest.json
+~~~
+
+Restore to a new directory:
+
+~~~bash
+python3 npe-backups/tools/oci_checkpoint_storage.py download \
+  --manifest ./backup-output/P-G003-X07.manifest.json \
+  --destination ./restored-checkpoint
+~~~
+
+A restored object is written to a temporary file and replaces its destination only after the hash passes. Existing files are not overwritten unless \`--overwrite\` is explicitly supplied.
+
+Publish the small manifest and registry entry only after remote verification:
+
+~~~bash
+python3 npe-backups/tools/publish_checkpoint_manifest.py \
+  --repo-root . \
+  --manifest ./backup-output/P-G003-X07.manifest.json \
+  --checkpoint-dir ./checkpoint \
+  --publish
+~~~
+
+The publisher stores no model weights in GitHub. The registry marks the object as remote-verified only when the manifest itself records a successful remote read-back.
+
+## Tournament scoring and evolutionary lineage
+
+The six-hour NPE protocol is recorded in \`npe-backups/registry/evolution-config.json\`. It defines three isolated variants, 64 agents each, one final fusion and a single six-hour deadline.
+
+The scoreboard accepts one JSON object per response in JSONL format. Each record contains \`variant\`, \`generation\`, \`agent_id\`, \`question_id\`, and either \`rating\` or at least three independent \`ratings\`. Optional \`objective_pass\` and \`difficulty\` fields preserve executable evidence and exam level.
+
+Score an exam stage:
+
+~~~bash
+python3 npe-backups/tools/evolution_scoreboard.py score \
+  --input ./results/exam-stage.jsonl \
+  --output ./results/ranking.json \
+  --expected-candidates 64
+~~~
+
+Select the survivors for the next successive-halving stage:
+
+~~~bash
+python3 npe-backups/tools/evolution_scoreboard.py select \
+  --ranking ./results/ranking.json \
+  --survivors 32 \
+  --output ./results/selected.json
+~~~
+
+After exactly eight finalists per variant have completed all 1,000 questions, create a deterministic lineage plan for the next generation:
+
+~~~bash
+python3 npe-backups/tools/evolution_scoreboard.py plan-next \
+  --ranking ./results/final-eight-ranking.json \
+  --seed 20261201 \
+  --output ./results/generation-next.json
+~~~
+
+The plan contains 8 elite carryovers, 32 crossover descendants, 16 mutation descendants and 8 fresh adapters per variant. It records parent IDs and mutation strengths; it does not itself alter tensors or run training. Actual weight crossover, mutation, SFT/DPO/RLVR training and model evaluation remain the responsibility of the training runner.
+
+The scoreboard enforces balanced question sets, rejects duplicate candidate/question entries, uses the median when three or more judge scores are supplied, and applies the official \`+0.001/-0.001\` rule at the threshold of 7. Breeding is refused until each selected variant has exactly eight finalists with 1,000 answers each.
