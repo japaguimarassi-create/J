@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/npe-backup-manifest.schema.json",
+  "$id": "urn:npe:backup-manifest:schema:v1",
   "title": "NPE Backup Manifest",
   "type": "object",
   "additionalProperties": false,
@@ -76,7 +76,8 @@
           "storage": {
             "enum": [
               "github_branch",
-              "external_object_storage"
+              "external_object_storage",
+              "local_archive"
             ]
           },
           "storage_uri": {
@@ -110,6 +111,47 @@
         }
       },
       "additionalProperties": false
+    },
+    "archive": {
+      "type": "object",
+      "required": [
+        "file",
+        "size_bytes",
+        "sha256"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "reason"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
     }
   }
 }
