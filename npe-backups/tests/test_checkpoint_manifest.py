@@ -23,7 +23,7 @@ class CheckpointManifestTests(unittest.TestCase):
         self.checkpoint.mkdir()
         (self.checkpoint / "model.safetensors").write_bytes(b"weights-one")
         (self.checkpoint / "config.json").write_text('{"hidden_size": 1024}\n', encoding="utf-8")
-        self.manifest = self.root / "manifest.json")
+        self.manifest = self.root / "manifest.json"
 
     def tearDown(self):
         self.temp.cleanup()
@@ -125,13 +125,17 @@ class FakeRaw:
         return None
 
 
+class FakeNotFoundError(Exception):
+    status = 404
+
+
 class FakeOciClient:
     def __init__(self):
         self.objects = {}
 
     def head_object(self, namespace, bucket, key):
         if (namespace, bucket, key) not in self.objects:
-            raise SimpleNamespace(status=404)
+            raise FakeNotFoundError("not found")
         return SimpleNamespace(status=200)
 
     def get_object(self, namespace, bucket, key):
