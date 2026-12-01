@@ -184,6 +184,8 @@ def command_upload(args) -> None:
 
 def command_verify_remote(args) -> None:
     manifest = checkpoint_manifest.load_manifest(Path(args.manifest).resolve(strict=True))
+    if manifest["storage"]["provider"] != "oci":
+        raise ValueError("manifest storage provider must be oci")
     oci, client = load_oci(args)
     count, total = verify_remote(client, manifest)
     print(json.dumps({
@@ -197,6 +199,8 @@ def command_verify_remote(args) -> None:
 def command_download(args) -> None:
     manifest_path = Path(args.manifest).resolve(strict=True)
     manifest = checkpoint_manifest.load_manifest(manifest_path)
+    if manifest["storage"]["provider"] != "oci":
+        raise ValueError("manifest storage provider must be oci")
     destination = Path(args.destination).resolve()
     destination.mkdir(parents=True, exist_ok=True)
     oci, client = load_oci(args)
