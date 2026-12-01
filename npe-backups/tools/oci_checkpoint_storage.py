@@ -153,14 +153,21 @@ def command_upload(args) -> None:
     root = Path(args.checkpoint_dir).resolve(strict=True)
     checkpoint_manifest.verify_checkpoint_directory(manifest, root)
     oci, client = load_oci(args)
-    uploader = oci.object_storage.UploadManager(
+    upload_client = (
         oci.object_storage.ObjectStorageClient(
-            config={} if args.auth_mode == "instance-principal" else oci.config.from_file(
+            config={},
+            signer=oci.auth.signers.InstancePrincipalsSecurityTokenSigner(),
+        )
+        if args.auth_mode == "instance-principal"
+        else oci.object_storage.ObjectStorageClient(
+            oci.config.from_file(
                 file_location=os.path.expanduser(args.config_file),
                 profile_name=args.profile,
-            ),
-            **({"signer": oci.auth.signers.InstancePrincipalsSecurityTokenSigner()} if args.auth_mode == "instance-principal" else {}),
-        ),
+            )
+        )
+    )
+    uploader = oci.object_storage.UploadManager(
+        upload_client,
         allow_parallel_uploads=True,
         parallel_process_count=args.parallel_parts,
     )
@@ -208,11 +215,17 @@ def command_download(args) -> None:
         if target.exists() and not args.overwrite:
             raise FileExistsError(f"target already exists: {target}")
         namespace, bucket, object_name = object_coordinates(item["storage_uri"])
+        temporary_target = target.with_name(target.name + ".npe-verified-download")
+        if temporary_target.exists():
+            temporary_target.unlink()
         response = client.get_object(namespace, bucket, object_name)
-        digest, size = stream_sha256(response, target)
-        if size != item["size_bytes"] or digest != item["sha256"]:
-            target.unlink(missing_ok=True)
-            raise ValueError(f"download integrity check failed: {item['path']}")
+        try:
+            digest, size = stream_sha256(response, temporary_target)
+            if size != item["size_bytes"] or digest != item["sha256"]:
+                raise ValueError(f"download integrity check failed: {item['path']}")
+            os.replace(temporary_target, target)
+        finally:
+            temporary_target.unlink(missing_ok=True)
         downloaded += 1
         total += size
     print(json.dumps({
