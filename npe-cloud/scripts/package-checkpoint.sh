@@ -16,14 +16,14 @@ if [[ ! -d "$source_dir" ]]; then
   exit 1
 fi
 
-mkdir -p "$output_dir"
-archive="$output_dir/${label}-${timestamp}.tar.gz"
-temporary_archive="${archive}.tmp"
-
-if [[ "$source_dir" == "$output_dir"* ]]; then
+if [[ "$output_dir" == "$source_dir" || "$output_dir" == "$source_dir/"* ]]; then
   printf 'Output directory must not be inside the checkpoint directory.\n' >&2
   exit 1
 fi
+
+mkdir -p "$output_dir"
+archive="$output_dir/${label}-${timestamp}.tar.gz"
+temporary_archive="${archive}.tmp"
 
 tar -C "$(dirname "$source_dir")" -czf "$temporary_archive" "$(basename "$source_dir")"
 gzip -t "$temporary_archive"
