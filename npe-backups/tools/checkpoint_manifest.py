@@ -144,8 +144,8 @@ def validate_manifest(manifest: dict) -> None:
         raise ValueError("invalid upload_status")
     if not isinstance(storage.get("remote_readback_verified"), bool):
         raise ValueError("remote_readback_verified must be boolean")
-    expected_parts = parse_object_uri(f"{prefix}/{backup_id}/placeholder")
-    expected_prefix = expected_parts[2].rsplit("/", 1)[0] + f"/{backup_id}/"
+    prefix_object_name = parse_object_uri(prefix)[2]
+    expected_prefix = f"{prefix_object_name}/{backup_id}/"
     if not isinstance(manifest.get("artifacts"), list) or not manifest["artifacts"]:
         raise ValueError("artifacts must be a non-empty list")
     seen = set()
