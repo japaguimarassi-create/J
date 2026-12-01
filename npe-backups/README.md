@@ -107,3 +107,20 @@ python3 npe-backups/tools/npe_backup.py restore \
 ```
 
 The pack command only includes approved text/source files, omits sensitive paths and non-text or large artifacts, limits each file to 5 MiB and each bundle to 25 MiB, and reports omissions. It is not a model-weight backup tool.
+
+
+## Automated snapshots
+
+The workflow `.github/workflows/npe-backup-vault.yml` is installed on the repository default branch.
+
+- Runs automatically once per day at 05:17 UTC.
+- Can also be started manually from GitHub Actions using **NPE Backup Vault**.
+- Manual runs accept a source branch, tag or commit; the default is `npe/cloud-platform-research-2026`.
+- Copies only the allowlisted NPE source/configuration paths.
+- Excludes credentials, private keys, datasets, caches, database files, model weights and archives.
+- Generates a per-file SHA-256 checksum and Git blob SHA-1.
+- Verifies the checksum manifest before committing to `npe/backup-vault`.
+
+The workflow uses the repository-provided `GITHUB_TOKEN` with contents-write permission. It does not need Oracle credentials and does not start GPU workers.
+
+The workflow has been committed, but its first scheduled or manually triggered run has not yet been observed. Do not treat automation as verified until the first run reports success and a new timestamped snapshot appears in this branch.
