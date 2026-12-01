@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import stat
@@ -14,7 +15,7 @@ from urllib.parse import urlsplit
 
 SCHEMA_VERSION = 1
 SECRET_PATH = re.compile(
-    r"(^|[/_.-])(?:\.env(?:$|[._-])|id_rsa|id_ed25519|credentials?|secrets?|private[-_]?key|passwords?)(?:[/_.-]|$)",
+    r"(^|[/_.-])(?:\.env(?:$|[._-])|id_rsa|id_ed25519|credentials?|secrets?|tokens?|api[-_]?keys?|private[-_]?key|passwords?|service[-_]?accounts?)(?:[/_.-]|$)",
     re.IGNORECASE,
 )
 SECRET_CONTENT = [
@@ -23,8 +24,8 @@ SECRET_CONTENT = [
     re.compile(rb"\bAKIA[0-9A-Z]{16}\b"),
     re.compile(rb"""(?i)\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\b\s*[:=]\s*['"][^'"]{16,}['"]"""),
 ]
-TEXT_SUFFIXES = {".json", ".yaml", ".yml", ".toml", ".txt", ".md", ".ini", ".cfg"}
-SKIP_DIRS = {".git", "__pycache__", ".cache", "tmp", "temp"}
+TEXT_SUFFIXES = {".json", ".jsonl", ".yaml", ".yml", ".toml", ".txt", ".md", ".ini", ".cfg"}
+SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".cache", "tmp", "temp", "datasets", "data", "runs", "logs", "artifacts", "training_logs"}
 VARIANTS = {"conversation", "programming", "reasoning", "unified"}
 
 
@@ -146,6 +147,23 @@ def validate_manifest(manifest: dict) -> None:
         raise ValueError("remote_readback_verified must be boolean")
     prefix_object_name = parse_object_uri(prefix)[2]
     expected_prefix = f"{prefix_object_name}/{backup_id}/"
+    lineage = manifest.get("lineage")
+    if not isinstance(lineage, dict):
+        raise ValueError("lineage metadata is required")
+    parent_ids = lineage.get("parent_ids")
+    if not isinstance(parent_ids, list) or any(not isinstance(value, str) or not value for value in parent_ids):
+        raise ValueError("lineage.parent_ids must be a list of non-empty strings")
+    if len(parent_ids) != len(set(parent_ids)):
+        raise ValueError("lineage.parent_ids must be unique")
+    selection_score = lineage.get("selection_score")
+    if selection_score is not None and (
+        not isinstance(selection_score, (int, float))
+        or isinstance(selection_score, bool)
+        or not math.isfinite(selection_score)
+    ):
+        raise ValueError("lineage.selection_score must be finite or null")
+    if not isinstance(lineage.get("mutation_id"), str):
+        raise ValueError("lineage.mutation_id must be a string")
     if not isinstance(manifest.get("artifacts"), list) or not manifest["artifacts"]:
         raise ValueError("artifacts must be a non-empty list")
     seen = set()
