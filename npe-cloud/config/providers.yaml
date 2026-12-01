@@ -1,0 +1,94 @@
+project: npe
+execution:
+  total_window_hours: 6
+  run_once: true
+  paid_compute_enabled: false
+  require_explicit_paid_approval: true
+  auto_stop_gpu_worker: true
+  checkpoint_interval_minutes: 10
+
+providers:
+  control_plane:
+    name: oracle-oci-always-free
+    enabled: true
+    role: persistent-controller
+    shape: VM.Standard.A1.Flex
+    architecture: aarch64
+    ocpus_total: 2
+    memory_gb_total: 12
+    block_volume_gb_total_including_boot: 200
+    object_storage_gb_total: 20
+    gpu: none
+    notes:
+      - Keep all A1 resources and volumes inside Always Free quotas.
+      - Use for scheduler, metadata, leaderboard, logs and checkpoint registry.
+      - Do not use as the primary training accelerator.
+
+  free_gpu_development:
+    name: kaggle-notebooks
+    enabled: true
+    role: prototype-and-smoke-tests
+    gpu_options:
+      - NVIDIA_P100
+      - NVIDIA_T4x2_if_available
+    max_session_hours: 12
+    working_disk_gb: 20
+    availability: best_effort
+    notes:
+      - GPU quota and availability may change.
+      - Export checkpoints before a notebook session ends.
+
+  capped_gpu_experiments:
+    name: modal-starter
+    enabled: false
+    role: optional-short-gpu-jobs
+    monthly_compute_credit_usd: 30
+    max_gpu_concurrency: 10
+    require_budget_guard: true
+
+  final_gpu_worker:
+    name: runpod
+    enabled: false
+    role: optional-one-time-final-training
+    gpu_candidate: NVIDIA_A100_PCIe_80GB
+    community_starting_price_usd_per_hour: 1.19
+    planned_max_hours: 6
+    estimated_compute_only_usd: 7.14
+    require_live_quote: true
+    require_explicit_paid_approval: true
+    require_auto_shutdown: true
+
+storage:
+  primary_persistent:
+    provider: oracle-oci
+    type: block-volume
+    max_gb: 200
+  object_backup:
+    provider: oracle-oci
+    max_gb: 20
+  optional_secondary:
+    provider: cloudflare-r2
+    free_standard_storage_gb_month: 10
+    egress_cost: free
+    enabled: false
+
+npe:
+  variants:
+    - conversation
+    - programming
+    - reasoning
+  agents_per_variant: 64
+  exam_questions_per_variant: 1000
+  approval_score: 7
+  score_increment: 0.001
+  score_penalty: -0.001
+  successive_halving:
+    - candidates: 64
+      additional_questions: 100
+    - candidates: 32
+      additional_questions: 150
+    - candidates: 16
+      additional_questions: 250
+    - candidates: 8
+      additional_questions: 500
+  final_fusion_count: 1
