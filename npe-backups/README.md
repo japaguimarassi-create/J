@@ -1,0 +1,77 @@
+# NPE Backup Vault
+
+This branch is the versioned backup catalog for the NPE project.
+
+Branch: `npe/backup-vault`
+
+Repository: `japaguimarassi-create/J`
+
+## What is backed up here
+
+GitHub stores small, reviewable project assets:
+- source code and scripts;
+- provider and training configuration;
+- schemas;
+- experiment definitions;
+- checkpoint manifests;
+- hashes, provenance and restore instructions.
+
+The initial snapshot is the NPE cloud infrastructure plan and its operational scripts, copied from `npe/cloud-platform-research-2026`.
+
+## What must not be stored as ordinary Git files
+
+Do not commit:
+- full model weights;
+- large LoRA/adapter checkpoints;
+- datasets or downloaded corpora;
+- training caches;
+- optimizer state dumps;
+- private keys, tokens, credentials or personal data.
+
+GitHub blocks ordinary Git objects above 100 MiB and recommends keeping repositories small (ideally below 1 GB). Git LFS on GitHub Free includes 10 GiB storage and 10 GiB monthly bandwidth; exceeding the included quota can prevent new LFS uploads or downloads. Check current limits before using LFS. References:
+- https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits
+- https://docs.github.com/en/billing/concepts/product-billing/git-lfs
+
+Large artifacts should be stored in persistent object storage (for this project, Oracle Object Storage is the first free-tier candidate, within its current quota). GitHub keeps the manifest, hash, size, source commit and object URI. A manifest is an index, not a copy of the artifact.
+
+## Backup layout
+
+```
+npe-backups/
+  README.md
+  registry/
+    index.json
+    manifest.schema.json
+  snapshots/
+    infra-2026-12-01/
+      manifest.json
+      files/
+        README.md
+        .gitignore
+        config/providers.yaml
+        scripts/preflight.sh
+        scripts/package-checkpoint.sh
+  tools/
+    npe_backup.py
+  policy/
+    storage-and-retention.md
+```
+
+## Snapshot verification
+
+Each GitHub text snapshot records the source Git blob SHA-1. GitHub's blob SHA-1 is computed over the Git object header plus file bytes. The verification tool recalculates it locally and compares it with the manifest.
+
+For portable archive backups, the tool creates a TAR.GZ bundle and SHA-256 manifest. It refuses symlinks, path traversal, suspicious credential files, and files larger than the configured safe limits. Restore is performed only after verification.
+
+## Recovery procedure
+
+1. Clone this repository and check out `npe/backup-vault`.
+2. Read `registry/index.json`.
+3. Verify a GitHub snapshot using the manifest and `npe_backup.py verify-git`.
+4. For an archive, run `npe_backup.py verify` before `npe_backup.py restore`.
+5. For model weights or datasets, retrieve the external object using its manifest URI and verify SHA-256 before loading it.
+6. Keep the original checkpoint until the restored copy has passed load and inference tests.
+
+## Current status
+
+The initial source snapshot has been copied into this branch. No model weights, datasets or trained checkpoints currently exist in this backup vault. No cloud object store has been provisioned or uploaded to. The backup scripts are a local utility; they do not create cloud resources or spend money.
