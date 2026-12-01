@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-MAX_GITHUB_ARCHIVE_BYTES = 5 * 1024 * 1024
+MAX_GITHUB_ARCHIVE_BYTES = 1 * 1024 * 1024
 DEFAULT_BRANCH = "npe/backup-vault"
 
 
@@ -75,7 +75,7 @@ def main() -> int:
     archive_size = archive_path.stat().st_size
     if archive_size > MAX_GITHUB_ARCHIVE_BYTES:
         raise ValueError(
-            "archive exceeds the 5 MiB GitHub branch limit; store it in object storage and keep only its manifest in GitHub"
+            "archive exceeds the 1 MiB GitHub branch limit; store it in object storage and keep only its manifest in GitHub"
         )
 
     sidecar = bundle_dir / (archive_name + ".sha256")
