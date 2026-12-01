@@ -75,6 +75,14 @@ class SnapshotSourcesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             snapshot_sources.verify_snapshot(self.vault, result["snapshot_id"])
 
+    def test_snapshot_verifier_rejects_symlink(self):
+        result = snapshot_sources.build_snapshot(self.source, self.vault, "test-source-branch", self.commit)
+        snapshot_dir = self.vault / "npe-backups" / "snapshots" / result["snapshot_id"]
+        link = snapshot_dir / "files" / "npe" / "linked.py"
+        link.symlink_to(snapshot_dir / "files" / "npe" / "model.py")
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            snapshot_sources.verify_snapshot(self.vault, result["snapshot_id"])
+
     def test_no_eligible_sources_refuses_empty_snapshot(self):
         for path in (self.source / "README.md", self.source / "npe-cloud" / "config" / "providers.yaml", self.source / "npe" / "model.py"):
             path.unlink()
