@@ -95,6 +95,10 @@ def main() -> int:
         raise ValueError("backup verification failed: " + verify.stderr.strip())
 
     remote_url = run_git(["remote", "get-url", args.remote], repo_root)
+    author_name = run_git(["config", "user.name"], repo_root)
+    author_email = run_git(["config", "user.email"], repo_root)
+    if not author_name or not author_email:
+        raise ValueError("configure git user.name and user.email in repo-root before publishing")
     parsed = urlparse(remote_url)
     if parsed.username or parsed.password:
         raise ValueError("remote URL contains embedded credentials; use Git Credential Manager or SSH instead")
@@ -174,6 +178,8 @@ def main() -> int:
         if not status:
             raise ValueError("no changes to publish")
         run_git([
+            "-c", f"user.name={author_name}",
+            "-c", f"user.email={author_email}",
             "commit", "-m", f"Add verified NPE backup {args.backup_id}"
         ], worktree)
         commit = run_git(["rev-parse", "HEAD"], worktree)
