@@ -159,3 +159,8 @@ Large NPE checkpoints are now recorded with a separate manifest generator:
 Create and verify checkpoint metadata with streaming SHA-256. The manifest records variant, generation, base model, tokenizer, artifact sizes and non-secret object URIs. It intentionally does not upload weights or claim a remote backup exists.
 
 The publisher defaults to dry-run. A real publish stores only the manifest and registry entry in npe/backup-vault, using the local Git credential helper or SSH agent. Upload the actual checkpoint to object storage and verify remote read-back separately before relying on the backup.
+
+
+## Repository visibility
+
+The parent GitHub repository is public, so every file committed to this branch is publicly readable. Store only non-sensitive source snapshots and metadata approved for public release. Never publish private datasets, personal information, private source code, signed URLs, credentials, or checkpoint metadata that reveals confidential project details. Keep actual model weights in a private object-storage bucket; use a private GitHub repository for manifests that should not be public.
