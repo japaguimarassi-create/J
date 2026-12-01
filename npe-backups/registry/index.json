@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "repository": "japaguimarassi-create/J",
+  "branch": "npe/backup-vault",
+  "updated_at_utc": "2026-12-01",
+  "snapshots": [
+    {
+      "backup_id": "infra-2026-12-01",
+      "kind": "source_snapshot",
+      "status": "stored_in_github_branch",
+      "manifest": "npe-backups/snapshots/infra-2026-12-01/manifest.json",
+      "description": "Initial backup of NPE cloud infrastructure documentation, provider configuration and operational scripts.",
+      "source": {
+        "repository": "japaguimarassi-create/J",
+        "branch": "npe/cloud-platform-research-2026"
+      },
+      "artifact_count": 5,
+      "includes_model_weights": false,
+      "includes_datasets": false
+    }
+  ],
+  "external_artifacts": [],
+  "notes": [
+    "Large binary artifacts are referenced by manifests and stored outside ordinary Git.",
+    "Never record credentials or private URLs containing access tokens."
+  ]
+}
