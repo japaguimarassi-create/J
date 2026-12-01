@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:npe:external-checkpoint-manifest:v1",
+  "title": "NPE External Checkpoint Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "backup_id", "created_at_utc", "kind", "source", "checkpoint", "storage", "artifacts"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "backup_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$"},
+    "created_at_utc": {"type": "string", "format": "date-time"},
+    "kind": {"const": "external_artifact"},
+    "source": {
+      "type": "object",
+      "required": ["repository", "branch", "commit"],
+      "properties": {
+        "repository": {"type": "string"},
+        "branch": {"type": "string"},
+        "commit": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "checkpoint": {
+      "type": "object",
+      "required": ["variant", "generation", "base_model", "tokenizer"],
+      "properties": {
+        "variant": {"enum": ["conversation", "programming", "reasoning", "unified"]},
+        "generation": {"type": "integer", "minimum": 0},
+        "base_model": {"type": "string"},
+        "base_model_revision": {"type": "string"},
+        "tokenizer": {"type": "string"},
+        "tokenizer_revision": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "training": {
+      "type": "object",
+      "properties": {
+        "run_id": {"type": "string"},
+        "config_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "report_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "storage": {
+      "type": "object",
+      "required": ["provider", "object_prefix", "upload_status", "remote_readback_verified"],
+      "properties": {
+        "provider": {"enum": ["oci", "s3", "r2"]},
+        "object_prefix": {"type": "string"},
+        "upload_status": {"enum": ["pending", "uploaded", "verified", "failed"]},
+        "remote_readback_verified": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "size_bytes", "sha256", "storage", "storage_uri"],
+        "properties": {
+          "path": {"type": "string"},
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "storage": {"const": "external_object_storage"},
+          "storage_uri": {"type": "string"},
+          "role": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "status": {"enum": ["local_files_hashed", "remote_verified"]},
+        "method": {"type": "string"},
+        "verified_at_utc": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": false
+    }
+  }
+}
