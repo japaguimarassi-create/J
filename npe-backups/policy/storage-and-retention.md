@@ -79,3 +79,8 @@ A backup is accepted only when:
 ## Current limitations
 
 The initial GitHub snapshot contains five text files from the NPE cloud infrastructure branch. It does not contain trained weights or datasets because those artifacts have not yet been created. No OCI bucket or GPU worker has been provisioned.
+
+
+## Public repository warning
+
+The current parent repository is public. Every branch and committed manifest is publicly readable. Only publish metadata that is safe for public release. Sensitive dataset descriptors, private model identifiers, non-public object keys, internal evaluation data and proprietary source code must use a private repository or access-controlled storage.
