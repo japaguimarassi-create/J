@@ -17,6 +17,7 @@
 *.onnx
 *.tar
 *.tar.gz
+!archives/**/*.tar.gz
 *.zip
 datasets/
 checkpoints/
