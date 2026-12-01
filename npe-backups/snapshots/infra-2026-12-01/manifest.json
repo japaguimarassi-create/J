@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "backup_id": "infra-2026-12-01",
+  "created_at_utc": "2026-12-01T00:00:00Z",
+  "kind": "source_snapshot",
+  "source": {
+    "repository": "japaguimarassi-create/J",
+    "branch": "npe/cloud-platform-research-2026"
+  },
+  "artifacts": [
+    {
+      "path": "npe-backups/snapshots/infra-2026-12-01/files/README.md",
+      "size_bytes": 9608,
+      "git_blob_sha1": "c0234e2e0be936a7552e898f6450acb916996c83",
+      "storage": "github_branch",
+      "media_type": "text/markdown",
+      "description": "Exact text snapshot copied from npe-cloud/README.md"
+    },
+    {
+      "path": "npe-backups/snapshots/infra-2026-12-01/files/config/providers.yaml",
+      "size_bytes": 2590,
+      "git_blob_sha1": "a887ce79f759673c1fff94fd9d36682a0c45a5fe",
+      "storage": "github_branch",
+      "media_type": "application/yaml",
+      "description": "Exact text snapshot copied from npe-cloud/config/providers.yaml"
+    },
+    {
+      "path": "npe-backups/snapshots/infra-2026-12-01/files/scripts/preflight.sh",
+      "size_bytes": 2557,
+      "git_blob_sha1": "2863bdba19f8df80fa1494fb3c0dea35fa4db0d8",
+      "storage": "github_branch",
+      "media_type": "text/x-shellscript",
+      "description": "Exact text snapshot copied from npe-cloud/scripts/preflight.sh"
+    },
+    {
+      "path": "npe-backups/snapshots/infra-2026-12-01/files/scripts/package-checkpoint.sh",
+      "size_bytes": 1230,
+      "git_blob_sha1": "2a1222bc5b69820d4e718f2ec0d804820ba23a1f",
+      "storage": "github_branch",
+      "media_type": "text/x-shellscript",
+      "description": "Exact text snapshot copied from npe-cloud/scripts/package-checkpoint.sh"
+    },
+    {
+      "path": "npe-backups/snapshots/infra-2026-12-01/files/.gitignore",
+      "size_bytes": 186,
+      "git_blob_sha1": "dfadbe07cf5c37995338d9755a66841e3fa00e32",
+      "storage": "github_branch",
+      "media_type": "text/plain",
+      "description": "Exact text snapshot copied from npe-cloud/.gitignore"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "method": "GitHub blob SHA-1 values were checked against the source files; copied files are independently re-fetched and checked after commit.",
+    "verified_at_utc": "2026-12-01T00:00:00Z"
+  }
+}
