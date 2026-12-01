@@ -57,7 +57,7 @@ class CheckpointManifestTests(unittest.TestCase):
     def test_changed_file_is_detected(self):
         created = self.create_manifest()
         self.assertEqual(created.returncode, 0, created.stderr)
-        (self.checkpoint / "model.safetensors").write_bytes(b"changed")
+        (self.checkpoint / "model.safetensors").write_bytes(b"weights-two")
         verified = self.run_tool("verify", "--manifest", self.manifest, "--checkpoint-dir", self.checkpoint)
         self.assertNotEqual(verified.returncode, 0)
         self.assertIn("SHA-256 mismatch", verified.stderr)
