@@ -21,39 +21,91 @@
     "conversation": {
       "prefix": "C",
       "agents_per_generation": 64,
-      "evaluation_focus": ["factuality", "instruction_following", "coherence", "context", "clarity", "calibrated_uncertainty"]
+      "evaluation_focus": [
+        "factuality",
+        "instruction_following",
+        "coherence",
+        "context",
+        "clarity",
+        "calibrated_uncertainty"
+      ]
     },
     "programming": {
       "prefix": "P",
       "agents_per_generation": 64,
-      "evaluation_focus": ["compilation", "hidden_tests", "requirements", "edge_cases", "maintainability", "security"]
+      "evaluation_focus": [
+        "compilation",
+        "hidden_tests",
+        "requirements",
+        "edge_cases",
+        "maintainability",
+        "security"
+      ]
     },
     "reasoning": {
       "prefix": "R",
       "agents_per_generation": 64,
-      "evaluation_focus": ["mathematics", "logic", "multi_step", "consistency", "verification", "generalization"]
+      "evaluation_focus": [
+        "mathematics",
+        "logic",
+        "multi_step",
+        "consistency",
+        "verification",
+        "generalization"
+      ]
     }
   },
   "population": {
     "candidate_count_per_variant": 64,
     "total_candidate_count": 192,
     "successive_halving": [
-      {"active_candidates": 64, "additional_questions_per_candidate": 100, "survivors": 32},
-      {"active_candidates": 32, "additional_questions_per_candidate": 150, "survivors": 16},
-      {"active_candidates": 16, "additional_questions_per_candidate": 250, "survivors": 8},
-      {"active_candidates": 8, "additional_questions_per_candidate": 500, "survivors": 8}
+      {
+        "stage": 1,
+        "active_candidates": 64,
+        "additional_questions_per_candidate": 100,
+        "cumulative_questions_per_survivor": 100,
+        "survivors": 32
+      },
+      {
+        "stage": 2,
+        "active_candidates": 32,
+        "additional_questions_per_candidate": 150,
+        "cumulative_questions_per_survivor": 250,
+        "survivors": 16
+      },
+      {
+        "stage": 3,
+        "active_candidates": 16,
+        "additional_questions_per_candidate": 250,
+        "cumulative_questions_per_survivor": 500,
+        "survivors": 8
+      },
+      {
+        "stage": 4,
+        "active_candidates": 8,
+        "additional_questions_per_candidate": 500,
+        "cumulative_questions_per_survivor": 1000,
+        "survivors": 8
+      }
     ],
     "questions_completed_by_each_finalist": 1000,
     "candidate_question_evaluations_per_variant_per_generation": 19200,
     "candidate_question_evaluations_all_variants_per_generation": 57600,
     "all_candidates_receive_same_questions_within_a_stage": true,
-    "question_sets_disjoint_between_stages": true
+    "question_sets_disjoint_between_stages": true,
+    "exam_data_policy": {
+      "candidate_question_records_are_cumulative": true,
+      "stage_question_sets_disjoint": true,
+      "same_questions_for_all_active_candidates_within_variant_and_stage": true,
+      "archive_rejected_candidate_scores_before_elimination": true,
+      "prevent_question_leakage_into_training": true
+    }
   },
   "scoring": {
     "rating_min": 1,
     "rating_max": 10,
     "approval_threshold": 7,
-    "initial_official_score": 0.0,
+    "initial_official_score": 0,
     "approval_delta": 0.001,
     "rejection_delta": -0.001,
     "official_score_formula": "sum(+0.001 when rating >= 7, otherwise -0.001)",
@@ -76,7 +128,11 @@
     "total": 64,
     "crossover_same_variant_only": true,
     "crossover_space": "adapter_delta_relative_to_frozen_base",
-    "mutation_levels_relative_to_adapter_update_norm": [0.005, 0.01, 0.02],
+    "mutation_levels_relative_to_adapter_update_norm": [
+      0.005,
+      0.01,
+      0.02
+    ],
     "mutation_requires_regression_tests": true,
     "fresh_adapters_reuse_same_frozen_base": true,
     "reproducibility_seed_required": true
@@ -86,7 +142,7 @@
     "preference_optimization": "DPO",
     "verifiable_reward_optimization": "GRPO_or_RLVR_only_when_a_reliable_verifier_exists",
     "optimizer_candidate": "AdamW",
-    "gradient_clipping_norm": 1.0,
+    "gradient_clipping_norm": 1,
     "checkpoint_interval_minutes": 10,
     "checkpoint_at_every_generation_boundary": true
   },
@@ -100,7 +156,11 @@
   },
   "final_fusion": {
     "run_exactly_once": true,
-    "specialists": ["conversation", "programming", "reasoning"],
+    "specialists": [
+      "conversation",
+      "programming",
+      "reasoning"
+    ],
     "method": "BTX_inspired_mixture_of_experts",
     "preserve_specialist_feed_forward_parameters": true,
     "train_router_on_mixed_task_examples": true,
@@ -110,9 +170,42 @@
   },
   "backup": {
     "github_branch": "npe/backup-vault",
-    "github_stores": ["source", "configs", "schemas", "manifests", "scores", "lineage", "reports"],
-    "object_storage_stores": ["model_weights", "adapters", "tokenizer_files", "optimizer_state_when_resume_is_required", "datasets_when_license_and_access_allow"],
+    "github_stores": [
+      "source",
+      "configs",
+      "schemas",
+      "manifests",
+      "scores",
+      "lineage",
+      "reports"
+    ],
+    "object_storage_stores": [
+      "model_weights",
+      "adapters",
+      "tokenizer_files",
+      "optimizer_state_when_resume_is_required",
+      "datasets_when_license_and_access_allow"
+    ],
     "read_back_sha256_required": true,
     "delete_source_only_after_remote_verification": true
+  },
+  "initial_population": {
+    "generation": 1,
+    "agents_per_variant": 64,
+    "total_agents": 192,
+    "deterministic_seed_required": true,
+    "initial_seed": null,
+    "adapter_initialization": "independent_lora_adapters_over_one_frozen_pretrained_base",
+    "adapter_rank_candidates": [
+      8,
+      16,
+      32
+    ],
+    "adapter_dropout_candidates": [
+      0,
+      0.05
+    ],
+    "trainable_parameters_independent": true,
+    "no_initial_weight_crossover": true
   }
 }
