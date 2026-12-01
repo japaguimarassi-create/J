@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "backup_id": "infra-2026-12-01",
-  "created_at_utc": "2026-12-01T00:00:00Z",
+  "created_at_utc": "2026-12-01T19:38:52.971Z",
   "kind": "source_snapshot",
   "source": {
     "repository": "japaguimarassi-create/J",
@@ -51,7 +51,7 @@
   ],
   "verification": {
     "status": "verified",
-    "method": "GitHub blob SHA-1 values were checked against the source files; copied files are independently re-fetched and checked after commit.",
-    "verified_at_utc": "2026-12-01T00:00:00Z"
+    "method": "All five copied files were re-fetched from this backup branch; each Git blob SHA-1 and byte size matched the source branch manifest.",
+    "verified_at_utc": "2026-12-01T19:38:52.972Z"
   }
 }
