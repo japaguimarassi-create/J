@@ -174,7 +174,7 @@ Install the optional Oracle SDK:
 python3 -m pip install -r npe-backups/requirements-oci.txt
 ~~~
 
-The object prefix format is \`oci://NAMESPACE/BUCKET/PREFIX\`. The bucket must be private and the OCI identity must have least-privilege object read/write access. Authentication can use \`~/.oci/config\` or an OCI instance principal.
+The object prefix format is `oci://NAMESPACE/BUCKET/PREFIX`. The bucket must be private and the OCI identity must have least-privilege object read/write access. Authentication can use `~/.oci/config` or an OCI instance principal.
 
 Create a manifest and record the evolutionary lineage:
 
@@ -210,7 +210,7 @@ python3 npe-backups/tools/oci_checkpoint_storage.py upload \
   --checkpoint-dir ./checkpoint
 ~~~
 
-The uploader uses multipart transfer for large objects, refuses to overwrite existing object keys, streams every object back and checks the SHA-256 and byte size. The local manifest is marked verified only after all objects pass read-back. Instance principals are supported with \`--auth-mode instance-principal\`.
+The uploader uses multipart transfer for large objects, refuses to overwrite existing object keys, streams every object back and checks the SHA-256 and byte size. The local manifest is marked verified only after all objects pass read-back. Instance principals are supported with `--auth-mode instance-principal`.
 
 Verify later:
 
@@ -227,7 +227,7 @@ python3 npe-backups/tools/oci_checkpoint_storage.py download \
   --destination ./restored-checkpoint
 ~~~
 
-A restored object is written to a temporary file and replaces its destination only after the hash passes. Existing files are not overwritten unless \`--overwrite\` is explicitly supplied.
+A restored object is written to a temporary file and replaces its destination only after the hash passes. Existing files are not overwritten unless `--overwrite` is explicitly supplied.
 
 Publish the small manifest and registry entry only after remote verification:
 
@@ -243,9 +243,9 @@ The publisher stores no model weights in GitHub. The registry marks the object a
 
 ## Tournament scoring and evolutionary lineage
 
-The six-hour NPE protocol is recorded in \`npe-backups/registry/evolution-config.json\`. It defines three isolated variants, 64 agents each, one final fusion and a single six-hour deadline.
+The six-hour NPE protocol is recorded in `npe-backups/registry/evolution-config.json`. It defines three isolated variants, 64 agents each, one final fusion and a single six-hour deadline.
 
-The scoreboard accepts one JSON object per response in JSONL format. Each record contains \`variant\`, \`generation\`, \`agent_id\`, \`question_id\`, and either \`rating\` or at least three independent \`ratings\`. Optional \`objective_pass\` and \`difficulty\` fields preserve executable evidence and exam level.
+The scoreboard accepts one JSON object per response in JSONL format. Each record contains `variant`, `generation`, `agent_id`, `question_id`, and either `rating` or at least three independent `ratings`. Optional `objective_pass` and `difficulty` fields preserve executable evidence and exam level.
 
 Score an exam stage:
 
@@ -276,4 +276,49 @@ python3 npe-backups/tools/evolution_scoreboard.py plan-next \
 
 The plan contains 8 elite carryovers, 32 crossover descendants, 16 mutation descendants and 8 fresh adapters per variant. It records parent IDs and mutation strengths; it does not itself alter tensors or run training. Actual weight crossover, mutation, SFT/DPO/RLVR training and model evaluation remain the responsibility of the training runner.
 
-The scoreboard enforces balanced question sets, rejects duplicate candidate/question entries, uses the median when three or more judge scores are supplied, and applies the official \`+0.001/-0.001\` rule at the threshold of 7. Breeding is refused until each selected variant has exactly eight finalists with 1,000 answers each.
+The scoreboard enforces balanced question sets, rejects duplicate candidate/question entries, uses the median when three or more judge scores are supplied, and applies the official `+0.001/-0.001` rule at the threshold of 7. Breeding is refused until each selected variant has exactly eight finalists with 1,000 answers each.
+
+## Reproducible NPE population and exam stages
+
+Create a deterministic initial adapter-population plan:
+
+~~~bash
+python3 npe-backups/tools/evolution_scoreboard.py plan-initial \
+  --output ./results/generation-001.json \
+  --seed 20261201
+~~~
+
+This creates a metadata plan for 64 independent adapters in each variant (192 total). It does not instantiate model adapters, run training or claim that checkpoints exist. The actual training runner must load one pinned pretrained base and one identical tokenizer revision, then initialize a separate trainable adapter and optimizer state for every candidate.
+
+The successive-halving exam input is cumulative for each survivor. Later-stage JSONL files must include the earlier answers plus the new questions for the surviving agents:
+
+| Stage | Active candidates per variant | New questions | Cumulative questions per candidate | Survivors |
+|---|---:|---:|---:|---:|
+| 1 | 64 | 100 | 100 | 32 |
+| 2 | 32 | 150 | 250 | 16 |
+| 3 | 16 | 250 | 500 | 8 |
+| 4 | 8 | 500 | 1,000 | 8 |
+
+Example for stage 2:
+
+~~~bash
+python3 npe-backups/tools/evolution_scoreboard.py score \
+  --input ./results/stage-2-cumulative.jsonl \
+  --output ./results/stage-2-ranking.json \
+  --expected-candidates 32 \
+  --expected-questions 250
+~~~
+
+For stages 1, 3 and 4, use expected question counts of 100, 500 and 1000, and active candidate counts of 64, 16 and 8 respectively. All active candidates in the same variant and stage must receive the same question IDs. New stage questions must be disjoint from the previous stage. Do not pass only the newly added questions into the scorer: the official ±0.001 score is cumulative across all answered questions.
+
+The schema for individual JSONL records is npe-backups/registry/exam-answer.schema.json. Each line identifies the variant, generation, candidate, question, rating (or at least three independent ratings), optional objective test result, difficulty and evaluator/benchmark version. The scorer rejects duplicate candidate/question pairs, unbalanced exams and incorrect expected cumulative counts.
+
+The scorer creates a separate ranking for each variant. Selection must be performed only after every candidate in the relevant stage has a complete balanced record. The next-generation planner refuses to breed unless all three variants have exactly eight finalists with 1,000 cumulative answers each.
+
+## Snapshot safety
+
+The daily snapshot utility verifies exact file inventory, byte sizes, SHA-256 and Git blob SHA-1. It rejects symbolic links in both the source scan and the stored snapshot. Test coverage includes symlink rejection, tampering, empty snapshots, source-commit deduplication and GitHub Actions output.
+
+## Current implementation boundary
+
+The repository now contains the backup tools, OCI transfer adapter, exam scoring and selection engine, reproducible population/lineage planner, schemas, tests and the six-hour execution specification. It does not yet contain a production training runner that initializes real model weights, executes SFT/DPO/GRPO, performs tensor-level crossover/mutation, schedules GPU work, or performs the final MoE fusion. Those steps require a selected pretrained base model, licensed training/evaluation data, OCI credentials or another approved object store, and measured GPU capacity. The configuration is not a substitute for completed training.
