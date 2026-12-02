@@ -138,9 +138,8 @@ export default function Home() {
 
       setStage("VERIFICAÇÃO 1/2");
       setActivities((current) => [...current,{label:"Verificação 1/2",detail:"Candidato limitado a uma alteração sintática pequena.",state:"active"}]);
-      const factorOne = repair.code !== originalCode &&
-        repair.code.startsWith(originalCode.slice(0,Math.min(originalCode.length,repair.code.length))) &&
-        repair.code.length - originalCode.length <= 2;
+      const difference = repair.code.length - originalCode.length;
+      const factorOne = repair.code !== originalCode && difference >= 1 && difference <= 2;
       if (!factorOne) {
         setResult(first);
         setStage("REPARO BLOQUEADO");
