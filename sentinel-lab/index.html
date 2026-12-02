@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Sentinel Lab — Isolated Cyber Range</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2d;--panel2:#10233a;--line:#203851;--text:#e8f1fb;--muted:#8da4bb;--cyan:#48d7e8;--green:#43d69a;--red:#ff647c;--amber:#ffc36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#102a43 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 system-ui,Segoe UI,Arial}
+header{padding:22px clamp(16px,4vw,42px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #286078;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:22px;background:#0c2538}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:2px}.brand h1{font-size:19px;margin:1px 0}.sub{color:var(--muted);font-size:12px}
+.status{display:flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #205642;border-radius:30px;background:#0b2a25;color:var(--green);font-weight:700}.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.35}}
+main{max-width:1440px;margin:auto;padding:24px clamp(14px,3vw,34px) 50px}.notice{padding:12px 15px;border:1px solid #6a4c27;background:#2a2115;border-radius:12px;color:#f2d4a6;margin-bottom:20px}.notice b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.panel{background:linear-gradient(160deg,#10233a,#0b192a);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.panel h2{font-size:15px;margin:0 0 4px}.hint{color:var(--muted);font-size:12px;margin:0 0 16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.stat{background:#0a1726;border:1px solid var(--line);padding:12px;border-radius:12px}.stat strong{font-size:23px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.servers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.server{padding:13px;background:#0a1726;border:1px solid var(--line);border-radius:12px}.server-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.server h3{font-size:13px;margin:0}.server p{font-size:11px;color:var(--muted);margin:7px 0}.tag{font-size:10px;padding:3px 7px;border-radius:20px;background:#17334b;color:#a9c8e4}.tag.safe{background:#10382e;color:var(--green)}.tag.danger{background:#421e2a;color:var(--red)}.tag.warn{background:#3d301b;color:var(--amber)}
+button{border:1px solid #28516c;background:#12324a;color:var(--text);padding:9px 12px;border-radius:9px;font:600 12px system-ui;cursor:pointer}button:hover{border-color:var(--cyan);background:#17415a}button.primary{background:#087b89;border-color:#0b9aaa}button.danger{background:#4b2030;border-color:#793346}button:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.log{height:265px;overflow:auto;background:#06111d;border:1px solid var(--line);border-radius:10px;padding:10px;font:11px/1.65 ui-monospace,monospace}.entry{border-bottom:1px solid #14283b;padding:4px 0}.time{color:#66839d}.good{color:var(--green)}.bad{color:var(--red)}.info{color:var(--cyan)}.warntext{color:var(--amber)}
+textarea{width:100%;min-height:150px;background:#06111d;border:1px solid var(--line);border-radius:10px;color:#d9e8f5;padding:12px;font:12px/1.6 ui-monospace,monospace;resize:vertical}label{display:block;font-size:12px;color:#b6c8d8;margin:12px 0 7px}.small{font-size:11px;color:var(--muted)}.full{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.bar{height:7px;background:#172c40;border-radius:20px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:100%;background:var(--green);transition:width .25s}.footer{color:#6f879d;text-align:center;font-size:11px;margin-top:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.servers{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.servers{grid-template-columns:1fr}.two{grid-template-columns:1fr}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">⬡</div><div><div class="eyebrow">CYBER RANGE / OFFLINE SIMULATION</div><h1>Sentinel Lab</h1><div class="sub">Sandbox defensivo • Servidores virtuais • Motor de detecção</div></div></div><div class="status"><i class="pulse"></i> DEFESA ATIVA <span id="uptime">00:00</span></div></header>
+<main>
+<div class="notice"><b>Ambiente isolado:</b> todos os servidores, ameaças e eventos são objetos simulados no navegador. Nenhum pacote é enviado, nenhum arquivo do dispositivo é lido e nenhum código fornecido é executado. O monitor funciona enquanto esta página estiver aberta.</div>
+<div class="stats">
+<div class="stat"><strong id="s-total">6</strong><span>SERVIDORES SIMULADOS</span></div><div class="stat"><strong id="s-safe" class="good">6</strong><span>PROTEGIDOS</span></div><div class="stat"><strong id="s-threat" class="bad">0</strong><span>AMEAÇAS ATIVAS</span></div><div class="stat"><strong id="s-block">0</strong><span>EVENTOS BLOQUEADOS</span></div>
+</div>
+<div class="grid">
+<section class="panel"><h2>📡 Infraestrutura virtual</h2><p class="hint">Rede fictícia 10.0.0.0/24 • Sem conectividade externa</p><div class="servers" id="servers"></div><div class="actions"><button class="primary" id="inject">Injetar ameaça simulada</button><button id="scan">Verificação completa</button><button id="reset">Reiniciar laboratório</button></div></section>
+<section class="panel"><h2>🛡️ Sentinel AV Engine</h2><p class="hint">Monitor contínuo de eventos e integridade da rede simulada</p><div class="server"><div class="server-top"><b>Proteção em tempo real</b><span class="tag safe" id="av-state">ATIVA</span></div><p>Assinaturas comportamentais: propagação, cópia não autorizada, execução simulada e persistência.</p><div class="bar"><i id="av-bar"></i></div><p class="small" id="av-detail">Motor inicializado. Monitorando fila de eventos.</p></div><div class="actions"><button id="toggle">Pausar monitor</button><button id="clear">Limpar quarentena</button></div><div style="margin-top:18px"><h2>📋 Eventos em tempo real</h2><p class="hint">Registro local da sessão</p><div class="log" id="log" aria-live="polite"></div></div></section>
+<section class="panel full"><h2>🧪 Console de cenário (DSL segura)</h2><p class="hint">Escreva instruções declarativas para simular o comportamento de um worm. O parser reconhece apenas eventos predefinidos; não interpreta JavaScript, Python, shell ou comandos de sistema.</p>
+<label for="script">Roteiro de teste</label><textarea id="script" spellcheck="false">SCAN ALL
+COPY node-01 node-02
+EXEC node-02
+PERSIST node-02</textarea>
+<div class="actions"><button class="primary" id="run-script">Executar simulação</button><button id="example">Carregar exemplo de ataque</button></div><p class="small">Sintaxe aceita: SCAN ALL · COPY origem destino · EXEC servidor · PERSIST servidor. Cada linha vira um evento fictício avaliado pelo Sentinel.</p></section>
+<section class="panel full"><div class="two"><div><h2>🔒 Política de defesa</h2><p class="hint">Resposta automática a comportamentos suspeitos</p><ul class="small"><li>Bloquear cópia e execução suspeitas.</li><li>Isolar servidor afetado em quarentena lógica.</li><li>Registrar evidências e horário do evento.</li><li>Permitir restauração pelo reset do laboratório.</li></ul></div><div><h2>🧭 Limites do teste</h2><p class="hint">Este projeto é um simulador didático, não um antivírus de sistema.</p><ul class="small"><li>Não protege Android, GitHub ou servidores reais.</li><li>Não executa amostras binárias nem scripts arbitrários.</li><li>O monitor para quando a página é fechada ou suspensa pelo navegador.</li><li>Para defesa real, use EDR/antivírus no host e isolamento de rede apropriado.</li></ul></div></div></section>
+</div><div class="footer">SENTINEL LAB • build 1.0.0 • isolated-by-design</div>
+</main>
+<script>
+(()=>{
+"use strict";
+const names=["node-01","node-02","node-03","db-01","cache-01","gateway-01"];
+let servers=[],blocked=0,threats=0,active=true,started=Date.now(),timer=null;
+const $=id=>document.getElementById(id);
+const stamp=()=>new Date().toLocaleTimeString("pt-BR");
+function log(message,kind="info"){const row=document.createElement("div");row.className="entry";const time=document.createElement("span");time.className="time";time.textContent="["+stamp()+"] ";const msg=document.createElement("span");msg.className=kind;msg.textContent=message;row.append(time,msg);$("log").prepend(row);while($("log").children.length>120)$("log").lastChild.remove()}
+function init(){servers=names.map((name,i)=>({name,ip:"10.0.0."+(10+i),status:"safe",events:0}));blocked=0;threats=0;render();$("log").innerHTML="";log("Sentinel AV iniciado. Seis nós virtuais sob monitoramento.","good");}
+function render(){const root=$("servers");root.innerHTML="";servers.forEach(s=>{const card=document.createElement("div");card.className="server";const top=document.createElement("div");top.className="server-top";const h=document.createElement("h3");h.textContent=s.name;const tag=document.createElement("span");tag.className="tag "+(s.status==="safe"?"safe":s.status==="quarantine"?"danger":"warn");tag.textContent=s.status==="safe"?"PROTEGIDO":s.status==="quarantine"?"QUARENTENA":"SUSPEITO";top.append(h,tag);const p=document.createElement("p");p.textContent=s.ip+" • "+s.events+" eventos";card.append(top,p);root.append(card)});$("s-total").textContent=servers.length;$("s-safe").textContent=servers.filter(s=>s.status==="safe").length;$("s-threat").textContent=threats;$("s-block").textContent=blocked}
+function find(name){return servers.find(s=>s.name===name)}
+function protect(target,reason){if(!active){log("Monitor pausado: evento aguardando revisão.","warntext");return false}const s=find(target);if(!s){log("Destino inexistente: "+target,"warntext");return false}s.events++;s.status="quarantine";blocked++;threats++;log("BLOQUEADO: "+reason+" em "+target+". Nó isolado.","bad");render();return false}
+function benign(target,reason){const s=find(target);if(s)s.events++;log("Permitido: "+reason+" em "+target+".","good");render()}
+function event(type,source,target){if(!active){log("Monitor pausado; cenário não executado.","warntext");return}if(type==="SCAN"){benign(target||"node-01","varredura informativa simulada");return}if(type==="COPY"){if(!find(source)||!find(target)){log("Evento inválido: nó não encontrado.","warntext");return}protect(target,"tentativa de cópia entre nós");return}if(type==="EXEC"||type==="PERSIST"){protect(target,type==="EXEC"?"execução não autorizada simulada":"tentativa de persistência simulada");return}}
+function scan(){let clean=0;servers.forEach(s=>{if(s.status==="safe")clean++;else log("Integridade comprometida detectada em "+s.name,"bad")});log("Verificação concluída: "+clean+"/"+servers.length+" nós íntegros.","info")}
+function parse(line){const p=line.trim().split(/\s+/);if(!p[0])return null;const cmd=p[0].toUpperCase();if(cmd==="SCAN"&&p.length===2&&p[1].toUpperCase()==="ALL")return{type:"SCAN",target:"node-01"};if(cmd==="COPY"&&p.length===3)return{type:"COPY",source:p[1],target:p[2]};if((cmd==="EXEC"||cmd==="PERSIST")&&p.length===2)return{type:cmd,target:p[1]};return{type:"INVALID",raw:line}}
+$("inject").onclick=()=>{const target=servers.find(s=>s.status==="safe");if(!target){log("Todos os nós já estão isolados ou comprometidos.","warntext");return}event("COPY","node-01",target.name)};
+$("scan").onclick=scan;$("reset").onclick=()=>{init();log("Laboratório restaurado ao estado inicial.","good")};
+$("toggle").onclick=()=>{active=!active;$("av-state").textContent=active?"ATIVA":"PAUSADA";$("av-state").className="tag "+(active?"safe":"warn");$("toggle").textContent=active?"Pausar monitor":"Retomar monitor";$("av-bar").style.width=active?"100%":"0%";$("av-detail").textContent=active?"Monitorando fila de eventos.":"Monitor pausado manualmente.";log(active?"Monitor reativado.":"Monitor pausado.","warntext")};
+$("clear").onclick=()=>{servers.forEach(s=>{if(s.status==="quarantine")s.status="safe"});threats=0;render();log("Quarentena lógica limpa; nós restaurados para o estado seguro.","good")};
+$("run-script").onclick=()=>{const lines=$("script").value.split(/\r?\n/).slice(0,40);let count=0;for(const line of lines){if(!line.trim())continue;const e=parse(line);if(!e||e.type==="INVALID"){log("Linha rejeitada pelo parser seguro: "+line.slice(0,80),"warntext");continue}event(e.type,e.source,e.target);count++}log("Cenário processado: "+count+" instruções declarativas.","info")};
+$("example").onclick=()=>{$("script").value="SCAN ALL\nCOPY node-01 node-02\nCOPY node-02 db-01\nEXEC db-01\nPERSIST db-01"};
+function heartbeat(){if(!active)return;$("uptime").textContent=new Date(Date.now()-started).toISOString().slice(11,19)}
+init();timer=setInterval(heartbeat,1000);
+window.addEventListener("pagehide",()=>{if(timer)clearInterval(timer)});
+})();
+</script>
+</body></html>
