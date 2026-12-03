@@ -1,21 +1,31 @@
 # Tripo 3D production pipeline
 
-Official documentation: https://developers.tripo3d.com/en/docs/introduction
+Official documentation:
+- https://developers.tripo3d.ai/en/docs/introduction
+- https://developers.tripo3d.ai/en/docs/models-and-versions
 
 Tripo API v3 supports text/image/multiview-to-3D, texturing, segmentation, retopology, rig checks, rigging and animation retargeting.
 
-## Initial configuration
-- Geometry model: v3.1-20260211.
-- Mobile face budget: 10k–50k triangles by asset role.
-- Hero character starting budget: 20k–30k before retopology and LOD creation.
-- Texture quality: standard during iteration; detailed only for approved hero assets.
-- PBR enabled where useful; auto-size enabled for world-scale output.
-- GLB for initial review.
+## Model selection for this mobile project
 
-Never import the H-series maximum geometry directly into the mobile runtime.
+- P1-20260311: default for mobile props, environment pieces and common assets; low-poly-oriented generation, face budget 50–20,000.
+- P2-20260801: native quad topology for game characters and hard-surface assets; target no more than 50,000 triangles or 25,000 quads for this initial pipeline.
+- v3.1-20260211 (H3.1): high-fidelity source generation for hero assets when a later retopology pass is planned. Do not send raw H3.1 output directly into the Android runtime.
+
+The default script uses P1. It supports P2 and H3.1 as explicit choices. Output format and task-specific options must be validated against the selected model.
+
+## Initial budgets
+
+- Common mobile prop: up to 20k faces.
+- Hero model: start with 20k–50k runtime triangles after cleanup, not at generation time.
+- Character LOD0: project target 15k–25k triangles.
+- LOD1: 8k–12k.
+- LOD2: 2k–5k.
+- Character textures: 512–1024 pixels in the first slice.
+These are production budgets to profile, not Tripo's maximum capabilities.
 
 ## Process
-1. Select asset ID and approved references.
+1. Select asset ID and approved reference package.
 2. Record source, permission and continuity.
 3. Generate and poll the asynchronous task.
 4. Download before the documented seven-day retention window ends.
