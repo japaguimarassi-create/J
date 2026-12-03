@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status_values": ["planned", "generated", "reviewed", "optimized", "integrated", "rejected"],
+  "assets": [
+    {
+      "id": "prototype_rocky_outcrop_01",
+      "category": "environment",
+      "prompt": "A large stylized realistic rocky outcrop for a mobile 3D action RPG, readable silhouette, natural stone strata",
+      "target_format": "glb",
+      "target_triangles": 30000,
+      "lods": [0, 1, 2],
+      "status": "planned",
+      "license_record": "pending"
+    },
+    {
+      "id": "prototype_training_dummy_01",
+      "category": "character",
+      "prompt": "A generic humanoid martial arts training dummy, original design, neutral training clothes, full body, clear joints",
+      "target_format": "glb",
+      "target_triangles": 20000,
+      "rig": "biped",
+      "status": "planned",
+      "license_record": "pending"
+    }
+  ]
+}
