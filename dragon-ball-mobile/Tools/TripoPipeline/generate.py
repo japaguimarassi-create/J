@@ -10,8 +10,8 @@ import requests
 BASE_URL = "https://openapi.tripo3d.com/v3"
 DEFAULT_MODEL = "P1-20260311"
 MODEL_FACE_LIMITS = {
-    "P1-20260311": (50, 20000),
-    "P2-20260801": (50, 50000),
+    "P1-20260311": (48, 20000),
+    "P2-20260801": (48, 50000),
     "v3.1-20260211": (10000, 50000),
 }
 POLL_SECONDS = 8
@@ -52,7 +52,7 @@ def main() -> int:
     parser.add_argument("--model", choices=MODEL_FACE_LIMITS, default=DEFAULT_MODEL)
     parser.add_argument("--face-limit", type=int, default=20000)
     parser.add_argument("--negative-prompt", default="broken topology, unreadable silhouette, blurry textures")
-    parser.add_argument("--texture-quality", choices=["fast", "standard", "detailed"], default="standard")
+    parser.add_argument("--texture-quality", choices=["standard", "detailed"], default="standard")
     args = parser.parse_args()
 
     if len(args.prompt) > 1024:
