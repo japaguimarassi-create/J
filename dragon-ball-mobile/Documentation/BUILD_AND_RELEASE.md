@@ -9,6 +9,10 @@
 - Direct QA format: APK.
 - Add AAB only when store signing and release setup are ready.
 
+## Input configuration
+
+The build method explicitly enables the new Input System backend (Active Input Handling = Input System Package (New)). Mobile touch polling uses Enhanced Touch; it does not call the legacy UnityEngine.Input API.
+
 ## Local editor workflow
 1. Open the Game folder in Unity 6000.3.27f2.
 2. Allow Package Manager to resolve dependencies.
