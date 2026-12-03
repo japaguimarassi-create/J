@@ -10,10 +10,14 @@ namespace FracturedDestiny
     {
         private const float JoystickRadius = 105f;
         private int moveTouchId = -1;
+        private int lookTouchId = -1;
         private Vector2 moveOrigin;
+        private Vector2 lookLastPosition;
+        private Vector2 lastMousePosition;
         private bool mouseMoving;
 
         public Vector2 Move { get; private set; }
+        public Vector2 LookDelta { get; private set; }
         public bool AttackPressed { get; private set; }
         public bool KiPressed { get; private set; }
         public bool FlightTogglePressed { get; private set; }
@@ -30,7 +34,9 @@ namespace FracturedDestiny
         {
             EnhancedTouchSupport.Disable();
             moveTouchId = -1;
+            lookTouchId = -1;
             Move = Vector2.zero;
+            LookDelta = Vector2.zero;
         }
 
         private void Update()
@@ -41,6 +47,7 @@ namespace FracturedDestiny
             GuardHeld = false;
             UpHeld = false;
             DownHeld = false;
+            LookDelta = Vector2.zero;
 
             if (EnhancedTouch.activeTouches.Count > 0)
                 ReadTouches();
@@ -66,6 +73,11 @@ namespace FracturedDestiny
                     else
                     {
                         ReadButtonDown(point);
+                        if (IsLookZone(point))
+                        {
+                            lookTouchId = touch.touchId;
+                            lookLastPosition = point;
+                        }
                     }
                 }
 
@@ -79,6 +91,19 @@ namespace FracturedDestiny
                     else
                     {
                         Move = Vector2.ClampMagnitude((point - moveOrigin) / JoystickRadius, 1f);
+                    }
+                }
+
+                if (touch.touchId == lookTouchId)
+                {
+                    if (touch.phase == InputTouchPhase.Ended || touch.phase == InputTouchPhase.Canceled)
+                    {
+                        lookTouchId = -1;
+                    }
+                    else
+                    {
+                        LookDelta += point - lookLastPosition;
+                        lookLastPosition = point;
                     }
                 }
 
@@ -127,12 +152,31 @@ namespace FracturedDestiny
                 Move = Vector2.zero;
             }
 
-            if (mouse.leftButton.isPressed)
+            if (mouse.rightButton.isPressed)
             {
+                LookDelta = point - lastMousePosition;
                 GuardHeld = Inside(point, 0.66f, 0.15f, 0.12f, 0.16f);
                 UpHeld = Inside(point, 0.94f, 0.43f, 0.10f, 0.14f);
                 DownHeld = Inside(point, 0.94f, 0.11f, 0.10f, 0.14f);
             }
+
+            lastMousePosition = point;
+        }
+
+        private bool IsLookZone(Vector2 point)
+        {
+            if (point.x < Screen.width * 0.48f)
+                return false;
+            if (point.y < Screen.height * 0.52f || point.y > Screen.height * 0.9f)
+                return false;
+
+            return !Inside(point, 0.17f, 0.18f, 0.32f, 0.34f)
+                && !Inside(point, 0.66f, 0.15f, 0.12f, 0.16f)
+                && !Inside(point, 0.79f, 0.18f, 0.13f, 0.19f)
+                && !Inside(point, 0.91f, 0.27f, 0.13f, 0.19f)
+                && !Inside(point, 0.83f, 0.43f, 0.16f, 0.15f)
+                && !Inside(point, 0.94f, 0.43f, 0.10f, 0.14f)
+                && !Inside(point, 0.94f, 0.11f, 0.10f, 0.14f);
         }
 
         private void ReadButtonDown(Vector2 point)
@@ -167,7 +211,7 @@ namespace FracturedDestiny
             GUI.Box(ToGuiRect(0.94f, 0.43f, 0.09f, 0.12f), "UP");
             GUI.Box(ToGuiRect(0.94f, 0.11f, 0.09f, 0.12f), "DOWN");
             GUI.color = Color.white;
-            GUI.Label(new Rect(18f, 14f, 360f, 30f), "FRACTURED DESTINY MOBILE | PROTOTYPE 0.1");
+            GUI.Label(new Rect(18f, 14f, 360f, 30f), "FRACTURED DESTINY MOBILE | ALPHA SLICE");
             GUI.color = oldColor;
         }
 
