@@ -34,19 +34,31 @@ namespace FracturedDestiny
             player.transform.position = Vector3.zero;
 
             var characterController = player.AddComponent<CharacterController>();
-            characterController.height = 2f;
+            characterController.height = 2.2f;
             characterController.radius = 0.42f;
-            characterController.center = new Vector3(0f, 1f, 0f);
+            characterController.center = new Vector3(0f, 1.1f, 0f);
             characterController.stepOffset = 0.3f;
             characterController.slopeLimit = 45f;
 
-            var visual = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            visual.name = "TemporaryCharacterVisual";
-            visual.transform.SetParent(player.transform, false);
-            visual.transform.localPosition = new Vector3(0f, 1f, 0f);
-            visual.transform.localScale = new Vector3(0.82f, 1f, 0.82f);
-            Destroy(visual.GetComponent<Collider>());
-            visual.GetComponent<Renderer>().sharedMaterial = MaterialCache.Player;
+            var fighterPrefab = Resources.Load<GameObject>("FracturedFighter");
+            if (fighterPrefab != null)
+            {
+                var fighterVisual = Instantiate(fighterPrefab, player.transform, false);
+                fighterVisual.name = "FracturedFighter";
+                fighterVisual.transform.localPosition = Vector3.zero;
+                fighterVisual.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                fighterVisual.transform.localScale = Vector3.one;
+            }
+            else
+            {
+                var visual = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                visual.name = "TemporaryCharacterVisual";
+                visual.transform.SetParent(player.transform, false);
+                visual.transform.localPosition = new Vector3(0f, 1.1f, 0f);
+                visual.transform.localScale = new Vector3(0.82f, 1.1f, 0.82f);
+                Destroy(visual.GetComponent<Collider>());
+                visual.GetComponent<Renderer>().sharedMaterial = MaterialCache.Player;
+            }
 
             var input = gameObject.AddComponent<MobileInputReader>();
             var playerHealth = player.AddComponent<CombatHealth>();
