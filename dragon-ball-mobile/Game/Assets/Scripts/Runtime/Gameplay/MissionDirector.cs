@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using FracturedDestiny.Timeline;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace FracturedDestiny
         public int EnemyCount => enemies.Count;
         public bool IsComplete => completed;
         public string MissionTitle => "First Contact";
+        public event Action MissionCompleted;
 
         public void Initialize(CombatHealth[] enemyHealth, PlayerProgression playerProgression)
         {
@@ -35,11 +37,22 @@ namespace FracturedDestiny
                 }
             }
 
-            timeline = new TimelineEngine(new TimelineState
+            TimelineState loadedState;
+            string loadError;
+            if (TimelineSaveService.TryLoad("earth-training-main", out loadedState, out loadError))
             {
-                timelineId = "earth-training-main",
-                continuityId = "fractured-destiny-original-continuity"
-            });
+                timeline = new TimelineEngine(loadedState);
+                if (loadedState.HasEvent("first_contact_training_cleared"))
+                    RestoreComplete(true);
+            }
+            else
+            {
+                timeline = new TimelineEngine(new TimelineState
+                {
+                    timelineId = "earth-training-main",
+                    continuityId = "fractured-destiny-original-continuity"
+                });
+            }
         }
 
         private void OnEnemyDefeated(CombatHealth enemy)
@@ -85,6 +98,7 @@ namespace FracturedDestiny
             }
 
             Debug.Log("Mission complete: First Contact. Reward: 75 XP.");
+            MissionCompleted?.Invoke();
         }
 
         public void RestoreComplete(bool value)
