@@ -9,9 +9,18 @@ The first mission is **First Contact**:
 2. Earn 25 XP for each defeated raider.
 3. Complete the objective to receive another 75 XP.
 4. The timeline records the completion event and unlock flags.
-5. The profile is saved immediately, with periodic and application-pause saves as additional safeguards.
+5. The player chooses what happens next: protect the survivors or pursue the fleeing raiders.
+6. The decision forks the active timeline, writes its own choice event and flag, saves the fork independently and remembers the active branch.
+7. The profile is saved immediately, with periodic and application-pause saves as additional safeguards.
 
 If player health reaches zero, the player returns to the starting point after a short recovery delay with partial health and Ki. This keeps the prototype playable without a full checkpoint UI.
+
+## Branch outcomes
+
+- **Protect survivors:** creates the earth-training-protect-survivors timeline and sets the branch_protect-survivors flag.
+- **Pursue raiders:** creates the earth-training-pursue-raiders timeline and sets the branch_pursue-raiders flag.
+
+These are persistent state branches for future mission content. The current slice does not yet contain separate scenes, cutscenes or follow-up missions for either outcome.
 
 ## Touch layout
 
@@ -30,7 +39,7 @@ In the Unity Editor, the same input code supports mouse movement, right-button c
 - KiEnergy stores Ki and passive regeneration.
 - EnemyBrain handles pursuit and close-range attacks.
 - PlayerProgression tracks level and experience.
-- MissionDirector listens for enemy defeats and applies the first timeline event.
+- MissionDirector listens for enemy defeats, applies the first mission event and creates independent timeline forks for the final choice.
 - TimelineSaveService saves the event-sourced continuity state.
 - PlayerSaveController stores position, health, Ki, level and mission completion with a temporary write and backup.
 - PlayerRespawnController handles short recovery after defeat.
