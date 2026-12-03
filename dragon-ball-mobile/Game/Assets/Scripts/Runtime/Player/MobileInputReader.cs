@@ -1,11 +1,15 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
+using EnhancedTouch = UnityEngine.InputSystem.EnhancedTouch.Touch;
+using InputTouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace FracturedDestiny
 {
     public sealed class MobileInputReader : MonoBehaviour
     {
         private const float JoystickRadius = 105f;
-        private int moveFingerId = -1;
+        private int moveTouchId = -1;
         private Vector2 moveOrigin;
         private bool mouseMoving;
 
@@ -17,6 +21,18 @@ namespace FracturedDestiny
         public bool UpHeld { get; private set; }
         public bool DownHeld { get; private set; }
 
+        private void OnEnable()
+        {
+            EnhancedTouchSupport.Enable();
+        }
+
+        private void OnDisable()
+        {
+            EnhancedTouchSupport.Disable();
+            moveTouchId = -1;
+            Move = Vector2.zero;
+        }
+
         private void Update()
         {
             AttackPressed = false;
@@ -26,7 +42,7 @@ namespace FracturedDestiny
             UpHeld = false;
             DownHeld = false;
 
-            if (Input.touchCount > 0)
+            if (EnhancedTouch.activeTouches.Count > 0)
                 ReadTouches();
             else
                 ReadMouseForEditor();
@@ -34,16 +50,17 @@ namespace FracturedDestiny
 
         private void ReadTouches()
         {
-            for (var i = 0; i < Input.touchCount; i++)
+            var touches = EnhancedTouch.activeTouches;
+            for (var i = 0; i < touches.Count; i++)
             {
-                var touch = Input.GetTouch(i);
-                var point = touch.position;
+                var touch = touches[i];
+                var point = touch.screenPosition;
 
-                if (touch.phase == TouchPhase.Began)
+                if (touch.phase == InputTouchPhase.Began)
                 {
                     if (Inside(point, 0.17f, 0.18f, 0.32f, 0.34f))
                     {
-                        moveFingerId = touch.fingerId;
+                        moveTouchId = touch.touchId;
                         moveOrigin = point;
                     }
                     else
@@ -52,11 +69,11 @@ namespace FracturedDestiny
                     }
                 }
 
-                if (touch.fingerId == moveFingerId)
+                if (touch.touchId == moveTouchId)
                 {
-                    if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
+                    if (touch.phase == InputTouchPhase.Ended || touch.phase == InputTouchPhase.Canceled)
                     {
-                        moveFingerId = -1;
+                        moveTouchId = -1;
                         Move = Vector2.zero;
                     }
                     else
@@ -65,20 +82,31 @@ namespace FracturedDestiny
                     }
                 }
 
-                if (touch.phase != TouchPhase.Ended && touch.phase != TouchPhase.Canceled)
+                if (touch.phase != InputTouchPhase.Ended && touch.phase != InputTouchPhase.Canceled)
                 {
                     GuardHeld |= Inside(point, 0.66f, 0.15f, 0.12f, 0.16f);
                     UpHeld |= Inside(point, 0.94f, 0.43f, 0.10f, 0.14f);
                     DownHeld |= Inside(point, 0.94f, 0.11f, 0.10f, 0.14f);
                 }
             }
+
+            if (moveTouchId == -1 && touches.Count == 0)
+                Move = Vector2.zero;
         }
 
         private void ReadMouseForEditor()
         {
-            if (Input.GetMouseButtonDown(0))
+            var mouse = Mouse.current;
+            if (mouse == null)
             {
-                var point = (Vector2)Input.mousePosition;
+                Move = Vector2.zero;
+                return;
+            }
+
+            var point = mouse.position.ReadValue();
+
+            if (mouse.leftButton.wasPressedThisFrame)
+            {
                 if (Inside(point, 0.17f, 0.18f, 0.32f, 0.34f))
                 {
                     mouseMoving = true;
@@ -90,18 +118,17 @@ namespace FracturedDestiny
                 }
             }
 
-            if (Input.GetMouseButton(0) && mouseMoving)
-                Move = Vector2.ClampMagnitude(((Vector2)Input.mousePosition - moveOrigin) / JoystickRadius, 1f);
+            if (mouse.leftButton.isPressed && mouseMoving)
+                Move = Vector2.ClampMagnitude((point - moveOrigin) / JoystickRadius, 1f);
 
-            if (Input.GetMouseButtonUp(0))
+            if (mouse.leftButton.wasReleasedThisFrame)
             {
                 mouseMoving = false;
                 Move = Vector2.zero;
             }
 
-            if (Input.GetMouseButton(0))
+            if (mouse.leftButton.isPressed)
             {
-                var point = (Vector2)Input.mousePosition;
                 GuardHeld = Inside(point, 0.66f, 0.15f, 0.12f, 0.16f);
                 UpHeld = Inside(point, 0.94f, 0.43f, 0.10f, 0.14f);
                 DownHeld = Inside(point, 0.94f, 0.11f, 0.10f, 0.14f);
