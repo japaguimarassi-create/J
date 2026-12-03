@@ -31,6 +31,14 @@ class GameplayStructureTests(unittest.TestCase):
         self.assertIn("mission.MissionCompleted += HandleMissionCompleted", save_source)
         self.assertIn("TimelineSaveService.Save", mission_source)
 
+    def test_mission_choice_creates_persistent_timeline_forks(self):
+        mission_source = (PROJECT_ROOT / "Assets/Scripts/Runtime/Gameplay/MissionDirector.cs").read_text(encoding="utf-8")
+        self.assertIn("timeline.Fork", mission_source)
+        self.assertIn("PlayerPrefs.SetString", mission_source)
+        self.assertIn("protect-survivors", mission_source)
+        self.assertIn("pursue-raiders", mission_source)
+        self.assertIn("first_contact_aftermath_choice", mission_source)
+
 
 if __name__ == "__main__":
     unittest.main()
