@@ -42,6 +42,9 @@ namespace FracturedDestiny
 
         private void Update()
         {
+            if (health != null && health.IsDead && !respawnPending)
+                HandleDeath(health);
+
             if (respawnPending && Time.time >= respawnAt)
                 Respawn();
         }
