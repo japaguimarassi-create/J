@@ -7,15 +7,23 @@ namespace FracturedDestiny
 {
     public sealed class MissionDirector : MonoBehaviour
     {
+        private const string ActiveTimelineKey = "FracturedDestiny.ActiveTimeline";
+        private const string MainTimelineId = "earth-training-main";
         private readonly List<CombatHealth> enemies = new List<CombatHealth>();
         private PlayerProgression progression;
         private TimelineEngine timeline;
         private int defeatedCount;
         private bool completed;
+        private bool branchChosen;
+        private string activeTimelineId = MainTimelineId;
+        private string selectedBranchId = string.Empty;
 
         public int DefeatedCount => defeatedCount;
         public int EnemyCount => enemies.Count;
         public bool IsComplete => completed;
+        public bool HasBranchChoice => branchChosen;
+        public string ActiveTimelineId => activeTimelineId;
+        public string SelectedBranchId => selectedBranchId;
         public string MissionTitle => "First Contact";
         public event Action MissionCompleted;
 
@@ -39,19 +47,46 @@ namespace FracturedDestiny
 
             TimelineState loadedState;
             string loadError;
-            if (TimelineSaveService.TryLoad("earth-training-main", out loadedState, out loadError))
+            activeTimelineId = PlayerPrefs.GetString(ActiveTimelineKey, MainTimelineId);
+
+            if (!TimelineSaveService.TryLoad(activeTimelineId, out loadedState, out loadError))
             {
-                timeline = new TimelineEngine(loadedState);
-                if (loadedState.HasEvent("first_contact_training_cleared"))
-                    RestoreComplete(true);
+                activeTimelineId = MainTimelineId;
+                if (!TimelineSaveService.TryLoad(activeTimelineId, out loadedState, out loadError))
+                    loadedState = null;
+
+                PlayerPrefs.SetString(ActiveTimelineKey, activeTimelineId);
+                PlayerPrefs.Save();
             }
-            else
+
+            if (loadedState == null)
             {
                 timeline = new TimelineEngine(new TimelineState
                 {
-                    timelineId = "earth-training-main",
+                    timelineId = MainTimelineId,
                     continuityId = "fractured-destiny-original-continuity"
                 });
+                activeTimelineId = MainTimelineId;
+            }
+            else
+            {
+                timeline = new TimelineEngine(loadedState);
+                branchChosen = loadedState.HasEvent("first_contact_aftermath_choice");
+                if (branchChosen)
+                {
+                    for (var i = loadedState.events.Count - 1; i >= 0; i--)
+                    {
+                        var record = loadedState.events[i];
+                        if (record != null && record.eventId == "first_contact_aftermath_choice")
+                        {
+                            selectedBranchId = record.choiceId;
+                            break;
+                        }
+                    }
+                }
+
+                if (loadedState.HasEvent("first_contact_training_cleared"))
+                    RestoreComplete(true);
             }
         }
 
@@ -101,6 +136,48 @@ namespace FracturedDestiny
             MissionCompleted?.Invoke();
         }
 
+        private void ChooseBranch(string choiceId)
+        {
+            if (!completed || branchChosen || timeline == null)
+                return;
+            if (choiceId != "protect-survivors" && choiceId != "pursue-raiders")
+                return;
+
+            var branchId = "earth-training-" + choiceId;
+            var fork = timeline.Fork(branchId, timeline.State.continuityId);
+            var branchEngine = new TimelineEngine(fork);
+            var result = branchEngine.TryApply(new TimelineEventDefinition
+            {
+                eventId = "first_contact_aftermath_choice",
+                requiredFlags = new List<string> { "earth_training_complete" },
+                setFlags = new List<TimelineFlag>
+                {
+                    new TimelineFlag("branch_" + choiceId, true)
+                }
+            }, choiceId);
+
+            if (!result.Success)
+            {
+                Debug.LogWarning("Timeline branch was not created: " + result.Message);
+                return;
+            }
+
+            string saveError;
+            if (!TimelineSaveService.Save(branchEngine.State, out saveError))
+            {
+                Debug.LogWarning("Timeline branch save failed: " + saveError);
+                return;
+            }
+
+            timeline = branchEngine;
+            activeTimelineId = branchId;
+            selectedBranchId = choiceId;
+            branchChosen = true;
+            PlayerPrefs.SetString(ActiveTimelineKey, activeTimelineId);
+            PlayerPrefs.Save();
+            Debug.Log("Timeline branch selected: " + choiceId);
+        }
+
         public void RestoreComplete(bool value)
         {
             if (!value || completed)
@@ -123,6 +200,26 @@ namespace FracturedDestiny
                 if (motor != null)
                     motor.enabled = false;
             }
+        }
+
+        private void OnGUI()
+        {
+            if (!completed || branchChosen)
+                return;
+
+            var width = Mathf.Min(470f, Screen.width - 36f);
+            var height = 148f;
+            var left = (Screen.width - width) * 0.5f;
+            var top = (Screen.height - height) * 0.5f;
+            GUI.Box(new Rect(left, top, width, height), "FIRST CONTACT — TIMELINE CHOICE");
+            GUI.Label(new Rect(left + 14f, top + 30f, width - 28f, 34f),
+                "The raiders have fallen. What should happen next?");
+
+            var buttonWidth = (width - 42f) * 0.5f;
+            if (GUI.Button(new Rect(left + 14f, top + 82f, buttonWidth, 44f), "PROTECT SURVIVORS"))
+                ChooseBranch("protect-survivors");
+            if (GUI.Button(new Rect(left + 28f + buttonWidth, top + 82f, buttonWidth, 44f), "PURSUE RAIDERS"))
+                ChooseBranch("pursue-raiders");
         }
 
         private void OnDestroy()
