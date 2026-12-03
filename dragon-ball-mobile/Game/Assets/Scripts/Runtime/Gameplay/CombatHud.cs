@@ -44,6 +44,9 @@ namespace FracturedDestiny
                 DrawBar(new Rect(left, top + height, width, 9f * scale),
                     health.MaxHealth <= 0f ? 0f : health.CurrentHealth / health.MaxHealth,
                     new Color(0.78f, 0.16f, 0.18f, 1f));
+
+                if (health.IsDead)
+                    GUI.Label(new Rect(left, top + 21f * scale, width + 70f, height), "RECOVERING...");
             }
 
             if (energy != null)
