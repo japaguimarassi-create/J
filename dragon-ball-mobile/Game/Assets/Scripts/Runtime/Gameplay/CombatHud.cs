@@ -67,7 +67,9 @@ namespace FracturedDestiny
             if (mission != null)
             {
                 var objective = mission.IsComplete
-                    ? "MISSION COMPLETE  |  Reward: +75 XP"
+                    ? (mission.HasBranchChoice
+                        ? "TIMELINE: " + mission.SelectedBranchId
+                        : "MISSION COMPLETE  |  Choose an outcome")
                     : "FIRST CONTACT  |  Defeat raiders: " + mission.DefeatedCount + "/" + mission.EnemyCount;
                 GUI.Label(new Rect(left, top + 82f * scale, width + 260f, height), objective);
             }
