@@ -43,6 +43,16 @@ jobs:
               "Assets/Scripts/Runtime/Player/MobileInputReader.cs",
               "Assets/Scripts/Runtime/Player/MobilePlayerController.cs",
               "Assets/Scripts/Runtime/Combat/CombatController.cs",
+              "Assets/Scripts/Runtime/Combat/CombatHealth.cs",
+              "Assets/Scripts/Runtime/Combat/KiEnergy.cs",
+              "Assets/Scripts/Runtime/Combat/KiProjectile.cs",
+              "Assets/Scripts/Runtime/Combat/EnemyBrain.cs",
+              "Assets/Scripts/Runtime/Player/CameraFollow.cs",
+              "Assets/Scripts/Runtime/Gameplay/PlayerProgression.cs",
+              "Assets/Scripts/Runtime/Gameplay/MissionDirector.cs",
+              "Assets/Scripts/Runtime/Gameplay/PlayerSaveController.cs",
+              "Assets/Scripts/Runtime/Gameplay/PlayerRespawnController.cs",
+              "Assets/Scripts/Runtime/Gameplay/CombatHud.cs",
               "Assets/Editor/AndroidBuild.cs",
               "Assets/Scripts/Runtime/Timeline/TimelineModels.cs",
               "Assets/Scripts/Runtime/Timeline/TimelineEngine.cs",
@@ -54,8 +64,10 @@ jobs:
           print("Project structure and JSON manifests are valid.")
           PY
           python -m py_compile dragon-ball-mobile/ResearchToolkit/tools/validate_lore.py
+          python -m py_compile dragon-ball-mobile/ResearchToolkit/tools/validate_gameplay.py
           python -m unittest discover -s dragon-ball-mobile/ResearchToolkit/tests -v
           python dragon-ball-mobile/ResearchToolkit/tools/validate_lore.py --lore dragon-ball-mobile/ResearchToolkit/data/lore/entries.json --timelines dragon-ball-mobile/ResearchToolkit/data/timelines/branches.json
+          python dragon-ball-mobile/ResearchToolkit/tools/validate_gameplay.py --project dragon-ball-mobile/Game
           python -m py_compile dragon-ball-mobile/Tools/TripoPipeline/generate.py
 
   license-check:
