@@ -117,7 +117,8 @@ def validate_project(project_root):
             errors.append(issue)
 
     required_contracts = {
-        "GameBootstrap": ["CreateEnemy(", "MissionDirector", "PlayerSaveController", "PlayerRespawnController"],
+        "GameBootstrap": ["CreateEnemy(", "MissionDirector", "PlayerSaveController", "PlayerRespawnController", "Resources.Load<GameObject>(\"FracturedFighter\")", "Instantiate(fighterPrefab"],
+        "FracturedFighterAssetPostprocessor": ["OnPostprocessAllAssets", "FracturedFighter.glb", "Resources/FracturedFighter.prefab", "SaveAsPrefabAsset"],
         "CombatController": ["Physics.OverlapSphere", "target.ApplyDamage", "kiEnergy.TrySpend"],
         "KiProjectile": ["OnTriggerEnter", "target.ApplyDamage"],
         "EnemyBrain": ["targetHealth.ApplyDamage", "CharacterController"],
