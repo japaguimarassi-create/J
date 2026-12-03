@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "timelines": [
+    {
+      "id": "earth_main_prototype",
+      "continuity": "original_project",
+      "parent_timeline": null,
+      "status": "prototype",
+      "events": [
+        {"id": "saiyan_invasion_started", "requires": [], "sets_flags": ["earth.saiyan_invasion_started"]},
+        {"id": "vegeta_battle_resolved", "requires": ["saiyan_invasion_started"], "sets_flags": ["earth.vegeta_battle_resolved"]}
+      ]
+    },
+    {
+      "id": "earth_vegeta_victory_variant",
+      "continuity": "original_project",
+      "parent_timeline": "earth_main_prototype",
+      "status": "hypothetical",
+      "events": [
+        {"id": "vegeta_wins_hypothetical", "requires": ["saiyan_invasion_started"], "sets_flags": ["earth.vegeta_wins_hypothetical"]}
+      ]
+    }
+  ]
+}
