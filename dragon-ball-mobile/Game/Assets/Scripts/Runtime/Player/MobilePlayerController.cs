@@ -81,10 +81,14 @@ namespace FracturedDestiny
                     rotationSpeed * Time.deltaTime);
             }
 
-            if (input.KiPressed && combat != null)
-                combat.FireKi(transform.forward);
-            if (input.AttackPressed && combat != null)
-                combat.PerformPrototypeStrike();
+            if (combat != null)
+            {
+                combat.SetGuarding(input.GuardHeld);
+                if (input.KiPressed)
+                    combat.FireKi(transform.forward);
+                if (input.AttackPressed)
+                    combat.PerformPrototypeStrike();
+            }
         }
     }
 }
