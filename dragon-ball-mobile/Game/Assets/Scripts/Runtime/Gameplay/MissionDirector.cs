@@ -61,6 +61,9 @@ namespace FracturedDestiny
                 return;
 
             completed = true;
+            if (progression != null)
+                progression.AddExperience(75);
+
             if (timeline != null)
             {
                 var result = timeline.TryApply(new TimelineEventDefinition
@@ -81,7 +84,7 @@ namespace FracturedDestiny
                     Debug.LogWarning("Timeline save failed: " + saveError);
             }
 
-            Debug.Log("Mission complete: First Contact.");
+            Debug.Log("Mission complete: First Contact. Reward: 75 XP.");
         }
 
         public void RestoreComplete(bool value)
