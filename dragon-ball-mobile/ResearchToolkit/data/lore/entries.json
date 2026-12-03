@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "reference_game_kakarot",
+      "kind": "game_design_reference",
+      "title": "Dragon Ball Z: Kakarot",
+      "continuity": "game_reference",
+      "canon_status": "adaptation_specific",
+      "review_status": "needs_review",
+      "summary": "Referência de design para exploração semiaberta, missões e progressão; não é uma fonte para declarar canon do mangá.",
+      "sources": [{"url": "https://www.bandainamcoent.com/games/dragon-ball-z-kakarot", "source_type": "official_product_page"}]
+    },
+    {
+      "id": "what_if_vegeta_earth_victory",
+      "kind": "story_variant",
+      "title": "E se Vegeta vencesse na Terra?",
+      "continuity": "original_project",
+      "canon_status": "original_project_content",
+      "review_status": "approved_as_hypothesis",
+      "summary": "Hipótese narrativa do jogo; não representa um acontecimento oficial.",
+      "sources": []
+    }
+  ]
+}
