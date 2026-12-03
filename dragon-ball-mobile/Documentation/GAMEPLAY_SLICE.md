@@ -43,9 +43,10 @@ In the Unity Editor, the same input code supports mouse movement, right-button c
 - TimelineSaveService saves the event-sourced continuity state.
 - PlayerSaveController stores position, health, Ki, level and mission completion with a temporary write and backup.
 - PlayerRespawnController handles short recovery after defeat.
+- Unity glTFast imports the original fighter GLB, and the Editor postprocessor creates a Resources prefab for runtime loading.
 
 ## Known limitations
 
-This is a code-complete first gameplay slice, not a complete Dragon Ball game. Character and terrain meshes are still graybox primitives. There is no production animation controller, finished combo animation, lock-on UI, sound, voice, online mode, inventory, equipment, full story campaign, planet streaming or final art. Enemy movement is a lightweight CharacterController implementation, not navigation-mesh pathfinding.
+This is a code-complete first gameplay slice, not a complete Dragon Ball game. Until the original GLB asset is created and imported, the player uses a graybox capsule; the scene automatically prefers a Resources/FracturedFighter prefab when available. Terrain remains graybox. There is no production animation controller, finished combo animation, lock-on UI, sound, voice, online mode, inventory, equipment, full story campaign, planet streaming or final art. Enemy movement is a lightweight CharacterController implementation, not navigation-mesh pathfinding.
 
 The code has structural and Python CI validation. A Unity Editor compile, Android ARM64 APK build and physical-device playtest are still required before this can be called a verified Android alpha. The build job requires a valid UNITY_LICENSE GitHub Actions secret.
