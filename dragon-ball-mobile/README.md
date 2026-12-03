@@ -27,6 +27,10 @@ Workflow: .github/workflows/dragon-ball-mobile-android.yml
 
 Add a valid Unity license as repository Actions secret UNITY_LICENSE before building. The workflow validates source, runs the lore/timeline validator and its tests, then builds an ARM64 APK. Without the secret, only the build job is skipped; validation still runs.
 
+## Original player model
+
+The first original stylized fighter has been generated and saved as a rigged GLB model. [Open the exact saved 3D model]( https://blendstra.com/studio?workspace=wsp_30c6055d8f1f8175d2b81b6a6b4b6bc734d60597&project=b22a2546-74c0-4749-a9aa-853505e7b719&version=version_0a8f6f786017b0c047a3bb5e046b2f35816e0481c14b4284075445c93d40e4e4 ). The binary export is not yet committed into this repository: download the GLB from the model project and place it at `Game/Assets/Art/Generated/FracturedFighter.glb`. Unity glTFast imports it and the Editor postprocessor creates `Assets/Resources/FracturedFighter.prefab`; the runtime automatically uses that prefab. Until the file is placed there, a capsule fallback remains active. The model has a basic humanoid skeleton, but no finished animation clips or advanced skin deformation.
+
 ## Tripo
 
 Set TRIPO_API_KEY locally and follow Tools/TripoPipeline/README.md. P1 is the default for mobile assets; P2 and H3.1 are available explicitly. Generation consumes credits and does not run automatically in CI.
