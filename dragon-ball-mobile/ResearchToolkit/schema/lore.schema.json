@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fractured Destiny lore database",
+  "type": "object",
+  "required": ["schema_version", "entries"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "title", "continuity", "canon_status", "review_status", "summary", "sources"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]*$"},
+          "kind": {"type": "string"},
+          "title": {"type": "string", "minLength": 1},
+          "continuity": {"type": "string"},
+          "canon_status": {"enum": ["explicitly_established", "adaptation_specific", "official_supplementary", "game_only_continuity", "fan_interpretation", "original_project_content", "unverified"]},
+          "review_status": {"enum": ["needs_review", "reviewed", "approved_as_hypothesis"]},
+          "summary": {"type": "string"},
+          "sources": {"type": "array", "items": {"type": "object", "required": ["url", "source_type"], "properties": {"url": {"type": "string", "format": "uri"}, "source_type": {"type": "string"}}}}
+        }
+      }
+    }
+  }
+}
