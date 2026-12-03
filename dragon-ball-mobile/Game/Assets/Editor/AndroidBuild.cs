@@ -5,6 +5,8 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace FracturedDestiny.Editor
 {
@@ -12,10 +14,14 @@ namespace FracturedDestiny.Editor
     {
         private const string ScenePath = "Assets/Scenes/MobilePrototype.unity";
         private const string OutputPath = "Builds/Android/FracturedDestiny-Mobile-Alpha.apk";
+        private const string SettingsFolder = "Assets/Settings";
+        private const string RendererPath = SettingsFolder + "/MobileRenderer.asset";
+        private const string PipelinePath = SettingsFolder + "/MobileURP.asset";
 
         [MenuItem("Fractured Destiny/Generate Mobile Prototype Scene")]
         public static void GeneratePrototypeScene()
         {
+            EnsureUrpPipeline();
             Directory.CreateDirectory("Assets/Scenes");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var bootstrap = new GameObject("GameBootstrap");
@@ -29,8 +35,34 @@ namespace FracturedDestiny.Editor
             Debug.Log("Mobile prototype scene generated: " + ScenePath);
         }
 
+        private static void EnsureUrpPipeline()
+        {
+            Directory.CreateDirectory(SettingsFolder);
+
+            var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(RendererPath);
+            if (rendererData == null)
+            {
+                rendererData = ScriptableObject.CreateInstance<UniversalRendererData>();
+                AssetDatabase.CreateAsset(rendererData, RendererPath);
+            }
+
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath);
+            if (pipeline == null)
+            {
+                pipeline = UniversalRenderPipelineAsset.Create(rendererData);
+                AssetDatabase.CreateAsset(pipeline, PipelinePath);
+            }
+
+            GraphicsSettings.defaultRenderPipeline = pipeline;
+            QualitySettings.renderPipeline = pipeline;
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+        }
+
         public static void PerformBuild()
         {
+            EnsureUrpPipeline();
+
             if (!File.Exists(ScenePath))
                 GeneratePrototypeScene();
 
@@ -40,8 +72,15 @@ namespace FracturedDestiny.Editor
             PlayerSettings.productName = "Fractured Destiny Mobile";
             PlayerSettings.companyName = "Fractured Destiny";
             PlayerSettings.applicationIdentifier = "com.fractureddestiny.mobile";
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+            PlayerSettings.allowedAutorotateToLandscapeRight = true;
+            PlayerSettings.allowedAutorotateToPortrait = false;
+            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel25;
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            PlayerSettings.gcIncremental = true;
+            PlayerSettings.enableFrameTimingStats = true;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Android, ManagedStrippingLevel.Medium);
             EditorUserBuildSettings.buildAppBundle = false;
