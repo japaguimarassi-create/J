@@ -50,9 +50,30 @@ jobs:
           print("Project structure and JSON manifests are valid.")
           PY
 
+  license-check:
+    name: Check Unity build license
+    runs-on: ubuntu-latest
+    outputs:
+      has_license: ${{ steps.check.outputs.has_license }}
+    steps:
+      - name: Check protected license secret without printing it
+        id: check
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ]; then
+            echo "has_license=true" >> "$GITHUB_OUTPUT"
+            echo "Unity license secret is configured."
+          else
+            echo "has_license=false" >> "$GITHUB_OUTPUT"
+            echo "APK build skipped: add the UNITY_LICENSE repository secret."
+          fi
+
   build-android:
     name: Build Android ARM64 APK
-    needs: validate
+    needs: [validate, license-check]
+    if: needs.license-check.outputs.has_license == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
