@@ -49,6 +49,9 @@ jobs:
           if missing:
               raise SystemExit("Missing files: " + ", ".join(missing))
           print("Project structure and JSON manifests are valid.")
+          PYTHONPATH=dragon-ball-mobile/ResearchToolkit/tools python -m py_compile dragon-ball-mobile/ResearchToolkit/tools/validate_lore.py
+          python -m unittest discover -s dragon-ball-mobile/ResearchToolkit/tests -v
+          python dragon-ball-mobile/ResearchToolkit/tools/validate_lore.py --lore dragon-ball-mobile/ResearchToolkit/data/lore/entries.json --timelines dragon-ball-mobile/ResearchToolkit/data/timelines/branches.json
           PYTHONPATH=dragon-ball-mobile/Tools/TripoPipeline python -m py_compile dragon-ball-mobile/Tools/TripoPipeline/generate.py
           PY
 
