@@ -20,6 +20,7 @@ REQUIRED_FILES = {
     "Assets/Scripts/Runtime/Gameplay/CombatHud.cs": "CombatHud",
     "Assets/Scripts/Runtime/Timeline/TimelineEngine.cs": "TimelineEngine",
     "Assets/Scripts/Runtime/Timeline/TimelineSaveService.cs": "TimelineSaveService",
+    "Assets/Editor/FracturedFighterAssetPostprocessor.cs": "FracturedFighterAssetPostprocessor",
 }
 
 
