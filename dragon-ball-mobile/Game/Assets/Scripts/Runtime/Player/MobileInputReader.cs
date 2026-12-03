@@ -152,6 +152,9 @@ namespace FracturedDestiny
                 Move = Vector2.zero;
             }
 
+            if (mouse.rightButton.wasPressedThisFrame)
+                lastMousePosition = point;
+
             if (mouse.rightButton.isPressed)
             {
                 LookDelta = point - lastMousePosition;
