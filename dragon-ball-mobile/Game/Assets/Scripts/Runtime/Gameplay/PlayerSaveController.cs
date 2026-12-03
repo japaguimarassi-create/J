@@ -111,8 +111,13 @@ namespace FracturedDestiny
 
         private void Load()
         {
-            if (string.IsNullOrEmpty(savePath) || !File.Exists(savePath))
+            if (string.IsNullOrEmpty(savePath))
                 return;
+            if (!File.Exists(savePath))
+            {
+                TryRestoreBackup();
+                return;
+            }
 
             try
             {
