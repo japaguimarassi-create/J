@@ -185,6 +185,7 @@ namespace FracturedDestiny
 
             completed = true;
             defeatedCount = enemies.Count;
+            EnsureCompletionEvent();
             for (var i = 0; i < enemies.Count; i++)
             {
                 var health = enemies[i];
@@ -200,6 +201,32 @@ namespace FracturedDestiny
                 if (motor != null)
                     motor.enabled = false;
             }
+        }
+
+        private void EnsureCompletionEvent()
+        {
+            if (timeline == null || timeline.State.HasEvent("first_contact_training_cleared"))
+                return;
+
+            var result = timeline.TryApply(new TimelineEventDefinition
+            {
+                eventId = "first_contact_training_cleared",
+                setFlags = new List<TimelineFlag>
+                {
+                    new TimelineFlag("earth_training_complete", true),
+                    new TimelineFlag("first_contact_reward_unlocked", true)
+                }
+            }, "restored_from_profile");
+
+            if (!result.Success)
+            {
+                Debug.LogWarning("Could not reconcile mission and timeline saves: " + result.Message);
+                return;
+            }
+
+            string saveError;
+            if (!TimelineSaveService.Save(timeline.State, out saveError))
+                Debug.LogWarning("Could not save reconciled timeline: " + saveError);
         }
 
         private void OnGUI()
