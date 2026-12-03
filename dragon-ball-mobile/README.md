@@ -1,6 +1,6 @@
 # Dragon Ball: Fractured Destiny Mobile
 
-A mobile-first third-person 3D action RPG prototype. Android is the first target. This project is isolated on the \`dragon-ball-mobile\` branch of the existing \`J\` repository; the existing \`main\` branch remains unchanged.
+A mobile-first third-person 3D action RPG prototype. Android is the first target. This project is isolated on the **dragon-ball-mobile** branch of the existing **J** repository; the existing **main** branch remains unchanged.
 
 ## Current implementation
 
@@ -16,26 +16,26 @@ This is an initial prototype foundation, not a complete game. The placeholder ch
 
 ## Open the project
 
-Open \`dragon-ball-mobile/Game\` with Unity 6000.3.27f2. Resolve packages, then use **Fractured Destiny → Generate Mobile Prototype Scene**. The Android build method generates the scene if it is missing and creates the URP pipeline asset.
+Open dragon-ball-mobile/Game with Unity 6000.3.27f2. Resolve packages, then use **Fractured Destiny → Generate Mobile Prototype Scene**. The Android build method generates the scene if it is missing and creates the URP pipeline asset.
 
 ## Android build
 
-Workflow: \`.github/workflows/dragon-ball-mobile-android.yml\`
+Workflow: .github/workflows/dragon-ball-mobile-android.yml
 
-Before running the build, add a valid Unity license as the repository Actions secret \`UNITY_LICENSE\`. Then run the workflow from Actions or push a change in this project directory. The resulting APK is uploaded as an Actions artifact. A tag matching \`mobile-v*\` can create a GitHub Release.
+Before running the build, add a valid Unity license as the repository Actions secret UNITY_LICENSE. Then run the workflow from Actions or push a change in this project directory. The resulting APK is uploaded as an Actions artifact. A tag matching mobile-v* can create a GitHub Release.
 
 ## Tripo
 
-Set \`TRIPO_API_KEY\` locally and follow \`Tools/TripoPipeline/README.md\`. The default model is P1 for mobile assets; P2 and H3.1 are available explicitly. Generation consumes Tripo credits and is not run automatically during CI. Generated files must be downloaded and archived promptly.
+Set TRIPO_API_KEY locally and follow Tools/TripoPipeline/README.md. The default model is P1 for mobile assets; P2 and H3.1 are available explicitly. Generation consumes Tripo credits and is not run automatically during CI. Generated files must be downloaded and archived promptly.
 
 ## Project documentation
 
-- \`Documentation/PROJECT_PLAN.md\`
-- \`Documentation/MOBILE_PERFORMANCE.md\`
-- \`Documentation/TRIPO_PIPELINE.md\`
-- \`Documentation/ANIMATION_AND_WORLD.md\`
-- \`Documentation/RESEARCH_AND_CONTINUITY.md\`
-- \`Documentation/BUILD_AND_RELEASE.md\`
+- Documentation/PROJECT_PLAN.md
+- Documentation/MOBILE_PERFORMANCE.md
+- Documentation/TRIPO_PIPELINE.md
+- Documentation/ANIMATION_AND_WORLD.md
+- Documentation/RESEARCH_AND_CONTINUITY.md
+- Documentation/BUILD_AND_RELEASE.md
 
 ## Legal
 
