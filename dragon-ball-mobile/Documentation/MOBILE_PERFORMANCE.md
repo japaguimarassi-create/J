@@ -46,7 +46,10 @@ Initial budgets are targets, not universal limits:
 - Track managed heap, native memory, texture memory and APK size.
 
 ## Thermal adaptation
-Use Unity Adaptive Performance and its Android provider where supported. Apply thresholds, hysteresis and cooldown windows. Degrade in order: post-processing, particle count/resolution, shadow distance, render scale, distant NPC update frequency, then target FPS.
+
+Unity 6.3 integrates Adaptive Performance as an Editor feature. Enable it in Project Settings → Adaptive Performance and select the Android provider for real thermal/performance signals. The project must verify the provider and enabled state on the target devices; a static RAM/GPU heuristic alone is not thermal adaptation.
+
+Apply thresholds, hysteresis and cooldown windows. Degrade in order: post-processing, particle count/resolution, shadow distance, render scale, distant NPC update frequency, then target FPS.
 
 ## Validation
 Run repeatable scenes for at least 30 minutes on the reference device and one higher-tier Android device. Log average, 1% low and worst frame time; CPU/GPU time; memory; thermal state; battery drain; loading spikes and missed region preloads.
