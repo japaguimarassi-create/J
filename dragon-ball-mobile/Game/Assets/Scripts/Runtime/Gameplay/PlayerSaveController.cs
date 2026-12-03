@@ -43,6 +43,9 @@ namespace FracturedDestiny
             progression = playerProgression;
             mission = missionDirector;
             savePath = Path.Combine(Application.persistentDataPath, "fractured-destiny-save.json");
+
+            if (mission != null)
+                mission.MissionCompleted += HandleMissionCompleted;
             Load();
         }
 
@@ -85,7 +88,7 @@ namespace FracturedDestiny
 
                 File.WriteAllText(temporaryPath, JsonUtility.ToJson(data, true));
                 var check = JsonUtility.FromJson<SaveData>(File.ReadAllText(temporaryPath));
-                if (check == null || check.schemaVersion != CurrentSchemaVersion)
+                if (!IsValid(check))
                     throw new InvalidDataException("Save verification failed.");
 
                 if (File.Exists(savePath))
@@ -114,17 +117,10 @@ namespace FracturedDestiny
             try
             {
                 var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
-                if (data == null || data.schemaVersion != CurrentSchemaVersion ||
-                    float.IsNaN(data.position.x) || float.IsNaN(data.position.y) || float.IsNaN(data.position.z))
+                if (!IsValid(data))
                     throw new InvalidDataException("Save data is invalid or unsupported.");
 
-                player.position = data.position;
-                health.Restore(data.health);
-                energy.Restore(data.ki);
-                progression.Restore(data.level, data.experience);
-                if (mission != null)
-                    mission.RestoreComplete(data.missionComplete);
-
+                Apply(data);
                 LastSaveMessage = "Loaded";
             }
             catch (Exception exception)
@@ -144,23 +140,59 @@ namespace FracturedDestiny
             try
             {
                 var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(backupPath));
-                if (data == null || data.schemaVersion != CurrentSchemaVersion)
-                    return;
+                if (!IsValid(data))
+                    throw new InvalidDataException("Backup data is invalid.");
 
-                player.position = data.position;
-                health.Restore(data.health);
-                energy.Restore(data.ki);
-                progression.Restore(data.level, data.experience);
-                if (mission != null)
-                    mission.RestoreComplete(data.missionComplete);
-
+                Apply(data);
                 File.Copy(backupPath, savePath, true);
                 LastSaveMessage = "Recovered backup";
             }
             catch (Exception exception)
             {
                 LastSaveMessage = "Backup recovery failed: " + exception.Message;
+                Debug.LogWarning(LastSaveMessage);
             }
+        }
+
+        private void Apply(SaveData data)
+        {
+            player.position = data.position;
+            health.Restore(data.health);
+            energy.Restore(data.ki);
+            progression.Restore(data.level, data.experience);
+            if (mission != null)
+                mission.RestoreComplete(data.missionComplete);
+        }
+
+        private static bool IsValid(SaveData data)
+        {
+            return data != null
+                && data.schemaVersion == CurrentSchemaVersion
+                && IsFinite(data.position.x)
+                && IsFinite(data.position.y)
+                && IsFinite(data.position.z)
+                && IsFinite(data.health)
+                && IsFinite(data.ki)
+                && data.health >= 0f
+                && data.ki >= 0f
+                && data.level >= 1
+                && data.experience >= 0;
+        }
+
+        private static bool IsFinite(float value)
+        {
+            return !float.IsNaN(value) && !float.IsInfinity(value);
+        }
+
+        private void HandleMissionCompleted()
+        {
+            SaveNow();
+        }
+
+        private void OnDestroy()
+        {
+            if (mission != null)
+                mission.MissionCompleted -= HandleMissionCompleted;
         }
 
         private void OnApplicationPause(bool paused)
