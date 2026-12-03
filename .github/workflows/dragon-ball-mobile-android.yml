@@ -38,6 +38,7 @@ jobs:
           version = (project / "ProjectSettings/ProjectVersion.txt").read_text()
           assert "6000.3.27f2" in version
           assert manifest["dependencies"].get("com.unity.inputsystem") == "1.20.1"
+          assert manifest["dependencies"].get("com.unity.cloud.gltfast") == "6.21.0"
           required = [
               "Assets/Scripts/Runtime/Bootstrap/GameBootstrap.cs",
               "Assets/Scripts/Runtime/Player/MobileInputReader.cs",
@@ -54,6 +55,7 @@ jobs:
               "Assets/Scripts/Runtime/Gameplay/PlayerRespawnController.cs",
               "Assets/Scripts/Runtime/Gameplay/CombatHud.cs",
               "Assets/Editor/AndroidBuild.cs",
+              "Assets/Editor/FracturedFighterAssetPostprocessor.cs",
               "Assets/Scripts/Runtime/Timeline/TimelineModels.cs",
               "Assets/Scripts/Runtime/Timeline/TimelineEngine.cs",
               "Assets/Scripts/Runtime/Timeline/TimelineSaveService.cs",
