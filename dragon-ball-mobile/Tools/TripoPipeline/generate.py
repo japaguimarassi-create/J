@@ -8,7 +8,12 @@ from pathlib import Path
 import requests
 
 BASE_URL = "https://openapi.tripo3d.com/v3"
-MODEL_VERSION = "v3.1-20260211"
+DEFAULT_MODEL = "P1-20260311"
+MODEL_FACE_LIMITS = {
+    "P1-20260311": (50, 20000),
+    "P2-20260801": (50, 50000),
+    "v3.1-20260211": (10000, 50000),
+}
 POLL_SECONDS = 8
 MAX_WAIT_SECONDS = 3600
 
@@ -41,10 +46,11 @@ def request_json(method: str, url: str, api_key: str, **kwargs) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate and download a Tripo v3 model.")
+    parser = argparse.ArgumentParser(description="Generate and download a Tripo v3 mobile asset.")
     parser.add_argument("--prompt", required=True, help="Asset description, maximum 1024 characters.")
-    parser.add_argument("--output", required=True, help="Destination GLB path.")
-    parser.add_argument("--face-limit", type=int, default=30000)
+    parser.add_argument("--output", required=True, help="Destination model path.")
+    parser.add_argument("--model", choices=MODEL_FACE_LIMITS, default=DEFAULT_MODEL)
+    parser.add_argument("--face-limit", type=int, default=20000)
     parser.add_argument("--negative-prompt", default="broken topology, unreadable silhouette, blurry textures")
     parser.add_argument("--texture-quality", choices=["fast", "standard", "detailed"], default="standard")
     args = parser.parse_args()
@@ -53,8 +59,13 @@ def main() -> int:
         fail("Prompt exceeds Tripo's 1024-character limit.")
     if len(args.negative_prompt) > 255:
         fail("Negative prompt exceeds Tripo's 255-character limit.")
-    if not 10000 <= args.face_limit <= 50000:
-        fail("For this mobile pipeline, face-limit must be between 10000 and 50000.")
+
+    minimum_faces, maximum_faces = MODEL_FACE_LIMITS[args.model]
+    if not minimum_faces <= args.face_limit <= maximum_faces:
+        fail(
+            f"Model {args.model} accepts a face_limit from "
+            f"{minimum_faces} to {maximum_faces} in this project profile."
+        )
 
     api_key = os.environ.get("TRIPO_API_KEY")
     if not api_key:
@@ -67,7 +78,7 @@ def main() -> int:
         json={
             "prompt": args.prompt,
             "negative_prompt": args.negative_prompt,
-            "model": MODEL_VERSION,
+            "model": args.model,
             "face_limit": args.face_limit,
             "texture": True,
             "pbr": True,
@@ -124,7 +135,7 @@ def main() -> int:
     metadata = {
         "provider": "Tripo API",
         "api_version": "v3",
-        "model_version": MODEL_VERSION,
+        "model": args.model,
         "task_id": task_id,
         "prompt": args.prompt,
         "face_limit": args.face_limit,
