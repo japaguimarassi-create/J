@@ -13,6 +13,15 @@ A third-person 3D action RPG with semi-open connected regions, aerial and ground
 6. Timeline engine: event-sourced world state, prerequisites, consequences, independent branches, save isolation and contradiction checks.
 7. Content expansion: planets, characters, techniques, arcs and separately identified continuities.
 
+## Current delivery status
+
+- Foundation: repository isolation, Unity version pinning, project manifest, runtime bootstrap, Android build entry point and CI validation are present.
+- First mobile gameplay slice: movement, orbit camera, flight, guard, melee damage, Ki projectiles, enemy AI, mission objective, experience, respawn and backup-backed saves are implemented in source.
+- Continuity: event prerequisites, flags, event records, forks and save/recovery are implemented; the first mission writes a completion event.
+- Art pipeline: Tripo request/poll/download tooling exists, but no finished character, environment or animation assets have been generated or integrated.
+- Not implemented yet: full story, playable roster/races, transformations, inventory/equipment, lock-on, finished animation/audio, multiple regions/planets, world streaming, online features and production UI.
+- Verification: Python tests and structural checks can run in CI. A Unity Editor compile, Android ARM64 APK build and Moto/physical-device playtest have not yet been verified in this environment. The APK job remains dependent on the repository UNITY_LICENSE secret.
+
 ## Acceptance gates
 A milestone is not complete only because code compiles. It must pass functional, memory and device tests.
 
