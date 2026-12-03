@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fractured Destiny timeline graph",
+  "type": "object",
+  "required": ["schema_version", "timelines"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "timelines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "continuity", "status", "events"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]*$"},
+          "continuity": {"type": "string"},
+          "parent_timeline": {"type": ["string", "null"]},
+          "status": {"enum": ["prototype", "hypothetical", "approved", "archived"]},
+          "events": {"type": "array", "items": {"type": "object", "required": ["id", "requires", "sets_flags"], "properties": {"id": {"type": "string"}, "requires": {"type": "array", "items": {"type": "string"}}, "sets_flags": {"type": "array", "items": {"type": "string"}}}}}
+        }
+      }
+    }
+  }
+}
