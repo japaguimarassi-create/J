@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FracturedDestiny
@@ -15,7 +16,7 @@ namespace FracturedDestiny
             MaterialCache.Ground = CreateMaterial("Ground", new Color(0.19f, 0.28f, 0.22f));
             MaterialCache.Rock = CreateMaterial("Rock", new Color(0.31f, 0.34f, 0.37f));
             MaterialCache.Player = CreateMaterial("Player", new Color(0.14f, 0.42f, 0.92f));
-            MaterialCache.Target = CreateMaterial("Target", new Color(0.72f, 0.25f, 0.18f));
+            MaterialCache.Target = CreateMaterial("Raider", new Color(0.72f, 0.25f, 0.18f));
 
             var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
             ground.name = "PrototypeGround";
@@ -29,7 +30,9 @@ namespace FracturedDestiny
             CreateRock(new Vector3(0f, 2f, 34f), new Vector3(22f, 5f, 12f));
 
             var player = new GameObject("PlayerPrototype");
+            player.tag = "Player";
             player.transform.position = Vector3.zero;
+
             var characterController = player.AddComponent<CharacterController>();
             characterController.height = 2f;
             characterController.radius = 0.42f;
@@ -46,9 +49,32 @@ namespace FracturedDestiny
             visual.GetComponent<Renderer>().sharedMaterial = MaterialCache.Player;
 
             var input = gameObject.AddComponent<MobileInputReader>();
+            var playerHealth = player.AddComponent<CombatHealth>();
+            playerHealth.Configure(180f);
+            var ki = player.AddComponent<KiEnergy>();
+            ki.Configure(100f, 9f);
+            var progression = player.AddComponent<PlayerProgression>();
+
             var combat = player.AddComponent<CombatController>();
+            combat.Initialize(playerHealth, ki);
             var motor = player.AddComponent<MobilePlayerController>();
             motor.Initialize(input, combat);
+
+            var enemies = new List<CombatHealth>
+            {
+                CreateEnemy(new Vector3(5f, 0f, 9f), "Raider Alpha", player.transform, playerHealth),
+                CreateEnemy(new Vector3(-7f, 0f, 14f), "Raider Beta", player.transform, playerHealth),
+                CreateEnemy(new Vector3(1f, 0f, 24f), "Raider Gamma", player.transform, playerHealth)
+            };
+
+            var mission = gameObject.AddComponent<MissionDirector>();
+            mission.Initialize(enemies.ToArray(), progression);
+
+            var save = player.AddComponent<PlayerSaveController>();
+            save.Initialize(player.transform, playerHealth, ki, progression, mission);
+
+            var hud = gameObject.AddComponent<CombatHud>();
+            hud.Initialize(playerHealth, ki, progression, mission, save);
 
             var cameraObject = new GameObject("Main Camera");
             cameraObject.tag = "MainCamera";
@@ -67,9 +93,35 @@ namespace FracturedDestiny
             light.shadows = QualitySettings.shadows == ShadowQuality.Disable
                 ? LightShadows.None
                 : LightShadows.Hard;
+        }
 
-            CreateTarget(new Vector3(5f, 1f, 9f), "Training Target");
-            CreateTarget(new Vector3(-7f, 1f, 14f), "Training Target 2");
+        private static CombatHealth CreateEnemy(
+            Vector3 position,
+            string objectName,
+            Transform player,
+            CombatHealth playerHealth)
+        {
+            var enemy = new GameObject(objectName);
+            enemy.transform.position = position;
+
+            var controller = enemy.AddComponent<CharacterController>();
+            controller.height = 2f;
+            controller.radius = 0.42f;
+            controller.center = new Vector3(0f, 1f, 0f);
+            controller.stepOffset = 0.25f;
+
+            var visual = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            visual.name = "RaiderVisual";
+            visual.transform.SetParent(enemy.transform, false);
+            visual.transform.localPosition = new Vector3(0f, 1f, 0f);
+            visual.transform.localScale = new Vector3(0.86f, 1f, 0.86f);
+            Destroy(visual.GetComponent<Collider>());
+            visual.GetComponent<Renderer>().sharedMaterial = MaterialCache.Target;
+
+            var health = enemy.AddComponent<CombatHealth>();
+            health.Configure(75f);
+            enemy.AddComponent<EnemyBrain>().Initialize(player, playerHealth);
+            return health;
         }
 
         private static void CreateRock(Vector3 position, Vector3 scale)
@@ -82,20 +134,13 @@ namespace FracturedDestiny
             Destroy(rock.GetComponent<Collider>());
         }
 
-        private static void CreateTarget(Vector3 position, string objectName)
-        {
-            var target = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            target.name = objectName;
-            target.transform.position = position;
-            target.transform.localScale = new Vector3(0.8f, 1.1f, 0.8f);
-            target.GetComponent<Renderer>().sharedMaterial = MaterialCache.Target;
-        }
-
         private static Material CreateMaterial(string key, Color color)
         {
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (shader == null)
                 shader = Shader.Find("Standard");
+            if (shader == null)
+                shader = Shader.Find("Unlit/Color");
 
             var material = new Material(shader);
             material.name = key;
