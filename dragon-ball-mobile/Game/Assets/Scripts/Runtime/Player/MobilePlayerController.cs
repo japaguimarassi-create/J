@@ -14,6 +14,7 @@ namespace FracturedDestiny
         private MobileInputReader input;
         private CombatController combat;
         private Transform cameraTransform;
+        private CameraFollow cameraFollow;
         private float verticalVelocity;
         private bool isFlying;
 
@@ -37,7 +38,13 @@ namespace FracturedDestiny
                 return;
 
             if (cameraTransform == null && Camera.main != null)
+            {
                 cameraTransform = Camera.main.transform;
+                cameraFollow = cameraTransform.GetComponent<CameraFollow>();
+            }
+
+            if (cameraFollow != null && input.LookDelta.sqrMagnitude > 0.001f)
+                cameraFollow.AddLook(input.LookDelta);
 
             if (input.FlightTogglePressed)
             {
