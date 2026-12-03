@@ -54,6 +54,8 @@ namespace FracturedDestiny
             var ki = player.AddComponent<KiEnergy>();
             ki.Configure(100f, 9f);
             var progression = player.AddComponent<PlayerProgression>();
+            var respawn = player.AddComponent<PlayerRespawnController>();
+            respawn.Initialize(playerHealth, ki);
 
             var combat = player.AddComponent<CombatController>();
             combat.Initialize(playerHealth, ki);
