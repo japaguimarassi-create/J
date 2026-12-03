@@ -37,6 +37,7 @@ jobs:
           assert "com.unity.render-pipelines.universal" in manifest["dependencies"]
           version = (project / "ProjectSettings/ProjectVersion.txt").read_text()
           assert "6000.3.27f2" in version
+          assert manifest["dependencies"].get("com.unity.inputsystem") == "1.20.1"
           required = [
               "Assets/Scripts/Runtime/Bootstrap/GameBootstrap.cs",
               "Assets/Scripts/Runtime/Player/MobileInputReader.cs",
@@ -48,6 +49,7 @@ jobs:
           if missing:
               raise SystemExit("Missing files: " + ", ".join(missing))
           print("Project structure and JSON manifests are valid.")
+          PYTHONPATH=dragon-ball-mobile/Tools/TripoPipeline python -m py_compile dragon-ball-mobile/Tools/TripoPipeline/generate.py
           PY
 
   license-check:
