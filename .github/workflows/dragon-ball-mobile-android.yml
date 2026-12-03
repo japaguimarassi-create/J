@@ -1,0 +1,83 @@
+name: Dragon Ball Mobile Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dragon-ball-mobile
+    paths:
+      - "dragon-ball-mobile/**"
+      - ".github/workflows/dragon-ball-mobile-android.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dragon-ball-mobile-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate project structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifests and required files
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          project = Path("dragon-ball-mobile/Game")
+          manifest = json.loads((project / "Packages/manifest.json").read_text())
+          assert "com.unity.render-pipelines.universal" in manifest["dependencies"]
+          version = (project / "ProjectSettings/ProjectVersion.txt").read_text()
+          assert "6000.3.27f2" in version
+          required = [
+              "Assets/Scripts/Runtime/Bootstrap/GameBootstrap.cs",
+              "Assets/Scripts/Runtime/Player/MobileInputReader.cs",
+              "Assets/Scripts/Runtime/Player/MobilePlayerController.cs",
+              "Assets/Scripts/Runtime/Combat/CombatController.cs",
+              "Assets/Editor/AndroidBuild.cs",
+          ]
+          missing = [item for item in required if not (project / item).is_file()]
+          if missing:
+              raise SystemExit("Missing files: " + ", ".join(missing))
+          print("Project structure and JSON manifests are valid.")
+          PY
+
+  build-android:
+    name: Build Android ARM64 APK
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build APK with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: dragon-ball-mobile/Game
+          unityVersion: 6000.3.27f2
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildMethod: FracturedDestiny.Editor.AndroidBuild.PerformBuild
+          buildsPath: Builds
+          buildName: FracturedDestiny-Mobile-Alpha
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fractured-destiny-mobile-alpha-${{ github.run_number }}
+          path: dragon-ball-mobile/Game/Builds/Android/FracturedDestiny-Mobile-Alpha.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish tagged GitHub release
+        if: startsWith(github.ref, 'refs/tags/mobile-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dragon-ball-mobile/Game/Builds/Android/FracturedDestiny-Mobile-Alpha.apk
+          generate_release_notes: true
