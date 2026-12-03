@@ -31,6 +31,16 @@ class GameplayStructureTests(unittest.TestCase):
         self.assertIn("mission.MissionCompleted += HandleMissionCompleted", save_source)
         self.assertIn("TimelineSaveService.Save", mission_source)
 
+    def test_generated_character_is_loaded_with_a_fallback(self):
+        bootstrap = (PROJECT_ROOT / "Assets/Scripts/Runtime/Bootstrap/GameBootstrap.cs").read_text(encoding="utf-8")
+        postprocessor = (PROJECT_ROOT / "Assets/Editor/FracturedFighterAssetPostprocessor.cs").read_text(encoding="utf-8")
+        manifest = (PROJECT_ROOT / "Packages/manifest.json").read_text(encoding="utf-8")
+        self.assertIn('Resources.Load<GameObject>("FracturedFighter")', bootstrap)
+        self.assertIn("TemporaryCharacterVisual", bootstrap)
+        self.assertIn("FracturedFighter.glb", postprocessor)
+        self.assertIn("SaveAsPrefabAsset", postprocessor)
+        self.assertIn('"com.unity.cloud.gltfast": "6.21.0"', manifest)
+
     def test_mission_choice_creates_persistent_timeline_forks(self):
         mission_source = (PROJECT_ROOT / "Assets/Scripts/Runtime/Gameplay/MissionDirector.cs").read_text(encoding="utf-8")
         self.assertIn("timeline.Fork", mission_source)
