@@ -44,6 +44,9 @@ jobs:
               "Assets/Scripts/Runtime/Player/MobilePlayerController.cs",
               "Assets/Scripts/Runtime/Combat/CombatController.cs",
               "Assets/Editor/AndroidBuild.cs",
+              "Assets/Scripts/Runtime/Timeline/TimelineModels.cs",
+              "Assets/Scripts/Runtime/Timeline/TimelineEngine.cs",
+              "Assets/Scripts/Runtime/Timeline/TimelineSaveService.cs",
           ]
           missing = [item for item in required if not (project / item).is_file()]
           if missing:
