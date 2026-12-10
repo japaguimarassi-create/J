@@ -1,0 +1,7 @@
+{
+  "provider": "Tripo3D",
+  "model_family": "P1-20260311",
+  "assets": ["collector.glb", "pursuer.glb", "energy-cell.glb"],
+  "status": "awaiting-api-generation",
+  "note": "Run the Generate Tripo 3D assets workflow after configuring the TRIPO_API_KEY repository secret."
+}

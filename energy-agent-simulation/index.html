@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Simulação 3D de dois agentes neurais aprendendo a coletar energia e interceptar um alvo.">
+  <title>Energy Agents — Simulação 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Energy Agents início">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>ENERGY<span class="brand-light"> / AGENTS</span></span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span><span>SIMULAÇÃO EXPERIMENTAL</span><span class="version">v0.1</span></div>
+    </header>
+
+    <section class="intro" id="top">
+      <div>
+        <p class="eyebrow">APRENDIZADO POR REFORÇO · AMBIENTE 3D</p>
+        <h1>Dois agentes.<br><span>Um ambiente.</span></h1>
+        <p class="intro-copy">Uma rede aprende a coletar energia e sobreviver. A outra aprende a interceptá-la.</p>
+      </div>
+      <div class="architecture-card">
+        <div class="architecture-row"><span class="agent-dot collector-dot"></span><span>COLETOR</span><strong>128—256—9</strong></div>
+        <div class="architecture-row"><span class="agent-dot pursuer-dot"></span><span>PERSEGUIDOR</span><strong>128—64—9</strong></div>
+        <div class="architecture-foot">DQN · replay buffer · target network</div>
+      </div>
+    </section>
+
+    <section class="controlbar" aria-label="Controles da simulação">
+      <div class="control-actions">
+        <button id="startButton" class="button button-primary"><span class="button-icon">▶</span> Iniciar treinamento</button>
+        <button id="pauseButton" class="button button-secondary" disabled>Ⅱ Pausar</button>
+        <button id="resetButton" class="button button-quiet">↻ Novo experimento</button>
+      </div>
+      <label class="speed-control" for="speedInput"><span>VELOCIDADE</span><strong id="speedValue">1×</strong><input id="speedInput" type="range" min="1" max="8" step="1" value="1"></label>
+      <div class="run-state" id="runState"><span class="state-dot"></span><span id="runStateText">PAUSADO</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="scene-card">
+        <div class="scene-topline"><div><span class="scene-index">01</span><span>ARENA DE SIMULAÇÃO</span></div><div class="scene-hint">Arraste para orbitar · Pinça para zoom</div></div>
+        <div id="sceneHost" class="scene-host" aria-label="Arena 3D com agentes autônomos"></div>
+        <div class="scene-legend">
+          <span><i class="legend-dot collector-dot"></i>Coletor</span>
+          <span><i class="legend-dot pursuer-dot"></i>Perseguidor</span>
+          <span><i class="legend-square"></i>Energia</span>
+          <span class="legend-note">Piso: 24 × 24 unidades</span>
+        </div>
+      </div>
+
+      <aside class="metrics-column">
+        <section class="metric-card primary-metric">
+          <div class="card-label"><span>ENERGIA DO COLETOR</span><span id="energyValue">250 / 250</span></div>
+          <div class="energy-track"><div id="energyFill" class="energy-fill"></div></div>
+          <div class="metric-foot"><span>−1 por impulso</span><span>+50 por quadrado</span></div>
+        </section>
+        <section class="metric-grid">
+          <div class="metric-card"><span class="metric-label">PONTUAÇÃO</span><strong id="scoreValue">0</strong><span class="metric-sub">neste episódio</span></div>
+          <div class="metric-card"><span class="metric-label">MELHOR MARCA</span><strong id="bestValue">0</strong><span class="metric-sub">quadrados</span></div>
+          <div class="metric-card"><span class="metric-label">EPISÓDIO</span><strong id="episodeValue">1</strong><span class="metric-sub">atual</span></div>
+          <div class="metric-card"><span class="metric-label">CAPTURAS</span><strong id="captureValue">0</strong><span class="metric-sub">pelo perseguidor</span></div>
+        </section>
+        <section class="metric-card training-card">
+          <div class="section-title"><span>ESTADO DO TREINAMENTO</span><span class="training-badge" id="trainingBadge">INATIVO</span></div>
+          <div class="training-row"><span>Passos de simulação</span><strong id="stepValue">0</strong></div>
+          <div class="training-row"><span>Quadrados coletados</span><strong id="collectedValue">0</strong></div>
+          <div class="training-row"><span>Exploração do coletor</span><strong id="epsilonCollector">100%</strong></div>
+          <div class="training-row"><span>Exploração do perseguidor</span><strong id="epsilonPursuer">100%</strong></div>
+          <div class="training-row"><span>Loss do coletor</span><strong id="lossCollector">—</strong></div>
+          <div class="training-row"><span>Loss do perseguidor</span><strong id="lossPursuer">—</strong></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <article class="detail-card">
+        <div class="detail-heading"><span class="scene-index">02</span><h2>Arquitetura das redes</h2></div>
+        <div class="network-block">
+          <div class="network-head"><span class="agent-dot collector-dot"></span><strong>Rede do coletor</strong><span class="parameter-count" id="mainParameters">35.337 parâmetros</span></div>
+          <div class="network-flow"><span>128<br><small>entradas</small></span><i></i><span>256<br><small>oculta</small></span><i></i><span>9<br><small>ações</small></span></div>
+        </div>
+        <div class="network-block">
+          <div class="network-head"><span class="agent-dot pursuer-dot"></span><strong>Rede do perseguidor</strong><span class="parameter-count" id="pursuerParameters">8.841 parâmetros</span></div>
+          <div class="network-flow"><span>128<br><small>entradas</small></span><i></i><span>64<br><small>oculta</small></span><i></i><span>9<br><small>ações</small></span></div>
+        </div>
+        <p class="fine-print">As nove ações são repouso e oito direções de impulso. As redes aprendem separadamente com recompensas próprias.</p>
+      </article>
+
+      <article class="detail-card">
+        <div class="detail-heading"><span class="scene-index">03</span><h2>Regras do ambiente</h2></div>
+        <div class="rule-list">
+          <div><span class="rule-number">01</span><p>O coletor começa com <strong>250 unidades</strong> de energia.</p></div>
+          <div><span class="rule-number">02</span><p>Cada impulso consome <strong>1 unidade</strong>.</p></div>
+          <div><span class="rule-number">03</span><p>Cada quadrado coletado soma <strong>1 ponto</strong> e recupera 50 de energia, até 250.</p></div>
+          <div><span class="rule-number">04</span><p>O episódio termina quando o perseguidor captura o coletor, a energia acaba ou o limite de tempo é atingido.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer"><span>ENERGY / AGENTS</span><span id="outcomeText">Aguardando início do experimento.</span><span>SIMULAÇÃO LOCAL · TREINAMENTO NO NAVEGADOR</span></footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
