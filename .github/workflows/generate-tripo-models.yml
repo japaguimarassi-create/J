@@ -1,0 +1,50 @@
+name: Generate Tripo 3D Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Tripo P Series model
+        required: true
+        default: P1-20260311
+        type: choice
+        options:
+          - P1-20260311
+          - P2-20260801
+      face_limit:
+        description: Maximum faces per asset
+        required: true
+        default: "1800"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mini-ai-energy-simulation-v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract simulation project
+        run: tar -xzf energy-agent-simulation-bootstrap.tar.gz
+      - name: Generate three Tripo assets
+        env:
+          TRIPO_API_KEY: ${{ secrets.TRIPO_API_KEY }}
+          TRIPO_MODEL: ${{ inputs.model }}
+          TRIPO_FACE_LIMIT: ${{ inputs.face_limit }}
+        run: node energy-agent-simulation/scripts/generate-tripo-assets.mjs
+      - name: Commit generated GLB files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add energy-agent-simulation/public/models/collector.glb
+          git add energy-agent-simulation/public/models/pursuer.glb
+          git add energy-agent-simulation/public/models/energy-cell.glb
+          git add energy-agent-simulation/public/models/manifest.json
+          git commit -m "Generate Tripo models for energy simulation"
+          git push
