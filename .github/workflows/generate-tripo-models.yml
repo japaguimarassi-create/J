@@ -16,12 +16,21 @@ on:
         required: true
         default: "1800"
         type: string
+  push:
+    branches: ["mini-ai-energy-simulation-v1"]
+    paths:
+      - "energy-agent-simulation/.generate-tripo-models"
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
-  generate:
+  generate-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,19 +41,27 @@ jobs:
           node-version: 22
       - name: Extract simulation project
         run: tar -xzf energy-agent-simulation-bootstrap.tar.gz
-      - name: Generate three Tripo assets
+      - name: Verify simulation
+        run: |
+          npm test --prefix energy-agent-simulation
+          npm run check --prefix energy-agent-simulation
+      - name: Generate collector, pursuer and energy cell
         env:
           TRIPO_API_KEY: ${{ secrets.TRIPO_API_KEY }}
-          TRIPO_MODEL: ${{ inputs.model }}
-          TRIPO_FACE_LIMIT: ${{ inputs.face_limit }}
+          TRIPO_MODEL: ${{ inputs.model || 'P1-20260311' }}
+          TRIPO_FACE_LIMIT: ${{ inputs.face_limit || '1800' }}
         run: node energy-agent-simulation/scripts/generate-tripo-assets.mjs
-      - name: Commit generated GLB files
+      - name: Commit the source and generated GLB assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add energy-agent-simulation/public/models/collector.glb
-          git add energy-agent-simulation/public/models/pursuer.glb
-          git add energy-agent-simulation/public/models/energy-cell.glb
-          git add energy-agent-simulation/public/models/manifest.json
-          git commit -m "Generate Tripo models for energy simulation"
+          git add energy-agent-simulation
+          git commit -m "Add Tripo models and simulation source"
           git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: energy-agent-simulation
+      - name: Deploy simulation with Tripo models
+        id: deployment
+        uses: actions/deploy-pages@v4
