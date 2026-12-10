@@ -5,6 +5,7 @@ on:
     branches: ["mini-ai-energy-simulation-v1"]
     paths:
       - "energy-agent-simulation-bootstrap.tar.gz"
+      - "energy-agent-simulation/.extract-sources"
       - ".github/workflows/bootstrap-energy-simulation.yml"
   workflow_dispatch:
 
@@ -27,12 +28,12 @@ jobs:
         run: npm test --prefix energy-agent-simulation
       - name: Check JavaScript syntax
         run: npm run check --prefix energy-agent-simulation
-      - name: Commit the simulation source tree
+      - name: Commit source files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add energy-agent-simulation
           if ! git diff --cached --quiet; then
-            git commit -m "Add autonomous energy agent simulation"
+            git commit -m "Extract energy agent simulation source"
             git push
           fi
