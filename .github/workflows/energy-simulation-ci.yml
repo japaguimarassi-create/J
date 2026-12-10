@@ -1,0 +1,28 @@
+name: Energy Agent Simulation CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["mini-ai-energy-simulation-v1"]
+    paths:
+      - "energy-agent-simulation-bootstrap.tar.gz"
+      - "energy-agent-simulation/**"
+      - ".github/workflows/energy-simulation-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract simulation source
+        run: tar -xzf energy-agent-simulation-bootstrap.tar.gz
+      - name: Run tests
+        run: npm test --prefix energy-agent-simulation
+      - name: Check JavaScript syntax
+        run: npm run check --prefix energy-agent-simulation
