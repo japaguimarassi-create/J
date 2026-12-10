@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uaea.dev/schema/manifest-0.1.json",
+  "title": "UAEA Bundle Manifest 0.1",
+  "type": "object",
+  "required": ["format", "bundle_id", "created_at", "producer", "task", "policy", "limits", "files"],
+  "properties": {
+    "format": {"const": "uaea.bundle/0.1"},
+    "bundle_id": {"type": "string", "format": "uuid"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "producer": {"type": "object", "required": ["name", "version"]},
+    "task": {"type": "object", "required": ["description", "source_uri"]},
+    "policy": {
+      "type": "object",
+      "required": ["execution", "network", "filesystem", "untrusted_content"],
+      "properties": {
+        "execution": {"const": "never-automatic"},
+        "network": {"const": "not-granted"},
+        "filesystem": {"const": "bundle-only"},
+        "untrusted_content": {"const": true}
+      }
+    },
+    "limits": {"type": "object"},
+    "files": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["path", "name", "size", "sha256", "media_type"],
+        "properties": {
+          "path": {"type": "string", "pattern": "^payload/"},
+          "name": {"type": "string"},
+          "size": {"type": "integer", "minimum": 0, "maximum": 20971520},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "media_type": {"type": "string"}
+        }
+      }
+    }
+  }
+}
