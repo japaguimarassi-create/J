@@ -5,6 +5,7 @@ on:
   push:
     branches: ["mini-ai-energy-simulation-v1"]
     paths:
+      - "energy-agent-simulation/.deploy"
       - "energy-agent-simulation-bootstrap.tar.gz"
       - "energy-agent-simulation/**"
       - ".github/workflows/energy-simulation-pages.yml"
