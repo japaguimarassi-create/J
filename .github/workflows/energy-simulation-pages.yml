@@ -1,0 +1,44 @@
+name: Publish Energy Agent Simulation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["mini-ai-energy-simulation-v1"]
+    paths:
+      - "energy-agent-simulation-bootstrap.tar.gz"
+      - "energy-agent-simulation/**"
+      - ".github/workflows/energy-simulation-pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: energy-agent-simulation-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract simulation source
+        run: tar -xzf energy-agent-simulation-bootstrap.tar.gz
+      - name: Verify simulation
+        run: |
+          npm test --prefix energy-agent-simulation
+          npm run check --prefix energy-agent-simulation
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: energy-agent-simulation
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
