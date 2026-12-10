@@ -1,0 +1,41 @@
+name: Bootstrap Energy Agent Simulation
+
+on:
+  push:
+    branches: ["mini-ai-energy-simulation-v1"]
+    paths:
+      - "energy-agent-simulation-bootstrap.tar.gz"
+      - ".github/workflows/bootstrap-energy-simulation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: mini-ai-energy-simulation-v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract the simulation project
+        run: tar -xzf energy-agent-simulation-bootstrap.tar.gz
+      - name: Run automated tests
+        run: npm test --prefix energy-agent-simulation
+      - name: Check JavaScript syntax
+        run: npm run check --prefix energy-agent-simulation
+      - name: Commit the source tree and project workflows
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add energy-agent-simulation
+          git add .github/workflows/energy-simulation-ci.yml
+          git add .github/workflows/energy-simulation-pages.yml
+          git add .github/workflows/generate-tripo-models.yml
+          if ! git diff --cached --quiet; then
+            git commit -m "Add autonomous energy agent simulation"
+            git push
+          fi
