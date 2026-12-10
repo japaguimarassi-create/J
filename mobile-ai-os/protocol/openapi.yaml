@@ -1,0 +1,50 @@
+openapi: 3.1.0
+info:
+  title: Mobile AI Bridge API
+  version: 1.0.0
+servers:
+  - url: https://mobile-ai-bridge.vercel.app
+paths:
+  /api/health:
+    get:
+      summary: Portal status and persistent storage readiness
+      responses:
+        '200': { description: Portal status }
+  /api/pair:
+    post:
+      summary: Create a one-time pairing code from Android
+      responses:
+        '201': { description: Session id, device token and pairing code }
+  /api/pair/claim:
+    post:
+      summary: Exchange a one-time code for an AI session token
+      responses:
+        '200': { description: MCP endpoint and AI token }
+  /api/device/poll:
+    get:
+      summary: Poll for the next queued device command
+      security: [{ DeviceBearer: [] }]
+      responses:
+        '200': { description: Command or empty queue }
+  /api/device/result:
+    post:
+      summary: Submit command execution result
+      security: [{ DeviceBearer: [] }]
+      responses:
+        '200': { description: Result accepted }
+  /api/device/message:
+    post:
+      summary: Send HUD input to the agent inbox
+      security: [{ DeviceBearer: [] }]
+      responses:
+        '202': { description: Input queued }
+  /api/mcp:
+    post:
+      summary: MCP-compatible JSON-RPC tool endpoint
+      security: [{ AgentBearer: [] }]
+      responses:
+        '200': { description: JSON-RPC result }
+components:
+  securitySchemes:
+    DeviceBearer: { type: http, scheme: bearer }
+    AgentBearer: { type: http, scheme: bearer }
