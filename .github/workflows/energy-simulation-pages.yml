@@ -6,8 +6,6 @@ on:
     branches: ["mini-ai-energy-simulation-v1"]
     paths:
       - "energy-agent-simulation/.deploy"
-      - "energy-agent-simulation-bootstrap.tar.gz"
-      - "energy-agent-simulation/**"
       - ".github/workflows/energy-simulation-pages.yml"
 
 permissions:
@@ -26,17 +24,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
-      - name: Extract simulation source
-        run: tar -xzf energy-agent-simulation-bootstrap.tar.gz
       - name: Verify simulation
-        run: |
-          npm test --prefix energy-agent-simulation
-          npm run check --prefix energy-agent-simulation
+        run: npm run verify --prefix energy-agent-simulation
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: energy-agent-simulation
