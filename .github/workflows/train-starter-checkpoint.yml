@@ -1,0 +1,38 @@
+name: Train Starter Checkpoint
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["mini-ai-energy-simulation-v1"]
+    paths:
+      - "energy-agent-simulation/.train-starter-checkpoint"
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: mini-ai-energy-simulation-v1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Verify source before training
+        run: npm run verify --prefix energy-agent-simulation
+      - name: Train deterministic 25,000-step starter model
+        run: npm run train:seed --prefix energy-agent-simulation
+      - name: Verify generated checkpoint and 30-seed benchmark
+        run: npm run verify --prefix energy-agent-simulation
+      - name: Commit checkpoint and benchmark
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add energy-agent-simulation/public/checkpoints/energy-agents-seed-v1.json
+          git add energy-agent-simulation/public/checkpoints/benchmark-v1.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add trained energy agents starter checkpoint"
+            git push
+          fi
