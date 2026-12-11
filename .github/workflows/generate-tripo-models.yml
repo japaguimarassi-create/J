@@ -23,45 +23,32 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
-  generate-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  generate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: mini-ai-energy-simulation-v1
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
-      - name: Extract simulation project
-        run: tar -xzf energy-agent-simulation-bootstrap.tar.gz
       - name: Verify simulation
-        run: |
-          npm test --prefix energy-agent-simulation
-          npm run check --prefix energy-agent-simulation
+        run: npm run verify --prefix energy-agent-simulation
       - name: Generate collector, pursuer and energy cell
         env:
           TRIPO_API_KEY: ${{ secrets.TRIPO_API_KEY }}
           TRIPO_MODEL: ${{ inputs.model || 'P1-20260311' }}
           TRIPO_FACE_LIMIT: ${{ inputs.face_limit || '1800' }}
         run: node energy-agent-simulation/scripts/generate-tripo-assets.mjs
-      - name: Commit the source and generated GLB assets
+      - name: Commit generated GLB files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add energy-agent-simulation
-          git commit -m "Add Tripo models and simulation source"
-          git push
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: energy-agent-simulation
-      - name: Deploy simulation with Tripo models
-        id: deployment
-        uses: actions/deploy-pages@v4
+          git add energy-agent-simulation/public/models/*.glb
+          git add energy-agent-simulation/public/models/manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate Tripo models for energy simulation"
+            git push
+          fi
