@@ -71,13 +71,13 @@ public final class NetworkHandler {
         public static CombatActionMessage decode(FriendlyByteBuf buffer) {
             int value = buffer.readVarInt();
             CombatAction[] values = CombatAction.values();
-            return new CombatActionMessage(value >= 0 && value < values.length ? values[value] : CombatAction.TECHNIQUE_ONE);
+            return new CombatActionMessage(value >= 0 && value < values.length ? values[value] : null);
         }
         public static void handle(CombatActionMessage message, Supplier<NetworkEvent.Context> context) {
             NetworkEvent.Context ctx = context.get();
             ctx.enqueueWork(() -> {
                 ServerPlayer player = ctx.getSender();
-                if (player != null) CombatService.execute(player, message.action);
+                if (player != null && message.action != null) CombatService.execute(player, message.action);
             });
             ctx.setPacketHandled(true);
         }
