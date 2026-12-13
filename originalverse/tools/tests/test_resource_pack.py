@@ -30,6 +30,23 @@ class ResourcePackContractTests(unittest.TestCase):
    self.assertTrue((self.mod/"assets/originalverse/models/block"/(name+".json")).is_file())
    self.assertTrue((self.mod/"assets/originalverse/blockstates"/(name+".json")).is_file())
    self.assertTrue((self.mod/"data/originalverse/loot_tables/blocks"/(name+".json")).is_file())
+ def test_content_catalogs_have_valid_and_unique_entries(self):
+  root=Path(__file__).resolve().parents[2]/"data"/"catalogs"
+  expected={"species.json":18,"classes.json":32,"professions.json":24,"talents.json":24,"mutations.json":20,"awakenings.json":16,"creatures.json":24,"world_regions.json":18,"equipment_families.json":20,"combat_styles.json":18}
+  catalogs={}
+  for filename,count in expected.items():
+   data=json.loads((root/filename).read_text(encoding="utf-8"))
+   self.assertEqual(len(data),count,filename)
+   ids=[entry["id"] for entry in data]
+   self.assertEqual(len(ids),len(set(ids)),filename)
+   catalogs[filename]=data
+  species_ids={entry["id"] for entry in catalogs["species.json"]}
+  hybrids=json.loads((root/"hybrid_compatibility.json").read_text(encoding="utf-8"))
+  self.assertEqual(len(hybrids),18)
+  for pair in hybrids:
+   self.assertIn(pair["primary"],species_ids)
+   self.assertIn(pair["secondary"],species_ids)
+   self.assertEqual(len(pair["phenotypes"]),4)
  def test_zip_has_hybrid_and_npc_variants(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
   self.assertTrue(zipfile.is_zipfile(self.archive))
