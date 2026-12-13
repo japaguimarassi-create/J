@@ -1,0 +1,70 @@
+name: APKAuto Universal Android Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apkauto-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v6
+
+      - name: Discover project and select compatible Gradle
+        id: detect
+        shell: bash
+        run: python3 .github/scripts/apkauto-ci.py detect
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: ${{ steps.detect.outputs.gradle_version }}
+
+      - name: Set up Node.js
+        if: steps.detect.outputs.has_node == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Flutter
+        if: steps.detect.outputs.has_flutter == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build every detected Android target
+        shell: bash
+        env:
+          APK_AUTO_TASK: assembleDebug
+        run: python3 .github/scripts/apkauto-ci.py build
+
+      - name: Upload APKs and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apkauto-build-${{ github.run_number }}
+          path: |
+            apkauto-artifacts/**
+            apkauto-logs/**
+          if-no-files-found: warn
+          retention-days: 14
