@@ -1,0 +1,122 @@
+[
+  {
+    "primary": "human",
+    "secondary": "cinerian",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "glassborn",
+    "secondary": "ferrosanguine",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "mycelian",
+    "secondary": "verdant",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "abyssari",
+    "secondary": "resonant",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "emberkin",
+    "secondary": "draconic",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "riftbound",
+    "secondary": "astral",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "cinerian",
+    "secondary": "glassborn",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "ferrosanguine",
+    "secondary": "emberkin",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "verdant",
+    "secondary": "astral",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "human",
+    "secondary": "abyssari",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "mycelian",
+    "secondary": "resonant",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "draconic",
+    "secondary": "riftbound",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  }
+]

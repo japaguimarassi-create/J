@@ -1,0 +1,41 @@
+import json, sys, tempfile, unittest, zipfile
+from pathlib import Path
+from PIL import Image
+TOOLS=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(TOOLS))
+from asset_catalog import BLOCK_TEXTURES, ITEM_TEXTURES, PLAYER_ORIGINS, PLAYER_HYBRIDS, NPC_ARCHETYPES
+from generate_resource_pack import generate_resource_pack
+class ResourcePackContractTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory(); root=Path(self.tmp.name)
+  self.pack=root/"pack"; self.mod=root/"mod"; self.archive=root/"pack.zip"
+ def tearDown(self): self.tmp.cleanup()
+ def test_every_family_has_four_variants(self):
+  self.assertEqual((len(PLAYER_ORIGINS),len(PLAYER_HYBRIDS),len(NPC_ARCHETYPES)),(12,12,10))
+  for group in (PLAYER_ORIGINS,PLAYER_HYBRIDS,NPC_ARCHETYPES):
+   for key,variants in group.items():
+    self.assertEqual(len(variants),4,key); self.assertEqual(len(set(variants)),4,key)
+ def test_generates_172_textures_and_pack_format(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  self.assertEqual(len(list((self.pack/"assets/originalverse/textures").rglob("*.png"))),len(BLOCK_TEXTURES)+len(ITEM_TEXTURES)+136)
+  metadata=json.loads((self.pack/"pack.mcmeta").read_text()); self.assertEqual(metadata["pack"]["pack_format"],15)
+ def test_expected_dimensions(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  paths=[("block/ashstone.png",(32,32)),("item/cinerary_core.png",(32,32)),("entity/player/human_frontier.png",(64,64)),("entity/player/hybrid_human_cinerian_rare_mutation.png",(64,64)),("entity/npc/cinder_smith_master.png",(64,64))]
+  for rel,size in paths:
+   with Image.open(self.pack/"assets/originalverse/textures"/rel) as im: self.assertEqual(im.size,size,rel)
+ def test_registered_blocks_receive_models_states_and_loot(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  for name in BLOCK_TEXTURES:
+   self.assertTrue((self.mod/"assets/originalverse/models/block"/(name+".json")).is_file())
+   self.assertTrue((self.mod/"assets/originalverse/blockstates"/(name+".json")).is_file())
+   self.assertTrue((self.mod/"data/originalverse/loot_tables/blocks"/(name+".json")).is_file())
+ def test_zip_has_hybrid_and_npc_variants(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  self.assertTrue(zipfile.is_zipfile(self.archive))
+  with zipfile.ZipFile(self.archive) as z: names=set(z.namelist())
+  self.assertIn("pack.mcmeta",names)
+  self.assertIn("assets/originalverse/textures/entity/player/hybrid_human_cinerian_balanced.png",names)
+  self.assertIn("assets/originalverse/textures/entity/player/hybrid_human_cinerian_rare_mutation.png",names)
+  self.assertIn("assets/originalverse/textures/entity/npc/oni_exile_moon.png",names)
+if __name__=="__main__": unittest.main()
