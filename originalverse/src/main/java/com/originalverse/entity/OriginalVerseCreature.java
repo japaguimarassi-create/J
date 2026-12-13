@@ -72,14 +72,14 @@ public final class OriginalVerseCreature extends Zombie {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putString("originalverse_creature", getCreatureId());
         tag.putInt("originalverse_boss_windup", bossWindup);
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
+    public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         setCreatureId(tag.getString("originalverse_creature"));
         bossWindup = tag.getInt("originalverse_boss_windup");
