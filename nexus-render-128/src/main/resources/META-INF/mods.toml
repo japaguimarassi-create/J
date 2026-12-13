@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="nexus_render"
-version="${file.jarVersion}"
+version="${mod_version}"
 displayName="NEXUS RENDER 128"
 authors="NEXUS RENDER Team"
 description="""Adaptive rendering diagnostics and lightweight client optimizations for Minecraft 1.20.1."""
