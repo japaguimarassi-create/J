@@ -1,0 +1,149 @@
+name: TEMP REBUILD APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager \
+            "platforms;android-31" \
+            "platforms;android-32" \
+            "platforms;android-33" \
+            "platforms;android-34" \
+            "platforms;android-35" \
+            "platforms;android-36" \
+            "build-tools;33.0.1" \
+            "build-tools;34.0.0" \
+            "build-tools;35.0.0" \
+            "build-tools;36.0.0"
+
+      - name: Detect original Gradle project
+        id: detect
+        working-directory: apkauto-source
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          from pathlib import Path
+          import sys
+
+          root = Path(".")
+          ignored = {".git", ".gradle", "build", "node_modules"}
+
+          settings = []
+          for p in root.rglob("*"):
+              if not p.is_file():
+                  continue
+              if any(part in ignored for part in p.parts):
+                  continue
+              if p.name in ("settings.gradle", "settings.gradle.kts"):
+                  settings.append(p.parent)
+
+          root_settings = [p for p in settings if p == root]
+          candidates = root_settings if root_settings else settings
+
+          if len(candidates) == 1:
+              selected = candidates[0]
+          elif len(candidates) > 1:
+              print("Mais de um projeto Gradle encontrado:", file=sys.stderr)
+              for p in candidates:
+                  print(p, file=sys.stderr)
+              sys.exit("Seleção automática insegura. É necessário identificar o projeto principal.")
+
+          elif (root / "build.gradle").exists() or (root / "build.gradle.kts").exists():
+              selected = root
+          else:
+              sys.exit(
+                  "Nenhum projeto Gradle encontrado. "
+                  "Não é seguro inventar configurações Android para fontes incompletas."
+              )
+
+          if not (
+              (selected / "build.gradle").exists()
+              or (selected / "build.gradle.kts").exists()
+          ):
+              sys.exit("O projeto selecionado não possui build.gradle.")
+
+          print("project_dir=" + str(selected))
+          PY
+
+      - name: Compile original Android project
+        working-directory: apkauto-source
+        shell: bash
+        run: |
+          PROJECT="${{ steps.detect.outputs.project_dir }}"
+          cd "$PROJECT"
+
+          if [ -f gradlew ]; then
+            chmod +x gradlew
+            ./gradlew --no-daemon --stacktrace assembleDebug
+          else
+            gradle --no-daemon --stacktrace assembleDebug
+          fi
+
+      - name: Validate and collect APK files
+        working-directory: apkauto-source
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/output"
+
+          mapfile -t APKS < <(
+            find . -type f \
+              -path '*/build/outputs/apk/*/*.apk' \
+              -size +0c | sort
+          )
+
+          if [ "${#APKS[@]}" -eq 0 ]; then
+            echo "Nenhum APK foi produzido."
+            exit 1
+          fi
+
+          for APK in "${APKS[@]}"; do
+            echo "Validando: $APK"
+            unzip -t "$APK" >/dev/null
+            NAME="$(basename "$APK")"
+            DEST="$GITHUB_WORKSPACE/output/$NAME"
+
+            if [ -e "$DEST" ]; then
+              DEST="$GITHUB_WORKSPACE/output/$(echo "$APK" | tr '/' '_')"
+            fi
+
+            cp "$APK" "$DEST"
+            test -s "$DEST"
+          done
+
+          echo "APK(s) validados: ${#APKS[@]}"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TEMP_REBUILD_APK
+          path: output/*.apk
+          if-no-files-found: error
+          retention-days: 14
