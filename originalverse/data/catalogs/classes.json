@@ -118,5 +118,45 @@
     "id": "assassin",
     "name": "Assassin",
     "role": "stealth"
+  },
+  {
+    "id": "monk",
+    "name": "Monk",
+    "role": "specialist"
+  },
+  {
+    "id": "grappler",
+    "name": "Grappler",
+    "role": "specialist"
+  },
+  {
+    "id": "chronomancer",
+    "name": "Chronomancer",
+    "role": "specialist"
+  },
+  {
+    "id": "geomancer",
+    "name": "Geomancer",
+    "role": "specialist"
+  },
+  {
+    "id": "tactician",
+    "name": "Tactician",
+    "role": "specialist"
+  },
+  {
+    "id": "summoner",
+    "name": "Summoner",
+    "role": "specialist"
+  },
+  {
+    "id": "healer",
+    "name": "Healer",
+    "role": "specialist"
+  },
+  {
+    "id": "astral_knight",
+    "name": "Astral Knight",
+    "role": "specialist"
   }
 ]
