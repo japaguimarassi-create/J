@@ -3,6 +3,7 @@ package com.originalverse.combat;
 import com.originalverse.domain.CharacterProfile;
 import com.originalverse.domain.CombatState;
 import com.originalverse.domain.SpeciesCatalog;
+import com.originalverse.entity.OriginalVerseNpc;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -43,7 +44,7 @@ public final class CombatService {
         Vec3 look = player.getLookAngle().normalize();
         AABB area = player.getBoundingBox().inflate(3.6, 1.7, 3.6);
         List<LivingEntity> targets = player.level().getEntitiesOfClass(LivingEntity.class, area,
-                target -> target != player && target.isAlive() && player.hasLineOfSight(target)
+                target -> target != player && !(target instanceof OriginalVerseNpc) && target.isAlive() && player.hasLineOfSight(target)
                         && target.position().subtract(player.position()).normalize().dot(look) > 0.28)
                 .stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).limit(3).toList();
         float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.95 + 2.5);
@@ -76,7 +77,7 @@ public final class CombatService {
         }
         AABB area = player.getBoundingBox().inflate(12, 4, 12);
         List<LivingEntity> targets = player.level().getEntitiesOfClass(LivingEntity.class, area,
-                target -> target != player && target.isAlive() && player.hasLineOfSight(target)
+                target -> target != player && !(target instanceof OriginalVerseNpc) && target.isAlive() && player.hasLineOfSight(target)
                         && target.position().subtract(origin).normalize().dot(look) > 0.82
                         && target.distanceToSqr(player) <= 144.0)
                 .stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).limit(4).toList();
