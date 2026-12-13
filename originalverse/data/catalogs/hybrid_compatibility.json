@@ -118,5 +118,65 @@
       "secondary_dominant",
       "rare_mutation"
     ]
+  },
+  {
+    "primary": "umbral",
+    "secondary": "tideborn",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "skyrend",
+    "secondary": "lumenborn",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "hollowborn",
+    "secondary": "wyrmblood",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "tideborn",
+    "secondary": "verdant",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "lumenborn",
+    "secondary": "human",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
+  },
+  {
+    "primary": "umbral",
+    "secondary": "glassborn",
+    "phenotypes": [
+      "balanced",
+      "primary_dominant",
+      "secondary_dominant",
+      "rare_mutation"
+    ]
   }
 ]
