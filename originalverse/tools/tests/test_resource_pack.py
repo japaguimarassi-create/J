@@ -15,7 +15,7 @@ class ResourcePackContractTests(unittest.TestCase):
   for group in (PLAYER_ORIGINS,PLAYER_HYBRIDS,NPC_ARCHETYPES):
    for key,variants in group.items():
     self.assertEqual(len(variants),4,key); self.assertEqual(len(set(variants)),4,key)
- def test_generates_172_textures_and_pack_format(self):
+ def test_generates_296_textures_and_pack_format(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
   self.assertEqual(len(list((self.pack/"assets/originalverse/textures").rglob("*.png"))),len(BLOCK_TEXTURES)+len(ITEM_TEXTURES)+224)
   metadata=json.loads((self.pack/"pack.mcmeta").read_text()); self.assertEqual(metadata["pack"]["pack_format"],15)
