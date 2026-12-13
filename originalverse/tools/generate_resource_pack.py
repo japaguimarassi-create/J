@@ -160,6 +160,10 @@ def item_tex(name,path):
         d.polygon(((cx,cy-10),(cx+7,cy-4),(cx+5,cy+6),(cx,cy+10),(cx-6,cy+5),(cx-7,cy-4)),fill=base+(255,))
         d.polygon(((cx,cy-9),(cx+4,cy-4),(cx,cy+3),(cx-3,cy-3)),fill=_light(base,65)+(255,))
         d.line((cx-6,cy+5,cx,cy+10,cx+5,cy+6),fill=light,width=1)
+        d.polygon(((cx-6,cy-4),(cx-1,cy-8),(cx+1,cy-5),(cx-3,cy+1)),fill=_dark(base,28)+(255,))
+        d.line((cx+1,cy-7,cx+5,cy-3,cx+3,cy+3),fill=_light(base,28)+(255,),width=1)
+        d.point((cx-1,cy-7),fill=(255,255,245,255))
+        d.point((cx+5,cy+5),fill=_dark(base,48)+(255,))
     if any(k in name for k in ("ingot","refined","plate")):
         d.polygon(((5,10),(22,5),(28,9),(25,22),(9,27),(4,22)),fill=dark)
         d.polygon(((6,10),(22,7),(25,10),(22,20),(9,24),(7,21)),fill=base+(255,))
