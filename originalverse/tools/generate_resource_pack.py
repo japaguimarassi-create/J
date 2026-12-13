@@ -35,12 +35,12 @@ def _theme(name, base):
     n=name.lower()
     if any(k in n for k in ("glass","crystal","prism")): return "crystal"
     if any(k in n for k in ("ash","ciner","ember","fire")): return "ember"
-    if any(k in n for k in ("spirit","verdant","fung","moss","heartwood","grass","flower","spore")): return "living"
+    if any(k in n for k in ("wood","plank","timber","heartwood")): return "wood"
+    if any(k in n for k in ("spirit","verdant","fung","moss","grass","flower","spore")): return "living"
     if any(k in n for k in ("abyss","tide","coral","pearl","vent")): return "tide"
     if any(k in n for k in ("iron","ferro","ore","metal","plate","grate")): return "metal"
     if any(k in n for k in ("rune","resonan","fracture","anchor","seal")): return "arcane"
     if any(k in n for k in ("bone","marrow")): return "bone"
-    if any(k in n for k in ("wood","plank","timber")): return "wood"
     return "stone"
 def _pixel_texture(name, size=32):
     seed=sum((i+1)*ord(c) for i,c in enumerate(name))
