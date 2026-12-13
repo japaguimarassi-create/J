@@ -1,17 +1,16 @@
 package com.originalverse.events;
 
 import com.originalverse.combat.CombatService;
+import com.originalverse.domain.CharacterProfile;
 import com.originalverse.domain.CombatState;
 import com.originalverse.domain.CombatStats;
-import com.originalverse.domain.CharacterProfile;
 import com.originalverse.entity.OriginalVerseCreature;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public final class GameplayEvents {
@@ -26,6 +25,7 @@ public final class GameplayEvents {
         if (event.getEntity().level().isClientSide) return;
         if (event.getEntity() instanceof ServerPlayer defender) CombatService.defend(defender, event);
         if (event.getSource().getEntity() instanceof ServerPlayer attacker
+                && event.getSource().getDirectEntity() == attacker
                 && CharacterProfile.load(attacker).hasIdentity()) {
             event.setAmount(event.getAmount() * CombatService.comboMultiplier(attacker));
         }
@@ -37,30 +37,22 @@ public final class GameplayEvents {
         if (event.getSource().getEntity() instanceof ServerPlayer player
                 && event.getEntity() instanceof OriginalVerseCreature) {
             boolean completed = CombatState.advanceHuntQuest(player);
-            if (completed) player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+            if (completed) player.sendSystemMessage(Component.literal(
                     "Contrato concluído: caça de criaturas. Recompensa recebida."));
             else if (!CombatState.activeQuest(player).isBlank()) {
-                player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                        "Contrato: " + CombatState.questProgress(player) + "/3 criaturas derrotadas."));
+                player.sendSystemMessage(Component.literal("Contrato: " + CombatState.questProgress(player)
+                        + "/3 criaturas derrotadas."));
             }
         }
     }
 
     @SubscribeEvent
-    public void onLogin(PlayerLoggedInEvent event) {
+    public void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             CombatStats.apply(player);
-            CombatState.tick(player);
+            CombatState.energy(player);
+            CombatState.stamina(player);
+            com.originalverse.network.NetworkHandler.syncCombat(player);
         }
-    }
-
-    @SubscribeEvent
-    public void onClone(PlayerEvent.Clone event) {
-        event.getOriginal().getPersistentData().getCompound(CombatState.NBT_KEY);
-        if (event.getOriginal().getPersistentData().contains(CombatState.NBT_KEY)) {
-            CombatState.restoreData(event.getEntity(),
-                    event.getOriginal().getPersistentData().getCompound(CombatState.NBT_KEY));
-        }
-        CombatStats.apply(event.getEntity());
     }
 }

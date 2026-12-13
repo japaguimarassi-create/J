@@ -2,6 +2,13 @@ package com.originalverse.command;
 
 import com.originalverse.domain.CharacterCatalog;
 import com.originalverse.domain.CharacterProfile;
+import com.originalverse.domain.CombatState;
+import com.originalverse.domain.CombatStats;
+import com.originalverse.entity.CreatureCatalog;
+import com.originalverse.entity.OriginalVerseCreature;
+import com.originalverse.entity.OriginalVerseNpc;
+import com.originalverse.npc.NpcCatalog;
+import com.originalverse.registry.ModEntities;
 import com.originalverse.domain.SpeciesCatalog;
 import com.originalverse.domain.SpeciesDefinition;
 import com.mojang.brigadier.CommandDispatcher;
@@ -58,6 +65,20 @@ public final class OriginalVerseCommands {
                             CharacterCatalog.professionIds(), builder))
                     .executes(context -> chooseProfession(context.getSource().getPlayerOrException(),
                             StringArgumentType.getString(context, "profession_id")))))
+            .then(Commands.literal("spawn")
+                .requires(source -> source.hasPermission(2))
+                .then(Commands.literal("npc")
+                    .then(Commands.argument("archetype", StringArgumentType.word())
+                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(NpcCatalog.ids(), builder))
+                        .executes(context -> spawnNpc(context.getSource(),
+                                StringArgumentType.getString(context, "archetype")))))
+                .then(Commands.literal("creature")
+                    .then(Commands.argument("creature_id", StringArgumentType.word())
+                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(CreatureCatalog.ids(), builder))
+                        .executes(context -> spawnCreature(context.getSource(),
+                                StringArgumentType.getString(context, "creature_id"))))))
+            .then(Commands.literal("combat").executes(context -> showCombat(context.getSource().getPlayerOrException())))
+            .then(Commands.literal("quest").executes(context -> showQuest(context.getSource().getPlayerOrException())))
             .then(Commands.literal("clear").executes(context -> clearProfile(context.getSource().getPlayerOrException())))
         );
     }
@@ -104,7 +125,7 @@ public final class OriginalVerseCommands {
         player.sendSystemMessage(Component.literal("Base profile attributes — vitality: " + stats[0]
                 + ", agility: " + stats[1] + ", potential: " + stats[2]));
         player.sendSystemMessage(Component.literal("Skin resource key: " + profile.skinResource()));
-        player.sendSystemMessage(Component.literal("The profile is saved; attributes are currently descriptive and do not yet alter combat."));
+        player.sendSystemMessage(Component.literal("Profile attributes are active: vitality influences health, agility influences movement, and selected class roles affect combat or defense."));
         return 1;
     }
 
@@ -116,6 +137,7 @@ public final class OriginalVerseCommands {
         }
         CharacterProfile old = CharacterProfile.load(player);
         CharacterProfile.pure(speciesId, lineageSlot, old).save(player);
+        CombatStats.apply(player);
         player.sendSystemMessage(Component.literal("Character ancestry saved: " + species.displayName()
                 + " / " + species.lineages().get(lineageSlot - 1) + "."));
         player.sendSystemMessage(Component.literal("Visual resource: " + CharacterProfile.load(player).skinResource()));
@@ -134,6 +156,7 @@ public final class OriginalVerseCommands {
         }
         CharacterProfile old = CharacterProfile.load(player);
         CharacterProfile.hybrid(primaryId, primarySlot, secondaryId, secondarySlot, phenotype, old).save(player);
+        CombatStats.apply(player);
         player.sendSystemMessage(Component.literal("Hybrid ancestry saved: " + primary.displayName() + " + "
                 + secondary.displayName() + " | " + phenotype + "."));
         player.sendSystemMessage(Component.literal("Visual resource: " + CharacterProfile.load(player).skinResource()));
@@ -151,6 +174,7 @@ public final class OriginalVerseCommands {
             return 0;
         }
         profile.withClass(classId).save(player);
+        CombatStats.apply(player);
         player.sendSystemMessage(Component.literal("Class saved: " + classId + "."));
         return 1;
     }
@@ -166,13 +190,65 @@ public final class OriginalVerseCommands {
             return 0;
         }
         profile.withProfession(professionId).save(player);
+        CombatStats.apply(player);
         player.sendSystemMessage(Component.literal("Profession saved: " + professionId + "."));
         return 1;
     }
 
     private static int clearProfile(ServerPlayer player) {
         player.getPersistentData().remove(CharacterProfile.NBT_KEY);
+        CombatStats.apply(player);
         player.sendSystemMessage(Component.literal("OriginalVerse character profile cleared."));
+        return 1;
+    }
+
+
+    private static int spawnNpc(CommandSourceStack source, String id) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        NpcCatalog.Definition definition = NpcCatalog.find(id);
+        if (definition == null) return 0;
+        ServerPlayer player = source.getPlayerOrException();
+        OriginalVerseNpc npc = ModEntities.NPC.get().create(player.level());
+        if (npc == null) return 0;
+        npc.setArchetype(id);
+        npc.moveTo(player.getX() + 1.5, player.getY(), player.getZ(), player.getYRot(), 0.0F);
+        player.level().addFreshEntity(npc);
+        player.sendSystemMessage(Component.literal("NPC criado: " + definition.name()
+                + ". Clique com o botão direito para interagir."));
+        return 1;
+    }
+
+    private static int spawnCreature(CommandSourceStack source, String id) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        CreatureCatalog.Definition definition = CreatureCatalog.find(id);
+        if (definition == null) return 0;
+        ServerPlayer player = source.getPlayerOrException();
+        OriginalVerseCreature creature = ModEntities.CREATURE.get().create(player.level());
+        if (creature == null) return 0;
+        creature.setCreatureId(id);
+        creature.moveTo(player.getX() + 4.0, player.getY(), player.getZ(), player.getYRot(), 0.0F);
+        player.level().addFreshEntity(creature);
+        player.sendSystemMessage(Component.literal("Criatura criada: " + definition.name()
+                + " | porte: " + definition.size() + " | habilidade: " + definition.signature() + "."));
+        return 1;
+    }
+
+    private static int showCombat(ServerPlayer player) {
+        player.sendSystemMessage(Component.literal("OriginalVerse Combat"));
+        player.sendSystemMessage(Component.literal("Energia: " + CombatState.energy(player)
+                + "/" + CombatState.maxEnergy(player)));
+        player.sendSystemMessage(Component.literal("Fôlego: " + CombatState.stamina(player) + "/100"
+                + " | combo: " + CombatState.combo(player) + " | treinos: " + CombatState.training(player)));
+        player.sendSystemMessage(Component.literal("Clique esquerdo: ataque básico | R: Técnica I | F: Técnica II | C: guarda | X: esquiva."));
+        return 1;
+    }
+
+    private static int showQuest(ServerPlayer player) {
+        String quest = CombatState.activeQuest(player);
+        if (quest.isBlank()) {
+            player.sendSystemMessage(Component.literal("Nenhum contrato ativo. Procure um NPC que ofereça contratos."));
+        } else {
+            player.sendSystemMessage(Component.literal("Contrato de caça: "
+                    + CombatState.questProgress(player) + "/3 criaturas derrotadas."));
+        }
         return 1;
     }
 
