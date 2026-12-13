@@ -114,6 +114,12 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
     (pack_dir/"README.txt").write_text("OriginalVerse Resource Pack — Minecraft Java 1.20.1\n48 block textures, 24 item icons and 224 character skins.\nPlayer skins are manual cosmetics in this beta. NPC skins are registered resources for future entity renderers.\nIncludes original azure blindfolded mentor and crimson curse-regent visual families.\n",encoding="utf-8")
     def putjson(path,data):
         path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
+    catalog_root=Path(__file__).resolve().parents[1]/"data"/"catalogs"
+    runtime_catalogs=mod_dir/"data/originalverse/catalogs"
+    runtime_catalogs.mkdir(parents=True,exist_ok=True)
+    for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json"):
+        shutil.copy2(catalog_root/filename,runtime_catalogs/filename)
+    putjson(runtime_catalogs/"skin_variants.json",{"species":PLAYER_ORIGINS,"hybrids":PLAYER_HYBRIDS})
     for block in BLOCK_TEXTURES:
         tex=pack_dir/"assets/originalverse/textures/block"/(block+".png"); block_tex(block,tex)
         dest=mod_dir/"assets/originalverse/textures/block"/(block+".png"); dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(tex,dest)

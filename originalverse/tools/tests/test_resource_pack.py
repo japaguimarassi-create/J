@@ -21,7 +21,7 @@ class ResourcePackContractTests(unittest.TestCase):
   metadata=json.loads((self.pack/"pack.mcmeta").read_text()); self.assertEqual(metadata["pack"]["pack_format"],15)
  def test_expected_dimensions(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
-  paths=[("block/ashstone.png",(32,32)),("item/cinerary_core.png",(32,32)),("entity/player/human_frontier.png",(64,64)),("entity/player/hybrid_human_cinerian_rare_mutation.png",(64,64)),("entity/npc/cinder_smith_master.png",(64,64))]
+  paths=[("block/ashstone.png",(32,32)),("item/cinerary_core.png",(32,32)),("entity/player/human_frontier.png",(64,64)),("entity/player/hybrid_human_cinerian_rare_mutation.png",(64,64)),("entity/npc/oni_exile_moon.png",(64,64))]
   for rel,size in paths:
    with Image.open(self.pack/"assets/originalverse/textures"/rel) as im: self.assertEqual(im.size,size,rel)
  def test_registered_blocks_receive_models_states_and_loot(self):
@@ -47,6 +47,19 @@ class ResourcePackContractTests(unittest.TestCase):
    self.assertIn(pair["primary"],species_ids)
    self.assertIn(pair["secondary"],species_ids)
    self.assertEqual(len(pair["phenotypes"]),4)
+ def test_runtime_catalogs_are_embedded_and_match_source(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  source=Path(__file__).resolve().parents[2]/"data"/"catalogs"
+  runtime=self.mod/"data/originalverse/catalogs"
+  for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json"):
+   self.assertEqual(json.loads((runtime/filename).read_text(encoding="utf-8")),
+                    json.loads((source/filename).read_text(encoding="utf-8")))
+  variants=json.loads((runtime/"skin_variants.json").read_text(encoding="utf-8"))
+  self.assertEqual(variants["species"],PLAYER_ORIGINS)
+  self.assertEqual(variants["hybrids"],PLAYER_HYBRIDS)
+  java=Path(__file__).resolve().parents[2]/"src/main/java/com/originalverse"
+  for filename in ("domain/CharacterCatalog.java","domain/CharacterProfile.java","PlayerProfileEvents.java"):
+   self.assertTrue((java/filename).is_file(),filename)
  def test_zip_has_hybrid_and_npc_variants(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
   self.assertTrue(zipfile.is_zipfile(self.archive))

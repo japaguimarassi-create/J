@@ -20,6 +20,7 @@ public final class OriginalVerse {
         ModItems.register(modBus);
         ModCreativeTabs.register(modBus);
         MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(new PlayerProfileEvents());
     }
 
     @SubscribeEvent

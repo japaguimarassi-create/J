@@ -4,25 +4,42 @@ Minecraft Java 1.20.1 · Forge 47.4.28 recommended · Java 17.
 
 OriginalVerse is an original fantasy/action sandbox mod built around species, lineages, hybrid ancestry, classes, professions, independent energy disciplines, talents, mutations, awakenings, equipment and world regions. Inspirations are conceptual only: no other gameplay mod is a dependency and no third-party mod assets are bundled.
 
-## Beta 0.0.1 foundation
+## Beta foundation
+
 - 48 registered blocks and 24 registered items, with a dedicated creative tab.
 - 18 species and lineage definitions.
 - 13 independent energy disciplines, 32 classes and 24 professions.
-- 18 compatible hybrid pairs, each with four phenotype slots.
+- 18 compatible hybrid pairs, each with four phenotype variants.
 - 296 generated PNGs: 48 block textures, 24 item icons, 72 base-species skins, 72 hybrid skins and 80 NPC skins.
 - Expanded design catalogs: 24 talents, 20 mutations, 16 awakenings, 24 creature archetypes, 18 world regions, 20 equipment families and 18 combat styles.
+- Persistent player profile with species/lineage selection, hybrid ancestry, phenotype, class and profession.
+- Server-validated commands and profile attribute preview; runtime hybrid IDs are matched against generated skin variants.
 - English and Brazilian Portuguese names; a shared asset generator keeps the standalone pack and mod assets aligned.
 
-This is a technical beta foundation. Character creation UI, persistent player profiles, runtime hybrid genetics, combat, energy-resource gameplay, transformations, custom NPC entities, advanced world generation and fully balanced recipes remain future milestones. The expansion catalogs are authored data contracts; not all are loaded into runtime gameplay in this beta.
+## Character commands
+
+- `/originalverse catalog`
+- `/originalverse profile`
+- `/originalverse choose <species_id> <lineage_slot>`
+- `/originalverse hybrid <primary_id> <primary_slot> <secondary_id> <secondary_slot> <phenotype>`
+- `/originalverse class <class_id>`
+- `/originalverse profession <profession_id>`
+- `/originalverse clear`
+
+The profile is stored in player persistent NBT and copied on player replacement. Pure and hybrid ancestry choices are validated against the project catalogs. Classes and professions are separate from ancestry.
+
+This is a technical gameplay milestone, not a complete character system. Attribute values are currently descriptive and do not yet change combat or movement. The selected phenotype resolves to the correct texture resource key, but automatic player-skin rendering and client synchronization are not implemented yet. Energy-resource gameplay, combat techniques, transformations, custom NPC entities, advanced world generation and balanced progression remain future milestones.
 
 ## Build
+
 Requirements: 64-bit JDK 17, Gradle 8.8, Python 3.11+ and Pillow.
 
-Run python -m pip install -r tools/requirements.txt, then python -m unittest discover -s tools/tests -v, then gradle build.
+Run `python -m pip install -r tools/requirements.txt`, then `python -m unittest discover -s tools/tests -v`, then `gradle build`.
 
-The standalone pack is generated at build/distributions/OriginalVerse-Resource-Pack-0.0.1.zip. The mod jar is generated under build/libs.
+The standalone pack is generated at `build/distributions/OriginalVerse-Resource-Pack-0.0.1.zip`. The mod jar is generated under `build/libs`.
 
 ## Install
-Use a Forge 1.20.1 profile and put the generated jar in the mods folder. The external resource pack is optional because matching block, item and player textures are embedded in the jar. NPC skins are included for future entity renderers; beta 0.0.1 does not yet add custom NPC entities.
 
-See BETA_STATUS.md, docs/VARIETY_AND_CONTENT_RULES.md and data/catalogs/EXPANSION_GUIDE.md for expansion rules and content boundaries.
+Use a Forge 1.20.1 profile and put the generated jar in the mods folder. The external resource pack is optional because matching block, item and player textures are embedded in the jar. NPC skins are included for future entity renderers; the beta does not yet add custom NPC entities.
+
+See `BETA_STATUS.md`, `docs/VARIETY_AND_CONTENT_RULES.md`, `docs/PLAYER_PROFILE_RUNTIME.md` and `data/catalogs/EXPANSION_GUIDE.md`.
