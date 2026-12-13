@@ -1,0 +1,8 @@
+{
+  "key.categories.nexus_render": "NEXUS RENDER 128",
+  "key.nexus_render.toggle_hud": "Toggle performance HUD",
+  "key.nexus_render.open_menu": "Open NEXUS control panel",
+  "key.nexus_render.next_profile": "Cycle performance profile",
+  "screen.nexus_render.title": "NEXUS RENDER 128",
+  "screen.nexus_render.done": "Done"
+}
