@@ -1,0 +1,58 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -Eeuo pipefail
+
+OWNER="japaguimarassi-create"
+REPO="J"
+BRANCH="automation/apk-auto-compile"
+RAW="https://raw.githubusercontent.com/$OWNER/$REPO/$BRANCH"
+WORKFLOW_PATH=".github/workflows/apk-auto-build.yml"
+
+usage() {
+  cat <<'EOF'
+apkauto init   Add GitHub Actions APK auto-build workflow to this project
+apkauto build  Build APKs locally using every Gradle wrapper found
+apkauto help   Show this help
+EOF
+}
+
+command="${1:-help}"
+
+case "$command" in
+  init)
+    mkdir -p "$(dirname "$WORKFLOW_PATH")"
+    curl -fL "$RAW/templates/apk-auto-build.yml" -o "$WORKFLOW_PATH"
+    printf 'Installed workflow: %s\n' "$WORKFLOW_PATH"
+    printf 'Commit and push this project; GitHub Actions will compile APKs on each push.\n'
+    ;;
+  build)
+    mapfile -t wrappers < <(find . -type f -name gradlew -not -path '*/.gradle/*' -not -path '*/build/*' | sort)
+    if [ "${#wrappers[@]}" -eq 0 ]; then
+      printf 'No gradlew found. This command expects an Android project with a Gradle wrapper.\n' >&2
+      exit 1
+    fi
+    mkdir -p apkauto-output
+    built=0
+    for wrapper in "${wrappers[@]}"; do
+      project_dir="$(dirname "$wrapper")"
+      printf '\n==> Building %s\n' "$project_dir"
+      chmod +x "$wrapper"
+      (
+        cd "$project_dir"
+        ./gradlew --no-daemon assembleDebug
+      )
+      while IFS= read -r -d '' apk; do
+        name="$(basename "$project_dir")"
+        cp "$apk" "apkauto-output/${name}-$(basename "$apk")"
+        built=$((built + 1))
+      done < <(find "$project_dir" -type f -path '*/build/outputs/apk/*/*.apk' -print0)
+    done
+    printf '\nAPK files copied to apkauto-output/: %s\n' "$built"
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac
