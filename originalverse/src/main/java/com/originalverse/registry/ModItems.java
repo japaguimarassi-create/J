@@ -27,6 +27,20 @@ public final class ModItems {
     public static final RegistryObject<Item> HYBRID_SIGIL = item("hybrid_sigil");
     public static final RegistryObject<Item> AWAKENING_EMBER = item("awakening_ember");
 
+
+    public static final RegistryObject<Item> CINARY_DUST = item("cinerary_dust");
+    public static final RegistryObject<Item> REFINED_CINERITE = item("refined_cinerite");
+    public static final RegistryObject<Item> ASHGLASS_SHARD = item("ashglass_shard");
+    public static final RegistryObject<Item> SPIRIT_ESSENCE_VIAL = item("spirit_essence_vial");
+    public static final RegistryObject<Item> ANCIENT_RUNE = item("ancient_rune");
+    public static final RegistryObject<Item> PRISM_CORE = item("prism_core");
+    public static final RegistryObject<Item> ABYSSAL_SCALE = item("abyssal_scale");
+    public static final RegistryObject<Item> STAR_IRON_INGOT = item("star_iron_ingot");
+    public static final RegistryObject<Item> RESONANT_TUNING_FORK = item("resonant_tuning_fork");
+    public static final RegistryObject<Item> MYCELIAL_SEED = item("mycelial_seed");
+    public static final RegistryObject<Item> VOID_FRAGMENT = item("void_fragment");
+    public static final RegistryObject<Item> DRACONIC_FANG = item("draconic_fang");
+
     private ModItems() { }
     private static RegistryObject<Item> item(String id) {
         RegistryObject<Item> value = ITEMS.register(id, () -> new Item(new Item.Properties()));
