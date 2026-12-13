@@ -19,8 +19,8 @@
 
 - Automatic player-skin rendering or client-side profile synchronization.
 - Per-discipline independent energy pools, deep attribute progression and advanced weapon/style combo trees.
-- Energy-resource gameplay, techniques, combat styles as active combat logic, skill trees or transformations.
-- Quests/reputation, custom NPC entity AI, advanced world generation, recipe/balance pass, animated models or custom 3D geometry.
+- Independent runtime pools for each of the 13 disciplines, weapon-specific hitboxes/style trees, skill trees and transformations.
+- Natural biome spawning and jigsaw/worldgen structures, reputation and long quest chains, unique 3D models/animations per archetype, and final recipe/balance pass.
 
 The expansion catalogs are authored data; they are not claims that every entry is already active in gameplay. CI success verifies source tests, Forge compilation and packaging. It does not prove in-game balance, multiplayer presentation or a complete gameplay loop.
 
@@ -28,8 +28,8 @@ The expansion catalogs are authored data; they are not claims that every entry i
 
 1. Client profile synchronization and custom player renderer that applies the selected base/hybrid skin.
 2. Attributes connected to actual entity attributes and energy progression.
-3. Class/profession progression and gameplay hooks, independently balanced.
-4. Save-data migration/versioning, character creation UI and server configuration.
+3. Separate resource economies and mastery for each energy discipline, weapon styles and skill progression.
+4. Natural biome spawn rules, jigsaw structures, quest chains, save-data migration/versioning and server configuration.
 
 
 ## Runtime milestone — combat, NPCs and enemies
@@ -46,3 +46,8 @@ Still pending: separate runtime reserves for each energy discipline, unique 3D s
 Quatro plantas físicas construíveis estão catalogadas e integradas: posto de fronteira (guarda + mentor), ninho micelial (três criaturas), arena do Void Sentinel (chefe) e santuário Lumen (curandeiro). Podem ser listadas com `/originalverse structures` e construídas por operadores com `/originalverse structure <id>`.
 
 A construção valida altura, limite do mundo e chunks já carregados. Worldgen natural e distribuição por bioma não estão incluídos nesta etapa.
+
+
+## Structure blueprint milestone
+
+Four operator-built physical structures are now cataloged and implemented: Frontier Outpost, Mycelial Nest, Void Arena and Lumen Shrine. They place blocks and spawn their assigned NPCs or enemies. They are constructed by `/originalverse structure <id>` after listing with `/originalverse structures`. Natural biome distribution is not part of this milestone.
