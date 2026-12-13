@@ -1,0 +1,72 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            mods { originalverse { source sourceSets.main } }
+        }
+        client { }
+        server { args '--nogui' }
+    }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:' + minecraft_version + '-' + forge_version
+}
+
+def generatedModResources = layout.buildDirectory.dir('generated/originalverse-mod-resources')
+def generatedPackDirectory = layout.buildDirectory.dir('generated/originalverse-resource-pack')
+def generatedPackArchive = layout.buildDirectory.file('distributions/OriginalVerse-Resource-Pack-0.0.1.zip')
+sourceSets.main.resources.srcDir(generatedModResources)
+
+tasks.register('generateOriginalVerseAssets', Exec) {
+    inputs.file('tools/generate_resource_pack.py')
+    inputs.file('tools/asset_catalog.py')
+    outputs.dir(generatedModResources)
+    outputs.dir(generatedPackDirectory)
+    outputs.file(generatedPackArchive)
+    doFirst { file(generatedPackArchive.get().asFile.parent).mkdirs() }
+    commandLine 'python3', 'tools/generate_resource_pack.py',
+        '--pack-dir', generatedPackDirectory.get().asFile.absolutePath,
+        '--mod-resources', generatedModResources.get().asFile.absolutePath,
+        '--archive', generatedPackArchive.get().asFile.absolutePath
+}
+tasks.named('processResources').configure {
+    dependsOn tasks.named('generateOriginalVerseAssets')
+    inputs.properties([version: project.version, minecraft_version: minecraft_version, forge_version: forge_version])
+    filesMatching('META-INF/mods.toml') {
+        expand(version: project.version, minecraft_version: minecraft_version, forge_version: forge_version)
+    }
+}
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            'Specification-Title': 'OriginalVerse',
+            'Specification-Vendor': 'OriginalVerse Team',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'OriginalVerse Team'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+tasks.register('copyBetaArtifacts', Copy) {
+    dependsOn tasks.named('jar'), tasks.named('generateOriginalVerseAssets')
+    from(tasks.named('jar').flatMap { it.archiveFile })
+    from(generatedPackArchive)
+    into(layout.buildDirectory.dir('beta-artifacts'))
+}
+tasks.named('build').configure { dependsOn tasks.named('copyBetaArtifacts') }
