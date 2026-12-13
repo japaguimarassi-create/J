@@ -54,6 +54,7 @@ public final class CharacterCreationScreen extends Screen {
             primaryIndex = (primaryIndex + 1) % species.size();
             secondaryIndex = 0;
             primaryLineage = 1;
+            if (CharacterCatalog.compatibleSecondarySpecies(primary().id()).isEmpty()) hybrid = false;
             refreshButtons();
         }).bounds(buttonX, top + 36, buttonWidth, 18).build());
 
@@ -63,6 +64,7 @@ public final class CharacterCreationScreen extends Screen {
         }).bounds(buttonX, top + 56, buttonWidth, 18).build());
 
         formButton = addRenderableWidget(Button.builder(Component.empty(), button -> {
+            if (!hybrid && CharacterCatalog.compatibleSecondarySpecies(primary().id()).isEmpty()) return;
             hybrid = !hybrid;
             secondaryIndex = 0;
             refreshButtons();
@@ -115,10 +117,7 @@ public final class CharacterCreationScreen extends Screen {
     }
 
     private List<String> secondaryIds() {
-        List<String> compatible = CharacterCatalog.compatibleSecondarySpecies(primary().id());
-        if (!compatible.isEmpty()) return compatible;
-        return species.stream().map(SpeciesDefinition::id)
-                .filter(id -> !id.equals(primary().id())).toList();
+        return CharacterCatalog.compatibleSecondarySpecies(primary().id());
     }
 
     private String selectedSecondaryId() {
@@ -137,6 +136,7 @@ public final class CharacterCreationScreen extends Screen {
         primaryLineageButton.setMessage(Component.literal(primary().lineages().get(primaryLineage - 1)));
         formButton.setMessage(Component.translatable(hybrid
                 ? "screen.originalverse.form.hybrid" : "screen.originalverse.form.pure"));
+        formButton.active = hybrid || !CharacterCatalog.compatibleSecondarySpecies(primary().id()).isEmpty();
         secondaryButton.setMessage(Component.literal(secondary().displayName()));
         secondaryLineageButton.setMessage(Component.literal(secondary().lineages().get(secondaryLineage - 1)));
         phenotypeButton.setMessage(Component.literal(humanize(currentPhenotype())));
