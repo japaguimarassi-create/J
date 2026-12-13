@@ -140,7 +140,7 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
                 palette=((181,164,184),(54,35,76),(35,28,50),(7,6,16),(190,115,255))
             else:
                 r=random.Random(sum(map(ord,archetype)))
-                palette=((185+r.randrange(-25,26),155+r.randrange(-25,26),132+r.randrange(-25,26)),(45+r.randrange(65),32+r.randrange(70),40+r.randrange(70)),(55+r.randrange(100),50+r.randrange(100),55+r.randrange(100)),(18+r.randrange(30),18+r.randrange(30),23+r.randrange(30)),(150+r.randrange(100),105+r.randrange(110),80+r.randrange(130))
+                palette=((185+r.randrange(-25,26),155+r.randrange(-25,26),132+r.randrange(-25,26)),(45+r.randrange(65),32+r.randrange(70),40+r.randrange(70)),(55+r.randrange(100),50+r.randrange(100),55+r.randrange(100)),(18+r.randrange(30),18+r.randrange(30),23+r.randrange(30)),(150+r.randrange(100),105+r.randrange(110),80+r.randrange(130)))
             for i,variant in enumerate(variants):
                 fn=(archetype+"_"+variant+".png") if category=="npc" or archetype in PLAYER_ORIGINS else ("hybrid_"+archetype+"_"+variant+".png")
                 out=pack_dir/"assets/originalverse/textures/entity"/category/fn; skin_tex(fn,palette,i,out)
