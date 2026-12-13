@@ -1,5 +1,5 @@
-BLOCK_TEXTURES = ["ashstone","ashstone_bricks","cinerite_ore","deep_cinerite_ore","emberglass_block","emberglass_tiles","spirit_soil","spirit_moss","fungal_stone","fungal_growth","crystal_slate","prism_cluster","abyssal_rock","abyssal_bricks","ferrous_ore","ferrous_block","rune_bricks","rune_carved_stone","weathered_bone","bone_tiles","resonant_stone","fractured_stone","tide_coralstone","verdant_heartwood"]
-ITEM_TEXTURES = ["cinerary_core","cinerary_shard","spirit_shard","rune_seal","prism_fragment","abyssal_pearl","ferrous_ingot","resonant_chime","mycelium_spore","lineage_token","hybrid_sigil","awakening_ember"]
+BLOCK_TEXTURES = ["ashstone","ashstone_bricks","cinerite_ore","deep_cinerite_ore","emberglass_block","emberglass_tiles","spirit_soil","spirit_moss","fungal_stone","fungal_growth","crystal_slate","prism_cluster","abyssal_rock","abyssal_bricks","ferrous_ore","ferrous_block","rune_bricks","rune_carved_stone","weathered_bone","bone_tiles","resonant_stone","fractured_stone","tide_coralstone","verdant_heartwood","ashstone_polished","ashstone_cracked","ashstone_carved","cinerite_ore_rich","emberglass_pillar","spirit_grass","spirit_flower_block","sporestone_bricks","fungal_cap_block","crystal_lattice","crystal_pillar","prism_arch_block","abyssal_vent","abyssal_prism_block","ferrous_plate","ferrous_grate","star_iron_ore","rune_arch_block","rune_seal_block","bone_pillar","resonant_column","fracture_anchor_block","tide_coral_block","heartwood_planks"]
+ITEM_TEXTURES = ["cinerary_core","cinerary_shard","spirit_shard","rune_seal","prism_fragment","abyssal_pearl","ferrous_ingot","resonant_chime","mycelium_spore","lineage_token","hybrid_sigil","awakening_ember","cinerary_dust","refined_cinerite","ashglass_shard","spirit_essence_vial","ancient_rune","prism_core","abyssal_scale","star_iron_ingot","resonant_tuning_fork","mycelial_seed","void_fragment","draconic_fang"]
 PLAYER_ORIGINS = {
   "human": [
     "frontier",
@@ -72,6 +72,42 @@ PLAYER_ORIGINS = {
     "moonwake",
     "starfall",
     "eclipse"
+  ],
+  "umbral": [
+    "nightglass",
+    "dusk_veil",
+    "shade_mantle",
+    "black_lantern"
+  ],
+  "tideborn": [
+    "saltblood",
+    "deep_current",
+    "foamcrest",
+    "raincaller"
+  ],
+  "skyrend": [
+    "gale_wing",
+    "stormfeather",
+    "high_thermals",
+    "cloudpiercer"
+  ],
+  "hollowborn": [
+    "empty_vessel",
+    "echo_husk",
+    "quiet_marrow",
+    "last_breath"
+  ],
+  "wyrmblood": [
+    "ember_scale",
+    "frost_scale",
+    "verdigris_scale",
+    "sunscale"
+  ],
+  "lumenborn": [
+    "beacon",
+    "aurora",
+    "lanternheart",
+    "white_dawn"
   ]
 }
 PLAYER_HYBRIDS = {
@@ -146,6 +182,42 @@ PLAYER_HYBRIDS = {
     "primary_dominant",
     "secondary_dominant",
     "rare_mutation"
+  ],
+  "umbral_tideborn": [
+    "balanced",
+    "primary_dominant",
+    "secondary_dominant",
+    "rare_mutation"
+  ],
+  "skyrend_lumenborn": [
+    "balanced",
+    "primary_dominant",
+    "secondary_dominant",
+    "rare_mutation"
+  ],
+  "hollowborn_wyrmblood": [
+    "balanced",
+    "primary_dominant",
+    "secondary_dominant",
+    "rare_mutation"
+  ],
+  "tideborn_verdant": [
+    "balanced",
+    "primary_dominant",
+    "secondary_dominant",
+    "rare_mutation"
+  ],
+  "lumenborn_human": [
+    "balanced",
+    "primary_dominant",
+    "secondary_dominant",
+    "rare_mutation"
+  ],
+  "umbral_glassborn": [
+    "balanced",
+    "primary_dominant",
+    "secondary_dominant",
+    "rare_mutation"
   ]
 }
 NPC_ARCHETYPES = {
@@ -208,5 +280,65 @@ NPC_ARCHETYPES = {
     "glass",
     "coal",
     "aurora"
+  ],
+  "crystal_guide": [
+    "prism",
+    "cavern",
+    "shard",
+    "glow"
+  ],
+  "forest_envoy": [
+    "spring",
+    "autumn",
+    "thorn",
+    "elder"
+  ],
+  "bounty_tracker": [
+    "trail",
+    "city",
+    "desert",
+    "night"
+  ],
+  "astral_cartographer": [
+    "dawn",
+    "moon",
+    "eclipse",
+    "star"
+  ],
+  "ruins_keeper": [
+    "sealed",
+    "awakened",
+    "forgotten",
+    "guardian"
+  ],
+  "wandering_duelist": [
+    "travel",
+    "formal",
+    "scarred",
+    "master"
+  ],
+  "azure_veil_mentor": [
+    "student",
+    "mentor",
+    "awakened",
+    "battle_worn"
+  ],
+  "crimson_curse_regent": [
+    "sealed",
+    "unsealed",
+    "scarred",
+    "sovereign"
+  ],
+  "storm_oracle": [
+    "calm",
+    "tempest",
+    "lightning",
+    "prophet"
+  ],
+  "void_crowned": [
+    "shrouded",
+    "fractured",
+    "hollow",
+    "crowned"
   ]
 }
