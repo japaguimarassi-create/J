@@ -33,3 +33,14 @@ This is an extensible first runtime layer; the archetypes are not yet 24 unique 
 
 ## Server authority
 Client combat requests carry only an enum action. The server checks profile, resources and cooldowns, selects eligible visible targets, and calculates damage and knockback. NPC requests are accepted only for a live OriginalVerse NPC in a loaded chunk within six blocks, and the requested action must be allowed for that NPC role.
+
+
+## Physical structure blueprints
+
+Four block-built structures are available by operator command:
+- \`frontier_outpost\`: stone-and-spruce guard station with a Frontier Guard and Rune Scholar.
+- \`mycelial_nest\`: deepslate/magma nest with three hostile creatures.
+- \`void_arena\`: blackstone/obsidian boss arena with a Void Sentinel.
+- \`lumen_shrine\`: quartz healing shrine with a Spirit Medic.
+
+Use \`/originalverse structures\` to list them, then \`/originalverse structure <id>\` to build ahead of the player. The service checks world height, world border and loaded chunks before placing blocks. These are command-built beta set pieces; natural biome distribution and jigsaw/template world generation remain separate future work.
