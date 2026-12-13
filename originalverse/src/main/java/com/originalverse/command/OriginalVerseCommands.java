@@ -9,6 +9,8 @@ import com.originalverse.entity.OriginalVerseCreature;
 import com.originalverse.entity.OriginalVerseNpc;
 import com.originalverse.npc.NpcCatalog;
 import com.originalverse.registry.ModEntities;
+import com.originalverse.structure.StructureCatalog;
+import com.originalverse.structure.StructureService;
 import com.originalverse.domain.SpeciesCatalog;
 import com.originalverse.domain.SpeciesDefinition;
 import com.mojang.brigadier.CommandDispatcher;
@@ -77,6 +79,13 @@ public final class OriginalVerseCommands {
                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(CreatureCatalog.ids(), builder))
                         .executes(context -> spawnCreature(context.getSource(),
                                 StringArgumentType.getString(context, "creature_id"))))))
+            .then(Commands.literal("structures").executes(context -> listStructures(context.getSource())))
+            .then(Commands.literal("structure")
+                .requires(source -> source.hasPermission(2))
+                .then(Commands.argument("structure_id", StringArgumentType.word())
+                    .suggests((context, builder) -> SharedSuggestionProvider.suggest(StructureCatalog.ids(), builder))
+                    .executes(context -> StructureService.build(context.getSource().getPlayerOrException(),
+                            StringArgumentType.getString(context, "structure_id")))))
             .then(Commands.literal("combat").executes(context -> showCombat(context.getSource().getPlayerOrException())))
             .then(Commands.literal("quest").executes(context -> showQuest(context.getSource().getPlayerOrException())))
             .then(Commands.literal("clear").executes(context -> clearProfile(context.getSource().getPlayerOrException())))
@@ -250,6 +259,18 @@ public final class OriginalVerseCommands {
                     + CombatState.questProgress(player) + "/3 criaturas derrotadas."));
         }
         return 1;
+    }
+
+
+    private static int listStructures(CommandSourceStack source) {
+        source.sendSuccess(() -> Component.literal("OriginalVerse — blueprints disponíveis:"), false);
+        for (String id : StructureCatalog.ids()) {
+            StructureCatalog.Definition definition = StructureCatalog.find(id);
+            source.sendSuccess(() -> Component.literal(id + " — " + definition.name()
+                    + ": " + definition.description()), false);
+        }
+        source.sendSuccess(() -> Component.literal("Use /originalverse structure <id> para construir à sua frente."), false);
+        return StructureCatalog.ids().size();
     }
 
     private static int[] calculateAttributes(CharacterProfile profile) {
