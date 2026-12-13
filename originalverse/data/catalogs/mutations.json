@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ember_veins",
+    "name": "Ember Veins",
+    "category": "cinerary",
+    "description": "Glowing channels appear below the skin during high output.",
+    "tradeoff": "heat_instability"
+  },
+  {
+    "id": "glass_fibres",
+    "name": "Glass Fibres",
+    "category": "structural",
+    "description": "Crystalline threads reinforce selected body regions.",
+    "tradeoff": "impact_sensitivity"
+  },
+  {
+    "id": "spore_crown",
+    "name": "Spore Crown",
+    "category": "symbiotic",
+    "description": "A living fungal crown exchanges signals with nearby mycelium.",
+    "tradeoff": "dryness"
+  },
+  {
+    "id": "iron_marrows",
+    "name": "Iron Marrows",
+    "category": "structural",
+    "description": "Bone tissue gains metallic inclusions.",
+    "tradeoff": "reduced_flexibility"
+  },
+  {
+    "id": "echo_larynx",
+    "name": "Echo Larynx",
+    "category": "resonance",
+    "description": "Vocal structures can emit short controlled pulses.",
+    "tradeoff": "sound_overload"
+  },
+  {
+    "id": "rift_scar",
+    "name": "Rift Scar",
+    "category": "spatial",
+    "description": "A stable fracture mark enables limited spatial sensing.",
+    "tradeoff": "disorientation"
+  },
+  {
+    "id": "tide_lungs",
+    "name": "Tide Lungs",
+    "category": "aquatic",
+    "description": "Respiratory structures tolerate long submersion.",
+    "tradeoff": "dry_air_fatigue"
+  },
+  {
+    "id": "lumen_iris",
+    "name": "Lumen Iris",
+    "category": "perception",
+    "description": "Eyes refract ambient light into distinct spectral bands.",
+    "tradeoff": "flash_sensitivity"
+  },
+  {
+    "id": "hollow_pulse",
+    "name": "Hollow Pulse",
+    "category": "spiritual",
+    "description": "The heartbeat becomes faint and difficult to sense.",
+    "tradeoff": "low_warmth"
+  },
+  {
+    "id": "drake_scale",
+    "name": "Drake Scale",
+    "category": "dermal",
+    "description": "Small scale plates grow along shoulders or spine.",
+    "tradeoff": "joint_rigidity"
+  },
+  {
+    "id": "verdant_bloom",
+    "name": "Verdant Bloom",
+    "category": "symbiotic",
+    "description": "Plant tissue forms living patterns along the limbs.",
+    "tradeoff": "fire_vulnerability"
+  },
+  {
+    "id": "umbral_shadow",
+    "name": "Umbral Shadow",
+    "category": "metaphysical",
+    "description": "The body's shadow lags slightly during movement.",
+    "tradeoff": "bright_light_strain"
+  },
+  {
+    "id": "storm_nerves",
+    "name": "Storm Nerves",
+    "category": "electrical",
+    "description": "Nerve impulses become unusually responsive.",
+    "tradeoff": "tremor_after_burst"
+  },
+  {
+    "id": "bone_resonator",
+    "name": "Bone Resonator",
+    "category": "resonance",
+    "description": "A skeletal resonance chamber stores vibration.",
+    "tradeoff": "sonic_backlash"
+  },
+  {
+    "id": "second_core",
+    "name": "Second Core",
+    "category": "energy",
+    "description": "A secondary low-capacity organ stores a different energy type.",
+    "tradeoff": "long_recovery"
+  },
+  {
+    "id": "ancestral_mark",
+    "name": "Ancestral Mark",
+    "category": "heritage",
+    "description": "A hereditary birthmark responds to lineage relics.",
+    "tradeoff": "visible_signature"
+  },
+  {
+    "id": "frost_blood",
+    "name": "Frost Blood",
+    "category": "thermal",
+    "description": "Circulation resists extreme cold.",
+    "tradeoff": "heat_exhaustion"
+  },
+  {
+    "id": "adaptive_membrane",
+    "name": "Adaptive Membrane",
+    "category": "environmental",
+    "description": "Skin changes texture to resist a chosen environment.",
+    "tradeoff": "slow_adaptation"
+  },
+  {
+    "id": "fractured_voice",
+    "name": "Fractured Voice",
+    "category": "spiritual",
+    "description": "Speech sometimes carries an audible echo of a second presence.",
+    "tradeoff": "concentration_loss"
+  },
+  {
+    "id": "unstable_catalyst",
+    "name": "Unstable Catalyst",
+    "category": "energy",
+    "description": "A rare organ amplifies one energy discipline unpredictably.",
+    "tradeoff": "overload_risk"
+  }
+]
