@@ -134,7 +134,7 @@ public final class StructureService {
             fill(level, c, p[0], 1, p[1], p[0], 5, p[1], Blocks.POLISHED_BLACKSTONE.defaultBlockState());
             place(level, c, p[0], 6, p[1], Blocks.SOUL_LANTERN.defaultBlockState());
         }
-        place(level, c, 0, 1, 0, Blocks.RESPAWN_ANCHOR.defaultBlockState());
+        place(level, c, 0, 1, 0, Blocks.CRYING_OBSIDIAN.defaultBlockState());
     }
 
     private static void buildShrine(ServerLevel level, BlockPos c) {
