@@ -45,6 +45,7 @@ tasks.register('generateOriginalVerseAssets', Exec) {
 }
 tasks.named('processResources').configure {
     dependsOn tasks.named('generateOriginalVerseAssets')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     inputs.properties([version: project.version, minecraft_version: minecraft_version, forge_version: forge_version])
     filesMatching('META-INF/mods.toml') {
         expand(version: project.version, minecraft_version: minecraft_version, forge_version: forge_version)
