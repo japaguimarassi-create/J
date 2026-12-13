@@ -146,9 +146,41 @@ def _pixel_texture(name, size=32):
             d.polygon(((x,y-3),(x+2,y-1),(x+1,y+2),(x-2,y+2),(x-3,y-1)),fill=_dark(gem[:3],45)+(255,))
             d.line((x,y-2,x+1,y),fill=gem,width=1)
     return image
+ANIMATED_BLOCKS={"emberglass_block","prism_cluster","spirit_moss","fungal_growth","abyssal_vent","resonant_stone","rune_seal_block"}
+ANIMATED_ITEMS={"prism_core","spirit_essence_vial","void_fragment","awakening_ember"}
+def save_animated(name,image,path,frames=4):
+    theme=_theme(name,(90,90,90))
+    glow={"ember":(255,180,83,255),"crystal":(210,250,255,255),"living":(193,239,129,255),
+          "tide":(132,240,226,255),"metal":(238,214,151,255),"arcane":(213,185,255,255)}.get(theme,(231,221,181,255))
+    stack=Image.new("RGBA",(image.width,image.height*frames),(0,0,0,0))
+    seed=sum((i+1)*ord(c) for i,c in enumerate(name))
+    for frame_index in range(frames):
+        frame=image.copy()
+        d=ImageDraw.Draw(frame)
+        pulse=((frame_index*7+seed)%19)
+        x=5+(frame_index*7+seed)%22
+        y=5+(frame_index*11+seed//3)%22
+        d.ellipse((x-2,y-2,x+2,y+2),outline=glow,width=1)
+        d.point((x,y),fill=(255,255,246,255))
+        d.point((31-x,(y+frame_index*3)%30),fill=glow)
+        d.line((4+frame_index*5,26,7+frame_index*5,23),fill=glow,width=1)
+        if theme in ("crystal","arcane"):
+            d.line((x,y-4,x,y+4),fill=(glow[0],glow[1],glow[2],150),width=1)
+        elif theme=="ember":
+            d.point(((x+3)%31,(y+5)%31),fill=(255,220,138,255))
+            d.point(((x+8)%31,(y+1)%31),fill=(251,102,48,255))
+        elif theme=="living":
+            d.point(((x+5)%31,(y+7)%31),fill=(205,239,133,255))
+        stack.alpha_composite(frame,(0,frame_index*image.height))
+    save(stack,path)
+    metadata={"animation":{"frametime":8,"frames":[{"index":i,"time":8} for i in range(frames)]}}
+    Path(str(path)+".mcmeta").write_text(json.dumps(metadata,indent=2)+"\\n",encoding="utf-8")
 def block_tex(name,path):
     image=_pixel_texture(name,32)
-    save(image,path)
+    if name in ANIMATED_BLOCKS:
+        save_animated(name,image,path)
+    else:
+        save(image,path)
 def item_tex(name,path):
     seed=sum((i+1)*ord(c) for i,c in enumerate(name))
     rng=random.Random(seed)
@@ -205,7 +237,10 @@ def item_tex(name,path):
     for _ in range(4):
         x,y=rng.choice(((5,7),(26,7),(5,25),(26,24)))
         d.point((x,y),fill=light)
-    save(image,path)
+    if name in ANIMATED_ITEMS:
+        save_animated(name,image,path)
+    else:
+        save(image,path)
 def skin_tex(name,palette,index,path):
     skin,hair,cloth,dark,accent=palette
     rng=random.Random(sum((i+1)*ord(c) for i,c in enumerate(name)))
@@ -395,6 +430,7 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
     for block in BLOCK_TEXTURES:
         tex=pack_dir/"assets/originalverse/textures/block"/(block+".png"); block_tex(block,tex)
         dest=mod_dir/"assets/originalverse/textures/block"/(block+".png"); dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(tex,dest)
+        if Path(str(tex)+".mcmeta").is_file(): shutil.copy2(Path(str(tex)+".mcmeta"),Path(str(dest)+".mcmeta"))
         putjson(mod_dir/"assets/originalverse/models/block"/(block+".json"),{"parent":"minecraft:block/cube_all","textures":{"all":"originalverse:block/"+block}})
         putjson(mod_dir/"assets/originalverse/blockstates"/(block+".json"),{"variants":{"":{"model":"originalverse:block/"+block}}})
         putjson(mod_dir/"assets/originalverse/models/item"/(block+".json"),{"parent":"originalverse:block/"+block})
@@ -402,6 +438,7 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
     for item in ITEM_TEXTURES:
         tex=pack_dir/"assets/originalverse/textures/item"/(item+".png"); item_tex(item,tex)
         dest=mod_dir/"assets/originalverse/textures/item"/(item+".png"); dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(tex,dest)
+        if Path(str(tex)+".mcmeta").is_file(): shutil.copy2(Path(str(tex)+".mcmeta"),Path(str(dest)+".mcmeta"))
         putjson(mod_dir/"assets/originalverse/models/item"/(item+".json"),{"parent":"minecraft:item/generated","textures":{"layer0":"originalverse:item/"+item}})
     for category,catalog in (("player",PLAYER_ORIGINS),("player",PLAYER_HYBRIDS),("npc",NPC_ARCHETYPES)):
         for archetype,variants in catalog.items():
