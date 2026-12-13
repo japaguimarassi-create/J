@@ -419,13 +419,13 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
         p.mkdir(parents=True,exist_ok=True)
     (pack_dir/"pack.mcmeta").write_text(json.dumps({"pack":{"pack_format":15,"description":"OriginalVerse Beta 0.0.1 — expanded original textures and skins"}},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     make_pack_icon(pack_dir/"pack.png")
-    (pack_dir/"README.txt").write_text("OriginalVerse Resource Pack — Minecraft Java 1.20.1\nA handcrafted pixel-art identity for a living fantasy world.\n48 material-aware block textures, 24 individually designed item icons and 224 character skins.\nBlocks use distinct ember, crystal, living, tide, metal, arcane, bone and stone surface languages.\nPlayer skins are currently selectable cosmetics after the character renderer integration. NPC skins are prepared for entity renderers.\nAll artwork is original and generated specifically for OriginalVerse.\n",encoding="utf-8")
+    (pack_dir/"README.txt").write_text("OriginalVerse Resource Pack — Minecraft Java 1.20.1\nA handcrafted pixel-art identity for a living fantasy world.\n48 material-aware block textures, 24 individually designed item icons, 224 character/NPC skins and 24 creature textures.\nBlocks use distinct ember, crystal, living, tide, metal, arcane, bone and stone surface languages.\nPlayer skins are currently selectable cosmetics after the character renderer integration. NPC skins are prepared for entity renderers.\nAll artwork is original and generated specifically for OriginalVerse.\n",encoding="utf-8")
     def putjson(path,data):
         path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     catalog_root=Path(__file__).resolve().parents[1]/"data"/"catalogs"
     runtime_catalogs=mod_dir/"data/originalverse/catalogs"
     runtime_catalogs.mkdir(parents=True,exist_ok=True)
-    for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json"):
+    for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json","creatures.json","npcs.json"):
         shutil.copy2(catalog_root/filename,runtime_catalogs/filename)
     putjson(runtime_catalogs/"skin_variants.json",{"species":PLAYER_ORIGINS,"hybrids":PLAYER_HYBRIDS})
     for block in BLOCK_TEXTURES:
@@ -463,6 +463,30 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
                 if category in ("player","npc"):
                     dest=mod_dir/"assets/originalverse/textures/entity"/category/fn
                     dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(out,dest)
+
+    creature_catalog = json.loads((catalog_root/"creatures.json").read_text(encoding="utf-8"))
+    creature_palettes = {
+        "cinerary":((180,138,112),(40,28,29),(106,55,43),(28,24,27),(255,124,53)),
+        "crystal":((195,214,226),(35,63,83),(68,135,167),(24,45,65),(139,244,255)),
+        "fungal":((180,164,143),(54,77,54),(107,132,73),(36,56,40),(204,223,121)),
+        "aquatic":((148,186,194),(22,64,78),(45,121,143),(18,46,62),(99,225,221)),
+        "metallic":((172,169,157),(39,44,52),(94,105,113),(24,29,37),(230,173,98)),
+        "spiritual":((190,184,207),(42,37,71),(91,81,135),(21,20,43),(187,158,255)),
+        "dimensional":((158,148,183),(28,23,52),(83,54,127),(15,12,34),(207,119,255)),
+        "verdant":((172,174,130),(38,70,47),(79,124,61),(23,43,33),(182,232,119)),
+        "aerial":((194,205,209),(47,65,83),(103,146,173),(27,43,63),(170,230,255)),
+        "radiant":((226,214,174),(75,69,47),(177,153,88),(39,38,31),(255,242,171)),
+        "draconic":((193,142,110),(47,29,26),(130,72,45),(28,21,21),(255,172,67)),
+        "resonance":((192,178,208),(50,43,84),(104,91,160),(25,21,48),(191,170,255))
+    }
+    for creature in creature_catalog:
+        palette=creature_palettes.get(creature["type"],creature_palettes["spiritual"])
+        name=creature["id"]
+        out=pack_dir/"assets/originalverse/textures/entity/creature"/(name+".png")
+        skin_tex(name,palette,sum(map(ord,name))%4,out)
+        dest=mod_dir/"assets/originalverse/textures/entity/creature"/(name+".png")
+        dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(out,dest)
+
     lang={"itemGroup.originalverse.main":"OriginalVerse"}
     lang.update({
         "key.categories.originalverse":"OriginalVerse",
@@ -521,8 +545,8 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
     with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for p in sorted(pack_dir.rglob("*")):
             if p.is_file(): z.write(p,p.relative_to(pack_dir).as_posix())
-    total=len(BLOCK_TEXTURES)+len(ITEM_TEXTURES)+sum(map(len,PLAYER_ORIGINS.values()))+sum(map(len,PLAYER_HYBRIDS.values()))+sum(map(len,NPC_ARCHETYPES.values()))
-    print("Generated %d textures: %d blocks, %d items, 144 player skins, 80 NPC skins"%(total,len(BLOCK_TEXTURES),len(ITEM_TEXTURES)))
+    total=len(BLOCK_TEXTURES)+len(ITEM_TEXTURES)+sum(map(len,PLAYER_ORIGINS.values()))+sum(map(len,PLAYER_HYBRIDS.values()))+sum(map(len,NPC_ARCHETYPES.values()))+len(creature_catalog)
+    print("Generated %d textures: %d blocks, %d items, 144 player skins, 80 NPC skins, 24 creature skins"%(total,len(BLOCK_TEXTURES),len(ITEM_TEXTURES)))
 def main():
     p=argparse.ArgumentParser(); p.add_argument("--pack-dir",required=True); p.add_argument("--mod-resources",required=True); p.add_argument("--archive",required=True)
     a=p.parse_args(); generate_resource_pack(a.pack_dir,a.mod_resources,a.archive)

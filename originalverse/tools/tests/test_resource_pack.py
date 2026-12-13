@@ -15,9 +15,9 @@ class ResourcePackContractTests(unittest.TestCase):
   for group in (PLAYER_ORIGINS,PLAYER_HYBRIDS,NPC_ARCHETYPES):
    for key,variants in group.items():
     self.assertEqual(len(variants),4,key); self.assertEqual(len(set(variants)),4,key)
- def test_generates_296_textures_and_pack_format(self):
+ def test_generates_320_textures_and_pack_format(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
-  self.assertEqual(len(list((self.pack/"assets/originalverse/textures").rglob("*.png"))),len(BLOCK_TEXTURES)+len(ITEM_TEXTURES)+224)
+  self.assertEqual(len(list((self.pack/"assets/originalverse/textures").rglob("*.png"))),len(BLOCK_TEXTURES)+len(ITEM_TEXTURES)+248)
   metadata=json.loads((self.pack/"pack.mcmeta").read_text()); self.assertEqual(metadata["pack"]["pack_format"],15)
  def test_expected_dimensions(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
@@ -51,7 +51,7 @@ class ResourcePackContractTests(unittest.TestCase):
   generate_resource_pack(self.pack,self.mod,self.archive)
   source=Path(__file__).resolve().parents[2]/"data"/"catalogs"
   runtime=self.mod/"data/originalverse/catalogs"
-  for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json"):
+  for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json","creatures.json","npcs.json"):
    self.assertEqual(json.loads((runtime/filename).read_text(encoding="utf-8")),
                     json.loads((source/filename).read_text(encoding="utf-8")))
   variants=json.loads((runtime/"skin_variants.json").read_text(encoding="utf-8"))
@@ -88,6 +88,24 @@ class ResourcePackContractTests(unittest.TestCase):
   self.assertTrue((self.mod/"assets/originalverse/textures/block/emberglass_block.png.mcmeta").is_file())
   self.assertTrue((self.mod/"assets/originalverse/textures/item/prism_core.png.mcmeta").is_file())
 
+
+ def test_npc_and_creature_runtime_catalogs_and_textures(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  runtime=self.mod/"data/originalverse/catalogs"
+  npcs=json.loads((runtime/"npcs.json").read_text(encoding="utf-8"))
+  creatures=json.loads((runtime/"creatures.json").read_text(encoding="utf-8"))
+  self.assertEqual(len(npcs),20)
+  self.assertEqual(len(creatures),24)
+  for item in npcs:
+   texture=self.pack/"assets/originalverse/textures/entity/npc"/(item["id"]+"_"+item["skin_variant"]+".png")
+   self.assertTrue(texture.is_file(),item["id"])
+  for item in creatures:
+   texture=self.pack/"assets/originalverse/textures/entity/creature"/(item["id"]+".png")
+   self.assertTrue(texture.is_file(),item["id"])
+  java=Path(__file__).resolve().parents[2]/"src/main/java/com/originalverse"
+  for relative in ("entity/OriginalVerseNpc.java","entity/OriginalVerseCreature.java",
+                   "npc/NpcService.java","client/screen/NpcDialogueScreen.java"):
+   self.assertTrue((java/relative).is_file(),relative)
  def test_zip_has_hybrid_and_npc_variants(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
   self.assertTrue(zipfile.is_zipfile(self.archive))
