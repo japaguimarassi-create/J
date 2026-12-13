@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="nexus_render"
+version="${file.jarVersion}"
+displayName="NEXUS RENDER 128"
+authors="NEXUS RENDER Team"
+description="""Adaptive rendering diagnostics and lightweight client optimizations for Minecraft 1.20.1."""
+
+[[dependencies.nexus_render]]
+modId="forge"
+mandatory=true
+versionRange="[47.2.0,48)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.nexus_render]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
