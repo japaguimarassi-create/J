@@ -52,3 +52,12 @@ A seleção visual de personagem é aberta pela tecla **K** durante o jogo. A te
 A tecla **J** alterna o indicador compacto do OriginalVerse. Ambas as teclas aparecem em **Opções → Controles → OriginalVerse** e podem ser remapeadas.
 
 Esta interface é a primeira camada jogável de criação de personagem. Ela ainda não inclui preview 3D de skin, combate, transformações nem sincronização de HUD com atributos em tempo real.
+
+
+## Resource pack art direction — Living Realms
+
+The resource pack now uses a material-aware pixel-art pass rather than a shared speckle pattern. Each block family has its own surface grammar: ember fractures and cooled crust, faceted crystal and glass, living root and spore veins, tide strata and coral pores, brushed metal plates and rivets, rune geometry, porous bone and carved wood grain. Pixel highlights and dark bevels create readable relief at Minecraft scale.
+
+Item icons use silhouettes tailored to their purpose: crystals and shards, forged ingots, glass vials, tuning tools, organic seeds and engraved seals. Character skins receive layered hair, face markings, textile weave, shoulder guards, trim, insignia, belts, boots and four visibly different style treatments per lineage or hybrid pairing. The pack includes a dedicated 128×128 icon.
+
+Visual validation checks palette richness, non-flat surfaces, icon dimensions and unique block artwork. These checks supplement the existing path, count and dimension contracts.

@@ -60,6 +60,18 @@ class ResourcePackContractTests(unittest.TestCase):
   java=Path(__file__).resolve().parents[2]/"src/main/java/com/originalverse"
   for filename in ("domain/CharacterCatalog.java","domain/CharacterProfile.java","PlayerProfileEvents.java"):
    self.assertTrue((java/filename).is_file(),filename)
+ def test_artwork_has_material_detail_and_pack_icon(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  icon=Image.open(self.pack/"pack.png")
+  self.assertEqual(icon.size,(128,128))
+  block=Image.open(self.pack/"assets/originalverse/textures/block/ashstone.png").convert("RGBA")
+  item=Image.open(self.pack/"assets/originalverse/textures/item/cinerary_core.png").convert("RGBA")
+  skin=Image.open(self.pack/"assets/originalverse/textures/entity/player/human_frontier.png").convert("RGBA")
+  self.assertGreater(len(block.getcolors(4096) or []),24,"block material texture must not be flat")
+  self.assertGreater(len(item.getcolors(4096) or []),8,"item icon must contain highlight and shadow detail")
+  self.assertGreater(len(skin.getcolors(4096) or []),10,"skin must contain layered garment and facial detail")
+  block_files=list((self.pack/"assets/originalverse/textures/block").glob("*.png"))
+  self.assertEqual(len({p.read_bytes() for p in block_files}),len(BLOCK_TEXTURES),"each block needs its own visual identity")
  def test_zip_has_hybrid_and_npc_variants(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
   self.assertTrue(zipfile.is_zipfile(self.archive))
