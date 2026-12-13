@@ -94,3 +94,16 @@ Administrators can spawn archetypes using:
 The 24 creature definitions are loaded from \`data/catalogs/creatures.json\`. This beta uses an extensible shared humanoid rig with distinct textures, names, size/health/damage profiles, selected signature effects and a telegraphed area attack for boss-sized archetypes. It does not yet include 24 bespoke 3D models or natural biome/structure spawning.
 
 Combat requests contain only action IDs; the server validates resource costs, cooldowns, targets, damage and knockback. NPC interaction packets are validated against entity type, distance, loaded chunk and role permissions before any service is performed.
+
+
+## Estruturas físicas — beta
+
+A beta inclui quatro estruturas construídas no mundo, com blocos e entidades reais:
+- \`frontier_outpost\`: posto de madeira/pedra, guarda de fronteira e rune scholar.
+- \`mycelial_nest\`: ninho de deepslate, magma, shroomlights e três criaturas hostis.
+- \`void_arena\`: arena de blackstone/obsidiana com Void Sentinel.
+- \`lumen_shrine\`: santuário de quartzo/sea lantern com Spirit Medic.
+
+Veja \`/originalverse structures\` para a lista. Administradores usam \`/originalverse structure <id>\`; a construção aparece alguns blocos à frente do jogador. O comando verifica limite do mundo, altura e chunks carregados antes de construir.
+
+Essas quatro plantas são construídas por comando nesta beta. Ainda não são estruturas distribuídas naturalmente no worldgen; isso exigirá StructureSets/Jigsaw ou um sistema de geração de estruturas específico.
