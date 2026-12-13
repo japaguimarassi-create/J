@@ -21,7 +21,14 @@ P = {
 "skyrend":((211,197,178),(50,64,83),(117,150,177),(43,66,87),(174,221,255)),
 "hollowborn":((178,176,164),(36,35,39),(93,91,97),(48,47,51),(209,200,178)),
 "wyrmblood":((197,144,109),(49,31,24),(130,75,44),(57,40,31),(255,188,74)),
-"lumenborn":((231,214,186),(77,69,49),(192,164,98),(86,77,54),(255,238,166))}
+"lumenborn":((231,214,186),(77,69,49),(192,164,98),(86,77,54),(255,238,166))
+"umbral":((151,143,159),(17,16,27),(61,52,87),(31,28,49),(180,117,231)),
+"tideborn":((174,194,191),(20,54,67),(46,117,129),(28,71,82),(104,226,214)),
+"skyrend":((211,197,178),(50,64,83),(117,150,177),(43,66,87),(174,221,255)),
+"hollowborn":((178,176,164),(36,35,39),(93,91,97),(48,47,51),(209,200,178)),
+"wyrmblood":((197,144,109),(49,31,24),(130,75,44),(57,40,31),(255,188,74)),
+"lumenborn":((231,214,186),(77,69,49),(192,164,98),(86,77,54),(255,238,166)),
+}
 def sh(c,n): return tuple(max(0,min(255,x+n)) for x in c)
 def mix(a,b,t): return tuple(int(a[i]*(1-t)+b[i]*t) for i in range(3))
 def save(im,p):
@@ -91,6 +98,14 @@ def skin_tex(name,palette,index,path):
     if "glass" in name or "prism" in name: R((9,10,10,12),al); R((13,10,14,12),al); R((22,26,22,28),al)
     if "mycelian" in name or "verdant" in name: R((8,10,8,13),accent); R((15,10,15,13),accent); R((29,37,30,39),al)
     if "hybrid" in name or index==3: R((10,10,10,14),accent); R((13,12,14,13),al); R((23,26,24,28),al)
+    if "azure_veil_mentor" in name:
+        R((8,11,15,12),dark); R((8,10,15,10),accent); R((22,25,25,26),accent)
+    if "crimson_curse_regent" in name:
+        R((9,10,10,14),accent); R((13,10,14,14),accent); R((21,25,22,29),accent); R((25,25,26,29),accent)
+    if "storm_oracle" in name:
+        R((8,10,15,11),accent); R((22,24,25,27),al)
+    if "void_crowned" in name:
+        R((8,8,15,9),dark); R((9,10,14,12),accent); R((23,25,24,29),accent)
     if index==0: R((8,11,15,12),dark); R((8,10,15,10),accent)
     elif index==1: R((20,24,21,27),al); R((26,24,27,27),al)
     elif index==2: R((8,13,15,14),sh(skin,-52)); R((20,27,27,28),accent)
@@ -102,7 +117,7 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
         if p.exists(): shutil.rmtree(p)
         p.mkdir(parents=True,exist_ok=True)
     (pack_dir/"pack.mcmeta").write_text(json.dumps({"pack":{"pack_format":15,"description":"OriginalVerse Beta 0.0.1 — expanded original textures and skins"}},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (pack_dir/"README.txt").write_text("OriginalVerse Resource Pack — Minecraft Java 1.20.1\n24 block textures, 12 item icons and 136 character skins.\nPlayer skins are manual cosmetics in this beta. NPC images are reserved for future entity renderers.\n",encoding="utf-8")
+    (pack_dir/"README.txt").write_text("OriginalVerse Resource Pack — Minecraft Java 1.20.1\n48 block textures, 24 item icons and 224 character skins.\nPlayer skins are manual cosmetics in this beta. NPC skins are registered resources for future entity renderers.\nIncludes original azure blindfolded mentor and crimson curse-regent visual families.\n",encoding="utf-8")
     def putjson(path,data):
         path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     for block in BLOCK_TEXTURES:
@@ -121,20 +136,35 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
             if category=="player" and archetype in PLAYER_ORIGINS: palette=P[archetype]
             elif category=="player":
                 a,b=archetype.split("_",1); palette=tuple(mix(P[a][i],P[b][i],0.5) for i in range(5))
+            elif archetype=="azure_veil_mentor":
+                palette=((224,205,186),(238,242,250),(27,37,61),(7,12,24),(65,190,255))
+            elif archetype=="crimson_curse_regent":
+                palette=((211,157,130),(220,113,137),(39,22,31),(12,8,15),(234,55,77))
+            elif archetype=="storm_oracle":
+                palette=((217,190,160),(57,111,139),(32,52,68),(10,21,30),(113,231,224))
+            elif archetype=="void_crowned":
+                palette=((181,164,184),(54,35,76),(35,28,50),(7,6,16),(190,115,255))
             else:
                 r=random.Random(sum(map(ord,archetype)))
-                palette=((185+r.randrange(-25,26),155+r.randrange(-25,26),132+r.randrange(-25,26)),(45+r.randrange(65),32+r.randrange(70),40+r.randrange(70)),(55+r.randrange(100),50+r.randrange(100),55+r.randrange(100)),(18+r.randrange(30),18+r.randrange(30),23+r.randrange(30)),(150+r.randrange(100),105+r.randrange(110),80+r.randrange(130)))
+                palette=((185+r.randrange(-25,26),155+r.randrange(-25,26),132+r.randrange(-25,26)),(45+r.randrange(65),32+r.randrange(70),40+r.randrange(70)),(55+r.randrange(100),50+r.randrange(100),55+r.randrange(100)),(18+r.randrange(30),18+r.randrange(30),23+r.randrange(30)),(150+r.randrange(100),105+r.randrange(110),80+r.randrange(130))
             for i,variant in enumerate(variants):
                 fn=(archetype+"_"+variant+".png") if category=="npc" or archetype in PLAYER_ORIGINS else ("hybrid_"+archetype+"_"+variant+".png")
                 out=pack_dir/"assets/originalverse/textures/entity"/category/fn; skin_tex(fn,palette,i,out)
-                if category=="player":
-                    dest=mod_dir/"assets/originalverse/textures/entity/player"/fn; dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(out,dest)
+                if category in ("player","npc"):
+                    dest=mod_dir/"assets/originalverse/textures/entity"/category/fn
+                    dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(out,dest)
     lang={"itemGroup.originalverse.main":"OriginalVerse"}
     labels={b:b.replace("_"," ").title() for b in BLOCK_TEXTURES}
     item_labels={i:i.replace("_"," ").title() for i in ITEM_TEXTURES}
     for k,v in labels.items(): lang["block.originalverse."+k]=v
     for k,v in item_labels.items(): lang["item.originalverse."+k]=v
     putjson(mod_dir/"assets/originalverse/lang/en_us.json",lang)
+    pt={"itemGroup.originalverse.main":"OriginalVerse"}
+    pt_blocks={"ashstone":"Pedra de Cinzas","cinerite_ore":"Minério Cinerário","emberglass_block":"Vidro de Brasas","spirit_soil":"Solo Espiritual","fungal_stone":"Pedra Fúngica","crystal_slate":"Ardósia Cristalina","abyssal_rock":"Rocha Abissal","ferrous_ore":"Minério Ferroso","rune_bricks":"Tijolos Rúnicos","weathered_bone":"Osso Desgastado","resonant_stone":"Pedra Ressonante","tide_coralstone":"Coral Abissal","verdant_heartwood":"Cerne Verde"}
+    for k,v in labels.items(): pt["block.originalverse."+k]=pt_blocks.get(k,v)
+    pt_items={"cinerary_core":"Núcleo Cinerário","cinerary_shard":"Fragmento Cinerário","spirit_shard":"Fragmento Espiritual","rune_seal":"Selo Rúnico","prism_fragment":"Fragmento Prismático","abyssal_pearl":"Pérola Abissal","ferrous_ingot":"Lingote Ferroso","resonant_chime":"Sino Ressonante","mycelium_spore":"Esporo Miceliano","lineage_token":"Token de Linhagem","hybrid_sigil":"Sigilo Híbrido","awakening_ember":"Brasa do Despertar"}
+    for k,v in item_labels.items(): pt["item.originalverse."+k]=pt_items.get(k,v)
+    putjson(mod_dir/"assets/originalverse/lang/pt_br.json",pt)
     putjson(mod_dir/"pack.mcmeta",{"pack":{"pack_format":15,"description":"OriginalVerse embedded textures"}})
     archive.parent.mkdir(parents=True,exist_ok=True)
     if archive.exists(): archive.unlink()
@@ -142,7 +172,7 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
         for p in sorted(pack_dir.rglob("*")):
             if p.is_file(): z.write(p,p.relative_to(pack_dir).as_posix())
     total=len(BLOCK_TEXTURES)+len(ITEM_TEXTURES)+sum(map(len,PLAYER_ORIGINS.values()))+sum(map(len,PLAYER_HYBRIDS.values()))+sum(map(len,NPC_ARCHETYPES.values()))
-    print("Generated %d textures: %d blocks, %d items, 96 player skins, 40 NPC skins"%(total,len(BLOCK_TEXTURES),len(ITEM_TEXTURES)))
+    print("Generated %d textures: %d blocks, %d items, 144 player skins, 80 NPC skins"%(total,len(BLOCK_TEXTURES),len(ITEM_TEXTURES)))
 def main():
     p=argparse.ArgumentParser(); p.add_argument("--pack-dir",required=True); p.add_argument("--mod-resources",required=True); p.add_argument("--archive",required=True)
     a=p.parse_args(); generate_resource_pack(a.pack_dir,a.mod_resources,a.archive)
