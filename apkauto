@@ -91,15 +91,21 @@ cloud_build() {
   gh auth status >/dev/null 2>&1 || fail "Sign in first with: gh auth login"
   [ -f "$WORKFLOW_PATH" ] || fail "Workflow missing. Run 'apkauto init' first."
   git ls-files --error-unmatch "$WORKFLOW_PATH" >/dev/null 2>&1 || fail "Workflow is not committed yet. Run: git add .github/workflows/apk-auto-build.yml .github/scripts/apkauto-ci.py && git commit -m 'Add APKAuto build workflow' && git push"
-  local current_branch run_id attempt
+  [ -z "$(git status --porcelain)" ] || fail "There are uncommitted project changes. Commit and push them before starting a cloud build."
+  local current_branch run_id attempt previous_run_id upstream
   current_branch="$(git branch --show-current)"
   [ -n "$current_branch" ] || fail "Could not detect the current Git branch."
+  upstream="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)"
+  [ -n "$upstream" ] || fail "This branch has no upstream. Push it first with: git push -u origin $current_branch"
+  git fetch --quiet || fail "Could not refresh the remote branch. Check your connection and Git authentication."
+  [ "$(git rev-parse HEAD)" = "$(git rev-parse '@{u}')" ] || fail "Local branch differs from GitHub. Push the latest project commit before building."
+  previous_run_id="$(gh run list --workflow apk-auto-build.yml --branch "$current_branch" --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
   printf 'Starting GitHub Actions build for branch: %s\n' "$current_branch"
   gh workflow run apk-auto-build.yml --ref "$current_branch"
   run_id=""
   for attempt in $(seq 1 30); do
     run_id="$(gh run list --workflow apk-auto-build.yml --branch "$current_branch" --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
-    [ -n "$run_id" ] && break
+    [ -n "$run_id" ] && [ "$run_id" != "$previous_run_id" ] && break
     sleep 2
   done
   [ -n "$run_id" ] || fail "Workflow was dispatched, but its run ID could not be found. Check the repository Actions page."
