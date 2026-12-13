@@ -11,13 +11,13 @@ class ResourcePackContractTests(unittest.TestCase):
   self.pack=root/"pack"; self.mod=root/"mod"; self.archive=root/"pack.zip"
  def tearDown(self): self.tmp.cleanup()
  def test_every_family_has_four_variants(self):
-  self.assertEqual((len(PLAYER_ORIGINS),len(PLAYER_HYBRIDS),len(NPC_ARCHETYPES)),(12,12,10))
+  self.assertEqual((len(PLAYER_ORIGINS),len(PLAYER_HYBRIDS),len(NPC_ARCHETYPES)),(18,18,20))
   for group in (PLAYER_ORIGINS,PLAYER_HYBRIDS,NPC_ARCHETYPES):
    for key,variants in group.items():
     self.assertEqual(len(variants),4,key); self.assertEqual(len(set(variants)),4,key)
  def test_generates_172_textures_and_pack_format(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
-  self.assertEqual(len(list((self.pack/"assets/originalverse/textures").rglob("*.png"))),len(BLOCK_TEXTURES)+len(ITEM_TEXTURES)+136)
+  self.assertEqual(len(list((self.pack/"assets/originalverse/textures").rglob("*.png"))),len(BLOCK_TEXTURES)+len(ITEM_TEXTURES)+224)
   metadata=json.loads((self.pack/"pack.mcmeta").read_text()); self.assertEqual(metadata["pack"]["pack_format"],15)
  def test_expected_dimensions(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
