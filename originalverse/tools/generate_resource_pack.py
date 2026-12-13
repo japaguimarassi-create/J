@@ -425,7 +425,7 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
     catalog_root=Path(__file__).resolve().parents[1]/"data"/"catalogs"
     runtime_catalogs=mod_dir/"data/originalverse/catalogs"
     runtime_catalogs.mkdir(parents=True,exist_ok=True)
-    for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json","creatures.json","npcs.json"):
+    for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json","creatures.json","npcs.json","structures.json"):
         shutil.copy2(catalog_root/filename,runtime_catalogs/filename)
     putjson(runtime_catalogs/"skin_variants.json",{"species":PLAYER_ORIGINS,"hybrids":PLAYER_HYBRIDS})
     for block in BLOCK_TEXTURES:
