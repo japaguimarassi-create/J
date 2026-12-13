@@ -61,3 +61,8 @@ The resource pack now uses a material-aware pixel-art pass rather than a shared 
 Item icons use silhouettes tailored to their purpose: crystals and shards, forged ingots, glass vials, tuning tools, organic seeds and engraved seals. Character skins receive layered hair, face markings, textile weave, shoulder guards, trim, insignia, belts, boots and four visibly different style treatments per lineage or hybrid pairing. The pack includes a dedicated 128×128 icon.
 
 Visual validation checks palette richness, non-flat surfaces, icon dimensions and unique block artwork. These checks supplement the existing path, count and dimension contracts.
+
+
+### Animated material accents
+
+Seven signature blocks use subtle four-frame animations: ember glass, prism clusters, spirit moss, fungal growth, abyssal vents, resonant stone and rune-seal stone. Four item icons receive restrained animated glints. The vertical PNG frame stacks use Minecraft `.png.mcmeta` metadata and are embedded both in the resource pack and mod assets.

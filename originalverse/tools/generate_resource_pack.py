@@ -174,7 +174,7 @@ def save_animated(name,image,path,frames=4):
         stack.alpha_composite(frame,(0,frame_index*image.height))
     save(stack,path)
     metadata={"animation":{"frametime":8,"frames":[{"index":i,"time":8} for i in range(frames)]}}
-    Path(str(path)+".mcmeta").write_text(json.dumps(metadata,indent=2)+"\\n",encoding="utf-8")
+    Path(str(path)+".mcmeta").write_text(json.dumps(metadata,indent=2)+"\n",encoding="utf-8")
 def block_tex(name,path):
     image=_pixel_texture(name,32)
     if name in ANIMATED_BLOCKS:

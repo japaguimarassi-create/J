@@ -72,6 +72,19 @@ class ResourcePackContractTests(unittest.TestCase):
   self.assertGreater(len(skin.getcolors(4096) or []),10,"skin must contain layered garment and facial detail")
   block_files=list((self.pack/"assets/originalverse/textures/block").glob("*.png"))
   self.assertEqual(len({p.read_bytes() for p in block_files}),len(BLOCK_TEXTURES),"each block needs its own visual identity")
+  animated_blocks=("emberglass_block","prism_cluster","spirit_moss","fungal_growth","abyssal_vent","resonant_stone","rune_seal_block")
+  for name in animated_blocks:
+   texture=self.pack/"assets/originalverse/textures/block"/(name+".png")
+   with Image.open(texture) as image: self.assertEqual(image.size,(32,128),name)
+   meta=json.loads((self.pack/"assets/originalverse/textures/block"/(name+".png.mcmeta")).read_text())
+   self.assertEqual(len(meta["animation"]["frames"]),4,name)
+  for name in ("prism_core","spirit_essence_vial","void_fragment","awakening_ember"):
+   texture=self.pack/"assets/originalverse/textures/item"/(name+".png")
+   with Image.open(texture) as image: self.assertEqual(image.size,(32,128),name)
+   self.assertTrue((self.pack/"assets/originalverse/textures/item"/(name+".png.mcmeta")).is_file(),name)
+  self.assertTrue((self.mod/"assets/originalverse/textures/block/emberglass_block.png.mcmeta").is_file())
+  self.assertTrue((self.mod/"assets/originalverse/textures/item/prism_core.png.mcmeta").is_file())
+
  def test_zip_has_hybrid_and_npc_variants(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
   self.assertTrue(zipfile.is_zipfile(self.archive))
