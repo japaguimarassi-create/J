@@ -11,12 +11,14 @@
 - Server-side validation of IDs, lineage slots, hybrid compatibility and phenotype IDs.
 - Attribute preview for pure and hybrid ancestry.
 - Runtime JSON catalogs embedded by the resource generator, with startup consistency checks.
-- 296 deterministic PNG assets and automated resource/catalog contract tests.
+- 320 deterministic PNG assets, including 24 creature textures, with automated resource/catalog contract tests.
+- Server-side combat resources, combos, two usable techniques, frontal guard, dash and attribute application.
+- Registered NPC and hostile creature entity types, renderers, NPC dialogue actions and archetype-driven enemy effects.
 
 ## Explicitly not implemented yet
 
 - Automatic player-skin rendering or client-side profile synchronization.
-- Applying profile attributes to health, movement, damage, energy or combat.
+- Per-discipline independent energy pools, deep attribute progression and advanced weapon/style combo trees.
 - Energy-resource gameplay, techniques, combat styles as active combat logic, skill trees or transformations.
 - Quests/reputation, custom NPC entity AI, advanced world generation, recipe/balance pass, animated models or custom 3D geometry.
 
@@ -28,3 +30,12 @@ The expansion catalogs are authored data; they are not claims that every entry i
 2. Attributes connected to actual entity attributes and energy progression.
 3. Class/profession progression and gameplay hooks, independently balanced.
 4. Save-data migration/versioning, character creation UI and server configuration.
+
+
+## Runtime milestone — combat, NPCs and enemies
+
+The current branch adds basic attack combos, two server-authoritative techniques, frontal guard, dash, persistent energy/stamina, client HUD synchronization and base attribute modifiers.
+
+NPCs are spawned by administrators with \`/originalverse spawn npc <id>\`. Right-click opens role-specific actions. The hunt contract tracks three kills of OriginalVerse creature entities. Hostile archetypes are spawned with \`/originalverse spawn creature <id>\`; each has an ID, texture, size profile, signature hit effect, and boss-sized archetypes have a telegraphed area attack.
+
+Still pending: separate runtime reserves for each energy discipline, unique 3D silhouettes and animations, natural biome spawning and structures, weapon-specific hitboxes/styles, boss phases, quest chains and a complete balance pass.

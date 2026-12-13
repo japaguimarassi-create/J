@@ -10,9 +10,12 @@ OriginalVerse is an original fantasy/action sandbox mod built around species, li
 - 18 species and lineage definitions.
 - 13 independent energy disciplines, 32 classes and 24 professions.
 - 18 compatible hybrid pairs, each with four phenotype variants.
-- 296 generated PNGs: 48 block textures, 24 item icons, 72 base-species skins, 72 hybrid skins and 80 NPC skins.
+- 320 generated PNGs: 48 block textures, 24 item icons, 72 base-species skins, 72 hybrid skins, 80 NPC skins and 24 creature textures.
 - Expanded design catalogs: 24 talents, 20 mutations, 16 awakenings, 24 creature archetypes, 18 world regions, 20 equipment families and 18 combat styles.
 - Persistent player profile with species/lineage selection, hybrid ancestry, phenotype, class and profession.
+- Server-authoritative combat: basic hit combos, Technique I, Technique II, guard, dash, energy/stamina resources and combat HUD.
+- 20 NPC archetypes with dialogue, training, contracts, trade, healing, guidance and trial interactions.
+- 24 hostile creature archetypes with melee AI, individual IDs/textures, size-based stats, signature hit effects and boss wind-up attacks.
 - Server-validated commands and profile attribute preview; runtime hybrid IDs are matched against generated skin variants.
 - English and Brazilian Portuguese names; a shared asset generator keeps the standalone pack and mod assets aligned.
 
@@ -66,3 +69,28 @@ Visual validation checks palette richness, non-flat surfaces, icon dimensions an
 ### Animated material accents
 
 Seven signature blocks use subtle four-frame animations: ember glass, prism clusters, spirit moss, fungal growth, abyssal vents, resonant stone and rune-seal stone. Four item icons receive restrained animated glints. The vertical PNG frame stacks use Minecraft `.png.mcmeta` metadata and are embedded both in the resource pack and mod assets.
+
+
+## Combat controls
+
+The vanilla left mouse button remains the basic melee attack. Successful hits build a short combo chain; selected class roles and combo count slightly scale server-calculated damage.
+
+- **R** — Technique I: short-range strike against up to three visible nearby targets; costs 16 energy; 18-tick cooldown.
+- **F** — Technique II: forward energy wave against up to four visible targets; costs 34 energy; 75-tick cooldown.
+- **C** — Guard: toggle a frontal guard for up to 6 seconds; drains stamina while active.
+- **X** — Dash: directional evade; costs 22 stamina; 30-tick cooldown.
+- **K** — character screen; **J** — toggle HUD.
+
+The compact HUD includes touch-friendly action tiles. Remap all controls in Options → Controls → OriginalVerse.
+
+## NPCs and enemies
+
+Right-click an OriginalVerse NPC to open its action menu. Mentors offer training, quest NPCs issue a three-creature hunt contract, traders exchange emeralds for a lineage token, healers restore health for emeralds, guides explain controls, and trial NPCs summon a Void Sentinel.
+
+Administrators can spawn archetypes using:
+- \`/originalverse spawn npc <archetype_id>\`
+- \`/originalverse spawn creature <creature_id>\`
+
+The 24 creature definitions are loaded from \`data/catalogs/creatures.json\`. This beta uses an extensible shared humanoid rig with distinct textures, names, size/health/damage profiles, selected signature effects and a telegraphed area attack for boss-sized archetypes. It does not yet include 24 bespoke 3D models or natural biome/structure spawning.
+
+Combat requests contain only action IDs; the server validates resource costs, cooldowns, targets, damage and knockback. NPC interaction packets are validated against entity type, distance, loaded chunk and role permissions before any service is performed.
