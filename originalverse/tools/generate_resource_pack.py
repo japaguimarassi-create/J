@@ -27,91 +27,359 @@ def sh(c,n): return tuple(max(0,min(255,x+n)) for x in c)
 def mix(a,b,t): return tuple(int(a[i]*(1-t)+b[i]*t) for i in range(3))
 def save(im,p):
     p.parent.mkdir(parents=True,exist_ok=True); im.save(p,"PNG",optimize=True)
+def _dark(c, n=34):
+    return sh(c, -n)
+def _light(c, n=32):
+    return sh(c, n)
+def _theme(name, base):
+    n=name.lower()
+    if any(k in n for k in ("glass","crystal","prism")): return "crystal"
+    if any(k in n for k in ("ash","ciner","ember","fire")): return "ember"
+    if any(k in n for k in ("spirit","verdant","fung","moss","heartwood","grass","flower","spore")): return "living"
+    if any(k in n for k in ("abyss","tide","coral","pearl","vent")): return "tide"
+    if any(k in n for k in ("iron","ferro","ore","metal","plate","grate")): return "metal"
+    if any(k in n for k in ("rune","resonan","fracture","anchor","seal")): return "arcane"
+    if any(k in n for k in ("bone","marrow")): return "bone"
+    if any(k in n for k in ("wood","plank","timber")): return "wood"
+    return "stone"
+def _pixel_texture(name, size=32):
+    seed=sum((i+1)*ord(c) for i,c in enumerate(name))
+    rng=random.Random(seed)
+    theme=_theme(name,(90,90,90))
+    if theme=="ember": base=(91+seed%23,55+seed%17,48+seed%12)
+    elif theme=="crystal": base=(48+seed%25,99+seed%27,126+seed%25)
+    elif theme=="living": base=(57+seed%20,89+seed%25,57+seed%15)
+    elif theme=="tide": base=(37+seed%20,83+seed%25,102+seed%22)
+    elif theme=="metal": base=(75+seed%18,81+seed%18,91+seed%20)
+    elif theme=="arcane": base=(63+seed%20,54+seed%18,95+seed%25)
+    elif theme=="bone": base=(133+seed%20,119+seed%18,95+seed%20)
+    else: base=(83+seed%18,78+seed%17,76+seed%17)
+    image=Image.new("RGBA",(size,size),(0,0,0,0))
+    px=image.load()
+    for y in range(size):
+        for x in range(size):
+            wave=int(7*__import__("math").sin((x/size)*6.283*3+seed%9)
+                    +5*__import__("math").cos((y/size)*6.283*2+seed%7))
+            noise=rng.randrange(-8,9)
+            edge=-8 if x in (0,size-1) or y in (0,size-1) else 0
+            px[x,y]=sh(base,wave+noise+edge)+(255,)
+    d=ImageDraw.Draw(image)
+    d.rectangle((0,0,31,31),outline=_dark(base,42)+(255,))
+    d.line((1,1,30,1),fill=_light(base,45)+(255,))
+    d.line((1,1,1,30),fill=_light(base,25)+(255,))
+    d.line((2,30,30,30),fill=_dark(base,42)+(255,))
+    if theme=="ember":
+        for _ in range(4):
+            x=rng.randrange(5,28); y=rng.randrange(5,28)
+            points=[(x,y),(x+rng.choice((-3,-2,2,3)),y+4),(x+rng.choice((-4,3)),y+7),(x+rng.choice((-3,3)),y+11)]
+            d.line(points,fill=(31,25,29,255),width=3)
+            d.line(points,fill=(214,91+rng.randrange(30),48,255),width=1)
+            d.point((x,y),fill=(255,201,111,255))
+        for _ in range(18):
+            x,y=rng.randrange(2,30),rng.randrange(2,30)
+            d.point((x,y),fill=(255,169,83,255) if rng.random()<.45 else (40,31,32,255))
+    elif theme=="crystal":
+        for x,y in ((7,7),(23,8),(12,23),(25,25)):
+            d.polygon(((x,y-5),(x+3,y-1),(x+2,y+4),(x-2,y+5),(x-4,y)),fill=(35,82,113,255))
+            d.line((x,y-4,x-2,y+2),fill=(174,239,255,255),width=2)
+            d.line((x,y-4,x+3,y-1),fill=(104,198,224,255),width=1)
+        d.line((3,27,14,8,18,14,28,3),fill=(194,248,255,255),width=1)
+        for x,y in ((5,5),(27,16),(17,27)): d.point((x,y),fill=(255,255,255,255))
+    elif theme=="living":
+        for _ in range(4):
+            x,y=rng.randrange(4,26),rng.randrange(4,26)
+            d.line((x,y,x+2,y-3,x+5,y-4),fill=(31,69,47,255),width=2)
+            d.line((x+2,y-3,x+5,y-2),fill=(146,188,87,255),width=1)
+            d.ellipse((x+4,y-5,x+8,y-1),fill=(130,174,83,255))
+        for _ in range(24):
+            x,y=rng.randrange(2,30),rng.randrange(2,30)
+            d.point((x,y),fill=(183,207,111,255) if rng.random()<.55 else (34,67,43,255))
+    elif theme=="tide":
+        for y in (7,15,23):
+            d.arc((-8,y-6,23,y+9),180,350,fill=(118,201,200,255),width=2)
+            d.arc((10,y-4,40,y+10),185,350,fill=(24,59,84,255),width=2)
+        for x,y in ((7,7),(22,12),(14,25),(26,24)):
+            d.ellipse((x-2,y-2,x+2,y+2),fill=(68,148,157,255),outline=(152,225,216,255))
+    elif theme=="metal":
+        d.line((4,7,27,7),fill=(171,186,198,255),width=1)
+        d.line((4,8,27,8),fill=(43,49,60,255),width=1)
+        for x,y in ((5,5),(26,5),(5,26),(26,26)):
+            d.ellipse((x-1,y-1,x+1,y+1),fill=(29,33,43,255),outline=(190,190,177,255))
+        for _ in range(5):
+            x,y=rng.randrange(4,27),rng.randrange(10,27)
+            d.line((x,y,x+rng.randrange(2,6),y-rng.randrange(1,4)),fill=(150,163,173,255),width=1)
+    elif theme=="arcane":
+        d.polygon(((16,3),(27,16),(16,28),(4,16)),outline=(162,142,242,255),fill=(42,35,76,80))
+        d.ellipse((11,11,21,21),outline=(211,191,255,255),width=1)
+        d.line((16,5,16,27),fill=(190,168,255,255),width=1)
+        d.line((5,16,27,16),fill=(119,222,234,255),width=1)
+        d.polygon(((16,10),(19,16),(16,22),(13,16)),fill=(211,248,255,255))
+        for x,y in ((4,4),(27,4),(4,27),(27,27)): d.point((x,y),fill=(238,218,255,255))
+    elif theme=="bone":
+        for _ in range(5):
+            x,y=rng.randrange(4,27),rng.randrange(4,27)
+            d.ellipse((x-2,y-3,x+2,y+3),outline=(93,82,72,255),fill=(178,158,126,255))
+            d.point((x-1,y-2),fill=(235,218,179,255))
+        d.line((4,25,14,17,25,5),fill=(220,203,166,255),width=2)
+    elif theme=="wood":
+        for y in (5,10,17,23,28):
+            offset=rng.randrange(-2,3)
+            d.line((2,y,29,y+offset),fill=(52,52,40,255),width=1)
+            d.line((2,y+1,29,y+offset+1),fill=(151,118,74,255),width=1)
+        d.ellipse((12,11,20,18),outline=(53,47,37,255),width=1)
+        d.ellipse((14,12,18,16),outline=(171,136,85,255),width=1)
+    else:
+        for _ in range(28):
+            x,y=rng.randrange(2,30),rng.randrange(2,30)
+            d.rectangle((x,y,x+rng.choice((0,1,2)),y+rng.choice((0,1))),fill=sh(base,rng.choice((-32,-20,18,30)))+(255,))
+        if "brick" in name or "tile" in name:
+            for y in (10,21):
+                d.line((1,y,30,y),fill=(36,37,43,255),width=2)
+                d.line((1,y-1,30,y-1),fill=_light(base,24)+(255,),width=1)
+            d.line((15,1,15,10),fill=(40,39,43,255),width=2)
+            d.line((8,11,8,21),fill=(40,39,43,255),width=2)
+            d.line((23,22,23,30),fill=(40,39,43,255),width=2)
+    if any(k in name for k in ("ore","cluster","vent","growth")):
+        for _ in range(5):
+            x,y=rng.randrange(4,28),rng.randrange(4,28)
+            gem=(232,151,80,255) if theme in ("ember","metal") else (137,231,243,255)
+            d.polygon(((x,y-3),(x+2,y-1),(x+1,y+2),(x-2,y+2),(x-3,y-1)),fill=_dark(gem[:3],45)+(255,))
+            d.line((x,y-2,x+1,y),fill=gem,width=1)
+    return image
 def block_tex(name,path):
-    r=random.Random(sum(map(ord,name))); s=sum(map(ord,name))
-    base=(70+s%35,67+s*3%38,65+s*7%40)
-    if any(k in name for k in ("glass","prism","crystal")): base=(55,117,139)
-    elif any(k in name for k in ("spirit","verdant","fungal")): base=(58,102,68)
-    elif "ore" in name: base=(67,66,70)
-    elif "bone" in name: base=(147,133,112)
-    im=Image.new("RGBA",(32,32),sh(base,-16)+(255,)); d=ImageDraw.Draw(im); d.rectangle((1,1,30,30),fill=base+(255,))
-    for _ in range(105):
-        x,y=r.randrange(2,30),r.randrange(2,30); z=r.choice((1,1,2,3))
-        d.rectangle((x,y,min(30,x+z),min(30,y+z)),fill=sh(base,r.choice((-30,-18,14,25,39)))+(255,))
-    if "ore" in name:
-        for x,y in ((7,7),(21,11),(13,23),(25,25)):
-            d.polygon(((x,y-3),(x+3,y-1),(x+2,y+3),(x-2,y+2)),fill=(224,135,77,255)); d.point((x,y-2),fill=(255,220,155,255))
-    elif "brick" in name or "tiles" in name:
-        for y in (10,21): d.line((1,y,30,y),fill=sh(base,-42)+(255,))
-        d.line((15,1,15,10),fill=sh(base,-42)+(255,)); d.line((8,11,8,21),fill=sh(base,-42)+(255,)); d.line((22,22,22,30),fill=sh(base,-42)+(255,))
-    elif any(k in name for k in ("glass","prism","crystal")):
-        d.line((5,26,14,4,24,25),fill=(177,245,255,255),width=2); d.line((7,27,23,7),fill=(111,190,218,255),width=1)
-    elif "bone" in name: d.line((6,7,25,26),fill=(204,189,164,255),width=3); d.line((25,6,7,25),fill=(109,96,85,255),width=1)
-    else: d.line((3,27,14,17,27,4),fill=sh(base,42)+(255,),width=1)
-    save(im,path)
+    image=_pixel_texture(name,32)
+    save(image,path)
 def item_tex(name,path):
-    s=sum(map(ord,name)); c=(100+s%140,85+s*3%160,90+s*7%150)
-    im=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(im)
-    d.polygon(((16,2),(27,12),(24,25),(16,30),(6,23),(4,11)),fill=(20,24,34,255))
-    d.polygon(((16,4),(25,12),(22,23),(16,27),(8,21),(7,12)),fill=c+(255,))
-    d.polygon(((16,6),(21,12),(16,22),(11,13)),fill=sh(c,48)+(255,))
-    d.line((8,22,16,27,22,23),fill=(245,236,206,255),width=1)
-    if any(k in name for k in ("seal","sigil","token")):
-        d.ellipse((11,10,21,20),outline=(255,239,178,255),width=2); d.line((16,8,16,23),fill=(255,247,204,255),width=1)
-    elif any(k in name for k in ("spore","pearl")):
-        d.ellipse((11,10,21,20),fill=(220,249,211,255)); d.point((13,12),fill=(255,255,255,255))
-    else: d.line((11,16,21,16),fill=(255,249,218,255),width=2); d.line((16,11,16,21),fill=(255,249,218,255),width=2)
-    save(im,path)
+    seed=sum((i+1)*ord(c) for i,c in enumerate(name))
+    rng=random.Random(seed)
+    image=Image.new("RGBA",(32,32),(0,0,0,0)); d=ImageDraw.Draw(image)
+    light=(255,237,183,255); dark=(20,23,35,255)
+    base=(102+seed%90,75+seed*3%110,88+seed*7%120)
+    def jewel(cx=16,cy=15):
+        d.polygon(((cx,cy-13),(cx+9,cy-5),(cx+7,cy+8),(cx,cy+13),(cx-8,cy+7),(cx-10,cy-5)),fill=dark)
+        d.polygon(((cx,cy-10),(cx+7,cy-4),(cx+5,cy+6),(cx,cy+10),(cx-6,cy+5),(cx-7,cy-4)),fill=base+(255,))
+        d.polygon(((cx,cy-9),(cx+4,cy-4),(cx,cy+3),(cx-3,cy-3)),fill=_light(base,65)+(255,))
+        d.line((cx-6,cy+5,cx,cy+10,cx+5,cy+6),fill=light,width=1)
+    if any(k in name for k in ("ingot","refined","plate")):
+        d.polygon(((5,10),(22,5),(28,9),(25,22),(9,27),(4,22)),fill=dark)
+        d.polygon(((6,10),(22,7),(25,10),(22,20),(9,24),(7,21)),fill=base+(255,))
+        d.line((7,11,21,8,23,10),fill=_light(base,70)+(255,),width=2)
+        d.line((9,22,22,18),fill=_dark(base,55)+(255,),width=2)
+    elif any(k in name for k in ("vial","potion")):
+        d.rectangle((12,5,19,9),fill=(173,190,197,255),outline=dark)
+        d.polygon(((11,10),(20,10),(23,23),(19,28),(11,28),(8,23)),fill=dark)
+        d.polygon(((12,12),(19,12),(21,22),(18,26),(12,26),(10,22)),fill=base+(255,))
+        d.rectangle((12,17,19,19),fill=_light(base,45)+(255,))
+        d.line((13,13,14,16),fill=(255,255,255,255),width=2)
+    elif any(k in name for k in ("fork","chime","tuning")):
+        d.line((16,10,16,27),fill=dark,width=5)
+        d.line((16,11,16,26),fill=base+(255,),width=2)
+        d.line((8,4,8,15,16,19,24,15,24,4),fill=dark,width=5)
+        d.line((9,5,9,14,16,17,23,14,23,5),fill=_light(base,45)+(255,),width=2)
+    elif any(k in name for k in ("seed","spore","pearl")):
+        d.ellipse((6,5,26,27),fill=dark)
+        d.ellipse((8,6,24,25),fill=base+(255,))
+        d.ellipse((10,8,17,16),fill=_light(base,75)+(255,))
+        d.arc((10,10,23,24),200,330,fill=(255,255,240,255),width=2)
+        d.line((16,24,20,19),fill=_dark(base,45)+(255,),width=2)
+    elif any(k in name for k in ("fang","shard","fragment","scale")):
+        d.polygon(((17,2),(24,14),(21,24),(15,30),(12,19),(8,13)),fill=dark)
+        d.polygon(((17,4),(22,14),(19,23),(15,26),(13,18),(10,13)),fill=base+(255,))
+        d.polygon(((17,5),(19,14),(15,20),(13,14)),fill=_light(base,70)+(255,))
+        d.line((15,24,19,15),fill=light,width=1)
+    elif any(k in name for k in ("seal","sigil","token","rune")):
+        d.polygon(((16,2),(28,9),(28,23),(16,30),(4,23),(4,9)),fill=dark)
+        d.polygon(((16,5),(25,10),(25,21),(16,27),(7,21),(7,10)),fill=base+(255,))
+        d.ellipse((10,10,22,22),outline=light,width=2)
+        d.line((16,7,16,25),fill=light,width=1); d.line((8,16,24,16),fill=light,width=1)
+        d.polygon(((16,10),(20,16),(16,22),(12,16)),fill=_light(base,62)+(255,))
+    else:
+        jewel()
+        if "core" in name:
+            d.ellipse((12,11,20,19),outline=(255,249,216,255),width=1)
+            d.line((16,4,16,26),fill=(255,245,197,255),width=1)
+    for _ in range(4):
+        x,y=rng.choice(((5,7),(26,7),(5,25),(26,24)))
+        d.point((x,y),fill=light)
+    save(image,path)
 def skin_tex(name,palette,index,path):
     skin,hair,cloth,dark,accent=palette
-    ss,hh,cl,ch,al=sh(skin,-38),sh(hair,36),sh(cloth,25),sh(cloth,-24),sh(accent,35)
-    im=Image.new("RGBA",(64,64),(0,0,0,0)); d=ImageDraw.Draw(im)
-    def R(box,c): d.rectangle(box,fill=c+(255,))
-    R((8,8,15,15),skin); R((0,8,7,15),ss); R((16,8,23,15),ss); R((24,8,31,15),sh(skin,-12))
-    R((8,0,15,7),hair); R((16,0,23,7),hh); R((9,11,10,11),dark); R((13,11,14,11),dark)
-    R((11,12,12,13),ss); R((10,14,13,14),accent if index==3 else ss); R((8,8,15,9),hair)
-    if index==0: R((9,7,10,9),hh); R((13,6,14,9),hh)
-    elif index==1: R((8,8,9,15),hair); R((14,8,15,15),hair)
-    elif index==2: R((8,7,15,9),hh); R((10,6,11,9),hair)
-    else: R((8,8,15,10),dark); R((9,9,14,10),accent)
-    R((20,20,27,31),cloth); R((32,20,39,31),ch); R((16,20,19,31),ch); R((28,20,31,31),cl)
-    R((20,16,27,19),cl); R((28,16,35,19),ch); R((22,20,25,21),skin); R((20,22,27,23),accent)
-    R((23,24,24,30),dark); R((21,25,22,28),cl); R((25,25,26,28),al); R((20,30,27,31),dark)
-    R((44,20,47,31),cloth); R((40,20,43,31),ch); R((44,16,47,19),cl); R((36,52,39,63),cloth)
-    R((32,52,35,63),ch); R((36,48,39,51),cl); R((44,29,47,31),skin); R((36,61,39,63),skin)
-    R((44,23,47,24),accent); R((36,56,39,57),accent); R((4,20,7,31),dark); R((0,20,3,31),ch)
-    R((4,16,7,19),cl); R((20,52,23,63),dark); R((16,52,19,63),ch); R((20,48,23,51),cl)
-    R((0,29,7,31),accent if index in (1,3) else dark); R((16,61,23,63),accent if index in (1,3) else dark)
-    R((40,8,47,15),hair); R((48,8,55,15),hh); R((40,0,47,7),hh)
-    R((20,36,27,47),cl); R((32,36,39,47),ch); R((16,36,19,47),ch); R((28,36,31,47),accent)
-    R((20,32,27,35),accent); R((44,36,47,47),cl); R((40,36,43,47),ch)
-    R((52,52,55,63),cl); R((48,52,51,63),ch); R((4,36,7,47),dark); R((0,36,3,47),ch)
-    R((20,36,23,47),dark); R((16,36,19,47),ch); R((23,37,24,45),accent); R((44,39,47,40),al)
-    if "cinerian" in name or "ash" in name:
-        for x in (9,12,14): R((x,12,x,14),accent)
-    if "glass" in name or "prism" in name: R((9,10,10,12),al); R((13,10,14,12),al); R((22,26,22,28),al)
-    if "mycelian" in name or "verdant" in name: R((8,10,8,13),accent); R((15,10,15,13),accent); R((29,37,30,39),al)
-    if "hybrid" in name or index==3: R((10,10,10,14),accent); R((13,12,14,13),al); R((23,26,24,28),al)
-    if "azure_veil_mentor" in name:
-        R((8,11,15,12),dark); R((8,10,15,10),accent); R((22,25,25,26),accent)
-    if "crimson_curse_regent" in name:
-        R((9,10,10,14),accent); R((13,10,14,14),accent); R((21,25,22,29),accent); R((25,25,26,29),accent)
-    if "storm_oracle" in name:
-        R((8,10,15,11),accent); R((22,24,25,27),al)
-    if "void_crowned" in name:
-        R((8,8,15,9),dark); R((9,10,14,12),accent); R((23,25,24,29),accent)
-    if index==0: R((8,11,15,12),dark); R((8,10,15,10),accent)
-    elif index==1: R((20,24,21,27),al); R((26,24,27,27),al)
-    elif index==2: R((8,13,15,14),sh(skin,-52)); R((20,27,27,28),accent)
-    else: R((8,10,15,11),accent); R((20,24,27,25),al); R((44,22,47,23),al)
-    save(im,path)
+    rng=random.Random(sum((i+1)*ord(c) for i,c in enumerate(name)))
+    skin_shadow=sh(skin,-34); skin_light=sh(skin,24)
+    hair_light=sh(hair,38); cloth_light=sh(cloth,32); cloth_shadow=sh(cloth,-30)
+    accent_light=sh(accent,42); accent_dark=sh(accent,-52)
+    image=Image.new("RGBA",(64,64),(0,0,0,0)); d=ImageDraw.Draw(image)
+    def rect(box,color): d.rectangle(box,fill=color+(255,))
+    def line(points,color,width=1): d.line(points,fill=color+(255,),width=width)
+    def texture_box(box,base):
+        x1,y1,x2,y2=box
+        for y in range(y1,y2+1):
+            for x in range(x1,x2+1):
+                if (x*3+y*5+index)%7==0: d.point((x,y),fill=sh(base,16)+(255,))
+                elif (x+y+index)%11==0: d.point((x,y),fill=sh(base,-17)+(255,))
+    # Head base, face, neck and layered hair.
+    rect((8,0,15,7),hair); rect((0,8,7,15),skin_shadow); rect((8,8,15,15),skin)
+    rect((16,8,23,15),skin_shadow); rect((24,8,31,15),skin_light)
+    rect((8,8,15,9),hair); rect((8,7,15,7),hair_light)
+    rect((9,10,10,10),dark); rect((13,10,14,10),dark)
+    rect((9,11,9,11),accent); rect((14,11,14,11),accent)
+    rect((11,12,12,13),skin_shadow); rect((10,14,13,14),skin_shadow)
+    rect((8,8,15,8),hair); rect((40,8,47,15),hair)
+    rect((40,8,47,9),hair_light); rect((40,14,47,15),dark)
+    if index==0:
+        rect((9,6,10,9),hair_light); rect((13,5,14,9),hair_light)
+    elif index==1:
+        rect((8,8,9,15),hair); rect((14,8,15,15),hair); rect((41,10,42,14),hair_light)
+    elif index==2:
+        rect((8,7,15,8),hair_light); rect((10,5,11,9),hair); rect((42,8,45,9),accent_dark)
+    else:
+        rect((8,8,15,10),dark); rect((9,9,14,10),accent); rect((42,10,45,12),accent_light)
+    # Torso and back.
+    rect((20,20,27,31),cloth); rect((32,20,39,31),cloth_shadow)
+    rect((20,16,27,19),skin); rect((28,16,35,19),skin_shadow)
+    rect((22,20,25,21),skin_shadow); rect((20,22,27,23),cloth_light)
+    texture_box((20,24,27,30),cloth)
+    rect((21,24,21,29),cloth_shadow); rect((26,24,26,29),cloth_shadow)
+    rect((23,24,24,29),dark); rect((23,25,24,26),accent)
+    rect((20,30,27,31),dark); rect((32,20,39,22),cloth_light)
+    line((33,24,38,28),accent_light,1); line((33,28,38,24),accent_dark,1)
+    # Waist sash, insignia and tailoring.
+    rect((20,29,27,30),accent); rect((22,28,25,30),accent_light)
+    rect((23,29,24,30),dark); rect((21,31,26,31),dark)
+    # Arms and arm guards.
+    rect((44,20,47,31),cloth); rect((40,20,43,31),cloth_shadow)
+    rect((44,16,47,19),cloth_light); rect((40,16,43,19),cloth)
+    rect((44,23,47,24),accent); rect((40,23,43,24),accent_dark)
+    rect((44,29,47,31),skin); rect((40,29,43,31),skin_shadow)
+    texture_box((44,25,47,28),cloth)
+    rect((36,52,39,63),cloth); rect((32,52,35,63),cloth_shadow)
+    rect((36,48,39,51),cloth_light); rect((32,48,35,51),cloth)
+    rect((36,56,39,57),accent); rect((32,56,35,57),accent_dark)
+    rect((36,61,39,63),skin); rect((32,61,35,63),skin_shadow)
+    # Legs, boots and knee guards.
+    rect((20,52,23,63),dark); rect((16,52,19,63),cloth_shadow)
+    rect((20,48,23,51),cloth_light); rect((16,48,19,51),cloth)
+    rect((20,56,23,58),accent); rect((16,56,19,58),accent_dark)
+    rect((20,61,23,63),skin); rect((16,61,19,63),skin_shadow)
+    rect((0,20,3,31),cloth_shadow); rect((4,20,7,31),cloth)
+    rect((4,16,7,19),cloth_light); rect((0,16,3,19),cloth)
+    rect((0,29,7,31),dark); rect((1,29,6,30),accent)
+    # Head overlay, shoulder mantle and outer armor details.
+    rect((40,8,47,15),hair); rect((40,8,47,9),hair_light)
+    rect((40,13,47,15),dark if index!=3 else accent_dark)
+    rect((41,10,42,11),accent); rect((45,10,46,11),accent)
+    rect((40,20,47,21),cloth_light); rect((40,22,41,27),accent_dark)
+    rect((46,22,47,27),accent_light); rect((40,28,47,30),dark)
+    rect((32,36,39,47),cloth_shadow); rect((20,36,27,47),cloth)
+    texture_box((20,36,27,46),cloth)
+    rect((20,36,27,37),cloth_light); rect((20,45,27,46),accent)
+    rect((22,38,25,42),dark); rect((23,39,24,41),accent_light)
+    rect((32,36,39,38),accent); rect((34,39,37,44),dark)
+    rect((35,40,36,43),accent_light)
+    # Species visual signatures.
+    low=name.lower()
+    theme=_theme(name,cloth)
+    if "hybrid" in low:
+        rect((8,10,11,15),skin_light); rect((12,10,15,15),skin_shadow)
+        rect((20,24,23,29),accent); rect((24,24,27,29),accent_light)
+        line((21,25,26,28),accent_dark,1)
+    if theme=="ember":
+        line((8,12,10,14,12,12,14,14),accent,1)
+        rect((22,24,22,27),accent_light); rect((25,26,25,29),accent_dark)
+        rect((42,22,43,24),accent); rect((46,25,47,27),accent_light)
+    elif theme=="crystal":
+        d.polygon(((11,8),(13,10),(11,13),(9,10)),fill=accent_light+(255,))
+        rect((23,25,24,27),accent_light); rect((34,40,36,42),accent_light)
+        line((41,22,43,24,45,22),accent_light,1)
+    elif theme=="living":
+        line((8,12,10,10,12,12,14,10),accent,1)
+        rect((21,25,22,27),accent_light); rect((25,26,26,28),accent)
+        d.ellipse((34,39,37,42),outline=accent_light,width=1)
+    elif theme=="tide":
+        line((9,13,11,11,13,13,15,11),accent_light,1)
+        rect((22,25,25,26),accent); rect((41,24,42,27),accent_light)
+        d.arc((33,38,38,44),190,350,fill=accent_light+(255,),width=1)
+    elif theme=="metal":
+        rect((20,22,21,27),accent_light); rect((26,22,27,27),accent_dark)
+        for x,y in ((21,22),(26,22),(41,22),(46,22)): d.point((x,y),fill=(225,228,221,255))
+    elif theme=="arcane":
+        d.polygon(((12,9),(14,12),(12,15),(10,12)),fill=accent_light+(255,))
+        line((22,24,24,26,26,24),accent_light,1)
+        rect((34,40,37,43),accent_light)
+    elif theme=="bone":
+        line((9,12,11,10,13,12,15,10),accent_light,1)
+        rect((22,25,25,27),accent_light); rect((42,24,45,26),accent_dark)
+    elif theme=="wood":
+        line((21,25,23,23,25,25),accent_light,1)
+        line((33,27,35,29,37,27),accent_dark,1)
+    # Distinct details for each visual slot.
+    if index==0:
+        rect((21,22,22,23),accent_light); rect((25,22,26,23),accent_light)
+        line((21,34,26,34),accent,1)
+    elif index==1:
+        rect((20,20,22,22),accent_light); rect((25,20,27,22),accent_light)
+        rect((21,25,26,26),accent_dark); rect((22,27,25,28),accent_light)
+        line((40,21,47,21),accent_light,1)
+    elif index==2:
+        line((20,24,27,24),accent_light,1); line((20,27,27,27),accent_dark,1)
+        rect((34,40,37,43),accent_light); rect((41,24,46,25),accent,1)
+    else:
+        rect((8,10,15,11),accent_dark); rect((9,12,14,13),accent_light)
+        d.polygon(((23,22),(26,25),(23,28),(20,25)),fill=accent_light+(255,))
+        rect((40,22,47,23),accent_light); rect((40,28,47,29),accent)
+        for x,y in ((21,21),(26,21),(21,30),(26,30)): d.point((x,y),fill=(255,250,223,255))
+    # Hybrid visual split, mutation marks and character-specific ornaments.
+    if "hybrid" in low:
+        for y in range(10,16):
+            d.point((11,y),fill=accent_light+(255,))
+            d.point((12,y),fill=skin_shadow+(255,))
+        line((20,23,27,28),accent_light,1)
+    if any(k in low for k in ("mentor","oracle","scholar")):
+        line((8,10,15,10),accent_light,2)
+        rect((21,20,26,21),accent_light); rect((23,22,24,24),accent,1)
+    if any(k in low for k in ("regent","oni","crowned","warden")):
+        rect((9,8,14,9),accent_dark); rect((10,6,13,7),accent)
+        rect((22,23,25,25),accent_light)
+    if "azure_veil_mentor" in low:
+        rect((8,10,15,12),dark); rect((9,10,14,10),accent_light)
+        rect((22,24,25,26),accent_light)
+    if "crimson_curse_regent" in low:
+        rect((9,10,10,14),accent); rect((13,10,14,14),accent)
+        rect((21,24,22,28),accent_light); rect((25,24,26,28),accent_light)
+    # A restrained pixel highlight makes every skin read as a crafted garment.
+    for x,y in ((20,20),(27,20),(20,31),(27,31),(44,20),(47,20),(36,52),(39,52)):
+        d.point((x,y),fill=accent_light+(255,))
+    save(image,path)
+def make_pack_icon(path):
+    image=Image.new("RGBA",(128,128),(8,13,26,255))
+    d=ImageDraw.Draw(image)
+    for r in range(58,4,-1):
+        t=(58-r)/58
+        c=(int(11+18*t),int(24+42*t),int(42+72*t))
+        d.ellipse((64-r,64-r,64+r,64+r),fill=c+(255,))
+    d.ellipse((17,17,111,111),outline=(79,214,213,255),width=3)
+    d.ellipse((25,25,103,103),outline=(47,114,169,255),width=2)
+    d.polygon(((64,15),(94,45),(64,113),(34,45)),fill=(20,42,71,255),outline=(137,235,255,255))
+    d.polygon(((64,23),(85,47),(64,94),(43,47)),fill=(51,137,170,255),outline=(213,251,255,255))
+    d.polygon(((64,27),(75,47),(64,68),(53,47)),fill=(164,246,239,255))
+    d.line((64,16,64,112),fill=(240,255,230,255),width=2)
+    d.line((33,64,95,64),fill=(255,219,145,255),width=2)
+    for angle in range(0,360,45):
+        import math
+        x=int(64+48*math.cos(math.radians(angle)))
+        y=int(64+48*math.sin(math.radians(angle)))
+        d.ellipse((x-2,y-2,x+2,y+2),fill=(255,222,151,255))
+    d.ellipse((60,60,68,68),fill=(255,249,211,255))
+    path.parent.mkdir(parents=True,exist_ok=True)
+    image.save(path,"PNG",optimize=True)
 def generate_resource_pack(pack_dir,mod_dir,archive):
     pack_dir,mod_dir,archive=Path(pack_dir),Path(mod_dir),Path(archive)
     for p in (pack_dir,mod_dir):
         if p.exists(): shutil.rmtree(p)
         p.mkdir(parents=True,exist_ok=True)
     (pack_dir/"pack.mcmeta").write_text(json.dumps({"pack":{"pack_format":15,"description":"OriginalVerse Beta 0.0.1 — expanded original textures and skins"}},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (pack_dir/"README.txt").write_text("OriginalVerse Resource Pack — Minecraft Java 1.20.1\n48 block textures, 24 item icons and 224 character skins.\nPlayer skins are manual cosmetics in this beta. NPC skins are registered resources for future entity renderers.\nIncludes original azure blindfolded mentor and crimson curse-regent visual families.\n",encoding="utf-8")
+    make_pack_icon(pack_dir/"pack.png")
+    (pack_dir/"README.txt").write_text("OriginalVerse Resource Pack — Minecraft Java 1.20.1\nA handcrafted pixel-art identity for a living fantasy world.\n48 material-aware block textures, 24 individually designed item icons and 224 character skins.\nBlocks use distinct ember, crystal, living, tide, metal, arcane, bone and stone surface languages.\nPlayer skins are currently selectable cosmetics after the character renderer integration. NPC skins are prepared for entity renderers.\nAll artwork is original and generated specifically for OriginalVerse.\n",encoding="utf-8")
     def putjson(path,data):
         path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     catalog_root=Path(__file__).resolve().parents[1]/"data"/"catalogs"
@@ -205,7 +473,7 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
     pt_items={"cinerary_core":"Núcleo Cinerário","cinerary_shard":"Fragmento Cinerário","spirit_shard":"Fragmento Espiritual","rune_seal":"Selo Rúnico","prism_fragment":"Fragmento Prismático","abyssal_pearl":"Pérola Abissal","ferrous_ingot":"Lingote Ferroso","resonant_chime":"Sino Ressonante","mycelium_spore":"Esporo Miceliano","lineage_token":"Token de Linhagem","hybrid_sigil":"Sigilo Híbrido","awakening_ember":"Brasa do Despertar"}
     for k,v in item_labels.items(): pt["item.originalverse."+k]=pt_items.get(k,v)
     putjson(mod_dir/"assets/originalverse/lang/pt_br.json",pt)
-    putjson(mod_dir/"pack.mcmeta",{"pack":{"pack_format":15,"description":"OriginalVerse embedded textures"}})
+    putjson(mod_dir/"pack.mcmeta",{"pack":{"pack_format":15,"description":"OriginalVerse — Living Realms pixel-art pack"}})
     archive.parent.mkdir(parents=True,exist_ok=True)
     if archive.exists(): archive.unlink()
     with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
