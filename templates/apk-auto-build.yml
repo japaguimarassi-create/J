@@ -1,0 +1,68 @@
+name: Auto Compile APKs
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile Android projects
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mapfile -t wrappers < <(find . -type f -name gradlew -not -path '*/.gradle/*' -not -path '*/build/*' | sort)
+          if [ "${#wrappers[@]}" -eq 0 ]; then
+            echo "::error::No Gradle wrapper (gradlew) found."
+            exit 1
+          fi
+          mkdir -p apkauto-artifacts
+          built=0
+          for wrapper in "${wrappers[@]}"; do
+            project_dir="$(dirname "$wrapper")"
+            echo "::group::Building $project_dir"
+            chmod +x "$wrapper"
+            (
+              cd "$project_dir"
+              ./gradlew --no-daemon assembleDebug
+            )
+            while IFS= read -r -d '' apk; do
+              name="$(basename "$project_dir")"
+              target="apkauto-artifacts/${name}-$(basename "$apk")"
+              cp "$apk" "$target"
+              built=$((built + 1))
+            done < <(find "$project_dir" -type f -path '*/build/outputs/apk/*/*.apk' -print0)
+            echo "::endgroup::"
+          done
+          if [ "$built" -eq 0 ]; then
+            echo "::error::Gradle ran, but no APK was produced."
+            exit 1
+          fi
+          echo "APK files produced: $built"
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-apks
+          path: apkauto-artifacts/*.apk
+          if-no-files-found: error
+          retention-days: 14
