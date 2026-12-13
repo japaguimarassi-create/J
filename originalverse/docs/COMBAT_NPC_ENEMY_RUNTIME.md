@@ -44,3 +44,8 @@ Four block-built structures are available by operator command:
 - \`lumen_shrine\`: quartz healing shrine with a Spirit Medic.
 
 Use \`/originalverse structures\` to list them, then \`/originalverse structure <id>\` to build ahead of the player. The service checks world height, world border and loaded chunks before placing blocks. These are command-built beta set pieces; natural biome distribution and jigsaw/template world generation remain separate future work.
+
+
+## Structure blueprints
+
+`structures.json` defines four command-built set pieces. `/originalverse structures` lists blueprint IDs; `/originalverse structure <id>` builds one a few blocks in front of the operator and spawns its linked NPCs or enemies. The builder checks world height, world border and loaded chunks before placement. The current implementation uses explicit block layouts rather than natural jigsaw/worldgen placement.
