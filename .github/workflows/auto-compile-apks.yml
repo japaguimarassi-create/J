@@ -1,68 +1,62 @@
-name: Auto Compile APKs
+name: APKAuto Engine Validation
 
 on:
   push:
     branches:
-      - "**"
+      - automation/apk-auto-compile
   pull_request:
+    branches:
+      - automation/apk-auto-compile
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  compile:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          distribution: temurin
-          java-version: "17"
+          python-version: '3.x'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Validate shell script
+        run: bash -n apkauto
 
-      - name: Compile Android projects
+      - name: Validate Python engine
+        run: python -m py_compile .github/scripts/apkauto-ci.py
+
+      - name: Test project discovery and source-only bootstrap
         shell: bash
         run: |
           set -Eeuo pipefail
-          mapfile -t wrappers < <(find . -type f -name gradlew -not -path '*/.gradle/*' -not -path '*/build/*' | sort)
-          if [ "${#wrappers[@]}" -eq 0 ]; then
-            echo "::error::No Gradle wrapper (gradlew) found."
-            exit 1
-          fi
-          mkdir -p apkauto-artifacts
-          built=0
-          for wrapper in "${wrappers[@]}"; do
-            project_dir="$(dirname "$wrapper")"
-            echo "::group::Building $project_dir"
-            chmod +x "$wrapper"
-            (
-              cd "$project_dir"
-              ./gradlew --no-daemon assembleDebug
-            )
-            while IFS= read -r -d '' apk; do
-              name="$(basename "$project_dir")"
-              target="apkauto-artifacts/${name}-$(basename "$apk")"
-              cp "$apk" "$target"
-              built=$((built + 1))
-            done < <(find "$project_dir" -type f -path '*/build/outputs/apk/*/*.apk' -print0)
-            echo "::endgroup::"
-          done
-          if [ "$built" -eq 0 ]; then
-            echo "::error::Gradle ran, but no APK was produced."
-            exit 1
-          fi
-          echo "APK files produced: $built"
-
-      - name: Upload APKs
-        uses: actions/upload-artifact@v4
-        with:
-          name: compiled-apks
-          path: apkauto-artifacts/*.apk
-          if-no-files-found: error
-          retention-days: 14
+          test_root="$(mktemp -d)"
+          trap 'rm -rf "$test_root"' EXIT
+          mkdir -p "$test_root/sample/app/src/main/java/com/example/sample"
+          cat > "$test_root/sample/app/src/main/AndroidManifest.xml" <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.example.sample">
+            <application android:label="Sample" />
+          </manifest>
+          EOF
+          cat > "$test_root/sample/app/src/main/java/com/example/sample/Main.java" <<'EOF'
+          package com.example.sample;
+          public final class Main {}
+          EOF
+          (cd "$test_root/sample" && python "$GITHUB_WORKSPACE/.github/scripts/apkauto-ci.py" detect > "$test_root/detect.log")
+          grep -q 'Android source-only projects: 1' "$test_root/detect.log"
+          (cd "$test_root/sample" && python - "$GITHUB_WORKSPACE/.github/scripts/apkauto-ci.py" <<'PY'
+          import runpy, sys
+          engine = runpy.run_path(sys.argv[1])
+          items = list(engine['files']())
+          assert engine['scaffold'](engine['ROOT'], items)
+          root = engine['ROOT']
+          assert (root / 'settings.gradle').is_file()
+          assert (root / 'app' / 'build.gradle').is_file()
+          assert (root / 'app' / 'src' / 'main' / 'AndroidManifest.xml').is_file()
+          assert any((root / 'app' / 'src' / 'main' / 'java').rglob('Main.java'))
+          PY
+          )
