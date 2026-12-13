@@ -78,5 +78,21 @@
   {
     "id": "architect",
     "name": "Architect"
+  },
+  {
+    "id": "jeweler",
+    "name": "Jeweler"
+  },
+  {
+    "id": "fisher",
+    "name": "Fisher"
+  },
+  {
+    "id": "scribe",
+    "name": "Scribe"
+  },
+  {
+    "id": "relic_appraiser",
+    "name": "Relic Appraiser"
   }
 ]
