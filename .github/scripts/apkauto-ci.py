@@ -171,9 +171,14 @@ def report_detection(items):
     flutter, node = frameworks(items)
     sources = source_roots(items, builds)
     no_wrapper = [p for p in builds if not (p / 'gradlew').is_file()]
-    version = gradle_version(no_wrapper[0], items) if no_wrapper else 'wrapper'
-    if not builds and (flutter or node):
+    if no_wrapper:
+        version = gradle_version(no_wrapper[0], items)
+    elif builds:
+        version = 'wrapper'
+    elif flutter or node:
         version = 'current'
+    else:
+        version = '8.13'
     outputs = {'gradle_version': version, 'has_flutter': str(bool(flutter)).lower(), 'has_node': str(bool(node)).lower(), 'has_gradle': str(bool(builds or sources)).lower()}
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
