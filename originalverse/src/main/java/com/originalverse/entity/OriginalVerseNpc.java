@@ -70,14 +70,14 @@ public final class OriginalVerseNpc extends PathfinderMob {
     public String getSkinVariant() { return this.entityData.get(VARIANT); }
 
     @Override
-    protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putString("originalverse_npc", getArchetype());
         tag.putString("originalverse_npc_skin", getSkinVariant());
     }
 
     @Override
-    protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         setArchetype(tag.getString("originalverse_npc"));
         if (tag.contains("originalverse_npc_skin")) this.entityData.set(VARIANT, tag.getString("originalverse_npc_skin"));
