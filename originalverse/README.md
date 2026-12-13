@@ -16,7 +16,7 @@ OriginalVerse is an original fantasy/action sandbox mod built around species, li
 - Server-authoritative combat: basic hit combos, Technique I, Technique II, guard, dash, energy/stamina resources and combat HUD.
 - 20 NPC archetypes with dialogue, training, contracts, trade, healing, guidance and trial interactions.
 - 24 hostile creature archetypes with melee AI, individual IDs/textures, size-based stats, signature hit effects and boss wind-up attacks.
-- Server-validated commands and profile attribute preview; runtime hybrid IDs are matched against generated skin variants.
+- Server-validated commands, active base attribute modifiers and runtime hybrid compatibility checks.
 - English and Brazilian Portuguese names; a shared asset generator keeps the standalone pack and mod assets aligned.
 
 ## Character commands
@@ -31,7 +31,7 @@ OriginalVerse is an original fantasy/action sandbox mod built around species, li
 
 The profile is stored in player persistent NBT and copied on player replacement. Pure and hybrid ancestry choices are validated against the project catalogs. Classes and professions are separate from ancestry.
 
-This is a technical gameplay milestone, not a complete character system. Attribute values are currently descriptive and do not yet change combat or movement. The selected phenotype resolves to the correct texture resource key, but automatic player-skin rendering and client synchronization are not implemented yet. Energy-resource gameplay, combat techniques, transformations, custom NPC entities, advanced world generation and balanced progression remain future milestones.
+This is a first playable gameplay slice, not the final combat design. Species vitality/agility and selected class roles now affect base health, movement, damage or armor. Combat uses a shared energy reserve and stamina pool; the thirteen disciplines do not yet have separate runtime economies. Player skin auto-rendering and profile client synchronization are still pending. Unique creature models, deeper enemy behaviors, quest chains, transformations, weapon hitboxes and balance remain future milestones.
 
 ## Build
 
@@ -43,7 +43,7 @@ The standalone pack is generated at `build/distributions/OriginalVerse-Resource-
 
 ## Install
 
-Use a Forge 1.20.1 profile and put the generated jar in the mods folder. The external resource pack is optional because matching block, item and player textures are embedded in the jar. NPC skins are included for future entity renderers; the beta does not yet add custom NPC entities.
+Use a Forge 1.20.1 profile and put the generated jar in the mods folder. The external resource pack is optional because matching block, item and player textures are embedded in the jar. NPC and hostile creature entities are included in the beta, using shared base models with archetype-specific skins and stats.
 
 See `BETA_STATUS.md`, `docs/VARIETY_AND_CONTENT_RULES.md`, `docs/PLAYER_PROFILE_RUNTIME.md` and `data/catalogs/EXPANSION_GUIDE.md`.
 
