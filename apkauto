@@ -1,52 +1,165 @@
-#!/data/data/com.termux/files/usr/bin/bash
+#!/usr/bin/env bash
 set -Eeuo pipefail
 
+APK_AUTO_VERSION="2.0.0"
 OWNER="japaguimarassi-create"
 REPO="J"
 BRANCH="automation/apk-auto-compile"
-RAW="https://raw.githubusercontent.com/$OWNER/$REPO/$BRANCH"
+RAW="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}"
 WORKFLOW_PATH=".github/workflows/apk-auto-build.yml"
+HELPER_PATH=".github/scripts/apkauto-ci.py"
 
 usage() {
   cat <<'EOF'
-apkauto init   Add GitHub Actions APK auto-build workflow to this project
-apkauto build  Build APKs locally using every Gradle wrapper found
-apkauto help   Show this help
+apkauto 2.0.0
+
+Commands:
+  apkauto init       Install the cloud APK build workflow and build engine
+  apkauto doctor     Detect Android projects and explain missing components
+  apkauto build      Build locally when possible, otherwise use GitHub Actions
+  apkauto build --cloud  Force a GitHub Actions build
+  apkauto update     Update the apkauto command itself
+  apkauto version    Show the installed version
+  apkauto help       Show this help
+
+The cloud builder supports Gradle Android projects, Flutter, Capacitor,
+Cordova and Expo Android projects. It can also generate temporary Gradle
+configuration for source-only Android projects that contain a manifest
+and Java/Kotlin source files.
 EOF
 }
 
-command="${1:-help}"
+fail() {
+  printf 'APKAuto: %s\n' "$*" >&2
+  exit 1
+}
 
+require_curl() {
+  command -v curl >/dev/null 2>&1 || fail "curl is required. Install it with: pkg install curl -y"
+}
+
+install_remote_file() {
+  local url="$1"
+  local destination="$2"
+  local temporary="${destination}.apkauto-tmp"
+  mkdir -p "$(dirname "$destination")"
+  rm -f "$temporary"
+  curl -fLsS --retry 3 --retry-delay 2 "$url" -o "$temporary" || {
+    rm -f "$temporary"
+    fail "Download failed: $url"
+  }
+  test -s "$temporary" || fail "Downloaded file is empty: $url"
+  mv "$temporary" "$destination"
+}
+
+init_project() {
+  require_curl
+  install_remote_file "$RAW/templates/apk-auto-build.yml" "$WORKFLOW_PATH"
+  install_remote_file "$RAW/.github/scripts/apkauto-ci.py" "$HELPER_PATH"
+  chmod 755 "$HELPER_PATH"
+  printf '\nAPKAuto cloud engine installed.\n'
+  printf 'Next: commit and push these two files to the project repository.\n'
+  printf 'The workflow will then run automatically on pushes and pull requests.\n'
+}
+
+update_self() {
+  require_curl
+  local destination
+  destination="$(command -v apkauto || printf '%s' "$0")"
+  install_remote_file "$RAW/apkauto" "$destination"
+  chmod 755 "$destination"
+  printf 'APKAuto updated at %s\n' "$destination"
+}
+
+run_doctor() {
+  if [ -f "$HELPER_PATH" ] && command -v python3 >/dev/null 2>&1; then
+    python3 "$HELPER_PATH" detect
+    return
+  fi
+  printf 'APKAuto build engine is not installed in this project.\n'
+  printf 'Run: apkauto init\n\n'
+  printf 'Basic project markers found:\n'
+  find . \
+    \( -type d \( -name .git -o -name .gradle -o -name build -o -name node_modules -o -name .dart_tool \) -prune \) -o \
+    \( -type f \( -name gradlew -o -name settings.gradle -o -name settings.gradle.kts -o -name build.gradle -o -name build.gradle.kts -o -name AndroidManifest.xml -o -name pubspec.yaml -o -name capacitor.config.ts -o -name capacitor.config.json -o -name config.xml -o -name package.json \) -print \) 2>/dev/null | head -80
+}
+
+cloud_build() {
+  command -v git >/dev/null 2>&1 || fail "git is required for a cloud build."
+  command -v gh >/dev/null 2>&1 || fail "GitHub CLI is required for automatic cloud builds. Install it with: pkg install gh -y"
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || fail "This folder is not a Git repository."
+  gh auth status >/dev/null 2>&1 || fail "Sign in first with: gh auth login"
+  [ -f "$WORKFLOW_PATH" ] || fail "Workflow missing. Run 'apkauto init' first."
+  git ls-files --error-unmatch "$WORKFLOW_PATH" >/dev/null 2>&1 || fail "Workflow is not committed yet. Run: git add .github/workflows/apk-auto-build.yml .github/scripts/apkauto-ci.py && git commit -m 'Add APKAuto build workflow' && git push"
+  local current_branch run_id attempt
+  current_branch="$(git branch --show-current)"
+  [ -n "$current_branch" ] || fail "Could not detect the current Git branch."
+  printf 'Starting GitHub Actions build for branch: %s\n' "$current_branch"
+  gh workflow run apk-auto-build.yml --ref "$current_branch"
+  run_id=""
+  for attempt in $(seq 1 30); do
+    run_id="$(gh run list --workflow apk-auto-build.yml --branch "$current_branch" --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+    [ -n "$run_id" ] && break
+    sleep 2
+  done
+  [ -n "$run_id" ] || fail "Workflow was dispatched, but its run ID could not be found. Check the repository Actions page."
+  gh run watch "$run_id" --exit-status || fail "Cloud build failed. Open the run with: gh run view $run_id --log-failed"
+  mkdir -p apkauto-output
+  gh run download "$run_id" --dir apkauto-output || fail "Build passed, but artifact download failed."
+  printf '\nCloud build finished. APKs and build logs, when present, are in apkauto-output/.\n'
+}
+
+local_build() {
+  [ -f "$HELPER_PATH" ] || {
+    printf 'Build engine missing. Run apkauto init first.\n' >&2
+    return 1
+  }
+  command -v python3 >/dev/null 2>&1 || fail "python3 is required. Install it with: pkg install python -y"
+  python3 "$HELPER_PATH" detect
+  local has_gradle_wrapper="false"
+  if find . -type f -name gradlew -not -path '*/.gradle/*' -not -path '*/build/*' -print -quit 2>/dev/null | grep -q .; then
+    has_gradle_wrapper="true"
+  fi
+  if [ "$has_gradle_wrapper" = "true" ] || command -v gradle >/dev/null 2>&1; then
+    if [ -n "${ANDROID_HOME:-}" ] || [ -n "${ANDROID_SDK_ROOT:-}" ] || command -v sdkmanager >/dev/null 2>&1; then
+      python3 "$HELPER_PATH" build
+      return $?
+    fi
+  fi
+  return 1
+}
+
+command="${1:-help}"
 case "$command" in
   init)
-    mkdir -p "$(dirname "$WORKFLOW_PATH")"
-    curl -fL "$RAW/templates/apk-auto-build.yml" -o "$WORKFLOW_PATH"
-    printf 'Installed workflow: %s\n' "$WORKFLOW_PATH"
-    printf 'Commit and push this project; GitHub Actions will compile APKs on each push.\n'
+    init_project
+    ;;
+  doctor|diagnose)
+    run_doctor
     ;;
   build)
-    mapfile -t wrappers < <(find . -type f -name gradlew -not -path '*/.gradle/*' -not -path '*/build/*' | sort)
-    if [ "${#wrappers[@]}" -eq 0 ]; then
-      printf 'No gradlew found. This command expects an Android project with a Gradle wrapper.\n' >&2
+    shift || true
+    if [ "${1:-}" = "--cloud" ]; then
+      cloud_build
+    elif [ "${1:-}" = "--local" ]; then
+      local_build || fail "Local Android toolchain is incomplete. Install Android SDK/Gradle or run 'apkauto build --cloud'."
+    elif local_build; then
+      :
+    elif command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1 && [ -f "$WORKFLOW_PATH" ] && git ls-files --error-unmatch "$WORKFLOW_PATH" >/dev/null 2>&1; then
+      printf '\nLocal Android toolchain is unavailable. Switching to GitHub Actions...\n'
+      cloud_build
+    else
+      printf '\nLocal Android toolchain is unavailable.\n' >&2
+      printf 'For cloud compilation: run apkauto init, commit and push the workflow, then install GitHub CLI and sign in with gh auth login.\n' >&2
+      printf 'Or open the project repository on GitHub and use Actions > APKAuto Universal Android Build > Run workflow.\n' >&2
       exit 1
     fi
-    mkdir -p apkauto-output
-    built=0
-    for wrapper in "${wrappers[@]}"; do
-      project_dir="$(dirname "$wrapper")"
-      printf '\n==> Building %s\n' "$project_dir"
-      chmod +x "$wrapper"
-      (
-        cd "$project_dir"
-        ./gradlew --no-daemon assembleDebug
-      )
-      while IFS= read -r -d '' apk; do
-        name="$(basename "$project_dir")"
-        cp "$apk" "apkauto-output/${name}-$(basename "$apk")"
-        built=$((built + 1))
-      done < <(find "$project_dir" -type f -path '*/build/outputs/apk/*/*.apk' -print0)
-    done
-    printf '\nAPK files copied to apkauto-output/: %s\n' "$built"
+    ;;
+  update)
+    update_self
+    ;;
+  version|-v|--version)
+    printf 'apkauto %s\n' "$APK_AUTO_VERSION"
     ;;
   help|-h|--help)
     usage
