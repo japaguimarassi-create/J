@@ -39,3 +39,10 @@ The current branch adds basic attack combos, two server-authoritative techniques
 NPCs are spawned by administrators with \`/originalverse spawn npc <id>\`. Right-click opens role-specific actions. The hunt contract tracks three kills of OriginalVerse creature entities. Hostile archetypes are spawned with \`/originalverse spawn creature <id>\`; each has an ID, texture, size profile, signature hit effect, and boss-sized archetypes have a telegraphed area attack.
 
 Still pending: separate runtime reserves for each energy discipline, unique 3D silhouettes and animations, natural biome spawning and structures, weapon-specific hitboxes/styles, boss phases, quest chains and a complete balance pass.
+
+
+## Estruturas da beta
+
+Quatro plantas físicas construíveis estão catalogadas e integradas: posto de fronteira (guarda + mentor), ninho micelial (três criaturas), arena do Void Sentinel (chefe) e santuário Lumen (curandeiro). Podem ser listadas com `/originalverse structures` e construídas por operadores com `/originalverse structure <id>`.
+
+A construção valida altura, limite do mundo e chunks já carregados. Worldgen natural e distribuição por bioma não estão incluídos nesta etapa.
