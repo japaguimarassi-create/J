@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import com.originalverse.entity.OriginalVerseNpc;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.Zombie;
@@ -125,7 +126,8 @@ public final class OriginalVerseCreature extends Zombie {
             if (bossWindup == 0) {
                 AABB area = getBoundingBox().inflate(4.5, 2.0, 4.5);
                 for (LivingEntity victim : serverLevel.getEntitiesOfClass(LivingEntity.class, area,
-                        living -> living != this && living.isAlive() && !(living instanceof OriginalVerseCreature))) {
+                        living -> living != this && living.isAlive() && !(living instanceof OriginalVerseCreature)
+                                && !(living instanceof OriginalVerseNpc))) {
                     victim.hurt(damageSources().mobAttack(this), 7.0F);
                     victim.knockback(0.8, victim.getX() - getX(), victim.getZ() - getZ());
                 }
