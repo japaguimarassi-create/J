@@ -51,7 +51,7 @@ class ResourcePackContractTests(unittest.TestCase):
   generate_resource_pack(self.pack,self.mod,self.archive)
   source=Path(__file__).resolve().parents[2]/"data"/"catalogs"
   runtime=self.mod/"data/originalverse/catalogs"
-  for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json","creatures.json","npcs.json"):
+  for filename in ("species.json","classes.json","professions.json","hybrid_compatibility.json","creatures.json","npcs.json","structures.json"):
    self.assertEqual(json.loads((runtime/filename).read_text(encoding="utf-8")),
                     json.loads((source/filename).read_text(encoding="utf-8")))
   variants=json.loads((runtime/"skin_variants.json").read_text(encoding="utf-8"))
@@ -106,6 +106,18 @@ class ResourcePackContractTests(unittest.TestCase):
   for relative in ("entity/OriginalVerseNpc.java","entity/OriginalVerseCreature.java",
                    "npc/NpcService.java","client/screen/NpcDialogueScreen.java"):
    self.assertTrue((java/relative).is_file(),relative)
+
+ def test_structure_blueprints_are_embedded_and_build_service_exists(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  source=Path(__file__).resolve().parents[2]
+  source_catalog=json.loads((source/"data/catalogs/structures.json").read_text(encoding="utf-8"))
+  runtime_catalog=json.loads((self.mod/"data/originalverse/catalogs/structures.json").read_text(encoding="utf-8"))
+  self.assertEqual(source_catalog,runtime_catalog)
+  self.assertEqual(len(source_catalog),4)
+  self.assertEqual({item["id"] for item in source_catalog},
+                   {"frontier_outpost","mycelial_nest","void_arena","lumen_shrine"})
+  self.assertTrue((source/"src/main/java/com/originalverse/structure/StructureCatalog.java").is_file())
+  self.assertTrue((source/"src/main/java/com/originalverse/structure/StructureService.java").is_file())
  def test_zip_has_hybrid_and_npc_variants(self):
   generate_resource_pack(self.pack,self.mod,self.archive)
   self.assertTrue(zipfile.is_zipfile(self.archive))
