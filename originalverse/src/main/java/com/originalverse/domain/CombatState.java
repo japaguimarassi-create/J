@@ -1,0 +1,191 @@
+package com.originalverse.domain;
+
+import com.originalverse.network.NetworkHandler;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
+
+public final class CombatState {
+    public static final String NBT_KEY = "originalverse:combat";
+    private static final int MAX_STAMINA = 100;
+
+    private CombatState() { }
+
+    private static CompoundTag data(Player player) {
+        CompoundTag root = player.getPersistentData();
+        if (!root.contains(NBT_KEY)) {
+            CompoundTag tag = new CompoundTag();
+            tag.putInt("energy", maxEnergy(player));
+            tag.putInt("stamina", MAX_STAMINA);
+            tag.putInt("combo", 0);
+            root.put(NBT_KEY, tag);
+        }
+        return root.getCompound(NBT_KEY);
+    }
+
+    public static int maxEnergy(Player player) {
+        CharacterProfile profile = CharacterProfile.load(player);
+        if (!profile.hasIdentity()) return 100;
+        SpeciesDefinition primary = SpeciesCatalog.find(profile.primarySpecies());
+        if (primary == null) return 100;
+        int potential = primary.potential();
+        if (profile.isHybrid()) {
+            SpeciesDefinition secondary = SpeciesCatalog.find(profile.secondarySpecies());
+            if (secondary != null) {
+                double weight = switch (profile.phenotype()) {
+                    case "primary_dominant" -> 0.70;
+                    case "secondary_dominant" -> 0.30;
+                    default -> 0.50;
+                };
+                potential = (int) Math.round(primary.potential() * weight + secondary.potential() * (1.0 - weight));
+                if ("rare_mutation".equals(profile.phenotype())) potential = Math.min(100, potential + 5);
+            }
+        }
+        return 80 + potential / 4;
+    }
+
+    public static int energy(Player player) {
+        CompoundTag tag = data(player);
+        int value = tag.getInt("energy");
+        if (!tag.contains("energy")) {
+            value = maxEnergy(player);
+            tag.putInt("energy", value);
+        }
+        return Math.max(0, Math.min(maxEnergy(player), value));
+    }
+
+    public static int stamina(Player player) {
+        CompoundTag tag = data(player);
+        if (!tag.contains("stamina")) tag.putInt("stamina", MAX_STAMINA);
+        return Math.max(0, Math.min(MAX_STAMINA, tag.getInt("stamina")));
+    }
+
+    public static boolean spendEnergy(Player player, int amount) {
+        if (energy(player) < amount) return false;
+        data(player).putInt("energy", energy(player) - amount);
+        return true;
+    }
+
+    public static boolean spendStamina(Player player, int amount) {
+        if (stamina(player) < amount) return false;
+        data(player).putInt("stamina", stamina(player) - amount);
+        return true;
+    }
+
+    public static void restoreEnergy(Player player, int amount) {
+        data(player).putInt("energy", Math.min(maxEnergy(player), energy(player) + Math.max(0, amount)));
+    }
+
+    public static void restoreStamina(Player player, int amount) {
+        data(player).putInt("stamina", Math.min(MAX_STAMINA, stamina(player) + Math.max(0, amount)));
+    }
+
+    public static boolean coolingDown(Player player, String id) {
+        return player.level().getGameTime() < data(player).getLong("cooldown_" + id);
+    }
+
+    public static int cooldownRemaining(Player player, String id) {
+        return (int) Math.max(0, data(player).getLong("cooldown_" + id) - player.level().getGameTime());
+    }
+
+    public static void setCooldown(Player player, String id, int ticks) {
+        data(player).putLong("cooldown_" + id, player.level().getGameTime() + ticks);
+    }
+
+    public static boolean isGuarding(Player player) {
+        CompoundTag tag = data(player);
+        if (tag.getBoolean("guarding") && player.level().getGameTime() >= tag.getLong("guard_until")) {
+            tag.putBoolean("guarding", false);
+        }
+        return tag.getBoolean("guarding");
+    }
+
+    public static void setGuarding(Player player, boolean guarding) {
+        CompoundTag tag = data(player);
+        tag.putBoolean("guarding", guarding);
+        tag.putLong("guard_until", guarding ? player.level().getGameTime() + 120L : 0L);
+    }
+
+    public static int registerBasicHit(Player player) {
+        CompoundTag tag = data(player);
+        long now = player.level().getGameTime();
+        int combo = tag.getInt("combo");
+        long lastHit = tag.getLong("last_hit");
+        combo = now - lastHit <= 36L ? Math.min(5, combo + 1) : 1;
+        tag.putInt("combo", combo);
+        tag.putLong("last_hit", now);
+        return combo;
+    }
+
+    public static int combo(Player player) {
+        CompoundTag tag = data(player);
+        if (player.level().getGameTime() - tag.getLong("last_hit") > 36L) {
+            tag.putInt("combo", 0);
+            return 0;
+        }
+        return tag.getInt("combo");
+    }
+
+    public static void addTraining(Player player, int amount) {
+        CompoundTag tag = data(player);
+        tag.putInt("training", Math.max(0, tag.getInt("training") + amount));
+    }
+
+    public static int training(Player player) {
+        return data(player).getInt("training");
+    }
+
+    public static String activeQuest(Player player) {
+        return data(player).getString("quest_id");
+    }
+
+    public static int questProgress(Player player) {
+        return data(player).getInt("quest_progress");
+    }
+
+    public static void startHuntQuest(Player player) {
+        CompoundTag tag = data(player);
+        tag.putString("quest_id", "creature_hunt");
+        tag.putInt("quest_progress", 0);
+        tag.putInt("quest_goal", 3);
+    }
+
+    public static boolean advanceHuntQuest(Player player) {
+        CompoundTag tag = data(player);
+        if (!"creature_hunt".equals(tag.getString("quest_id"))) return false;
+        int progress = tag.getInt("quest_progress") + 1;
+        int goal = Math.max(1, tag.getInt("quest_goal"));
+        if (progress >= goal) {
+            tag.putString("quest_id", "");
+            tag.putInt("quest_progress", 0);
+            tag.putInt("quest_goal", 0);
+            player.giveExperiencePoints(45);
+            player.getInventory().add(net.minecraft.world.item.Items.EMERALD.getDefaultInstance());
+            player.getInventory().add(net.minecraft.world.item.Items.EMERALD.getDefaultInstance());
+            return true;
+        }
+        tag.putInt("quest_progress", progress);
+        return false;
+    }
+
+    public static void tick(ServerPlayer player) {
+        long now = player.level().getGameTime();
+        boolean guarding = isGuarding(player);
+        if (guarding && now % 12L == 0L && !spendStamina(player, 1)) {
+            setGuarding(player, false);
+            player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Defesa encerrada: energia física esgotada."));
+        } else if (!guarding && now % 8L == 0L) {
+            restoreStamina(player, 1);
+        }
+        if (now % 20L == 0L) restoreEnergy(player, 1);
+        if (now % 5L == 0L) NetworkHandler.syncCombat(player);
+    }
+
+    public static CompoundTag copyData(Player player) {
+        return data(player).copy();
+    }
+
+    public static void restoreData(Player player, CompoundTag copy) {
+        if (copy != null && !copy.isEmpty()) player.getPersistentData().put(NBT_KEY, copy.copy());
+    }
+}
