@@ -322,7 +322,7 @@ def skin_tex(name,palette,index,path):
         line((40,21,47,21),accent_light,1)
     elif index==2:
         line((20,24,27,24),accent_light,1); line((20,27,27,27),accent_dark,1)
-        rect((34,40,37,43),accent_light); rect((41,24,46,25),accent,1)
+        rect((34,40,37,43),accent_light); rect((41,24,46,25),accent)
     else:
         rect((8,10,15,11),accent_dark); rect((9,12,14,13),accent_light)
         d.polygon(((23,22),(26,25),(23,28),(20,25)),fill=accent_light+(255,))
@@ -336,7 +336,7 @@ def skin_tex(name,palette,index,path):
         line((20,23,27,28),accent_light,1)
     if any(k in low for k in ("mentor","oracle","scholar")):
         line((8,10,15,10),accent_light,2)
-        rect((21,20,26,21),accent_light); rect((23,22,24,24),accent,1)
+        rect((21,20,26,21),accent_light); rect((23,22,24,24),accent)
     if any(k in low for k in ("regent","oni","crowned","warden")):
         rect((9,8,14,9),accent_dark); rect((10,6,13,7),accent)
         rect((22,23,25,25),accent_light)
