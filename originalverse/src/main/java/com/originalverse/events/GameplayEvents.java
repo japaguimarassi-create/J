@@ -5,6 +5,7 @@ import com.originalverse.domain.CharacterProfile;
 import com.originalverse.domain.CombatState;
 import com.originalverse.domain.CombatStats;
 import com.originalverse.entity.OriginalVerseCreature;
+import com.originalverse.entity.OriginalVerseNpc;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.TickEvent;
@@ -23,6 +24,11 @@ public final class GameplayEvents {
     @SubscribeEvent
     public void onLivingHurt(LivingHurtEvent event) {
         if (event.getEntity().level().isClientSide) return;
+        if (event.getEntity() instanceof OriginalVerseNpc
+                && event.getSource().getEntity() instanceof ServerPlayer) {
+            event.setCanceled(true);
+            return;
+        }
         if (event.getEntity() instanceof ServerPlayer defender) CombatService.defend(defender, event);
         if (event.getSource().getEntity() instanceof ServerPlayer attacker
                 && event.getSource().getDirectEntity() == attacker
