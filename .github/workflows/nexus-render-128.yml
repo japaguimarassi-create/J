@@ -1,0 +1,35 @@
+name: NEXUS RENDER 128 Forge build
+
+on:
+  push:
+    branches:
+      - nexus-render-128-forge-1.20.1
+      - main
+    paths:
+      - 'nexus-render-128/**'
+      - '.github/workflows/nexus-render-128.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.1.1'
+      - name: Compile Forge mod
+        working-directory: nexus-render-128
+        run: gradle --no-daemon clean build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-render-128-forge-1.20.1
+          path: nexus-render-128/build/libs/*.jar
+          if-no-files-found: error
