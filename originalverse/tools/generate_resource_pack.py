@@ -154,12 +154,52 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
                     dest=mod_dir/"assets/originalverse/textures/entity"/category/fn
                     dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(out,dest)
     lang={"itemGroup.originalverse.main":"OriginalVerse"}
+    lang.update({
+        "key.categories.originalverse":"OriginalVerse",
+        "key.originalverse.open_character":"Open character selection",
+        "key.originalverse.toggle_hud":"Toggle OriginalVerse HUD",
+        "hud.originalverse.open":"K  Character",
+        "screen.originalverse.character.title":"Character creation",
+        "screen.originalverse.character.subtitle":"Choose your ancestry, class and profession",
+        "screen.originalverse.primary_species":"Species",
+        "screen.originalverse.primary_lineage":"Lineage",
+        "screen.originalverse.form":"Origin",
+        "screen.originalverse.secondary_species":"Second species",
+        "screen.originalverse.secondary_lineage":"Second lineage",
+        "screen.originalverse.phenotype":"Hybrid look",
+        "screen.originalverse.class":"Class",
+        "screen.originalverse.profession":"Profession",
+        "screen.originalverse.form.pure":"Pure lineage",
+        "screen.originalverse.form.hybrid":"Hybrid lineage",
+        "screen.originalverse.save":"Save character",
+        "screen.originalverse.cancel":"Cancel"
+    })
     labels={b:b.replace("_"," ").title() for b in BLOCK_TEXTURES}
     item_labels={i:i.replace("_"," ").title() for i in ITEM_TEXTURES}
     for k,v in labels.items(): lang["block.originalverse."+k]=v
     for k,v in item_labels.items(): lang["item.originalverse."+k]=v
     putjson(mod_dir/"assets/originalverse/lang/en_us.json",lang)
     pt={"itemGroup.originalverse.main":"OriginalVerse"}
+    pt.update({
+        "key.categories.originalverse":"OriginalVerse",
+        "key.originalverse.open_character":"Abrir seleção de personagem",
+        "key.originalverse.toggle_hud":"Alternar HUD do OriginalVerse",
+        "hud.originalverse.open":"K  Personagem",
+        "screen.originalverse.character.title":"Criação de personagem",
+        "screen.originalverse.character.subtitle":"Escolha sua ascendência, classe e profissão",
+        "screen.originalverse.primary_species":"Espécie",
+        "screen.originalverse.primary_lineage":"Linhagem",
+        "screen.originalverse.form":"Origem",
+        "screen.originalverse.secondary_species":"Segunda espécie",
+        "screen.originalverse.secondary_lineage":"Segunda linhagem",
+        "screen.originalverse.phenotype":"Aparência híbrida",
+        "screen.originalverse.class":"Classe",
+        "screen.originalverse.profession":"Profissão",
+        "screen.originalverse.form.pure":"Linhagem pura",
+        "screen.originalverse.form.hybrid":"Linhagem híbrida",
+        "screen.originalverse.save":"Salvar personagem",
+        "screen.originalverse.cancel":"Cancelar"
+    })
     pt_blocks={"ashstone":"Pedra de Cinzas","cinerite_ore":"Minério Cinerário","emberglass_block":"Vidro de Brasas","spirit_soil":"Solo Espiritual","fungal_stone":"Pedra Fúngica","crystal_slate":"Ardósia Cristalina","abyssal_rock":"Rocha Abissal","ferrous_ore":"Minério Ferroso","rune_bricks":"Tijolos Rúnicos","weathered_bone":"Osso Desgastado","resonant_stone":"Pedra Ressonante","tide_coralstone":"Coral Abissal","verdant_heartwood":"Cerne Verde"}
     for k,v in labels.items(): pt["block.originalverse."+k]=pt_blocks.get(k,v)
     pt_items={"cinerary_core":"Núcleo Cinerário","cinerary_shard":"Fragmento Cinerário","spirit_shard":"Fragmento Espiritual","rune_seal":"Selo Rúnico","prism_fragment":"Fragmento Prismático","abyssal_pearl":"Pérola Abissal","ferrous_ingot":"Lingote Ferroso","resonant_chime":"Sino Ressonante","mycelium_spore":"Esporo Miceliano","lineage_token":"Token de Linhagem","hybrid_sigil":"Sigilo Híbrido","awakening_ember":"Brasa do Despertar"}

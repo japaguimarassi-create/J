@@ -43,3 +43,12 @@ The standalone pack is generated at `build/distributions/OriginalVerse-Resource-
 Use a Forge 1.20.1 profile and put the generated jar in the mods folder. The external resource pack is optional because matching block, item and player textures are embedded in the jar. NPC skins are included for future entity renderers; the beta does not yet add custom NPC entities.
 
 See `BETA_STATUS.md`, `docs/VARIETY_AND_CONTENT_RULES.md`, `docs/PLAYER_PROFILE_RUNTIME.md` and `data/catalogs/EXPANSION_GUIDE.md`.
+
+
+## Interface de personagem (correção de beta)
+
+A seleção visual de personagem é aberta pela tecla **K** durante o jogo. A tela permite escolher espécie, linhagem, origem pura/híbrida, segunda espécie e linhagem, fenótipo híbrido, classe e profissão. O botão **Salvar personagem** envia as escolhas ao servidor usando os comandos de perfil do mod.
+
+A tecla **J** alterna o indicador compacto do OriginalVerse. Ambas as teclas aparecem em **Opções → Controles → OriginalVerse** e podem ser remapeadas.
+
+Esta interface é a primeira camada jogável de criação de personagem. Ela ainda não inclui preview 3D de skin, combate, transformações nem sincronização de HUD com atributos em tempo real.
