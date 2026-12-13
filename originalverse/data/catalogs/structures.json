@@ -1,0 +1,46 @@
+[
+  {
+    "id": "frontier_outpost",
+    "name": "Frontier Outpost",
+    "kind": "outpost",
+    "width": 11,
+    "height": 6,
+    "depth": 11,
+    "npcs": ["frontier_guard", "rune_scholar"],
+    "creatures": [],
+    "description": "Posto fortificado para guardas e mentores."
+  },
+  {
+    "id": "mycelial_nest",
+    "name": "Mycelial Nest",
+    "kind": "nest",
+    "width": 13,
+    "height": 5,
+    "depth": 13,
+    "npcs": [],
+    "creatures": ["spore_walker", "thorn_crawler", "rift_hound"],
+    "description": "Ninho hostil com fungos luminosos e patrulha de criaturas."
+  },
+  {
+    "id": "void_arena",
+    "name": "Void Arena",
+    "kind": "arena",
+    "width": 17,
+    "height": 8,
+    "depth": 17,
+    "npcs": [],
+    "creatures": ["void_sentinel"],
+    "description": "Arena de chefe com convocação do Void Sentinel."
+  },
+  {
+    "id": "lumen_shrine",
+    "name": "Lumen Shrine",
+    "kind": "shrine",
+    "width": 9,
+    "height": 6,
+    "depth": 9,
+    "npcs": ["spirit_medic"],
+    "creatures": [],
+    "description": "Santuário de cura com Spirit Medic."
+  }
+]
