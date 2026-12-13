@@ -53,6 +53,7 @@ def _pixel_texture(name, size=32):
     elif theme=="metal": base=(75+seed%18,81+seed%18,91+seed%20)
     elif theme=="arcane": base=(63+seed%20,54+seed%18,95+seed%25)
     elif theme=="bone": base=(133+seed%20,119+seed%18,95+seed%20)
+    elif theme=="wood": base=(112+seed%25,75+seed%20,43+seed%17)
     else: base=(83+seed%18,78+seed%17,76+seed%17)
     image=Image.new("RGBA",(size,size),(0,0,0,0))
     px=image.load()
