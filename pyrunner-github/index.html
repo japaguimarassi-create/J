@@ -31,6 +31,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .notice{border:1px solid #344968;background:#0b1422;border-radius:11px;padding:12px;margin-top:14px}.notice strong{font-size:12px;color:#dbe8ff}.notice p{margin:6px 0 0}
 .full{width:100%}.small-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 footer{text-align:center;color:#71839f;font-size:11px;padding:12px}
+#fileInput{display:none}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:34px 0 24px}textarea{min-height:290px}}
 @media(max-width:420px){main{padding:18px 12px 48px}.fields{grid-template-columns:1fr}.pill{font-size:9px}}
 </style>
@@ -38,26 +39,28 @@ footer{text-align:center;color:#71839f;font-size:11px;padding:12px}
 <body>
 <main>
 <header><div class="brand">⚡ PyRunner Lab</div><div class="pill">GITHUB-ONLY EDITION</div></header>
-<section class="hero"><div class="eyebrow">PYTHON WORKSPACE</div><h1>Escreva. Envie. Execute.</h1><p>Editor leve para preparar scripts Python e executá-los em máquinas temporárias do GitHub Actions. Sem Vercel, servidor externo ou token no navegador.</p></section>
+<section class="hero"><div class="eyebrow">PYTHON WORKSPACE</div><h1>Escreva. Envie. Execute.</h1><p>Carregue arquivos .py, edite o código e execute em máquinas temporárias do GitHub Actions. Sem Vercel, servidor externo ou token no navegador.</p></section>
 <div class="layout">
 <section>
 <div class="panel">
-<div class="panel-head"><strong>Editor Python</strong><span class="subtle">Rascunho salvo neste navegador</span></div>
+<div class="panel-head"><strong>Editor Python</strong><span class="subtle" id="fileName">Nenhum arquivo carregado</span></div>
 <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">print("PyRunner Lab — execução remota pelo GitHub!")
 
 for number in range(1, 6):
     print(f"Etapa {number}")</textarea>
+<input id="fileInput" type="file" accept=".py,text/x-python,text/plain">
 <div class="fields">
 <div><label for="version">Versão Python</label><select id="version"><option>3.12</option><option>3.13</option><option>3.11</option><option>3.10</option></select></div>
 <div><label for="packages">Pacotes pip (um por linha)</label><input id="packages" placeholder="requests&#10;numpy"></div>
 </div>
 <div class="actions">
-<button id="copyCode" class="primary">Copiar código</button>
+<button id="upload" class="primary">Carregar arquivo .py</button>
+<button id="copyCode">Copiar código</button>
 <button id="copyPackages">Copiar pacotes</button>
 <button id="download">Baixar .py</button>
 <button id="reset">Restaurar exemplo</button>
 </div>
-<div class="status" id="message">Pronto para preparar uma execução.</div>
+<div class="status" id="message">Selecione um arquivo .py ou cole o código no editor.</div>
 </div>
 <div class="panel">
 <div class="panel-head"><strong>Enviar para o runner remoto</strong><span class="subtle">Até 30 minutos por job</span></div>
@@ -75,19 +78,20 @@ for number in range(1, 6):
 <div class="panel"><div class="side">
 <h2>Fluxo de execução</h2>
 <ol>
-<li>Copie o código deste editor.</li>
+<li>Toque em <b>Carregar arquivo .py</b> e escolha o script no celular.</li>
+<li>O conteúdo será colocado no editor; você também pode editá-lo.</li>
 <li>Abra o workflow PyRunner Python.</li>
 <li>Preencha <b>request_id</b> com o ID mostrado aqui.</li>
-<li>Cole o código em <b>code</b>.</li>
-<li>Informe os pacotes em <b>requirements</b>, um por linha.</li>
+<li>Cole o código em <b>code</b> e os pacotes em <b>requirements</b>.</li>
 <li>Escolha a versão Python e inicie o workflow.</li>
 <li>Acompanhe os logs e baixe o artefato de saída.</li>
 </ol>
+<div class="notice"><strong>Limite de arquivo</strong><p>O arquivo deve ser .py e ter até 48 KB. O conteúdo é carregado localmente no navegador; não é enviado ao GitHub até você iniciar o workflow.</p></div>
 <div class="notice"><strong>Execução temporária</strong><p>O runner é uma máquina temporária do GitHub. Arquivos criados durante o job não permanecem no runner depois que ele termina. A saída é armazenada como artefato por 3 dias.</p></div>
 </div></div>
 <div class="panel"><div class="side">
 <h2>Limites atuais</h2>
-<p>• Python 3.10, 3.11, 3.12 e 3.13<br>• Até 30 pacotes pip<br>• Job com limite de 30 minutos<br>• Código e dependências enviados manualmente ao workflow<br>• Nenhum segredo do repositório é repassado ao script</p>
+<p>• Python 3.10, 3.11, 3.12 e 3.13<br>• Até 30 pacotes pip<br>• Job com limite de 30 minutos<br>• Nenhum segredo do repositório é repassado ao script</p>
 </div></div>
 </aside>
 </div>
@@ -99,18 +103,21 @@ const starter=$("code").value;
 const workflow="https://github.com/japaguimarassi-create/J/actions/workflows/pyrunner-python.yml";
 function makeId(){return "web-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
 let requestId=makeId();
+let currentFileName="main.py";
 $("requestId").textContent=requestId;
 function status(message){$("message").textContent=message}
 try{const saved=localStorage.getItem("pyrunner_github_code");if(saved!==null)$("code").value=saved;const deps=localStorage.getItem("pyrunner_github_packages");if(deps!==null)$("packages").value=deps;const ver=localStorage.getItem("pyrunner_github_version");if(ver)$("version").value=ver}catch{}
 function persist(){try{localStorage.setItem("pyrunner_github_code",$("code").value);localStorage.setItem("pyrunner_github_packages",$("packages").value);localStorage.setItem("pyrunner_github_version",$("version").value)}catch{}}
 $("code").addEventListener("input",persist);$("packages").addEventListener("input",persist);$("version").addEventListener("change",persist);
 async function copy(value,label){try{await navigator.clipboard.writeText(value);status(label+" copiado.")}catch{status("Não foi possível copiar automaticamente. Selecione e copie o conteúdo manualmente.")}}
+$("upload").onclick=()=>$("fileInput").click();
+$("fileInput").addEventListener("change",async event=>{const file=event.target.files?.[0];if(!file)return;if(!file.name.toLowerCase().endsWith(".py")){status("Selecione um arquivo com extensão .py.");event.target.value="";return}if(file.size>48000){status("O arquivo ultrapassa o limite de 48 KB.");event.target.value="";return}try{const content=await file.text();$("code").value=content;currentFileName=file.name;$("fileName").textContent=file.name;persist();status("Arquivo "+file.name+" carregado no editor. Revise o código antes de executar.")}catch{status("Não foi possível ler esse arquivo.")}event.target.value=""});
 $("copyCode").onclick=()=>copy($("code").value,"Código Python");
 $("copyPackages").onclick=()=>copy($("packages").value,"Lista de pacotes");
 $("copyRequest").onclick=()=>copy(requestId,"ID da execução");
 $("openActions").onclick=()=>{const code=$("code").value;const packages=$("packages").value;const lines=packages.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!code.trim()){status("O editor está vazio.");return}if(new TextEncoder().encode(code).length>48000){status("O código ultrapassa 48 KB.");return}if(lines.length>30){status("O limite é de 30 pacotes.");return}if(new TextEncoder().encode(packages).length>3000){status("A lista de pacotes ultrapassa 3 KB.");return}persist();window.open(workflow,"_blank","noopener");status("Workflow aberto. Copie o código, o ID e os pacotes para os campos correspondentes do GitHub Actions.")};
-$("download").onclick=()=>{const blob=new Blob([$("code").value],{type:"text/x-python;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="main.py";a.click();URL.revokeObjectURL(url);status("Arquivo main.py preparado.")};
-$("reset").onclick=()=>{$("code").value=starter;$("packages").value="";$("version").value="3.12";persist();status("Exemplo restaurado.")};
+$("download").onclick=()=>{const blob=new Blob([$("code").value],{type:"text/x-python;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=currentFileName;a.click();URL.revokeObjectURL(url);status("Arquivo "+currentFileName+" preparado para baixar.")};
+$("reset").onclick=()=>{$("code").value=starter;currentFileName="main.py";$("fileName").textContent="Nenhum arquivo carregado";$("packages").value="";$("version").value="3.12";persist();status("Exemplo restaurado.")};
 $("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const start=e.target.selectionStart;const end=e.target.selectionEnd;e.target.setRangeText("    ",start,end,"end");persist()}});
 </script>
 </body>
