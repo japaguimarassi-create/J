@@ -4,6 +4,8 @@ O PyRunner Lab é publicado pelo GitHub Pages e usa GitHub Actions para executar
 
 ## Publicação
 
+Na primeira publicação, habilite o GitHub Pages em **Settings → Pages → Build and deployment → Source → GitHub Actions**. A conexão automatizada do repositório não tem permissão administrativa para ativar esse recurso sozinha. Depois disso, o workflow
+
 O workflow `.github/workflows/pyrunner-pages.yml` publica automaticamente o conteúdo de `pyrunner-github/` no GitHub Pages quando essa pasta muda na branch `main`.
 
 ## Execução remota
