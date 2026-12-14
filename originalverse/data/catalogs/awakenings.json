@@ -1,0 +1,114 @@
+[
+  {
+    "id": "cinerary_unveiling",
+    "name": "Cinerary Unveiling",
+    "category": "core",
+    "effect": "Exposes the inner cinerary core and strengthens ash control.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "prismatic_harmony",
+    "name": "Prismatic Harmony",
+    "category": "resonance",
+    "effect": "Aligns the body with a stable light spectrum.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "ancestral_recall",
+    "name": "Ancestral Recall",
+    "category": "heritage",
+    "effect": "Temporarily accesses an inherited memory pattern.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "rift_step",
+    "name": "Rift Step",
+    "category": "spatial",
+    "effect": "Allows a brief controlled displacement.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "verdant_convergence",
+    "name": "Verdant Convergence",
+    "category": "symbiotic",
+    "effect": "Synchronises the user with nearby living networks.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "abyssal_pressure",
+    "name": "Abyssal Pressure",
+    "category": "environmental",
+    "effect": "Converts surrounding pressure into defensive force.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "storm_circuit",
+    "name": "Storm Circuit",
+    "category": "electrical",
+    "effect": "Improves rapid movement and conductive channeling.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "lumen_crown",
+    "name": "Lumen Crown",
+    "category": "radiant",
+    "effect": "Focuses ambient light into a stable aura.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "hollow_resonance",
+    "name": "Hollow Resonance",
+    "category": "spiritual",
+    "effect": "Lets the user interact with lingering spiritual echoes.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "draconic_heart",
+    "name": "Draconic Heart",
+    "category": "ancestral",
+    "effect": "Temporarily reinforces a draconic lineage trait.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "umbral_drape",
+    "name": "Umbral Drape",
+    "category": "shadow",
+    "effect": "Dampens silhouette and presence in dim environments.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "iron_symphony",
+    "name": "Iron Symphony",
+    "category": "structural",
+    "effect": "Synchronises metal-bearing tissues and worn equipment.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "tidal_mantle",
+    "name": "Tidal Mantle",
+    "category": "aquatic",
+    "effect": "Forms a protective water-pressure envelope.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "skyborne_focus",
+    "name": "Skyborne Focus",
+    "category": "aerial",
+    "effect": "Improves aerial control and fall recovery.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "resonant_apex",
+    "name": "Resonant Apex",
+    "category": "resonance",
+    "effect": "Channels a focused vibration through a held object.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  },
+  {
+    "id": "hybrid_synthesis",
+    "name": "Hybrid Synthesis",
+    "category": "hybrid",
+    "effect": "Temporarily synchronises two inherited traits at a high energy cost.",
+    "unlock": "Unique mastery or narrative condition; not granted by species alone."
+  }
+]

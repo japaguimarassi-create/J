@@ -1,0 +1,290 @@
+[
+  {
+    "id": "human",
+    "name": "Human",
+    "affinity": "adaptable",
+    "attributes": {
+      "vitality": 50,
+      "agility": 50,
+      "potential": 75
+    },
+    "lineages": [
+      "Frontier",
+      "Scholar",
+      "Wayfarer",
+      "Old Blood"
+    ]
+  },
+  {
+    "id": "emberkin",
+    "name": "Emberkin",
+    "affinity": "cinerary",
+    "attributes": {
+      "vitality": 56,
+      "agility": 53,
+      "potential": 76
+    },
+    "lineages": [
+      "Furnace",
+      "Candleflame",
+      "Wildfire",
+      "Ashen Ember"
+    ]
+  },
+  {
+    "id": "cinerian",
+    "name": "Cinerian",
+    "affinity": "cinerary",
+    "attributes": {
+      "vitality": 72,
+      "agility": 35,
+      "potential": 68
+    },
+    "lineages": [
+      "Volcanic Ash",
+      "Cold Ash",
+      "Black Ash",
+      "Glass Ash"
+    ]
+  },
+  {
+    "id": "glassborn",
+    "name": "Glassborn",
+    "affinity": "resonance",
+    "attributes": {
+      "vitality": 43,
+      "agility": 55,
+      "potential": 82
+    },
+    "lineages": [
+      "Prism",
+      "Obsidian Glass",
+      "Opal",
+      "Stormglass"
+    ]
+  },
+  {
+    "id": "mycelian",
+    "name": "Mycelian",
+    "affinity": "nature",
+    "attributes": {
+      "vitality": 54,
+      "agility": 41,
+      "potential": 79
+    },
+    "lineages": [
+      "Grove Network",
+      "Spore Crown",
+      "Pale Hyphae",
+      "Rotwood"
+    ]
+  },
+  {
+    "id": "abyssari",
+    "name": "Abyssari",
+    "affinity": "tide",
+    "attributes": {
+      "vitality": 61,
+      "agility": 58,
+      "potential": 70
+    },
+    "lineages": [
+      "Trench",
+      "Reef",
+      "Pressure-Born",
+      "Undertow"
+    ]
+  },
+  {
+    "id": "ferrosanguine",
+    "name": "Ferrosanguine",
+    "affinity": "resonance",
+    "attributes": {
+      "vitality": 70,
+      "agility": 39,
+      "potential": 67
+    },
+    "lineages": [
+      "Ironblood",
+      "Coppervein",
+      "Starsteel",
+      "Quicksilver"
+    ]
+  },
+  {
+    "id": "resonant",
+    "name": "Resonant",
+    "affinity": "resonance",
+    "attributes": {
+      "vitality": 49,
+      "agility": 65,
+      "potential": 83
+    },
+    "lineages": [
+      "Bell Choir",
+      "Faultsong",
+      "Whisperwave",
+      "Thunder Pulse"
+    ]
+  },
+  {
+    "id": "riftbound",
+    "name": "Riftbound",
+    "affinity": "void",
+    "attributes": {
+      "vitality": 46,
+      "agility": 75,
+      "potential": 88
+    },
+    "lineages": [
+      "Foldwalker",
+      "Shardskin",
+      "Far-Step",
+      "Null Seam"
+    ]
+  },
+  {
+    "id": "verdant",
+    "name": "Verdant",
+    "affinity": "nature",
+    "attributes": {
+      "vitality": 59,
+      "agility": 47,
+      "potential": 80
+    },
+    "lineages": [
+      "Heartwood",
+      "Thornbloom",
+      "Moss Crown",
+      "Sunleaf"
+    ]
+  },
+  {
+    "id": "draconic",
+    "name": "Draconic",
+    "affinity": "mana",
+    "attributes": {
+      "vitality": 77,
+      "agility": 45,
+      "potential": 86
+    },
+    "lineages": [
+      "Wyrmcrest",
+      "Coilscale",
+      "Furnace Lung",
+      "Cloud Serpent"
+    ]
+  },
+  {
+    "id": "astral",
+    "name": "Astral",
+    "affinity": "spirit",
+    "attributes": {
+      "vitality": 45,
+      "agility": 63,
+      "potential": 91
+    },
+    "lineages": [
+      "Dawn Orbit",
+      "Moonwake",
+      "Starfall",
+      "Eclipse"
+    ]
+  },
+  {
+    "id": "umbral",
+    "name": "Umbral",
+    "affinity": "void",
+    "attributes": {
+      "vitality": 42,
+      "agility": 76,
+      "potential": 81
+    },
+    "lineages": [
+      "Nightglass",
+      "Dusk Veil",
+      "Shade Mantle",
+      "Black Lantern"
+    ]
+  },
+  {
+    "id": "tideborn",
+    "name": "Tideborn",
+    "affinity": "tide",
+    "attributes": {
+      "vitality": 55,
+      "agility": 62,
+      "potential": 72
+    },
+    "lineages": [
+      "Saltblood",
+      "Deep Current",
+      "Foamcrest",
+      "Raincaller"
+    ]
+  },
+  {
+    "id": "skyrend",
+    "name": "Skyrend",
+    "affinity": "wind",
+    "attributes": {
+      "vitality": 44,
+      "agility": 82,
+      "potential": 77
+    },
+    "lineages": [
+      "Gale Wing",
+      "Stormfeather",
+      "High Thermals",
+      "Cloudpiercer"
+    ]
+  },
+  {
+    "id": "hollowborn",
+    "name": "Hollowborn",
+    "affinity": "spirit",
+    "attributes": {
+      "vitality": 64,
+      "agility": 39,
+      "potential": 75
+    },
+    "lineages": [
+      "Empty Vessel",
+      "Echo Husk",
+      "Quiet Marrow",
+      "Last Breath"
+    ]
+  },
+  {
+    "id": "wyrmblood",
+    "name": "Wyrmblood",
+    "affinity": "mana",
+    "attributes": {
+      "vitality": 73,
+      "agility": 48,
+      "potential": 84
+    },
+    "lineages": [
+      "Ember Scale",
+      "Frost Scale",
+      "Verdigris Scale",
+      "Sunscale"
+    ]
+  },
+  {
+    "id": "lumenborn",
+    "name": "Lumenborn",
+    "affinity": "light",
+    "attributes": {
+      "vitality": 47,
+      "agility": 59,
+      "potential": 89
+    },
+    "lineages": [
+      "Beacon",
+      "Aurora",
+      "Lanternheart",
+      "White Dawn"
+    ]
+  }
+]

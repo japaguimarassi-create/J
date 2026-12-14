@@ -1,0 +1,162 @@
+[
+  {
+    "id": "vanguard",
+    "name": "Vanguard",
+    "role": "frontline"
+  },
+  {
+    "id": "berserker",
+    "name": "Berserker",
+    "role": "frontline"
+  },
+  {
+    "id": "duelist",
+    "name": "Duelist",
+    "role": "duelist"
+  },
+  {
+    "id": "blade_dancer",
+    "name": "Blade Dancer",
+    "role": "duelist"
+  },
+  {
+    "id": "lancer",
+    "name": "Lancer",
+    "role": "frontline"
+  },
+  {
+    "id": "pugilist",
+    "name": "Pugilist",
+    "role": "brawler"
+  },
+  {
+    "id": "warden",
+    "name": "Warden",
+    "role": "defense"
+  },
+  {
+    "id": "sentinel",
+    "name": "Sentinel",
+    "role": "defense"
+  },
+  {
+    "id": "ranger",
+    "name": "Ranger",
+    "role": "ranged"
+  },
+  {
+    "id": "archer",
+    "name": "Archer",
+    "role": "ranged"
+  },
+  {
+    "id": "marksman",
+    "name": "Marksman",
+    "role": "ranged"
+  },
+  {
+    "id": "trapper",
+    "name": "Trapper",
+    "role": "control"
+  },
+  {
+    "id": "spellblade",
+    "name": "Spellblade",
+    "role": "hybrid"
+  },
+  {
+    "id": "arcanist",
+    "name": "Arcanist",
+    "role": "caster"
+  },
+  {
+    "id": "elementalist",
+    "name": "Elementalist",
+    "role": "caster"
+  },
+  {
+    "id": "runesmith",
+    "name": "Runesmith",
+    "role": "craft-caster"
+  },
+  {
+    "id": "illusionist",
+    "name": "Illusionist",
+    "role": "control"
+  },
+  {
+    "id": "invoker",
+    "name": "Invoker",
+    "role": "summoner"
+  },
+  {
+    "id": "binder",
+    "name": "Binder",
+    "role": "control"
+  },
+  {
+    "id": "exorcist",
+    "name": "Exorcist",
+    "role": "spiritual"
+  },
+  {
+    "id": "cleric",
+    "name": "Cleric",
+    "role": "support"
+  },
+  {
+    "id": "paladin",
+    "name": "Paladin",
+    "role": "support"
+  },
+  {
+    "id": "shadow_agent",
+    "name": "Shadow Agent",
+    "role": "stealth"
+  },
+  {
+    "id": "assassin",
+    "name": "Assassin",
+    "role": "stealth"
+  },
+  {
+    "id": "monk",
+    "name": "Monk",
+    "role": "specialist"
+  },
+  {
+    "id": "grappler",
+    "name": "Grappler",
+    "role": "specialist"
+  },
+  {
+    "id": "chronomancer",
+    "name": "Chronomancer",
+    "role": "specialist"
+  },
+  {
+    "id": "geomancer",
+    "name": "Geomancer",
+    "role": "specialist"
+  },
+  {
+    "id": "tactician",
+    "name": "Tactician",
+    "role": "specialist"
+  },
+  {
+    "id": "summoner",
+    "name": "Summoner",
+    "role": "specialist"
+  },
+  {
+    "id": "healer",
+    "name": "Healer",
+    "role": "specialist"
+  },
+  {
+    "id": "astral_knight",
+    "name": "Astral Knight",
+    "role": "specialist"
+  }
+]
