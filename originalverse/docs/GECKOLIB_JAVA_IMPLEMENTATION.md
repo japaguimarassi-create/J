@@ -1,0 +1,17 @@
+# GeckoLib 4 — OriginalVerse Java Edition implementation
+
+Target: Minecraft Java Edition 1.20.1, Forge 47.4.28, Java 17 and GeckoLib Forge 4.8.6.
+
+## Runtime integration
+- NPC and creature entities implement GeckoLib 4 GeoEntity.
+- Entity renderers extend GeoEntityRenderer and select a GeoModel dynamically.
+- Creature models are selected by the 12 catalog families; NPC models by six catalog roles.
+- Controllers provide idle/walk locomotion and triggerable attack, hurt, special and wave animations.
+
+## Assets
+The generator writes model files under assets/originalverse/geo/entity and animations under assets/originalverse/animations/entity. Textures keep the existing originalverse namespace paths. These are GeckoLib's Java-side model resources and are not Bedrock addon assets.
+
+The external HD pack scales entity texture PNGs to 512 px and updates the matching geometry texture dimensions and UV offsets. It also scales block/item textures to 128 px.
+
+## Honest scope
+The new models are first-pass generated family and role rigs with original geometry add-ons. They are not individually sculpted Blockbench models for all 24 creatures and 20 NPCs. Actual player phenotype rendering, armor/accessory layers, and visual verification inside Minecraft remain pending. CI compilation is not the same as live in-game validation.
