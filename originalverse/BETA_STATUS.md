@@ -17,16 +17,18 @@
 
 ## Explicitly not implemented yet
 
-- Automatic player-skin rendering or client-side profile synchronization.
-- Per-discipline independent energy pools, deep attribute progression and advanced weapon/style combo trees.
-- Independent runtime pools for each of the 13 disciplines, weapon-specific hitboxes/style trees, skill trees and transformations.
-- Natural biome spawning and jigsaw/worldgen structures, reputation and long quest chains, individual Blockbench geometry for every single creature/NPC archetype (current models are grouped by family/role), player phenotype renderer, and final recipe/balance pass.
+- Automatic phenotype-aware player rendering; the species and hybrid skin variants are generated assets but are not yet applied to the live player model.
+- Per-discipline independent energy pools, deep attribute progression, advanced weapon/style combo trees and transformations.
+- Hand-authored Blockbench refinement for the 44 procedurally generated archetype models.
+- Layered armor, hair, horns, tails, wings, accessories and held-equipment rendering.
+- Natural biome spawning, natural structure generation, reputation and long quest chains.
+- Full in-game visual QA and final gameplay balance.
 
 The expansion catalogs are authored data; they are not claims that every entry is already active in gameplay. CI success verifies source tests, Forge compilation and packaging. It does not prove in-game balance, multiplayer presentation or a complete gameplay loop.
 
 ## Next runtime milestones
 
-1. Client profile synchronization and custom player renderer that applies the selected base/hybrid skin.
+1. Client profile synchronization and a phenotype-aware player renderer.
 2. Attributes connected to actual entity attributes and energy progression.
 3. Separate resource economies and mastery for each energy discipline, weapon styles and skill progression.
 4. Natural biome spawn rules, jigsaw structures, quest chains, save-data migration/versioning and server configuration.
@@ -38,7 +40,7 @@ The current branch adds basic attack combos, two server-authoritative techniques
 
 NPCs are spawned by administrators with \`/originalverse spawn npc <id>\`. Right-click opens role-specific actions. The hunt contract tracks three kills of OriginalVerse creature entities. Hostile archetypes are spawned with \`/originalverse spawn creature <id>\`; each has an ID, texture, size profile, signature hit effect, and boss-sized archetypes have a telegraphed area attack.
 
-Still pending: separate runtime reserves for each energy discipline, hand-sculpted Blockbench refinements, player phenotype renderer, accessory/armor layers, natural biome spawning and structures, a phenotype-aware live player renderer, natural biome spawning and structures, weapon-specific hitboxes/styles, deeper boss phases, quest chains and a complete balance pass.
+Still pending: separate runtime reserves for each energy discipline, hand-authored Blockbench refinement, player phenotype renderer, accessory/armor layers, natural biome spawning and structures, weapon-specific hitboxes/styles, deeper boss phases, quest chains and a complete balance pass.
 
 
 ## Estruturas da beta
@@ -57,6 +59,6 @@ Four operator-built physical structures are now cataloged and implemented: Front
 
 The 0.2.0 branch now declares GeckoLib 4.8.6 as a required Forge 1.20.1 dependency and replaces the shared vanilla NPC/creature render models with GeckoLib GeoEntity renderers. Each of the 24 creature archetypes and 20 NPC archetypes now loads its own geometry file, generated from 12 creature-family and six NPC-role templates with individual silhouette details. Animation resources include idle, walk, attack, hurt, special and NPC wave clips. The asset generator exports these files into both the built mod resources and the external resource pack.
 
-The HD pack scales entity textures to 512 px and block/item textures to 128 px, and scales the geo model UV coordinates to keep the texture mapping aligned. This is a resolution-preserving pass, not a claim that nearest-neighbour scaling creates newly painted detail.
+The HD pack scales entity textures to 512 px and block/item textures to 128 px. It converts shorthand box UVs into explicit per-face rectangles and scales both each face's UV origin and uv_size with the PNG atlas. This is a resolution-preserving pass, not a claim that nearest-neighbour scaling creates newly painted detail.
 
 Not yet verified in a live Minecraft client: final in-game model proportions, animation blending, player appearance rendering and all role/family-specific silhouettes. CI success only confirms the automated build and packaging steps.
