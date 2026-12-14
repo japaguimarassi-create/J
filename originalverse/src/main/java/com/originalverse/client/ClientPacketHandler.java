@@ -10,9 +10,10 @@ public final class ClientPacketHandler {
     private ClientPacketHandler() { }
 
     public static void sync(int energy, int maxEnergy, int stamina, int maxStamina,
-                            int combo, boolean guarding, boolean awakened, int masteryLevel) {
+                            int combo, boolean guarding, boolean awakened,
+                            int awakeningTicks, int masteryLevel) {
         ClientCombatData.update(energy, maxEnergy, stamina, maxStamina,
-                combo, guarding, awakened, masteryLevel);
+                combo, guarding, awakened, awakeningTicks, masteryLevel);
     }
 
     public static void syncPlayerAppearance(UUID playerId, String texturePath) {
