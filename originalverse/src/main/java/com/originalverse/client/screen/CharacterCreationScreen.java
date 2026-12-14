@@ -1,6 +1,7 @@
 package com.originalverse.client.screen;
 
 import com.originalverse.domain.CharacterCatalog;
+import com.originalverse.domain.EnergyDiscipline;
 import com.originalverse.domain.SpeciesCatalog;
 import com.originalverse.domain.SpeciesDefinition;
 import net.minecraft.client.Minecraft;
@@ -14,11 +15,12 @@ import java.util.Locale;
 
 public final class CharacterCreationScreen extends Screen {
     private static final int PANEL_WIDTH = 370;
-    private static final int PANEL_HEIGHT = 232;
+    private static final int PANEL_HEIGHT = 252;
 
     private final List<SpeciesDefinition> species = SpeciesCatalog.all();
     private final List<String> classes = CharacterCatalog.classIds();
     private final List<String> professions = CharacterCatalog.professionIds();
+    private final List<String> disciplines = CharacterCatalog.energyDisciplineIds();
     private final List<String> phenotypes = CharacterCatalog.phenotypeIds();
 
     private int primaryIndex;
@@ -28,6 +30,7 @@ public final class CharacterCreationScreen extends Screen {
     private int phenotypeIndex;
     private int classIndex;
     private int professionIndex;
+    private int disciplineIndex;
     private boolean hybrid;
 
     private Button primaryButton;
@@ -38,6 +41,7 @@ public final class CharacterCreationScreen extends Screen {
     private Button phenotypeButton;
     private Button classButton;
     private Button professionButton;
+    private Button disciplineButton;
 
     public CharacterCreationScreen() {
         super(Component.translatable("screen.originalverse.character.title"));
@@ -54,6 +58,8 @@ public final class CharacterCreationScreen extends Screen {
             primaryIndex = (primaryIndex + 1) % species.size();
             secondaryIndex = 0;
             primaryLineage = 1;
+            disciplineIndex = disciplines.indexOf(EnergyDiscipline.defaultForSpecies(primary().id()).id());
+            if (disciplineIndex < 0) disciplineIndex = 0;
             if (CharacterCatalog.compatibleSecondarySpecies(primary().id()).isEmpty()) hybrid = false;
             refreshButtons();
         }).bounds(buttonX, top + 36, buttonWidth, 18).build());
@@ -97,7 +103,12 @@ public final class CharacterCreationScreen extends Screen {
             refreshButtons();
         }).bounds(buttonX, top + 176, buttonWidth, 18).build());
 
-        int footerY = top + 204;
+        disciplineButton = addRenderableWidget(Button.builder(Component.empty(), button -> {
+            disciplineIndex = (disciplineIndex + 1) % disciplines.size();
+            refreshButtons();
+        }).bounds(buttonX, top + 196, buttonWidth, 18).build());
+
+        int footerY = top + 224;
         int footerWidth = (PANEL_WIDTH - 34) / 2;
         addRenderableWidget(Button.builder(Component.translatable("screen.originalverse.cancel"), button -> onClose())
                 .bounds(left + 12, footerY, footerWidth, 20).build());
@@ -142,9 +153,17 @@ public final class CharacterCreationScreen extends Screen {
         phenotypeButton.setMessage(Component.literal(humanize(currentPhenotype())));
         classButton.setMessage(Component.literal(humanize(classes.get(classIndex))));
         professionButton.setMessage(Component.literal(humanize(professions.get(professionIndex))));
+        String discipline = currentDiscipline();
+        boolean affinity = EnergyDiscipline.affinityForSpecies(primary().id()).id().equals(discipline)
+                || (hybrid && EnergyDiscipline.affinityForSpecies(secondary().id()).id().equals(discipline));
+        disciplineButton.setMessage(Component.literal(humanize(discipline) + (affinity ? " ★" : "")));
         secondaryButton.active = hybrid;
         secondaryLineageButton.active = hybrid;
         phenotypeButton.active = hybrid;
+    }
+
+    private String currentDiscipline() {
+        return disciplines.get(Math.floorMod(disciplineIndex, disciplines.size()));
     }
 
     private void saveProfile() {
@@ -160,6 +179,7 @@ public final class CharacterCreationScreen extends Screen {
         }
         minecraft.player.connection.sendCommand("originalverse class " + classes.get(classIndex));
         minecraft.player.connection.sendCommand("originalverse profession " + professions.get(professionIndex));
+        minecraft.player.connection.sendCommand("originalverse discipline " + currentDiscipline());
         minecraft.setScreen(null);
     }
 
@@ -199,6 +219,7 @@ public final class CharacterCreationScreen extends Screen {
         drawLabel(graphics, "screen.originalverse.phenotype", left + 12, top + 141);
         drawLabel(graphics, "screen.originalverse.class", left + 12, top + 161);
         drawLabel(graphics, "screen.originalverse.profession", left + 12, top + 181);
+        drawLabel(graphics, "screen.originalverse.energy_discipline", left + 12, top + 201);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
