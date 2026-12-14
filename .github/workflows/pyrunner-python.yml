@@ -1,10 +1,15 @@
 name: PyRunner Lab - Python Job
+run-name: PyRunner-${{ inputs.request_id }}
 
 on:
   workflow_dispatch:
     inputs:
+      request_id:
+        description: Unique request identifier
+        required: true
+        type: string
       code:
-        description: Python source code (up to GitHub input limits)
+        description: Python source code
         required: true
         type: string
       requirements:
