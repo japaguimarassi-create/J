@@ -50,7 +50,7 @@ def creature_rig(family):
         body["cubes"].append(cube([-4.5, 16, -2.5], [9, 5, 5], [32, 20], .3))
         tail["cubes"] = [cube([-1.5, 2, 1], [3, 11, 3], [48, 8])]
     elif family == "crystal":
-        crest["cubes"] = [cube([-3, 0, -2], [2, 6, 3], [48, 0]), cube([-1, 1, -3], [3, 8, 3], [52, 0]), cube([2, 0, -2], [2, 5, 3], [48, 0])]
+        crest["cubes"] = [cube([-3, 0, -2], [2, 6, 3], [48, 0]), cube([-1, 1, -3], [3, 8, 3], [52, 0]), cube([2, 0, -2], [2, 5, 3], [24, 0])]
         body["cubes"].append(cube([-4, 16, 2], [8, 5, 3], [40, 12]))
     elif family == "fungal":
         head["cubes"].append(cube([-6, 29, -6], [12, 3, 12], [16, 32], .15))
@@ -107,8 +107,8 @@ def npc_rig(role):
     bones = base_rig()
     parts = {entry["name"]: entry for entry in bones}
     if role == "trader":
-        bones.append(bone("backpack", [0, 17, 3], [cube([-3, -3, 0], [6, 7, 3], [48, 16])]))
-        parts["body"]["cubes"].append(cube([-4.5, 12, -2.5], [9, 7, 5], [48, 24], .2))
+        bones.append(bone("backpack", [0, 17, 3], [cube([-3, -3, 0], [6, 7, 3], [40, 16])]))
+        parts["body"]["cubes"].append(cube([-4.5, 12, -2.5], [9, 7, 5], [32, 24], .2))
     elif role == "healer":
         parts["body"]["cubes"].append(cube([-4.5, 6, -2.5], [9, 13, 5], [32, 16], .15))
         parts["crest"]["cubes"] = [cube([-5, 0, -5], [10, 2, 10], [48, 0])]
@@ -117,8 +117,8 @@ def npc_rig(role):
         parts["right_arm"]["cubes"].append(cube([-8, 12, -2.5], [5, 4, 5], [40, 44], .15))
         parts["body"]["cubes"].append(cube([-4.5, 18, -2.5], [9, 5, 5], [32, 24], .15))
     elif role == "quest":
-        parts["body"]["cubes"].append(cube([-5, 17, -2.5], [10, 5, 5], [48, 24], .2))
-        bones.append(bone("belt_pack", [0, 13, 2], [cube([-2, -2, 0], [4, 4, 2], [56, 16])]))
+        parts["body"]["cubes"].append(cube([-5, 17, -2.5], [10, 5, 5], [28, 24], .2))
+        bones.append(bone("belt_pack", [0, 13, 2], [cube([-2, -2, 0], [4, 4, 2], [48, 16])]))
     elif role == "guide":
         parts["crest"]["cubes"] = [cube([-5, 0, -5], [10, 3, 10], [48, 0])]
         bones.append(bone("satchel", [5, 16, 1], [cube([-1, -2, -1], [3, 5, 3], [48, 24])]))
@@ -253,7 +253,7 @@ def add_archetype_signature(bones, identifier, category):
                 name = f"npc_badge_{index}"
                 pivot = [side * 2, 18 + offset, -3]
                 part = cube([side * 2 - 1, 18 + offset, -3.5], [2, 3, 1],
-                            [56, 48 + index * 4], 0.05)
+                            [50, 48 + index * 4], 0.05)
             elif index % 3 == 1:
                 name = f"npc_shoulder_{index}"
                 pivot = [side * 4, 21, 0]
