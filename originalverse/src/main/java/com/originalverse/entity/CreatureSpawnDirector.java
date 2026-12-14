@@ -33,7 +33,7 @@ public final class CreatureSpawnDirector {
                 common = List.of("resonant_beetle", "echo_wisp", "echo_wisp");
                 rareBoss = "forgotten_oracle";
             }
-            case "jungle", "bamboo_jungle", "sparse_jungle", "old_growth_taiga" -> {
+            case "jungle", "bamboo_jungle", "sparse_jungle", "old_growth_pine_taiga" -> {
                 common = List.of("thorn_crawler", "thorn_crawler", "thorn_crawler");
                 rareBoss = "verdant_warden";
             }
