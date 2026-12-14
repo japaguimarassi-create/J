@@ -23,6 +23,7 @@ public final class CharacterCatalog {
     private CharacterCatalog() { }
 
     public static List<String> classIds() { return DATA.classIds(); }
+    public static List<String> energyDisciplineIds() { return EnergyDiscipline.ids(); }
     public static List<String> professionIds() { return DATA.professionIds(); }
     public static List<String> phenotypeIds() { return DATA.phenotypeIds(); }
     public static List<String> compatibleSecondarySpecies(String primary) {
