@@ -247,8 +247,15 @@ public final class OriginalVerseCommands {
         player.sendSystemMessage(Component.literal("Energia: " + CombatState.energy(player)
                 + "/" + CombatState.maxEnergy(player)));
         player.sendSystemMessage(Component.literal("Fôlego: " + CombatState.stamina(player) + "/100"
-                + " | combo: " + CombatState.combo(player) + " | treinos: " + CombatState.training(player)));
-        player.sendSystemMessage(Component.literal("Clique esquerdo: ataque básico | R: Técnica I | F: Técnica II | C: guarda | X: esquiva."));
+                + " | combo: " + CombatState.combo(player) + " | treino: " + CombatState.training(player)
+                + " | domínio: " + CombatState.masteryLevel(player) + "/10"));
+        player.sendSystemMessage(Component.literal("Técnicas: R, F, V | Despertar: G | Defesa: C | Esquiva: X."));
+        if (CombatState.isAwakened(player)) {
+            player.sendSystemMessage(Component.literal("DESPERTAR ATIVO: "
+                    + (CombatState.awakeningTicksRemaining(player) / 20) + "s restantes."));
+        } else {
+            player.sendSystemMessage(Component.literal("Despertar: 60 energia + 35 fôlego | duração: 10s | recarga: 60s."));
+        }
         return 1;
     }
 
