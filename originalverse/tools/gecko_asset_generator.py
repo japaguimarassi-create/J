@@ -287,7 +287,6 @@ def generate_gecko_assets(pack_dir, mod_dir, creature_catalog, npc_catalog):
             family = definition["type"]
             bones = creature_rig(family)
             bones = add_archetype_signature(bones, identifier, "creature")
-            bones = scale_rig(bones, creature_scale(definition.get("size", "medium")))
             write_json(creature_root / f"{identifier}.geo.json",
                        geo_doc(f"geometry.originalverse.creature.{identifier}", bones))
 
@@ -296,7 +295,6 @@ def generate_gecko_assets(pack_dir, mod_dir, creature_catalog, npc_catalog):
             role = definition["role"]
             bones = npc_rig(role)
             bones = add_archetype_signature(bones, identifier, "npc")
-            bones = scale_rig(bones, (1.3, 0.975, 1.3))
             write_json(npc_root / f"{identifier}.geo.json",
                        geo_doc(f"geometry.originalverse.npc.{identifier}", bones))
 
