@@ -53,6 +53,9 @@ public final class CharacterProfile {
         tag.putString("class_id", classId);
         tag.putString("profession_id", professionId);
         player.getPersistentData().put(NBT_KEY, tag);
+        if (!player.level().isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            com.originalverse.network.NetworkHandler.syncPlayerAppearance(serverPlayer);
+        }
     }
 
     public CharacterProfile withClass(String value) {
