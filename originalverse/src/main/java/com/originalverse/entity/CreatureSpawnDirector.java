@@ -18,28 +18,28 @@ public final class CreatureSpawnDirector {
         String rareBoss;
         switch (path) {
             case "badlands", "eroded_badlands", "wooded_badlands" -> {
-                common = List.of("cinder_mite", "cinder_mite", "cinder_mite", "ash_colossus");
+                common = List.of("cinder_mite", "cinder_mite", "cinder_mite");
                 rareBoss = "ash_colossus";
             }
             case "stony_peaks", "jagged_peaks", "frozen_peaks", "windswept_forest" -> {
-                common = List.of("glass_stag", "glass_stag", "prism_matriarch");
+                common = List.of("glass_stag", "glass_stag", "glass_stag");
                 rareBoss = "prism_matriarch";
             }
             case "dark_forest", "old_growth_birch_forest", "mushroom_fields" -> {
-                common = List.of("spore_walker", "spore_walker", "mycelial_ancestor");
+                common = List.of("spore_walker", "spore_walker", "spore_walker");
                 rareBoss = "mycelial_ancestor";
             }
             case "dripstone_caves", "lush_caves", "deep_dark" -> {
-                common = List.of("resonant_beetle", "echo_wisp", "echo_wisp", "forgotten_oracle");
+                common = List.of("resonant_beetle", "echo_wisp", "echo_wisp");
                 rareBoss = "forgotten_oracle";
             }
             case "jungle", "bamboo_jungle", "sparse_jungle", "old_growth_taiga" -> {
-                common = List.of("thorn_crawler", "thorn_crawler", "verdant_warden");
+                common = List.of("thorn_crawler", "thorn_crawler", "thorn_crawler");
                 rareBoss = "verdant_warden";
             }
             case "windswept_hills", "windswept_gravelly_hills", "windswept_savanna",
                     "savanna_plateau", "savanna" -> {
-                common = List.of("ironback_grazer", "drakelet", "storm_ray", "storm_herald");
+                common = List.of("ironback_grazer", "drakelet", "storm_ray");
                 rareBoss = "storm_herald";
             }
             case "meadow", "sunflower_plains", "plains", "flower_forest" -> {
@@ -47,11 +47,11 @@ public final class CreatureSpawnDirector {
                 rareBoss = "lumen_moth";
             }
             case "taiga", "snowy_taiga", "grove", "snowy_slopes" -> {
-                common = List.of("hollow_stalker", "echo_wisp", "forgotten_oracle");
+                common = List.of("hollow_stalker", "echo_wisp", "hollow_stalker");
                 rareBoss = "forgotten_oracle";
             }
             case "end_highlands", "end_midlands", "small_end_islands" -> {
-                common = List.of("rift_hound", "rift_hound", "fracture_regent", "void_sentinel");
+                common = List.of("rift_hound", "rift_hound", "rift_hound");
                 rareBoss = "void_sentinel";
             }
             default -> {
@@ -59,7 +59,7 @@ public final class CreatureSpawnDirector {
             }
         }
         int roll = random.nextInt(100);
-        if (roll < 2) return rareBoss;
+        if (roll < 1) return rareBoss;
         String selected = common.get(random.nextInt(common.size()));
         if (CreatureCatalog.find(selected) == null) return "cinder_mite";
         return selected;
