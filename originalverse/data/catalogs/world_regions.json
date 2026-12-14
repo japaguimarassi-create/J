@@ -1,0 +1,236 @@
+[
+  {
+    "id": "central_reach",
+    "name": "Central Reach",
+    "climate": "temperate",
+    "identity": "settlement_hubs",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "cinerary_wastes",
+    "name": "Cinerary Wastes",
+    "climate": "volcanic",
+    "identity": "ash_ecology",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "prism_groves",
+    "name": "Prism Groves",
+    "climate": "crystalline",
+    "identity": "light_refraction",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "mycelial_wood",
+    "name": "Mycelial Wood",
+    "climate": "fungal",
+    "identity": "networked_ecology",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "abyssal_trenches",
+    "name": "Abyssal Trenches",
+    "climate": "deep_ocean",
+    "identity": "pressure",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "ferrous_flats",
+    "name": "Ferrous Flats",
+    "climate": "metallic",
+    "identity": "magnetic_anomalies",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "singing_caverns",
+    "name": "Singing Caverns",
+    "climate": "underground",
+    "identity": "resonance",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "rift_sea",
+    "name": "Rift Sea",
+    "climate": "dimensional",
+    "identity": "unstable_geometry",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "heartwood_sanctum",
+    "name": "Heartwood Sanctum",
+    "climate": "verdant",
+    "identity": "living_architecture",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "wyrmlands",
+    "name": "Wyrmlands",
+    "climate": "highland",
+    "identity": "draconic_nests",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "astral_steppe",
+    "name": "Astral Steppe",
+    "climate": "celestial",
+    "identity": "night_sky",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "umbral_march",
+    "name": "Umbral March",
+    "climate": "shadowed",
+    "identity": "low_light",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "salt_coasts",
+    "name": "Salt Coasts",
+    "climate": "coastal",
+    "identity": "tides",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "storm_pinnacles",
+    "name": "Storm Pinnacles",
+    "climate": "mountain",
+    "identity": "high_winds",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "lumen_meadows",
+    "name": "Lumen Meadows",
+    "climate": "radiant",
+    "identity": "bioluminescence",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "forgotten_battlefields",
+    "name": "Forgotten Battlefields",
+    "climate": "haunted",
+    "identity": "spiritual_echoes",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "null_chasm",
+    "name": "Null Chasm",
+    "climate": "void",
+    "identity": "spatial_distortion",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  },
+  {
+    "id": "sky_isles",
+    "name": "Sky Isles",
+    "climate": "floating_islands",
+    "identity": "aerial_currents",
+    "contentSlots": [
+      "settlement",
+      "dungeon",
+      "resource_nodes",
+      "wildlife",
+      "rare_encounter"
+    ]
+  }
+]

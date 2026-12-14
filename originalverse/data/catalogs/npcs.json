@@ -1,0 +1,142 @@
+[
+  {
+    "id": "cinder_smith",
+    "name": "Cinder Smith",
+    "role": "trader",
+    "skin_variant": "master",
+    "greeting": "A forja ainda canta. Traga esmeraldas e posso trocar materiais raros."
+  },
+  {
+    "id": "spirit_medic",
+    "name": "Spirit Medic",
+    "role": "healer",
+    "skin_variant": "dawn",
+    "greeting": "Sua energia está instável. Posso tratar seus ferimentos por um preço."
+  },
+  {
+    "id": "rune_scholar",
+    "name": "Rune Scholar",
+    "role": "mentor",
+    "skin_variant": "archive",
+    "greeting": "Toda técnica começa com disciplina. Posso orientar seu treinamento."
+  },
+  {
+    "id": "oni_exile",
+    "name": "Oni Exile",
+    "role": "mentor",
+    "skin_variant": "red",
+    "greeting": "Força sem controle é só desperdício. Vamos treinar."
+  },
+  {
+    "id": "frontier_guard",
+    "name": "Frontier Guard",
+    "role": "quest",
+    "skin_variant": "watch",
+    "greeting": "A fronteira está perigosa. Precisamos reduzir as criaturas hostis."
+  },
+  {
+    "id": "relic_hunter",
+    "name": "Relic Hunter",
+    "role": "quest",
+    "skin_variant": "ruins",
+    "greeting": "As ruínas estão cheias de criaturas. Um contrato pode render experiência."
+  },
+  {
+    "id": "beast_keeper",
+    "name": "Beast Keeper",
+    "role": "guide",
+    "skin_variant": "forest",
+    "greeting": "Observe antes de lutar. Nem toda criatura é um inimigo."
+  },
+  {
+    "id": "rift_sentinel",
+    "name": "Rift Sentinel",
+    "role": "quest",
+    "skin_variant": "warden",
+    "greeting": "Fendas atraem predadores. Ajude a conter a ameaça."
+  },
+  {
+    "id": "tide_priest",
+    "name": "Tide Priest",
+    "role": "healer",
+    "skin_variant": "deep",
+    "greeting": "Respire. A pressão pode ser controlada, não enfrentada de qualquer jeito."
+  },
+  {
+    "id": "ash_warden",
+    "name": "Ash Warden",
+    "role": "quest",
+    "skin_variant": "cinder",
+    "greeting": "As cinzas escondem criaturas agressivas. Aceita uma caçada?"
+  },
+  {
+    "id": "crystal_guide",
+    "name": "Crystal Guide",
+    "role": "guide",
+    "skin_variant": "prism",
+    "greeting": "Cristais guardam ecos de energia. Posso explicar como reconhecer cada afinidade."
+  },
+  {
+    "id": "forest_envoy",
+    "name": "Forest Envoy",
+    "role": "trader",
+    "skin_variant": "spring",
+    "greeting": "A floresta oferece recursos; as trocas precisam ser justas."
+  },
+  {
+    "id": "bounty_tracker",
+    "name": "Bounty Tracker",
+    "role": "quest",
+    "skin_variant": "trail",
+    "greeting": "Tenho um contrato simples: derrote três criaturas do OriginalVerse."
+  },
+  {
+    "id": "astral_cartographer",
+    "name": "Astral Cartographer",
+    "role": "guide",
+    "skin_variant": "star",
+    "greeting": "As regiões mudam com as correntes de energia. Posso orientar sua exploração."
+  },
+  {
+    "id": "ruins_keeper",
+    "name": "Ruins Keeper",
+    "role": "quest",
+    "skin_variant": "guardian",
+    "greeting": "As ruínas não estão vazias. Um contrato pode ajudar a mantê-las seguras."
+  },
+  {
+    "id": "wandering_duelist",
+    "name": "Wandering Duelist",
+    "role": "mentor",
+    "skin_variant": "master",
+    "greeting": "Mostre sua postura. Posso ensinar a transformar golpes em sequências."
+  },
+  {
+    "id": "azure_veil_mentor",
+    "name": "Azure Veil Mentor",
+    "role": "mentor",
+    "skin_variant": "mentor",
+    "greeting": "Não desperdice movimento. Aprenda a ler a distância e o tempo do oponente."
+  },
+  {
+    "id": "crimson_curse_regent",
+    "name": "Crimson Curse Regent",
+    "role": "trial",
+    "skin_variant": "sovereign",
+    "greeting": "Você busca poder? Então sobreviva ao teste."
+  },
+  {
+    "id": "storm_oracle",
+    "name": "Storm Oracle",
+    "role": "mentor",
+    "skin_variant": "calm",
+    "greeting": "Velocidade sem ritmo falha. Posso ajudar a controlar seu fluxo."
+  },
+  {
+    "id": "void_crowned",
+    "name": "Void Crowned",
+    "role": "trial",
+    "skin_variant": "crowned",
+    "greeting": "O vazio não perdoa erros. Aceita um desafio?"
+  }
+]

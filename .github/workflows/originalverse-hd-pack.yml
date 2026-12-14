@@ -1,0 +1,33 @@
+name: OriginalVerse HD Resource Pack
+
+on:
+  push:
+    branches:
+      - originalverse/0.2.0-hd-visual-foundation
+    paths:
+      - 'originalverse/tools/**'
+      - 'originalverse/docs/VISUAL_DIRECTION_AND_HD_PIPELINE.md'
+      - 'originalverse/src/main/resources/**'
+      - '.github/workflows/originalverse-hd-pack.yml'
+  workflow_dispatch:
+
+jobs:
+  build-hd-pack:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: originalverse
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check pillow
+      - run: python tools/generate_resource_pack.py --pack-dir build/generated/originalverse-resource-pack --mod-resources build/generated/originalverse-mod-resources --archive build/distributions/OriginalVerse-Resource-Pack-0.1.0.zip
+      - run: python tools/build_hd_resource_pack.py build/distributions/OriginalVerse-Resource-Pack-0.1.0.zip build/distributions/OriginalVerse-Resource-Pack-0.2.0-HD.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OriginalVerse-0.2.0-HD-Resource-Pack
+          path: originalverse/build/distributions/OriginalVerse-Resource-Pack-0.2.0-HD.zip
+          if-no-files-found: error
+          retention-days: 30

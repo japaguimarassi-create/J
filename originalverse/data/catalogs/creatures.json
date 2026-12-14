@@ -1,0 +1,218 @@
+[
+  {
+    "id": "cinder_mite",
+    "name": "Cinder Mite",
+    "type": "cinerary",
+    "size": "small",
+    "habitat": "ash_fields",
+    "signature": "burrow_and_burst",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "glass_stag",
+    "name": "Glass Stag",
+    "type": "crystal",
+    "size": "medium",
+    "habitat": "prism_groves",
+    "signature": "refract_and_charge",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "spore_walker",
+    "name": "Spore Walker",
+    "type": "fungal",
+    "size": "medium",
+    "habitat": "mycelial_forests",
+    "signature": "spore_cloud",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "trench_maw",
+    "name": "Trench Maw",
+    "type": "aquatic",
+    "size": "large",
+    "habitat": "abyssal_trenches",
+    "signature": "pressure_lunge",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "ironback_grazer",
+    "name": "Ironback Grazer",
+    "type": "metallic",
+    "size": "large",
+    "habitat": "ferrous_flats",
+    "signature": "armored_charge",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "echo_wisp",
+    "name": "Echo Wisp",
+    "type": "spiritual",
+    "size": "small",
+    "habitat": "old_ruins",
+    "signature": "sound_lure",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "rift_hound",
+    "name": "Rift Hound",
+    "type": "dimensional",
+    "size": "medium",
+    "habitat": "fracture_edges",
+    "signature": "short_phase",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "thorn_crawler",
+    "name": "Thorn Crawler",
+    "type": "verdant",
+    "size": "small",
+    "habitat": "heartwood_thickets",
+    "signature": "root_snare",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "storm_ray",
+    "name": "Storm Ray",
+    "type": "aerial",
+    "size": "large",
+    "habitat": "sky_isles",
+    "signature": "wind_surge",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "lumen_moth",
+    "name": "Lumen Moth",
+    "type": "radiant",
+    "size": "small",
+    "habitat": "lumen_meadows",
+    "signature": "light_dust",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "hollow_stalker",
+    "name": "Hollow Stalker",
+    "type": "spiritual",
+    "size": "medium",
+    "habitat": "forgotten_battlefields",
+    "signature": "silence_field",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "drakelet",
+    "name": "Drakelet",
+    "type": "draconic",
+    "size": "medium",
+    "habitat": "wyrmlands",
+    "signature": "elemental_spit",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "salt_harvester",
+    "name": "Salt Harvester",
+    "type": "aquatic",
+    "size": "medium",
+    "habitat": "salt_coasts",
+    "signature": "brine_spray",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "resonant_beetle",
+    "name": "Resonant Beetle",
+    "type": "resonance",
+    "size": "small",
+    "habitat": "singing_caverns",
+    "signature": "vibration_pulse",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "ash_colossus",
+    "name": "Ash Colossus",
+    "type": "cinerary",
+    "size": "boss",
+    "habitat": "cinerary_wastes",
+    "signature": "core_exposure",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "prism_matriarch",
+    "name": "Prism Matriarch",
+    "type": "crystal",
+    "size": "boss",
+    "habitat": "prism_groves",
+    "signature": "spectrum_shifts",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "mycelial_ancestor",
+    "name": "Mycelial Ancestor",
+    "type": "fungal",
+    "size": "boss",
+    "habitat": "root_network",
+    "signature": "network_regrowth",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "abyssal_leviathan",
+    "name": "Abyssal Leviathan",
+    "type": "aquatic",
+    "size": "boss",
+    "habitat": "abyssal_trenches",
+    "signature": "pressure_waves",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "fracture_regent",
+    "name": "Fracture Regent",
+    "type": "dimensional",
+    "size": "boss",
+    "habitat": "rift_sea",
+    "signature": "arena_folding",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "iron_crowned_behemoth",
+    "name": "Iron-Crowned Behemoth",
+    "type": "metallic",
+    "size": "boss",
+    "habitat": "ferrous_flats",
+    "signature": "armor_shedding",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "storm_herald",
+    "name": "Storm Herald",
+    "type": "aerial",
+    "size": "boss",
+    "habitat": "storm_pinnacles",
+    "signature": "weather_shift",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "forgotten_oracle",
+    "name": "Forgotten Oracle",
+    "type": "spiritual",
+    "size": "boss",
+    "habitat": "old_ruins",
+    "signature": "echo_phases",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "verdant_warden",
+    "name": "Verdant Warden",
+    "type": "verdant",
+    "size": "boss",
+    "habitat": "heartwood_sanctum",
+    "signature": "living_roots",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  },
+  {
+    "id": "void_sentinel",
+    "name": "Void Sentinel",
+    "type": "dimensional",
+    "size": "boss",
+    "habitat": "null_chasm",
+    "signature": "spatial_lock",
+    "designRule": "Each creature requires its own silhouette, movement, telegraph and counterplay."
+  }
+]

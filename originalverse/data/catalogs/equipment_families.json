@@ -1,0 +1,282 @@
+[
+  {
+    "id": "blades",
+    "name": "Blades",
+    "category": "weapon",
+    "identity": "one_handed_and_two_handed",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "paired_blades",
+    "name": "Paired Blades",
+    "category": "weapon",
+    "identity": "dual_wield",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "polearms",
+    "name": "Polearms",
+    "category": "weapon",
+    "identity": "reach_and_control",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "bows",
+    "name": "Bows",
+    "category": "weapon",
+    "identity": "draw_speed_and_range",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "crossbows",
+    "name": "Crossbows",
+    "category": "weapon",
+    "identity": "reload_and_burst",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "foci",
+    "name": "Arcane Foci",
+    "category": "catalyst",
+    "identity": "energy_shaping",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "gauntlets",
+    "name": "Gauntlets",
+    "category": "weapon",
+    "identity": "unarmed_channeling",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "war_staves",
+    "name": "War Staves",
+    "category": "weapon",
+    "identity": "impact_and_channeling",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "scythes",
+    "name": "Scythes",
+    "category": "weapon",
+    "identity": "sweep_and_pull",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "chain_weapons",
+    "name": "Chain Weapons",
+    "category": "weapon",
+    "identity": "spacing_and_disarm",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "shields",
+    "name": "Shields",
+    "category": "defense",
+    "identity": "guard_and_counter",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "light_armor",
+    "name": "Light Armor",
+    "category": "armor",
+    "identity": "mobility",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "medium_armor",
+    "name": "Medium Armor",
+    "category": "armor",
+    "identity": "balanced_protection",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "heavy_armor",
+    "name": "Heavy Armor",
+    "category": "armor",
+    "identity": "maximum_protection",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "robes",
+    "name": "Robes",
+    "category": "armor",
+    "identity": "energy_control",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "masks",
+    "name": "Masks",
+    "category": "cosmetic_and_utility",
+    "identity": "identity_and_resistance",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "charms",
+    "name": "Charms",
+    "category": "accessory",
+    "identity": "passive_affinity",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "relics",
+    "name": "Relics",
+    "category": "artifact",
+    "identity": "unique_effects",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "living_gear",
+    "name": "Living Gear",
+    "category": "artifact",
+    "identity": "growth_and_bond",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  },
+  {
+    "id": "containment_seals",
+    "name": "Containment Seals",
+    "category": "utility",
+    "identity": "capture_and_suppress",
+    "variantAxes": [
+      "material",
+      "quality",
+      "rarity",
+      "affinity",
+      "crafting_origin",
+      "visual_style"
+    ]
+  }
+]

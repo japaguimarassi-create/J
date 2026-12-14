@@ -1,0 +1,146 @@
+[
+  {
+    "id": "instinctive_guard",
+    "name": "Instinctive Guard",
+    "category": "defense",
+    "effect": "Reduces the first unexpected hit after a short calm period."
+  },
+  {
+    "id": "kinetic_memory",
+    "name": "Kinetic Memory",
+    "category": "mobility",
+    "effect": "Repeats a recently mastered movement with reduced stamina cost."
+  },
+  {
+    "id": "spirit_sight",
+    "name": "Spirit Sight",
+    "category": "perception",
+    "effect": "Reveals nearby spiritual traces and concealed residue."
+  },
+  {
+    "id": "core_stability",
+    "name": "Core Stability",
+    "category": "energy",
+    "effect": "Reduces instability when channeling the character's natural affinity."
+  },
+  {
+    "id": "adaptive_blood",
+    "name": "Adaptive Blood",
+    "category": "survival",
+    "effect": "Improves recovery after exposure to a new environment."
+  },
+  {
+    "id": "precise_channel",
+    "name": "Precise Channel",
+    "category": "energy",
+    "effect": "Improves control while lowering maximum burst output."
+  },
+  {
+    "id": "heavy_frame",
+    "name": "Heavy Frame",
+    "category": "defense",
+    "effect": "Improves knockback resistance while reducing acceleration."
+  },
+  {
+    "id": "swift_recovery",
+    "name": "Swift Recovery",
+    "category": "survival",
+    "effect": "Shortens recovery after stagger, with a longer exhaustion window."
+  },
+  {
+    "id": "resonance_hearing",
+    "name": "Resonance Hearing",
+    "category": "perception",
+    "effect": "Detects movement through nearby vibrating structures."
+  },
+  {
+    "id": "dimensional_awareness",
+    "name": "Dimensional Awareness",
+    "category": "perception",
+    "effect": "Senses unstable boundaries and spatial distortions."
+  },
+  {
+    "id": "beast_empathy",
+    "name": "Beast Empathy",
+    "category": "utility",
+    "effect": "Improves non-hostile creature interactions."
+  },
+  {
+    "id": "field_surgeon",
+    "name": "Field Surgeon",
+    "category": "support",
+    "effect": "Improves healing items and stabilisation actions."
+  },
+  {
+    "id": "runic_memory",
+    "name": "Runic Memory",
+    "category": "craft",
+    "effect": "Reduces mistakes when crafting known inscriptions."
+  },
+  {
+    "id": "pressure_adapted",
+    "name": "Pressure Adapted",
+    "category": "survival",
+    "effect": "Improves movement and stamina under high-pressure conditions."
+  },
+  {
+    "id": "ash_reconstruction",
+    "name": "Ash Reconstruction",
+    "category": "racial",
+    "effect": "Improves recovery when the cinerary core remains intact."
+  },
+  {
+    "id": "prismatic_focus",
+    "name": "Prismatic Focus",
+    "category": "energy",
+    "effect": "Improves light and refraction control."
+  },
+  {
+    "id": "iron_grip",
+    "name": "Iron Grip",
+    "category": "combat",
+    "effect": "Reduces weapon disarm chance."
+  },
+  {
+    "id": "aerial_balance",
+    "name": "Aerial Balance",
+    "category": "mobility",
+    "effect": "Improves mid-air steering and landing recovery."
+  },
+  {
+    "id": "calm_pulse",
+    "name": "Calm Pulse",
+    "category": "energy",
+    "effect": "Improves energy recovery while out of combat."
+  },
+  {
+    "id": "ancestral_echo",
+    "name": "Ancestral Echo",
+    "category": "social",
+    "effect": "Improves recognition of lineage relics and family records."
+  },
+  {
+    "id": "deep_lungs",
+    "name": "Deep Lungs",
+    "category": "survival",
+    "effect": "Improves breath reserve and underwater endurance."
+  },
+  {
+    "id": "night_adaptation",
+    "name": "Night Adaptation",
+    "category": "perception",
+    "effect": "Improves low-light perception without granting perfect night vision."
+  },
+  {
+    "id": "craftsman's_eye",
+    "name": "Craftsman's Eye",
+    "category": "craft",
+    "effect": "Reveals material quality and wear."
+  },
+  {
+    "id": "unyielding_focus",
+    "name": "Unyielding Focus",
+    "category": "combat",
+    "effect": "Reduces interruption during long technique preparation."
+  }
+]

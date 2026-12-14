@@ -1,0 +1,58 @@
+name: OriginalVerse 0.2.0 — Java + GeckoLib
+
+on:
+  push:
+    branches:
+      - "originalverse/**"
+    paths:
+      - "originalverse/**"
+      - ".github/workflows/originalverse-beta-build.yml"
+  pull_request:
+    paths:
+      - "originalverse/**"
+      - ".github/workflows/originalverse-beta-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: originalverse
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: originalverse/tools/requirements.txt
+      - name: Install asset generator
+        run: python -m pip install -r tools/requirements.txt
+      - name: Run resource-pack contract tests
+        run: python -m unittest discover -s tools/tests -v
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.8"
+      - name: Compile mod and generate resource pack
+        run: gradle --no-daemon clean build
+      - name: Upload beta artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: OriginalVerse-0.2.0-GeckoLib-Java
+          path: |
+            originalverse/build/libs/*.jar
+            originalverse/build/distributions/OriginalVerse-Resource-Pack-0.2.0.zip
+            originalverse/build/beta-artifacts/*
+          if-no-files-found: error
+          retention-days: 30

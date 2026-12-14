@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="originalverse"
+version="${version}"
+displayName="OriginalVerse"
+authors="OriginalVerse Team"
+description='''
+An original fantasy action sandbox with animated species, lineages, hybrid forms, classes, professions, combat, creatures and civilizations.
+'''
+
+[[dependencies.originalverse]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.originalverse]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.originalverse]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.8.6,)"
+ordering="AFTER"
+side="BOTH"
