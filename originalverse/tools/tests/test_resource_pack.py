@@ -192,6 +192,11 @@ class ResourcePackContractTests(unittest.TestCase):
    block=Image.open(__import__("io").BytesIO(archive.read("assets/originalverse/textures/block/ashstone.png")))
    self.assertEqual(creature.size,(512,512))
    self.assertEqual(block.size,(128,128))
+   with zipfile.ZipFile(self.archive) as source_archive:
+    source_block=Image.open(__import__("io").BytesIO(source_archive.read("assets/originalverse/textures/block/ashstone.png"))).convert("RGBA")
+   nearest=source_block.resize(block.size,Image.Resampling.NEAREST)
+   self.assertNotEqual(block.convert("RGBA").tobytes(),nearest.tobytes(),
+                       "HD block surfaces should include deterministic microdetail beyond nearest-neighbour scaling")
    model=json.loads(archive.read("assets/originalverse/geo/entity/creature/cinder_mite.geo.json"))
    description=model["minecraft:geometry"][0]["description"]
    self.assertEqual((description["texture_width"],description["texture_height"]),(512,512))
