@@ -278,7 +278,7 @@ class ResourcePackContractTests(unittest.TestCase):
   command=(java/"command/OriginalVerseCommands.java").read_text(encoding="utf-8")
   for action in ("TECHNIQUE_ONE","TECHNIQUE_TWO","TECHNIQUE_THREE","AWAKENING","DASH","GUARD_TOGGLE"):
    self.assertIn(action,actions)
-   self.assertIn("CombatAction."+action,service)
+   self.assertIn("case "+action,service)
   for token in ("activateAwakening","awakening_until","masteryLevel","masteryMultiplier"):
    self.assertIn(token,state)
   self.assertIn('setCooldown(player, "awakening", 1200)',state)
