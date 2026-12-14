@@ -2,22 +2,32 @@
 
 ## Objective
 
-Evolve the existing 1.20.1 Forge project into a coherent original RPG universe while preserving the current beta systems and the Claude asset catalog.
+Evolve the existing Minecraft Java Edition 1.20.1 Forge project into a coherent original RPG universe while preserving the Claude asset catalog and the previous gameplay baseline.
 
-## Workstreams
+## Implemented in this milestone
 
-### A. Visual foundation
+- GeckoLib 4.8.6 Forge dependency declared in Gradle and mods.toml.
+- NPC and creature entities converted to GeckoLib GeoEntity.
+- GeckoLib entity renderers replace the old shared vanilla renderers.
+- Twelve family-specific creature geometry rigs and six NPC-role geometry rigs generated from original code.
+- Idle, walk, attack, hurt, special, and NPC wave animation resources.
+- Geometry/animation export integrated into both mod JAR resources and resource-pack ZIP generation.
+- HD resource pack scales textures and corresponding model UV coordinates together.
+
+## Remaining workstreams
+
+### A. Visual fidelity
 - Preserve the 18 species, 18 hybrid pairings, four phenotype slots per pairing, 32 classes, and 24 professions from the supplied asset/catalog baseline.
-- Keep all original asset paths stable where possible.
-- Add an HD distribution pipeline with a machine-readable conversion manifest.
-- Replace shared NPC and creature models with bespoke geo models and animation controllers.
-- Add player appearance selection and server-synchronized phenotype data.
+- Refine the first-pass generated geo rigs into fully sculpted Blockbench models.
+- Create individual models and animation sets for each creature and NPC archetype rather than only family/role-level rigs.
+- Implement the phenotype-aware player renderer so species, lineages and hybrid phenotypes appear on the actual player.
+- Add layered armor, hair, horns, tails, wings, accessories and held equipment.
 
 ### B. Gameplay depth
 - Connect species, lineage, hybrid, class, and profession data to actual attributes and unlocks.
 - Expand energy disciplines into mechanically distinct systems rather than one generic energy pool.
 - Add progression, mastery, training, quests, reputation, and equipment interactions.
-- Build biome-aware creature spawning and natural structure generation.
+- Implement biome-aware creature spawning and natural structure generation.
 
 ### C. World systems
 - Give each region a spawn ecology, structures, resources, NPC population, and progression hooks.
