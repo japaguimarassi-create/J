@@ -55,7 +55,7 @@ def creature_rig(family):
     elif family == "fungal":
         head["cubes"].append(cube([-6, 29, -6], [12, 3, 12], [16, 32], .15))
         crest["cubes"] = [cube([-2, 0, -2], [4, 5, 4], [48, 20])]
-        body["cubes"].append(cube([-5, 14, 2], [10, 5, 3], [48, 28]))
+        body["cubes"].append(cube([-5, 14, 2], [10, 5, 3], [32, 28]))
     elif family == "aquatic":
         body["cubes"] = [cube([-5, 11, -3], [10, 12, 6], [16, 16])]
         tail["cubes"] = [cube([-2, -2, 1], [4, 10, 4], [48, 8])]
