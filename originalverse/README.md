@@ -107,3 +107,12 @@ A beta inclui quatro estruturas construídas no mundo, com blocos e entidades re
 Veja \`/originalverse structures\` para a lista. Administradores usam \`/originalverse structure <id>\`; a construção aparece alguns blocos à frente do jogador. O comando verifica limite do mundo, altura e chunks carregados antes de construir.
 
 Essas quatro plantas são construídas por comando nesta beta. Ainda não são estruturas distribuídas naturalmente no worldgen; isso exigirá StructureSets/Jigsaw ou um sistema de geração de estruturas específico.
+
+
+## GeckoLib 4 — Java Edition animated models
+
+OriginalVerse targets Minecraft **Java Edition 1.20.1**, Forge 47.4.28 and Java 17. GeckoLib **4.8.6 for Forge 1.20.1** is a required runtime dependency and is also declared in Gradle for compilation.
+
+The asset generator writes original `.geo.json` models and `.animation.json` files into the mod resources and the resource-pack archive. The GeoJSON files use GeckoLib's supported model interchange format; this is a Java Forge mod, not a Bedrock addon.
+
+The first animated model set includes 12 creature families and six NPC role rigs. The HD pack scales entity textures and synchronizes their UV coordinates in the matching geo models. The player avatar still needs its own phenotype-aware renderer; selected player skins are currently prepared assets, not yet automatically applied to the live player model.
