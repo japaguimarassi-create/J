@@ -89,7 +89,7 @@ def build(source: Path, output: Path) -> int:
         result.writestr(
             "originalverse_hd_manifest.json",
             json.dumps({
-                "version": "0.2.0-geckolib-hd",
+                "version": "0.3.0-geckolib-hd",
                 "minecraft": "Java 1.20.1",
                 "loader": "Forge 47.4.28",
                 "geckolib": "4.8.6",
