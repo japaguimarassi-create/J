@@ -63,7 +63,7 @@ tasks.register('generateOriginalVerseWorldgen', Exec) {
         '--output', generatedWorldgenResources.get().asFile.absolutePath
 }
 tasks.named('processResources').configure {
-    dependsOn tasks.named('generateOriginalVerseAssets')
+    dependsOn tasks.named('generateOriginalVerseAssets'), tasks.named('generateOriginalVerseWorldgen')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     inputs.properties([version: project.version, minecraft_version: minecraft_version, forge_version: forge_version])
     filesMatching('META-INF/mods.toml') {
