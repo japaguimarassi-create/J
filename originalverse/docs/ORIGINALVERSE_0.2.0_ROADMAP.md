@@ -9,7 +9,7 @@ Evolve the existing Minecraft Java Edition 1.20.1 Forge project into a coherent 
 - GeckoLib 4.8.6 Forge dependency declared in Gradle and mods.toml.
 - NPC and creature entities converted to GeckoLib GeoEntity.
 - GeckoLib entity renderers replace the old shared vanilla renderers.
-- Twelve family-specific creature geometry rigs and six NPC-role geometry rigs generated from original code.
+- Twenty-four creature-archetype and twenty NPC-archetype geometry files, each with deterministic silhouette details generated from original family/role templates.
 - Idle, walk, attack, hurt, special, and NPC wave animation resources.
 - Geometry/animation export integrated into both mod JAR resources and resource-pack ZIP generation.
 - HD resource pack scales textures and corresponding model UV coordinates together.
@@ -19,7 +19,7 @@ Evolve the existing Minecraft Java Edition 1.20.1 Forge project into a coherent 
 ### A. Visual fidelity
 - Preserve the 18 species, 18 hybrid pairings, four phenotype slots per pairing, 32 classes, and 24 professions from the supplied asset/catalog baseline.
 - Refine the first-pass generated geo rigs into fully sculpted Blockbench models.
-- Create individual models and animation sets for each creature and NPC archetype rather than only family/role-level rigs.
+- Refine the 44 archetype-specific generated models into individually hand-authored Blockbench rigs, UV layouts and animation sets; add model-specific attachments, facial anatomy and silhouette refinement.
 - Implement the phenotype-aware player renderer so species, lineages and hybrid phenotypes appear on the actual player.
 - Add layered armor, hair, horns, tails, wings, accessories and held equipment.
 
