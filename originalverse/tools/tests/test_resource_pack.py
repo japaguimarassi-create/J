@@ -5,6 +5,7 @@ TOOLS=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(TOOLS))
 from asset_catalog import BLOCK_TEXTURES, ITEM_TEXTURES, PLAYER_ORIGINS, PLAYER_HYBRIDS, NPC_ARCHETYPES
 from generate_resource_pack import generate_resource_pack
+from build_hd_resource_pack import build as build_hd_pack
 class ResourcePackContractTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory(); root=Path(self.tmp.name)
@@ -133,8 +134,13 @@ class ResourcePackContractTests(unittest.TestCase):
   mod_assets=self.mod/"assets/originalverse"
   creature_models=sorted((pack_assets/"geo/entity/creature").glob("*.geo.json"))
   npc_models=sorted((pack_assets/"geo/entity/npc").glob("*.geo.json"))
-  self.assertEqual(len(creature_models),12)
-  self.assertEqual(len(npc_models),6)
+  self.assertEqual(len(creature_models),24)
+  self.assertEqual(len(npc_models),20)
+  self.assertEqual(len(list((pack_assets/"geo/entity/creature/families").glob("*.geo.json"))),12)
+  self.assertEqual(len(list((pack_assets/"geo/entity/npc/roles").glob("*.geo.json"))),6)
+  for models in (creature_models,npc_models):
+   identifiers=[json.loads(model.read_text(encoding="utf-8"))["minecraft:geometry"][0]["description"]["identifier"] for model in models]
+   self.assertEqual(len(identifiers),len(set(identifiers)))
   for model in creature_models+npc_models:
    document=json.loads(model.read_text(encoding="utf-8"))
    self.assertEqual(document["format_version"],"1.12.0",model.name)
@@ -167,5 +173,26 @@ class ResourcePackContractTests(unittest.TestCase):
   self.assertIn("geckolib-forge-${minecraft_version}",build)
   self.assertIn("geckolib_version=4.8.6",properties)
   self.assertIn('modId="geckolib"',toml)
+
+
+ def test_hd_pack_scales_textures_and_matching_geo_uvs(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  hd_archive=Path(self.tmp.name)/"hd-pack.zip"
+  converted=build_hd_pack(self.archive,hd_archive)
+  self.assertGreater(converted,0)
+  with zipfile.ZipFile(hd_archive) as archive:
+   names=set(archive.namelist())
+   self.assertIn("assets/originalverse/geo/entity/creature/cinder_mite.geo.json",names)
+   self.assertIn("assets/originalverse/geo/entity/npc/cinder_smith.geo.json",names)
+   creature=Image.open(__import__("io").BytesIO(archive.read("assets/originalverse/textures/entity/creature/cinder_mite.png")))
+   block=Image.open(__import__("io").BytesIO(archive.read("assets/originalverse/textures/block/ashstone.png")))
+   self.assertEqual(creature.size,(512,512))
+   self.assertEqual(block.size,(128,128))
+   model=json.loads(archive.read("assets/originalverse/geo/entity/creature/cinder_mite.geo.json"))
+   description=model["minecraft:geometry"][0]["description"]
+   self.assertEqual((description["texture_width"],description["texture_height"]),(512,512))
+   uv=model["minecraft:geometry"][0]["bones"][1]["cubes"][0]["uv"]
+   self.assertEqual(uv,[128,128])
+   self.assertTrue(archive.read("assets/originalverse/animations/entity/creature.animation.json"))
 
 if __name__=="__main__": unittest.main()
