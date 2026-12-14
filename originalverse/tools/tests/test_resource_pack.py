@@ -159,6 +159,9 @@ class ResourcePackContractTests(unittest.TestCase):
    expected={f"animation.originalverse.{prefix}.{name}" for name in
              ("idle","walk","attack","hurt","special","wave")}
    self.assertTrue(expected.issubset(animations),filename)
+   if prefix=="creature":
+    special_bones=animations["animation.originalverse.creature.special"]["bones"]
+    self.assertTrue({"body","head","left_arm","right_arm"}.issubset(special_bones))
    self.assertTrue((mod_assets/animation_file.relative_to(pack_assets)).is_file(),filename)
   java=Path(__file__).resolve().parents[2]
   build=(java/"build.gradle").read_text(encoding="utf-8")
