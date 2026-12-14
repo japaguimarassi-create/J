@@ -86,6 +86,13 @@ public final class OriginalVerseCommands {
                     .suggests((context, builder) -> SharedSuggestionProvider.suggest(StructureCatalog.ids(), builder))
                     .executes(context -> StructureService.build(context.getSource().getPlayerOrException(),
                             StringArgumentType.getString(context, "structure_id")))))
+            .then(Commands.literal("discipline")
+                .then(Commands.argument("discipline_id", StringArgumentType.word())
+                    .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                            CharacterCatalog.energyDisciplineIds(), builder))
+                    .executes(context -> chooseDiscipline(context.getSource().getPlayerOrException(),
+                            StringArgumentType.getString(context, "discipline_id")))))
+            .then(Commands.literal("disciplines").executes(context -> showDisciplines(context.getSource().getPlayerOrException())))
             .then(Commands.literal("combat").executes(context -> showCombat(context.getSource().getPlayerOrException())))
             .then(Commands.literal("quest").executes(context -> showQuest(context.getSource().getPlayerOrException())))
             .then(Commands.literal("clear").executes(context -> clearProfile(context.getSource().getPlayerOrException())))
@@ -107,6 +114,8 @@ public final class OriginalVerseCommands {
                 + "): " + String.join(", ", CharacterCatalog.professionIds())), false);
         source.sendSuccess(() -> Component.literal("Hybrid phenotypes: "
                 + String.join(", ", CharacterCatalog.phenotypeIds())), false);
+        source.sendSuccess(() -> Component.literal("Energy disciplines: "
+                + String.join(", ", CharacterCatalog.energyDisciplineIds())), false);
         return SpeciesCatalog.all().size();
     }
 
@@ -130,6 +139,8 @@ public final class OriginalVerseCommands {
         }
         player.sendSystemMessage(Component.literal("Class: " + displayOrNone(profile.classId())));
         player.sendSystemMessage(Component.literal("Profession: " + displayOrNone(profile.professionId())));
+        player.sendSystemMessage(Component.literal("Energy discipline: " + profile.energyDiscipline()
+                + " | reserve: " + CombatState.energy(player) + "/" + CombatState.maxEnergy(player)));
         int[] stats = calculateAttributes(profile);
         player.sendSystemMessage(Component.literal("Base profile attributes — vitality: " + stats[0]
                 + ", agility: " + stats[1] + ", potential: " + stats[2]));
@@ -169,6 +180,22 @@ public final class OriginalVerseCommands {
         player.sendSystemMessage(Component.literal("Hybrid ancestry saved: " + primary.displayName() + " + "
                 + secondary.displayName() + " | " + phenotype + "."));
         player.sendSystemMessage(Component.literal("Visual resource: " + CharacterProfile.load(player).skinResource()));
+        return 1;
+    }
+
+    private static int chooseDiscipline(ServerPlayer player, String disciplineId) {
+        if (!CharacterCatalog.energyDisciplineIds().contains(disciplineId)) {
+            player.sendSystemMessage(Component.literal("Unknown energy discipline. Use /originalverse disciplines."));
+            return 0;
+        }
+        CharacterProfile profile = CharacterProfile.load(player);
+        if (!profile.hasIdentity()) {
+            player.sendSystemMessage(Component.literal("Choose a species or hybrid ancestry first."));
+            return 0;
+        }
+        profile.withEnergyDiscipline(disciplineId).save(player);
+        player.sendSystemMessage(Component.literal("Active energy discipline: " + disciplineId
+                + " | reserve: " + CombatState.energy(player) + "/" + CombatState.maxEnergy(player) + "."));
         return 1;
     }
 
@@ -242,10 +269,24 @@ public final class OriginalVerseCommands {
         return 1;
     }
 
+    private static int showDisciplines(ServerPlayer player) {
+        String active = CharacterProfile.load(player).energyDiscipline();
+        player.sendSystemMessage(Component.literal("OriginalVerse — independent energy reserves"));
+        player.sendSystemMessage(Component.literal("Active: " + active
+                + " | " + CombatState.energy(player, active) + "/" + CombatState.maxEnergy(player, active)));
+        for (String id : CharacterCatalog.energyDisciplineIds()) {
+            String affinity = CombatState.hasDisciplineAffinity(player, id) ? " ★ affinity" : "";
+            player.sendSystemMessage(Component.literal(id + " — "
+                    + CombatState.energy(player, id) + "/" + CombatState.maxEnergy(player, id) + affinity));
+        }
+        player.sendSystemMessage(Component.literal("Switch with /originalverse discipline <id>. Only the active reserve regenerates."));
+        return CharacterCatalog.energyDisciplineIds().size();
+    }
+
     private static int showCombat(ServerPlayer player) {
         player.sendSystemMessage(Component.literal("OriginalVerse Combat"));
-        player.sendSystemMessage(Component.literal("Energia: " + CombatState.energy(player)
-                + "/" + CombatState.maxEnergy(player)));
+        player.sendSystemMessage(Component.literal("Disciplina: " + CharacterProfile.load(player).energyDiscipline()
+                + " | reserva ativa: " + CombatState.energy(player) + "/" + CombatState.maxEnergy(player)));
         player.sendSystemMessage(Component.literal("Fôlego: " + CombatState.stamina(player) + "/100"
                 + " | combo: " + CombatState.combo(player) + " | treino: " + CombatState.training(player)
                 + " | domínio: " + CombatState.masteryLevel(player) + "/10"));
