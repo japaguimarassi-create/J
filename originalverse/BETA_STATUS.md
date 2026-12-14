@@ -1,4 +1,4 @@
-# Beta 0.0.1 status
+# OriginalVerse 0.3.0 — Beta status
 
 ## Implemented and validated in source
 
@@ -21,7 +21,7 @@
 - Per-discipline independent energy pools, deep attribute progression, advanced weapon/style combo trees and transformations.
 - Hand-authored Blockbench refinement for the 44 procedurally generated archetype models.
 - Layered armor, hair, horns, tails, wings, accessories and held-equipment rendering.
-- Natural biome spawning, natural structure generation, reputation and long quest chains.
+- Player phenotype renderer, layered armor/accessory rendering, aquatic creature locomotion, independent discipline resource pools, reputation and long quest chains.
 - Full in-game visual QA and final gameplay balance.
 
 The expansion catalogs are authored data; they are not claims that every entry is already active in gameplay. CI success verifies source tests, Forge compilation and packaging. It does not prove in-game balance, multiplayer presentation or a complete gameplay loop.
@@ -31,7 +31,7 @@ The expansion catalogs are authored data; they are not claims that every entry i
 1. Client profile synchronization and a phenotype-aware player renderer.
 2. Attributes connected to actual entity attributes and energy progression.
 3. Separate resource economies and mastery for each energy discipline, weapon styles and skill progression.
-4. Natural biome spawn rules, jigsaw structures, quest chains, save-data migration/versioning and server configuration.
+4. Multi-piece modular structures, aquatic spawning/AI, quest chains, save-data migration/versioning and server configuration.
 
 
 ## Runtime milestone — combat, NPCs and enemies
@@ -40,19 +40,19 @@ The current branch adds basic attack combos, two server-authoritative techniques
 
 NPCs are spawned by administrators with \`/originalverse spawn npc <id>\`. Right-click opens role-specific actions. The hunt contract tracks three kills of OriginalVerse creature entities. Hostile archetypes are spawned with \`/originalverse spawn creature <id>\`; each has an ID, texture, size profile, signature hit effect, and boss-sized archetypes have a telegraphed area attack.
 
-Still pending: separate runtime reserves for each energy discipline, hand-authored Blockbench refinement, player phenotype renderer, accessory/armor layers, natural biome spawning and structures, weapon-specific hitboxes/styles, deeper boss phases, quest chains and a complete balance pass.
+Still pending: separate runtime reserves for each energy discipline, hand-authored Blockbench refinement, player phenotype renderer, accessory/armor layers, aquatic creature AI/spawning, multi-piece modular structures, weapon-specific hitboxes/styles, deeper boss phases, quest chains and a complete balance pass.
 
 
 ## Estruturas da beta
 
 Quatro plantas físicas construíveis estão catalogadas e integradas: posto de fronteira (guarda + mentor), ninho micelial (três criaturas), arena do Void Sentinel (chefe) e santuário Lumen (curandeiro). Podem ser listadas com `/originalverse structures` e construídas por operadores com `/originalverse structure <id>`.
 
-A construção valida altura, limite do mundo e chunks já carregados. Worldgen natural e distribuição por bioma não estão incluídos nesta etapa.
+A construção manual valida altura, limite do mundo e chunks já carregados. A 0.3.0 acrescenta também geração natural por Jigsaw/StructureSets em biomas específicos, para chunks novos.
 
 
 ## Structure blueprint milestone
 
-Four operator-built physical structures are now cataloged and implemented: Frontier Outpost, Mycelial Nest, Void Arena and Lumen Shrine. They place blocks and spawn their assigned NPCs or enemies. They are constructed by `/originalverse structure <id>` after listing with `/originalverse structures`. Natural biome distribution is not part of this milestone.
+Four physical structures are cataloged and implemented: Frontier Outpost, Mycelial Nest, Void Arena and Lumen Shrine. They remain available through operator commands and now also have single-piece NBT templates, Jigsaw definitions, template pools and StructureSets for natural generation in selected biomes.
 
 
 ## GeckoLib 4 visual milestone — Java Edition
@@ -62,3 +62,16 @@ The 0.2.0 branch now declares GeckoLib 4.8.6 as a required Forge 1.20.1 dependen
 The HD pack scales entity textures to 512 px and block/item textures to 128 px. It converts shorthand box UVs into explicit per-face rectangles and scales both each face's UV origin and uv_size with the PNG atlas. This is a resolution-preserving pass, not a claim that nearest-neighbour scaling creates newly painted detail.
 
 Not yet verified in a live Minecraft client: final in-game model proportions, animation blending, player appearance rendering and all role/family-specific silhouettes. CI success only confirms the automated build and packaging steps.
+
+
+## 0.3.0 — Natural ecology and world generation
+
+- Nine Forge biome modifiers add the shared OriginalVerse creature entity to selected vanilla biome lists.
+- Spawn placement is registered as ground-based with the vanilla monster spawn rule.
+- Natural spawn finalization selects an archetype from a biome-aware weighted pool; rare boss entries are separated from common pools.
+- Common creatures are not forced persistent; boss archetypes are marked persistent.
+- Four structure templates are generated as compressed NBT at build time, with one-piece Jigsaw pools and independent random-spread StructureSets.
+- Structure biomes and creature biomes are vanilla biome IDs. This milestone does not add custom biome generation.
+- Aquatic creature archetypes remain excluded from natural spawning until water navigation and water spawn placement are implemented.
+
+CI contract tests validate biome modifier JSON, spawn rule wiring, worldgen structure JSON, template pool references, structure-set spacing, and NBT root signatures. This does not replace in-game validation in newly generated chunks.
