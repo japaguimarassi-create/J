@@ -173,15 +173,111 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
+def scale_rig(bones, factors):
+    sx, sy, sz = factors
+    for entry in bones:
+        entry["pivot"] = [round(entry["pivot"][0] * sx, 4),
+                          round(entry["pivot"][1] * sy, 4),
+                          round(entry["pivot"][2] * sz, 4)]
+        for part in entry.get("cubes", []):
+            origin = part["origin"]
+            size = part["size"]
+            part["origin"] = [round(origin[0] * sx, 4),
+                              round(origin[1] * sy, 4),
+                              round(origin[2] * sz, 4)]
+            part["size"] = [round(size[0] * sx, 4),
+                            round(size[1] * sy, 4),
+                            round(size[2] * sz, 4)]
+            if "inflate" in part:
+                part["inflate"] = round(part["inflate"] * (sx + sy + sz) / 3, 4)
+    return bones
+
+
+def creature_scale(size):
+    if size == "small":
+        return (1.1, 0.425, 1.1)
+    if size == "large":
+        return (2.5, 1.175, 2.5)
+    if size == "boss":
+        return (3.5, 1.65, 3.5)
+    return (1.6, 0.9, 1.6)
+
+
+def add_archetype_signature(bones, identifier, category):
+    seed = sum((index + 1) * ord(char) for index, char in enumerate(identifier))
+    count = 1 + seed % 3
+    for index in range(count):
+        side = -1 if (seed >> (index + 1)) & 1 else 1
+        offset = ((seed >> (index * 3)) % 3) - 1
+        height = 17 + ((seed >> (index * 2)) % 5)
+        if category == "creature":
+            if index % 3 == 0:
+                name = f"signature_spine_{index}"
+                pivot = [side * (3 + index), height, 1]
+                part = cube([side * (3 + index) - 1, height, 0], [2, 4 + offset, 2],
+                            [56, 32 + index * 8], 0.12)
+            elif index % 3 == 1:
+                name = f"signature_horn_{index}"
+                pivot = [side * 2, 27 + offset, -2]
+                part = cube([side * 2 - 1, 27 + offset, -3], [2, 4, 2],
+                            [48 + index * 4, 48], 0.08)
+            else:
+                name = f"signature_carapace_{index}"
+                pivot = [side * 4, 19 + offset, 0]
+                part = cube([side * 3 - 1, 18 + offset, -3], [3, 4, 6],
+                            [40 + index * 4, 56], 0.15)
+            bones.append(bone(name, pivot, [part], parent="root"))
+        else:
+            if index % 3 == 0:
+                name = f"npc_badge_{index}"
+                pivot = [side * 2, 18 + offset, -3]
+                part = cube([side * 2 - 1, 18 + offset, -3.5], [2, 3, 1],
+                            [56, 48 + index * 4], 0.05)
+            elif index % 3 == 1:
+                name = f"npc_shoulder_{index}"
+                pivot = [side * 4, 21, 0]
+                part = cube([side * 4 - 2, 19 + offset, -2], [4, 3, 4],
+                            [48 + index * 4, 56], 0.12)
+            else:
+                name = f"npc_accessory_{index}"
+                pivot = [side * 5, 15 + offset, 1]
+                part = cube([side * 5 - 1, 14 + offset, 0], [2, 5, 3],
+                            [56, 40 + index * 4], 0.08)
+            bones.append(bone(name, pivot, [part], parent="root"))
+    return bones
+
+
 def generate_gecko_assets(pack_dir, mod_dir, creature_catalog, npc_catalog):
     for root in (Path(pack_dir) / "assets/originalverse", Path(mod_dir) / "assets/originalverse"):
         models = root / "geo/entity"
         anims = root / "animations/entity"
+        creature_root = models / "creature"
+        npc_root = models / "npc"
+
         for family in CREATURE_TYPES:
-            write_json(models / "creature" / f"{family}.geo.json",
-                       geo_doc(f"geometry.originalverse.creature.{family}", creature_rig(family)))
+            write_json(creature_root / "families" / f"{family}.geo.json",
+                       geo_doc(f"geometry.originalverse.creature.family.{family}", creature_rig(family)))
         for role in NPC_ROLES:
-            write_json(models / "npc" / f"{role}.geo.json",
-                       geo_doc(f"geometry.originalverse.npc.{role}", npc_rig(role)))
+            write_json(npc_root / "roles" / f"{role}.geo.json",
+                       geo_doc(f"geometry.originalverse.npc.role.{role}", npc_rig(role)))
+
+        for definition in creature_catalog:
+            identifier = definition["id"]
+            family = definition["type"]
+            bones = creature_rig(family)
+            bones = add_archetype_signature(bones, identifier, "creature")
+            bones = scale_rig(bones, creature_scale(definition.get("size", "medium")))
+            write_json(creature_root / f"{identifier}.geo.json",
+                       geo_doc(f"geometry.originalverse.creature.{identifier}", bones))
+
+        for definition in npc_catalog:
+            identifier = definition["id"]
+            role = definition["role"]
+            bones = npc_rig(role)
+            bones = add_archetype_signature(bones, identifier, "npc")
+            bones = scale_rig(bones, (1.3, 0.975, 1.3))
+            write_json(npc_root / f"{identifier}.geo.json",
+                       geo_doc(f"geometry.originalverse.npc.{identifier}", bones))
+
         write_json(anims / "creature.animation.json", animations("creature"))
         write_json(anims / "npc.animation.json", animations("npc"))
