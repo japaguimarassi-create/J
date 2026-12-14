@@ -96,7 +96,7 @@ def creature_rig(family):
         left_wing["cubes"] = [cube([0, -2, 0], [10, 10, 1], [32, 32])]
         right_wing["cubes"] = [cube([-10, -2, 0], [10, 10, 1], [42, 32])]
     elif family == "resonance":
-        head["cubes"].append(cube([-5, 26, -4], [10, 3, 8], [32, 24]))
+        head["cubes"].append(cube([-5, 26, -4], [10, 3, 8], [28, 24]))
         crest["cubes"] = [cube([-1, 0, -1], [2, 8, 2], [48, 0])]
         bones += [bone("resonance_disc_left", [7, 19, 0], [cube([-2, -2, -1], [4, 4, 2], [56, 0])]),
                   bone("resonance_disc_right", [-7, 19, 0], [cube([-2, -2, -1], [4, 4, 2], [56, 8])])]
