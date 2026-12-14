@@ -6,6 +6,8 @@ import com.originalverse.domain.CombatState;
 import com.originalverse.domain.CombatStats;
 import com.originalverse.entity.OriginalVerseCreature;
 import com.originalverse.entity.OriginalVerseNpc;
+import com.originalverse.entity.CreatureSpawnDirector;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.TickEvent;
@@ -15,6 +17,16 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public final class GameplayEvents {
+    @SubscribeEvent
+    public void onCreatureSpawnFinalize(MobSpawnEvent.FinalizeSpawn event) {
+        if (!(event.getEntity() instanceof OriginalVerseCreature creature)
+                || !(creature.level() instanceof net.minecraft.server.level.ServerLevel serverLevel)) return;
+        if (event.getSpawnType() != net.minecraft.world.entity.MobSpawnType.NATURAL
+                && event.getSpawnType() != net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION) return;
+        String archetype = CreatureSpawnDirector.choose(serverLevel, creature.blockPosition(), serverLevel.getRandom());
+        creature.setCreatureId(archetype);
+    }
+
     @SubscribeEvent
     public void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
