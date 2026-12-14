@@ -5,7 +5,7 @@ Target: Minecraft Java Edition 1.20.1, Forge 47.4.28, Java 17 and GeckoLib Forge
 ## Runtime integration
 - NPC and creature entities implement GeckoLib 4 GeoEntity.
 - Entity renderers extend GeoEntityRenderer and select a GeoModel dynamically.
-- Creature models are selected by the 12 catalog families; NPC models by six catalog roles.
+- Creature and NPC models are selected by their individual archetype IDs; their geometry files are generated from the matching family or role template and include deterministic silhouette details.
 - Controllers provide idle/walk locomotion and triggerable attack, hurt, special and wave animations.
 
 ## Assets
