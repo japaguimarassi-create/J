@@ -20,6 +20,7 @@ import net.minecraftforge.fml.DistExecutor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.UUID;
 
 public final class NetworkHandler {
     private static final String PROTOCOL = "1";
@@ -40,8 +41,10 @@ public final class NetworkHandler {
                 CombatSyncMessage::decode, CombatSyncMessage::handle);
         CHANNEL.registerMessage(id++, OpenNpcMenuMessage.class, OpenNpcMenuMessage::encode,
                 OpenNpcMenuMessage::decode, OpenNpcMenuMessage::handle);
-        CHANNEL.registerMessage(id, NpcActionMessage.class, NpcActionMessage::encode,
+        CHANNEL.registerMessage(id++, NpcActionMessage.class, NpcActionMessage::encode,
                 NpcActionMessage::decode, NpcActionMessage::handle);
+        CHANNEL.registerMessage(id, PlayerAppearanceMessage.class, PlayerAppearanceMessage::encode,
+                PlayerAppearanceMessage::decode, PlayerAppearanceMessage::handle);
     }
 
     public static void sendAction(CombatAction action) {
@@ -57,6 +60,35 @@ public final class NetworkHandler {
                 CombatState.energy(player), CombatState.maxEnergy(player),
                 CombatState.stamina(player), 100, CombatState.combo(player),
                 CombatState.isGuarding(player)));
+    }
+
+
+    public static void syncPlayerAppearance(ServerPlayer target) {
+        String texture = com.originalverse.domain.CharacterProfile.load(target).skinResource();
+        if (texture.startsWith("assets/originalverse/")) {
+            texture = texture.substring("assets/originalverse/".length());
+        } else {
+            texture = "";
+        }
+        CHANNEL.send(PacketDistributor.ALL.noArg(), new PlayerAppearanceMessage(target.getUUID(), texture));
+    }
+
+    public static void syncPlayerAppearanceTo(ServerPlayer viewer, ServerPlayer target) {
+        String texture = com.originalverse.domain.CharacterProfile.load(target).skinResource();
+        if (texture.startsWith("assets/originalverse/")) {
+            texture = texture.substring("assets/originalverse/".length());
+        } else {
+            texture = "";
+        }
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> viewer),
+                new PlayerAppearanceMessage(target.getUUID(), texture));
+    }
+
+    public static void syncAllPlayerAppearances(ServerPlayer joining) {
+        for (ServerPlayer online : joining.server.getPlayerList().getPlayers()) {
+            syncPlayerAppearanceTo(joining, online);
+        }
+        syncPlayerAppearance(joining);
     }
 
     public static void openNpcMenu(ServerPlayer player, OriginalVerseNpc npc, List<String> options) {
@@ -140,6 +172,34 @@ public final class NetworkHandler {
             ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                     () -> () -> com.originalverse.client.ClientPacketHandler.openNpcMenu(
                             message.entityId, message.npcId, message.options)));
+            ctx.setPacketHandled(true);
+        }
+    }
+
+
+    public static final class PlayerAppearanceMessage {
+        private final UUID playerId;
+        private final String texturePath;
+
+        public PlayerAppearanceMessage(UUID playerId, String texturePath) {
+            this.playerId = playerId;
+            this.texturePath = texturePath == null ? "" : texturePath;
+        }
+
+        public void encode(FriendlyByteBuf buffer) {
+            buffer.writeUUID(playerId);
+            buffer.writeUtf(texturePath, 128);
+        }
+
+        public static PlayerAppearanceMessage decode(FriendlyByteBuf buffer) {
+            return new PlayerAppearanceMessage(buffer.readUUID(), buffer.readUtf(128));
+        }
+
+        public static void handle(PlayerAppearanceMessage message, Supplier<NetworkEvent.Context> context) {
+            NetworkEvent.Context ctx = context.get();
+            ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> com.originalverse.client.ClientPacketHandler.syncPlayerAppearance(
+                            message.playerId, message.texturePath)));
             ctx.setPacketHandled(true);
         }
     }
