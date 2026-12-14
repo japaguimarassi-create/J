@@ -57,6 +57,15 @@ public final class OriginalVerseCreature extends Zombie implements GeoEntity {
     }
 
     @Override
+    protected boolean isSunSensitive() {
+        return false;
+    }
+
+    @Override
+    protected boolean convertsInWater() {
+        return false;
+    }
+    @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(CREATURE_ID, "cinder_mite");
