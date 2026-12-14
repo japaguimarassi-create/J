@@ -207,6 +207,7 @@ public final class OriginalVerseCommands {
     private static int clearProfile(ServerPlayer player) {
         player.getPersistentData().remove(CharacterProfile.NBT_KEY);
         CombatStats.apply(player);
+        com.originalverse.network.NetworkHandler.syncPlayerAppearance(player);
         player.sendSystemMessage(Component.literal("OriginalVerse character profile cleared."));
         return 1;
     }
