@@ -39,7 +39,6 @@ public final class OriginalVerseCreature extends Zombie implements GeoEntity {
 
     public OriginalVerseCreature(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
-        this.setPersistenceRequired();
     }
 
     @Override
@@ -69,6 +68,7 @@ public final class OriginalVerseCreature extends Zombie implements GeoEntity {
         CreatureCatalog.Definition definition = CreatureCatalog.find(id);
         if (definition == null) definition = CreatureCatalog.find("cinder_mite");
         this.entityData.set(CREATURE_ID, definition.id());
+        if (definition.boss()) this.setPersistenceRequired();
         this.setCustomName(net.minecraft.network.chat.Component.literal(definition.name()));
         this.setCustomNameVisible(definition.boss());
         AttributeInstance health = getAttribute(Attributes.MAX_HEALTH);
