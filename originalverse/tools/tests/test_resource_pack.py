@@ -205,4 +205,36 @@ class ResourcePackContractTests(unittest.TestCase):
     self.assertEqual(len(face["uv_size"]),2)
    self.assertTrue(archive.read("assets/originalverse/animations/entity/creature.animation.json"))
 
+ def test_biome_spawn_directors_are_valid_and_bounded(self):
+  root=Path(__file__).resolve().parents[2]
+  modifiers=root/"src/main/resources/data/originalverse/forge/biome_modifier"
+  files=sorted(modifiers.glob("*.json"))
+  self.assertEqual(len(files),9)
+  biome_ids=set()
+  for path in files:
+   data=json.loads(path.read_text(encoding="utf-8"))
+   self.assertEqual(data["type"],"forge:add_spawns",path.name)
+   self.assertTrue(data["biomes"],path.name)
+   for biome in data["biomes"]:
+    self.assertTrue(biome.startswith("minecraft:"),path.name)
+    self.assertNotIn(biome,biome_ids,"biome spawn tables should not be duplicated")
+    biome_ids.add(biome)
+   spawners=data["spawners"]
+   self.assertEqual(len(spawners),1,path.name)
+   spawn=spawners[0]
+   self.assertEqual(spawn["type"],"originalverse:creature",path.name)
+   self.assertGreater(spawn["weight"],0,path.name)
+   self.assertGreaterEqual(spawn["minCount"],1,path.name)
+   self.assertLessEqual(spawn["maxCount"],2,path.name)
+  source=(root/"src/main/java/com/originalverse/registry/ModSpawnRules.java").read_text(encoding="utf-8")
+  director=(root/"src/main/java/com/originalverse/entity/CreatureSpawnDirector.java").read_text(encoding="utf-8")
+  events=(root/"src/main/java/com/originalverse/events/GameplayEvents.java").read_text(encoding="utf-8")
+  creature=(root/"src/main/java/com/originalverse/entity/OriginalVerseCreature.java").read_text(encoding="utf-8")
+  self.assertIn("SpawnPlacementRegisterEvent",source)
+  self.assertIn("checkMonsterSpawnRules",source)
+  self.assertIn("MobSpawnEvent.FinalizeSpawn",events)
+  self.assertIn("CreatureSpawnDirector.choose",events)
+  self.assertIn("case \"end_highlands\"",director)
+  self.assertIn("if (definition.boss()) this.setPersistenceRequired()",creature)
+
 if __name__=="__main__": unittest.main()
