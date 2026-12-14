@@ -6,6 +6,7 @@ sys.path.insert(0,str(TOOLS))
 from asset_catalog import BLOCK_TEXTURES, ITEM_TEXTURES, PLAYER_ORIGINS, PLAYER_HYBRIDS, NPC_ARCHETYPES
 from generate_resource_pack import generate_resource_pack
 from build_hd_resource_pack import build as build_hd_pack
+from worldgen_generator import generate as generate_worldgen
 class ResourcePackContractTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory(); root=Path(self.tmp.name)
@@ -236,5 +237,32 @@ class ResourcePackContractTests(unittest.TestCase):
   self.assertIn("CreatureSpawnDirector.choose",events)
   self.assertIn("case \"end_highlands\"",director)
   self.assertIn("if (definition.boss()) this.setPersistenceRequired()",creature)
+
+ def test_natural_jigsaw_structures_have_templates_pools_and_spread_sets(self):
+  import gzip
+  output=Path(self.tmp.name)/"worldgen"
+  generated=generate_worldgen(output)
+  self.assertEqual(len(generated),4)
+  root=output/"data/originalverse"
+  for entry in generated:
+   identifier=entry["id"]
+   structure=json.loads((root/"worldgen/structure"/(identifier+".json")).read_text(encoding="utf-8"))
+   pool=json.loads((root/"worldgen/template_pool"/(identifier+".json")).read_text(encoding="utf-8"))
+   structure_set=json.loads((root/"worldgen/structure_set"/(identifier+".json")).read_text(encoding="utf-8"))
+   self.assertEqual(structure["type"],"minecraft:jigsaw")
+   self.assertEqual(structure["start_pool"],"originalverse:"+identifier)
+   self.assertEqual(structure["step"],"surface_structures")
+   self.assertEqual(pool["elements"][0]["element"]["location"],"originalverse:"+identifier)
+   placement=structure_set["placement"]
+   self.assertEqual(placement["type"],"minecraft:random_spread")
+   self.assertGreater(placement["spacing"],placement["separation"])
+   template=root/"structures"/(identifier+".nbt")
+   self.assertTrue(template.is_file())
+   raw=gzip.decompress(template.read_bytes())
+   self.assertTrue(raw.startswith(b"\\x0a\\x00\\x00"),identifier)
+   self.assertGreater(entry["blocks"],0,identifier)
+   self.assertGreaterEqual(len(entry["biomes"]),3,identifier)
+  build=(Path(__file__).resolve().parents[2]/"build.gradle").read_text(encoding="utf-8")
+  self.assertIn("generateOriginalVerseWorldgen",build)
 
 if __name__=="__main__": unittest.main()
