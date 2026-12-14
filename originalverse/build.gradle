@@ -43,8 +43,22 @@ tasks.register('generateOriginalVerseAssets', Exec) {
         '--mod-resources', generatedModResources.get().asFile.absolutePath,
         '--archive', generatedPackArchive.get().asFile.absolutePath
 }
-tasks.named('processResources').configure {
+tasks.register('generateOriginalVerseVisuals', Exec) {
     dependsOn tasks.named('generateOriginalVerseAssets')
+    inputs.file('tools/visual_overhaul.py')
+    inputs.file('tools/asset_catalog.py')
+    inputs.file('data/catalogs/creatures.json')
+    outputs.dir(generatedModResources)
+    outputs.dir(generatedPackDirectory)
+    outputs.file(generatedPackArchive)
+    commandLine 'python3', 'tools/visual_overhaul.py',
+        '--pack-dir', generatedPackDirectory.get().asFile.absolutePath,
+        '--mod-resources', generatedModResources.get().asFile.absolutePath,
+        '--archive', generatedPackArchive.get().asFile.absolutePath,
+        '--catalog-dir', file('data/catalogs').absolutePath
+}
+tasks.named('processResources').configure {
+    dependsOn tasks.named('generateOriginalVerseVisuals')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     inputs.properties([version: project.version, minecraft_version: minecraft_version, forge_version: forge_version])
     filesMatching('META-INF/mods.toml') {
@@ -65,7 +79,7 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 tasks.register('copyBetaArtifacts', Copy) {
-    dependsOn tasks.named('jar'), tasks.named('generateOriginalVerseAssets')
+    dependsOn tasks.named('jar'), tasks.named('generateOriginalVerseVisuals')
     from(tasks.named('jar').flatMap { it.archiveFile })
     from(generatedPackArchive)
     into(layout.buildDirectory.dir('beta-artifacts'))
