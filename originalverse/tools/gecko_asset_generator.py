@@ -111,7 +111,7 @@ def npc_rig(role):
         parts["body"]["cubes"].append(cube([-4.5, 12, -2.5], [9, 7, 5], [32, 24], .2))
     elif role == "healer":
         parts["body"]["cubes"].append(cube([-4.5, 6, -2.5], [9, 13, 5], [32, 16], .15))
-        parts["crest"]["cubes"] = [cube([-5, 0, -5], [10, 2, 10], [48, 0])]
+        parts["crest"]["cubes"] = [cube([-5, 0, -5], [10, 2, 10], [24, 0])]
     elif role == "mentor":
         parts["left_arm"]["cubes"].append(cube([3, 12, -2.5], [5, 4, 5], [40, 40], .15))
         parts["right_arm"]["cubes"].append(cube([-8, 12, -2.5], [5, 4, 5], [40, 44], .15))
@@ -120,7 +120,7 @@ def npc_rig(role):
         parts["body"]["cubes"].append(cube([-5, 17, -2.5], [10, 5, 5], [28, 24], .2))
         bones.append(bone("belt_pack", [0, 13, 2], [cube([-2, -2, 0], [4, 4, 2], [48, 16])]))
     elif role == "guide":
-        parts["crest"]["cubes"] = [cube([-5, 0, -5], [10, 3, 10], [48, 0])]
+        parts["crest"]["cubes"] = [cube([-5, 0, -5], [10, 3, 10], [24, 0])]
         bones.append(bone("satchel", [5, 16, 1], [cube([-1, -2, -1], [3, 5, 3], [48, 24])]))
     elif role == "trial":
         parts["head"]["cubes"] += [cube([-5, 27, -3], [2, 5, 2], [48, 0]), cube([3, 27, -3], [2, 5, 2], [52, 0])]
