@@ -22,18 +22,29 @@ minecraft {
         server { args '--nogui' }
     }
 }
+
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup('software.bernie.geckolib') }
+    }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:' + minecraft_version + '-' + forge_version
+    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
 }
 
 def generatedModResources = layout.buildDirectory.dir('generated/originalverse-mod-resources')
 def generatedPackDirectory = layout.buildDirectory.dir('generated/originalverse-resource-pack')
-def generatedPackArchive = layout.buildDirectory.file('distributions/OriginalVerse-Resource-Pack-0.0.1.zip')
+def generatedPackArchive = layout.buildDirectory.file('distributions/OriginalVerse-Resource-Pack-0.2.0.zip')
 sourceSets.main.resources.srcDir(generatedModResources)
 
 tasks.register('generateOriginalVerseAssets', Exec) {
     inputs.file('tools/generate_resource_pack.py')
     inputs.file('tools/asset_catalog.py')
+    inputs.file('tools/gecko_asset_generator.py')
     outputs.dir(generatedModResources)
     outputs.dir(generatedPackDirectory)
     outputs.file(generatedPackArchive)
@@ -48,7 +59,7 @@ tasks.named('processResources').configure {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     inputs.properties([version: project.version, minecraft_version: minecraft_version, forge_version: forge_version])
     filesMatching('META-INF/mods.toml') {
-        expand(version: project.version, minecraft_version: minecraft_version, forge_version: forge_version)
+        expand(version: project.version, minecraft_version: minecraft_version, forge_version: forge_version, geckolib_version: geckolib_version)
     }
 }
 tasks.named('jar', Jar).configure {
