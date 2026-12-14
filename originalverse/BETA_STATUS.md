@@ -1,64 +1,52 @@
-# Beta 0.0.1 status
+# OriginalVerse 0.3.0 Beta — status
 
-## Implemented and validated in source
+Target: Minecraft Java Edition 1.20.1, Forge 47.4.28, Java 17 and GeckoLib Forge 4.8.6.
 
-- Forge 1.20.1 project, 48 registered blocks, 24 registered items and a dedicated creative tab.
-- 18 species definitions with four lineage slots each; 13 energy disciplines.
-- 32 classes and 24 professions, kept independent from species and ancestry.
-- 18 approved hybrid pairs with four phenotype variants each.
-- Persistent player profile stored in Forge player NBT and copied on player replacement.
-- Commands for species selection, hybrid ancestry, class, profession, profile inspection and clearing.
-- Server-side validation of IDs, lineage slots, hybrid compatibility and phenotype IDs.
-- Attribute preview for pure and hybrid ancestry.
-- Runtime JSON catalogs embedded by the resource generator, with startup consistency checks.
-- 320 deterministic PNG assets, including 24 creature textures, with automated resource/catalog contract tests.
-- Server-side combat resources, combos, two usable techniques, frontal guard, dash and attribute application.
-- Registered NPC and hostile creature entities with GeckoLib 4.8.6 renderers, 24 creature-archetype geo models and 20 NPC-archetype geo models, generated from twelve creature-family templates and six NPC-role templates, idle/walk/attack/hurt/special/wave animation clips, NPC dialogue actions and archetype-driven enemy effects.
+## Implemented on the 0.3.0 expansion branch
 
-## Explicitly not implemented yet
+### Characters and appearance
+- 18 playable species, lineage slots and 18 compatible hybrid pairs with four phenotype variants each.
+- Persistent character profile for species, lineages, hybrid phenotype, class and profession.
+- Player phenotype skin layer registered on both standard and slim PlayerRenderers.
+- Server-to-client texture identity synchronization on profile save, login and player tracking.
+- Armor masks the corresponding parts of the skin overlay.
+- Appearance is a texture layer; unique anatomical meshes, transformations and accessory attachment layers remain future visual work.
 
-- Automatic phenotype-aware player rendering; the species and hybrid skin variants are generated assets but are not yet applied to the live player model.
-- Per-discipline independent energy pools, deep attribute progression, advanced weapon/style combo trees and transformations.
-- Hand-authored Blockbench refinement for the 44 procedurally generated archetype models.
-- Layered armor, hair, horns, tails, wings, accessories and held-equipment rendering.
-- Natural biome spawning, natural structure generation, reputation and long quest chains.
-- Full in-game visual QA and final gameplay balance.
+### Combat and progression
+- Basic melee combo system, server-side energy and stamina, frontal guard and directional dash.
+- Three server-authoritative techniques: short-range strike, forward energy wave and radial area burst.
+- Ten-second Awakening state with resource costs, cooldown and temporary damage bonus.
+- Training-derived mastery from level 0–10, with a 2.5% combat multiplier per level.
+- HUD synchronization includes energy, stamina, combo, guard, awakening and mastery.
+- HUD action tiles support mouse/touch interaction as well as configurable keyboard mappings.
+- The 13 energy disciplines are cataloged but still share a common runtime energy reserve.
 
-The expansion catalogs are authored data; they are not claims that every entry is already active in gameplay. CI success verifies source tests, Forge compilation and packaging. It does not prove in-game balance, multiplayer presentation or a complete gameplay loop.
+### NPCs, creatures and world
+- 20 NPC archetypes with role-specific actions and GeckoLib models.
+- 24 hostile creature archetypes with their own textures/geometry files, size profiles, effects and boss attack telegraphs.
+- Fourteen non-boss creature archetypes selected by biome during natural spawn finalization; bosses are excluded from ordinary spawn selection.
+- Four NBT structure templates with jigsaw template pools and random-spread structure sets.
+- Existing operator commands for spawning NPCs/creatures and building/testing the structure blueprints remain available.
 
-## Next runtime milestones
+### Visual assets
+- 44 archetype geometry files generated from 12 creature-family and six NPC-role templates.
+- Idle, walk, attack, hurt, special and NPC greeting animation clips.
+- 320 original PNG textures across blocks, items, player species/hybrids, NPCs and creatures.
+- HD pack generation: entity textures 512 px, block/item textures 128 px, explicit per-face UV mapping scaled with texture dimensions.
+- Models are original procedural first-pass rigs; hand-sculpted Blockbench refinements for every archetype remain planned.
 
-1. Client profile synchronization and a phenotype-aware player renderer.
-2. Attributes connected to actual entity attributes and energy progression.
-3. Separate resource economies and mastery for each energy discipline, weapon styles and skill progression.
-4. Natural biome spawn rules, jigsaw structures, quest chains, save-data migration/versioning and server configuration.
+## Remaining work
 
+- Independent energy pools and unique mechanics for the 13 disciplines.
+- Species-specific anatomy as real live model geometry: tails, wings, horns, body types, facial options and hybrid-specific attachments.
+- Fully sculpted Blockbench models and deeper animation sets per archetype.
+- Armor/accessory render layers that integrate with species geometry.
+- Additional class/weapon combo trees, transformations, boss phases, quest chains, reputation and regional ecology.
+- In-game client/server QA, multiplayer tests, balancing and performance profiling.
+- Further world-generation playtesting for structure terrain fit, spacing and biome distribution.
 
-## Runtime milestone — combat, NPCs and enemies
+## Validation policy
 
-The current branch adds basic attack combos, two server-authoritative techniques, frontal guard, dash, persistent energy/stamina, client HUD synchronization and base attribute modifiers.
+CI green means automated data/resource tests and the Forge Java build pass. It does not prove the resource pack's art looks correct in every lighting condition, that every jigsaw structure places correctly in an actual world, or that gameplay is balanced. Those require a live Minecraft playtest.
 
-NPCs are spawned by administrators with \`/originalverse spawn npc <id>\`. Right-click opens role-specific actions. The hunt contract tracks three kills of OriginalVerse creature entities. Hostile archetypes are spawned with \`/originalverse spawn creature <id>\`; each has an ID, texture, size profile, signature hit effect, and boss-sized archetypes have a telegraphed area attack.
-
-Still pending: separate runtime reserves for each energy discipline, hand-authored Blockbench refinement, player phenotype renderer, accessory/armor layers, natural biome spawning and structures, weapon-specific hitboxes/styles, deeper boss phases, quest chains and a complete balance pass.
-
-
-## Estruturas da beta
-
-Quatro plantas físicas construíveis estão catalogadas e integradas: posto de fronteira (guarda + mentor), ninho micelial (três criaturas), arena do Void Sentinel (chefe) e santuário Lumen (curandeiro). Podem ser listadas com `/originalverse structures` e construídas por operadores com `/originalverse structure <id>`.
-
-A construção valida altura, limite do mundo e chunks já carregados. Worldgen natural e distribuição por bioma não estão incluídos nesta etapa.
-
-
-## Structure blueprint milestone
-
-Four operator-built physical structures are now cataloged and implemented: Frontier Outpost, Mycelial Nest, Void Arena and Lumen Shrine. They place blocks and spawn their assigned NPCs or enemies. They are constructed by `/originalverse structure <id>` after listing with `/originalverse structures`. Natural biome distribution is not part of this milestone.
-
-
-## GeckoLib 4 visual milestone — Java Edition
-
-The 0.2.0 branch now declares GeckoLib 4.8.6 as a required Forge 1.20.1 dependency and replaces the shared vanilla NPC/creature render models with GeckoLib GeoEntity renderers. Each of the 24 creature archetypes and 20 NPC archetypes now loads its own geometry file, generated from 12 creature-family and six NPC-role templates with individual silhouette details. Animation resources include idle, walk, attack, hurt, special and NPC wave clips. The asset generator exports these files into both the built mod resources and the external resource pack.
-
-The HD pack scales entity textures to 512 px and block/item textures to 128 px. It converts shorthand box UVs into explicit per-face rectangles and scales both each face's UV origin and uv_size with the PNG atlas. This is a resolution-preserving pass, not a claim that nearest-neighbour scaling creates newly painted detail.
-
-Not yet verified in a live Minecraft client: final in-game model proportions, animation blending, player appearance rendering and all role/family-specific silhouettes. CI success only confirms the automated build and packaging steps.
+The 0.3.0 work is isolated in its own feature branch and draft PR. The existing base branch and `main` are not merged or modified.
