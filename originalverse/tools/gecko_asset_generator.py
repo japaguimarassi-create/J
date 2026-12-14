@@ -46,31 +46,31 @@ def creature_rig(family):
     head, body, tail = parts["head"], parts["body"], parts["tail"]
     crest, left_wing, right_wing = parts["crest"], parts["left_wing"], parts["right_wing"]
     if family == "cinerary":
-        head["cubes"] += [cube([-3, 31, -3], [2, 4, 2], [48, 0]), cube([1, 31, -3], [2, 4, 2], [52, 0])]
-        body["cubes"].append(cube([-4.5, 16, -2.5], [9, 5, 5], [48, 20], .3))
+        head["cubes"] += [cube([-3, 31, -3], [2, 4, 2], [24, 0]), cube([1, 31, -3], [2, 4, 2], [54, 0])]
+        body["cubes"].append(cube([-4.5, 16, -2.5], [9, 5, 5], [32, 20], .3))
         tail["cubes"] = [cube([-1.5, 2, 1], [3, 11, 3], [48, 8])]
     elif family == "crystal":
-        crest["cubes"] = [cube([-3, 0, -2], [2, 6, 3], [48, 0]), cube([-1, 1, -3], [3, 8, 3], [52, 0]), cube([2, 0, -2], [2, 5, 3], [56, 0])]
-        body["cubes"].append(cube([-4, 16, 2], [8, 5, 3], [48, 12]))
+        crest["cubes"] = [cube([-3, 0, -2], [2, 6, 3], [48, 0]), cube([-1, 1, -3], [3, 8, 3], [52, 0]), cube([2, 0, -2], [2, 5, 3], [48, 0])]
+        body["cubes"].append(cube([-4, 16, 2], [8, 5, 3], [40, 12]))
     elif family == "fungal":
-        head["cubes"].append(cube([-6, 29, -6], [12, 3, 12], [32, 16], .15))
+        head["cubes"].append(cube([-6, 29, -6], [12, 3, 12], [16, 32], .15))
         crest["cubes"] = [cube([-2, 0, -2], [4, 5, 4], [48, 20])]
         body["cubes"].append(cube([-5, 14, 2], [10, 5, 3], [48, 28]))
     elif family == "aquatic":
         body["cubes"] = [cube([-5, 11, -3], [10, 12, 6], [16, 16])]
         tail["cubes"] = [cube([-2, -2, 1], [4, 10, 4], [48, 8])]
         left_wing["cubes"] = [cube([0, -1, 0], [6, 8, 1], [40, 32])]
-        right_wing["cubes"] = [cube([-6, -1, 0], [6, 8, 1], [48, 32])]
+        right_wing["cubes"] = [cube([-6, -1, 0], [6, 8, 1], [40, 32])]
     elif family == "metallic":
-        body["cubes"].append(cube([-5, 17, -3], [10, 6, 6], [48, 16], .4))
+        body["cubes"].append(cube([-5, 17, -3], [10, 6, 6], [32, 16], .4))
         parts["left_arm"]["cubes"].append(cube([3, 18, -3], [6, 4, 6], [40, 40], .3))
-        parts["right_arm"]["cubes"].append(cube([-9, 18, -3], [6, 4, 6], [48, 40], .3))
-        head["cubes"].append(cube([-4.5, 24, -4.5], [9, 3, 9], [32, 16], .2))
+        parts["right_arm"]["cubes"].append(cube([-9, 18, -3], [6, 4, 6], [40, 40], .3))
+        head["cubes"].append(cube([-4.5, 24, -4.5], [9, 3, 9], [28, 16], .2))
     elif family == "spiritual":
         body["cubes"] = [cube([-3, 12, -2], [6, 11, 4], [16, 16])]
         crest["cubes"] = [cube([-2, 0, -2], [4, 5, 4], [48, 8])]
         bones += [bone("spirit_orb_left", [7, 18, 0], [cube([-1, -1, -1], [2, 2, 2], [56, 0])]),
-                  bone("spirit_orb_right", [-7, 18, 0], [cube([-1, -1, -1], [2, 2, 2], [56, 8])])]
+                  bone("spirit_orb_right", [-7, 18, 0], [cube([-1, -1, -1], [2, 2, 2], [48, 8])])]
     elif family == "dimensional":
         crest["cubes"] = [cube([-3, 0, -2], [2, 7, 2], [48, 0]), cube([1, 1, -2], [2, 6, 2], [52, 0])]
         tail["cubes"] = [cube([-1, 0, 1], [2, 8, 2], [48, 28])]
@@ -79,22 +79,22 @@ def creature_rig(family):
     elif family == "verdant":
         crest["cubes"] = [cube([-5, 0, -2], [2, 9, 2], [48, 0]), cube([3, 0, -2], [2, 9, 2], [52, 0])]
         tail["cubes"] = [cube([-1, 1, 1], [2, 9, 2], [48, 12])]
-        body["cubes"].append(cube([-4.5, 15, 2], [9, 6, 2], [48, 22]))
+        body["cubes"].append(cube([-4.5, 15, 2], [9, 6, 2], [40, 24]))
     elif family in ("aerial", "radiant"):
         wing_size = 11 if family == "aerial" else 9
         left_wing["cubes"] = [cube([0, -2, 0], [wing_size, 12 if family == "aerial" else 11, 1], [32, 32])]
-        right_wing["cubes"] = [cube([-wing_size, -2, 0], [wing_size, 12 if family == "aerial" else 11, 1], [48, 32])]
+        right_wing["cubes"] = [cube([-wing_size, -2, 0], [wing_size, 12 if family == "aerial" else 11, 1], [40, 32])]
         if family == "radiant":
-            crest["cubes"] = [cube([-5, 0, -1], [10, 2, 2], [48, 16])]
-            body["cubes"].append(cube([-4.5, 15, -2.5], [9, 8, 5], [48, 24], .2))
+            crest["cubes"] = [cube([-5, 0, -1], [10, 2, 2], [40, 16])]
+            body["cubes"].append(cube([-4.5, 15, -2.5], [9, 8, 5], [32, 24], .2))
         else:
             tail["cubes"] = [cube([-1, 0, 1], [2, 8, 2], [48, 12])]
-            head["cubes"].append(cube([-5, 27, -3], [10, 2, 2], [32, 24]))
+            head["cubes"].append(cube([-5, 27, -3], [10, 2, 2], [28, 24]))
     elif family == "draconic":
         head["cubes"] += [cube([-4, 30, -3], [2, 5, 2], [48, 0]), cube([2, 30, -3], [2, 5, 2], [52, 0])]
         tail["cubes"] = [cube([-2, -3, 1], [4, 12, 4], [48, 8])]
         left_wing["cubes"] = [cube([0, -2, 0], [10, 10, 1], [32, 32])]
-        right_wing["cubes"] = [cube([-10, -2, 0], [10, 10, 1], [48, 32])]
+        right_wing["cubes"] = [cube([-10, -2, 0], [10, 10, 1], [42, 32])]
     elif family == "resonance":
         head["cubes"].append(cube([-5, 26, -4], [10, 3, 8], [32, 24]))
         crest["cubes"] = [cube([-1, 0, -1], [2, 8, 2], [48, 0])]
@@ -110,21 +110,21 @@ def npc_rig(role):
         bones.append(bone("backpack", [0, 17, 3], [cube([-3, -3, 0], [6, 7, 3], [48, 16])]))
         parts["body"]["cubes"].append(cube([-4.5, 12, -2.5], [9, 7, 5], [48, 24], .2))
     elif role == "healer":
-        parts["body"]["cubes"].append(cube([-4.5, 6, -2.5], [9, 13, 5], [48, 24], .15))
+        parts["body"]["cubes"].append(cube([-4.5, 6, -2.5], [9, 13, 5], [32, 16], .15))
         parts["crest"]["cubes"] = [cube([-5, 0, -5], [10, 2, 10], [48, 0])]
     elif role == "mentor":
         parts["left_arm"]["cubes"].append(cube([3, 12, -2.5], [5, 4, 5], [40, 40], .15))
-        parts["right_arm"]["cubes"].append(cube([-8, 12, -2.5], [5, 4, 5], [48, 40], .15))
-        parts["body"]["cubes"].append(cube([-4.5, 18, -2.5], [9, 5, 5], [48, 20], .15))
+        parts["right_arm"]["cubes"].append(cube([-8, 12, -2.5], [5, 4, 5], [40, 44], .15))
+        parts["body"]["cubes"].append(cube([-4.5, 18, -2.5], [9, 5, 5], [32, 24], .15))
     elif role == "quest":
         parts["body"]["cubes"].append(cube([-5, 17, -2.5], [10, 5, 5], [48, 24], .2))
         bones.append(bone("belt_pack", [0, 13, 2], [cube([-2, -2, 0], [4, 4, 2], [56, 16])]))
     elif role == "guide":
         parts["crest"]["cubes"] = [cube([-5, 0, -5], [10, 3, 10], [48, 0])]
-        bones.append(bone("satchel", [5, 16, 1], [cube([-1, -2, -1], [3, 5, 3], [56, 24])]))
+        bones.append(bone("satchel", [5, 16, 1], [cube([-1, -2, -1], [3, 5, 3], [48, 24])]))
     elif role == "trial":
         parts["head"]["cubes"] += [cube([-5, 27, -3], [2, 5, 2], [48, 0]), cube([3, 27, -3], [2, 5, 2], [52, 0])]
-        parts["body"]["cubes"].append(cube([-5, 16, -2.5], [10, 7, 5], [48, 32], .25))
+        parts["body"]["cubes"].append(cube([-5, 16, -2.5], [10, 7, 5], [32, 32], .25))
     return bones
 
 
@@ -168,7 +168,28 @@ def animations(prefix):
     }}
 
 
+def validate_uv_bounds(document, source):
+    for geometry in document.get("minecraft:geometry", []):
+        width = geometry.get("description", {}).get("texture_width", 64)
+        height = geometry.get("description", {}).get("texture_height", 64)
+        for part in geometry.get("bones", []):
+            for cube_data in part.get("cubes", []):
+                uv = cube_data.get("uv")
+                if not isinstance(uv, list) or len(uv) != 2:
+                    continue
+                size = cube_data.get("size", [0, 0, 0])
+                end_u = float(uv[0]) + 2 * (float(size[0]) + float(size[2]))
+                end_v = float(uv[1]) + float(size[1]) + float(size[2])
+                if end_u > width or end_v > height:
+                    raise ValueError(
+                        f"UV overflow in {source}: bone={part.get('name')} "
+                        f"uv={uv} cube_size={size} extent=({end_u}, {end_v}) atlas=({width}, {height})"
+                    )
+
+
 def write_json(path, value):
+    if "minecraft:geometry" in value:
+        validate_uv_bounds(value, path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
@@ -225,7 +246,7 @@ def add_archetype_signature(bones, identifier, category):
                 name = f"signature_carapace_{index}"
                 pivot = [side * 4, 19 + offset, 0]
                 part = cube([side * 3 - 1, 18 + offset, -3], [3, 4, 6],
-                            [40 + index * 4, 56], 0.15)
+                            [32 + index * 4, 48], 0.15)
             bones.append(bone(name, pivot, [part], parent="root"))
         else:
             if index % 3 == 0:
@@ -237,12 +258,12 @@ def add_archetype_signature(bones, identifier, category):
                 name = f"npc_shoulder_{index}"
                 pivot = [side * 4, 21, 0]
                 part = cube([side * 4 - 2, 19 + offset, -2], [4, 3, 4],
-                            [48 + index * 4, 56], 0.12)
+                            [40 + index * 2, 48], 0.12)
             else:
                 name = f"npc_accessory_{index}"
                 pivot = [side * 5, 15 + offset, 1]
                 part = cube([side * 5 - 1, 14 + offset, 0], [2, 5, 3],
-                            [56, 40 + index * 4], 0.08)
+                            [44 + index * 2, 40 + index * 4], 0.08)
             bones.append(bone(name, pivot, [part], parent="root"))
     return bones
 
