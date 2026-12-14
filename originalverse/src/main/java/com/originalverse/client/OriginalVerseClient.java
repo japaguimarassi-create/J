@@ -72,7 +72,7 @@ public final class OriginalVerseClient {
         graphics.drawString(minecraft.font, Component.literal("ORIGINALVERSE"), x + 8, y + 4, 0xFFEAF5FF, false);
         graphics.drawString(minecraft.font, Component.literal("K  " + I18n.get("hud.originalverse.open")),
                 x + 8, y + 15, 0xFF9DB7D2, false);
-        String status = ClientCombatData.awakened ? "AWAKENED" : "MASTERY " + ClientCombatData.masteryLevel;
+        String status = ClientCombatData.awakened ? "AWAKENED " + ((ClientCombatData.awakeningTicks + 19) / 20) + "s" : "MASTERY " + ClientCombatData.masteryLevel;
         graphics.drawString(minecraft.font, Component.literal(status),
                 x + 8, y + 25, ClientCombatData.awakened ? 0xFFFFD18A : 0xFFB5C9DF, false);
         drawBar(graphics, x + 8, y + 35, 112, 5, ClientCombatData.energy, ClientCombatData.maxEnergy, 0xFF42C9C4);
