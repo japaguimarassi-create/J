@@ -260,7 +260,7 @@ class ResourcePackContractTests(unittest.TestCase):
    template=root/"structures"/(identifier+".nbt")
    self.assertTrue(template.is_file())
    raw=gzip.decompress(template.read_bytes())
-   self.assertTrue(raw.startswith(b"\\x0a\\x00\\x00"),identifier)
+   self.assertTrue(raw.startswith(bytes.fromhex("0a0000")),identifier)
    self.assertGreater(entry["blocks"],0,identifier)
    self.assertGreaterEqual(len(entry["biomes"]),3,identifier)
   build=(Path(__file__).resolve().parents[2]/"build.gradle").read_text(encoding="utf-8")
