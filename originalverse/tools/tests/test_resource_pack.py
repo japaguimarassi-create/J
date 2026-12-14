@@ -289,7 +289,8 @@ class ResourcePackContractTests(unittest.TestCase):
   self.assertIn("MASTERY ",client)
   self.assertIn("GLFW.GLFW_KEY_V",client)
   self.assertIn("GLFW.GLFW_KEY_G",client)
-  self.assertIn("ClientCombatData.awakened",client_data)
+  self.assertIn("boolean awakened",client_data)
+  self.assertIn("ClientCombatData.awakened",client)
   self.assertIn("CombatState.masteryLevel(player)",command)
 
 if __name__=="__main__": unittest.main()
