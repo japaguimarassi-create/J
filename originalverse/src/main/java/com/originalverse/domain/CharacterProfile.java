@@ -13,9 +13,10 @@ public final class CharacterProfile {
     private final String phenotype;
     private final String classId;
     private final String professionId;
+    private final String energyDiscipline;
 
     private CharacterProfile(String primarySpecies, int primaryLineageSlot, String secondarySpecies,
-                             int secondaryLineageSlot, String phenotype, String classId, String professionId) {
+                             int secondaryLineageSlot, String phenotype, String classId, String professionId, String energyDiscipline) {
         this.primarySpecies = primarySpecies;
         this.primaryLineageSlot = primaryLineageSlot;
         this.secondarySpecies = secondarySpecies;
@@ -23,24 +24,28 @@ public final class CharacterProfile {
         this.phenotype = phenotype;
         this.classId = classId;
         this.professionId = professionId;
+        this.energyDiscipline = EnergyDiscipline.fromId(energyDiscipline).id();
     }
 
     public static CharacterProfile load(Player player) {
         CompoundTag tag = player.getPersistentData().getCompound(NBT_KEY);
         return new CharacterProfile(tag.getString("primary_species"), tag.getInt("primary_lineage_slot"),
                 tag.getString("secondary_species"), tag.getInt("secondary_lineage_slot"),
-                tag.getString("phenotype"), tag.getString("class_id"), tag.getString("profession_id"));
+                tag.getString("phenotype"), tag.getString("class_id"), tag.getString("profession_id"),
+                tag.getString("energy_discipline").isBlank()
+                        ? EnergyDiscipline.defaultForSpecies(tag.getString("primary_species")).id()
+                        : tag.getString("energy_discipline"));
     }
 
     public static CharacterProfile pure(String species, int lineageSlot, CharacterProfile previous) {
         return new CharacterProfile(species, lineageSlot, "", 0, "none",
-                previous.classId, previous.professionId);
+                previous.classId, previous.professionId, EnergyDiscipline.defaultForSpecies(species).id());
     }
 
     public static CharacterProfile hybrid(String primary, int primarySlot, String secondary, int secondarySlot,
                                           String phenotype, CharacterProfile previous) {
         return new CharacterProfile(primary, primarySlot, secondary, secondarySlot, phenotype,
-                previous.classId, previous.professionId);
+                previous.classId, previous.professionId, EnergyDiscipline.defaultForSpecies(primary).id());
     }
 
     public void save(Player player) {
@@ -52,6 +57,7 @@ public final class CharacterProfile {
         tag.putString("phenotype", phenotype);
         tag.putString("class_id", classId);
         tag.putString("profession_id", professionId);
+        tag.putString("energy_discipline", energyDiscipline);
         player.getPersistentData().put(NBT_KEY, tag);
         if (!player.level().isClientSide && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
             com.originalverse.network.NetworkHandler.syncPlayerAppearance(serverPlayer);
@@ -60,12 +66,12 @@ public final class CharacterProfile {
 
     public CharacterProfile withClass(String value) {
         return new CharacterProfile(primarySpecies, primaryLineageSlot, secondarySpecies, secondaryLineageSlot,
-                phenotype, value, professionId);
+                phenotype, value, professionId, energyDiscipline);
     }
 
     public CharacterProfile withProfession(String value) {
         return new CharacterProfile(primarySpecies, primaryLineageSlot, secondarySpecies, secondaryLineageSlot,
-                phenotype, classId, value);
+                phenotype, classId, value, energyDiscipline);
     }
 
     public boolean hasIdentity() { return !primarySpecies.isBlank(); }
@@ -77,6 +83,12 @@ public final class CharacterProfile {
     public String phenotype() { return phenotype; }
     public String classId() { return classId; }
     public String professionId() { return professionId; }
+    public String energyDiscipline() { return energyDiscipline; }
+
+    public CharacterProfile withEnergyDiscipline(String value) {
+        return new CharacterProfile(primarySpecies, primaryLineageSlot, secondarySpecies, secondaryLineageSlot,
+                phenotype, classId, professionId, EnergyDiscipline.fromId(value).id());
+    }
 
     public String skinResource() {
         if (!hasIdentity()) return "";
