@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="PyRunner Lab — editor Python com execução remota pelo GitHub Actions.">
+<title>PyRunner Lab</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#080c15;color:#e8eefc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#1c3761 0,transparent 55%),#080c15}
+main{width:min(1060px,100%);margin:auto;padding:24px 18px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;letter-spacing:.3px;font-size:20px}.pill{border:1px solid #314363;color:#a9bbd8;border-radius:30px;padding:7px 11px;font-size:11px;letter-spacing:1px}
+.hero{text-align:center;padding:44px 0 30px}.eyebrow{color:#63d8e8;font-size:11px;letter-spacing:2.5px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.02;margin:12px 0}.hero p{color:#9aabc6;max-width:620px;margin:0 auto;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:16px;align-items:start}
+.panel{background:#101929;border:1px solid #293a56;border-radius:16px;overflow:hidden;margin-bottom:16px}
+.panel-head{padding:14px 16px;border-bottom:1px solid #293a56;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-head strong{font-size:14px}.subtle{font-size:11px;color:#8fa2c0}
+textarea{display:block;width:100%;min-height:360px;resize:vertical;border:0;outline:0;background:#080e19;color:#dce8ff;padding:18px;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}
+.fields{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:14px 16px}
+label{display:block;font-size:11px;color:#9aabc6;margin-bottom:7px}
+input,select{width:100%;background:#080e19;border:1px solid #344968;border-radius:9px;color:#e8eefc;padding:11px;font:inherit;min-width:0}
+button,.button{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid #3a4e70;border-radius:9px;background:#1a2941;color:#edf3ff;padding:11px 14px;font:600 13px inherit;text-decoration:none;cursor:pointer}
+button.primary,.button.primary{background:linear-gradient(110deg,#7893ff,#45c9d5);color:#07111d;border:0}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:9px;padding:0 16px 16px}
+.status{padding:12px 16px;border-top:1px solid #293a56;color:#a4b4ce;font-size:12px;line-height:1.5}
+.side{padding:16px}.side h2{font-size:14px;margin:0 0 12px}.side p,.side li{font-size:12px;color:#a5b4cc;line-height:1.6}.side ol{padding-left:19px;margin:8px 0 0}.side li{padding:0 0 8px}
+.notice{border:1px solid #344968;background:#0b1422;border-radius:11px;padding:12px;margin-top:14px}.notice strong{font-size:12px;color:#dbe8ff}.notice p{margin:6px 0 0}
+.full{width:100%}.small-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:#71839f;font-size:11px;padding:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:34px 0 24px}textarea{min-height:290px}}
+@media(max-width:420px){main{padding:18px 12px 48px}.fields{grid-template-columns:1fr}.pill{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">⚡ PyRunner Lab</div><div class="pill">GITHUB-ONLY EDITION</div></header>
+<section class="hero"><div class="eyebrow">PYTHON WORKSPACE</div><h1>Escreva. Envie. Execute.</h1><p>Editor leve para preparar scripts Python e executá-los em máquinas temporárias do GitHub Actions. Sem Vercel, servidor externo ou token no navegador.</p></section>
+<div class="layout">
+<section>
+<div class="panel">
+<div class="panel-head"><strong>Editor Python</strong><span class="subtle">Rascunho salvo neste navegador</span></div>
+<textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">print("PyRunner Lab — execução remota pelo GitHub!")
+
+for number in range(1, 6):
+    print(f"Etapa {number}")</textarea>
+<div class="fields">
+<div><label for="version">Versão Python</label><select id="version"><option>3.12</option><option>3.13</option><option>3.11</option><option>3.10</option></select></div>
+<div><label for="packages">Pacotes pip (um por linha)</label><input id="packages" placeholder="requests&#10;numpy"></div>
+</div>
+<div class="actions">
+<button id="copyCode" class="primary">Copiar código</button>
+<button id="copyPackages">Copiar pacotes</button>
+<button id="download">Baixar .py</button>
+<button id="reset">Restaurar exemplo</button>
+</div>
+<div class="status" id="message">Pronto para preparar uma execução.</div>
+</div>
+<div class="panel">
+<div class="panel-head"><strong>Enviar para o runner remoto</strong><span class="subtle">Até 30 minutos por job</span></div>
+<div class="side">
+<p>O site prepara os dados. Para iniciar a execução, abra o workflow oficial, preencha os campos e pressione <b>Run workflow</b>.</p>
+<div class="small-actions">
+<button class="primary full" id="openActions">Abrir GitHub Actions ↗</button>
+<button id="copyRequest">Copiar ID da execução</button>
+</div>
+<div class="notice"><strong>ID desta execução</strong><p id="requestId" style="font-family:ui-monospace,monospace;overflow-wrap:anywhere"></p></div>
+</div>
+</div>
+</section>
+<aside>
+<div class="panel"><div class="side">
+<h2>Fluxo de execução</h2>
+<ol>
+<li>Copie o código deste editor.</li>
+<li>Abra o workflow PyRunner Python.</li>
+<li>Preencha <b>request_id</b> com o ID mostrado aqui.</li>
+<li>Cole o código em <b>code</b>.</li>
+<li>Informe os pacotes em <b>requirements</b>, um por linha.</li>
+<li>Escolha a versão Python e inicie o workflow.</li>
+<li>Acompanhe os logs e baixe o artefato de saída.</li>
+</ol>
+<div class="notice"><strong>Execução temporária</strong><p>O runner é uma máquina temporária do GitHub. Arquivos criados durante o job não permanecem no runner depois que ele termina. A saída é armazenada como artefato por 3 dias.</p></div>
+</div></div>
+<div class="panel"><div class="side">
+<h2>Limites atuais</h2>
+<p>• Python 3.10, 3.11, 3.12 e 3.13<br>• Até 30 pacotes pip<br>• Job com limite de 30 minutos<br>• Código e dependências enviados manualmente ao workflow<br>• Nenhum segredo do repositório é repassado ao script</p>
+</div></div>
+</aside>
+</div>
+<footer>PyRunner Lab · hospedado pelo GitHub Pages · execução pelo GitHub Actions</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const starter=$("code").value;
+const workflow="https://github.com/japaguimarassi-create/J/actions/workflows/pyrunner-python.yml";
+function makeId(){return "web-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
+let requestId=makeId();
+$("requestId").textContent=requestId;
+function status(message){$("message").textContent=message}
+try{const saved=localStorage.getItem("pyrunner_github_code");if(saved!==null)$("code").value=saved;const deps=localStorage.getItem("pyrunner_github_packages");if(deps!==null)$("packages").value=deps;const ver=localStorage.getItem("pyrunner_github_version");if(ver)$("version").value=ver}catch{}
+function persist(){try{localStorage.setItem("pyrunner_github_code",$("code").value);localStorage.setItem("pyrunner_github_packages",$("packages").value);localStorage.setItem("pyrunner_github_version",$("version").value)}catch{}}
+$("code").addEventListener("input",persist);$("packages").addEventListener("input",persist);$("version").addEventListener("change",persist);
+async function copy(value,label){try{await navigator.clipboard.writeText(value);status(label+" copiado.")}catch{status("Não foi possível copiar automaticamente. Selecione e copie o conteúdo manualmente.")}}
+$("copyCode").onclick=()=>copy($("code").value,"Código Python");
+$("copyPackages").onclick=()=>copy($("packages").value,"Lista de pacotes");
+$("copyRequest").onclick=()=>copy(requestId,"ID da execução");
+$("openActions").onclick=()=>{const code=$("code").value;const packages=$("packages").value;const lines=packages.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!code.trim()){status("O editor está vazio.");return}if(new TextEncoder().encode(code).length>48000){status("O código ultrapassa 48 KB.");return}if(lines.length>30){status("O limite é de 30 pacotes.");return}if(new TextEncoder().encode(packages).length>3000){status("A lista de pacotes ultrapassa 3 KB.");return}persist();window.open(workflow,"_blank","noopener");status("Workflow aberto. Copie o código, o ID e os pacotes para os campos correspondentes do GitHub Actions.")};
+$("download").onclick=()=>{const blob=new Blob([$("code").value],{type:"text/x-python;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="main.py";a.click();URL.revokeObjectURL(url);status("Arquivo main.py preparado.")};
+$("reset").onclick=()=>{$("code").value=starter;$("packages").value="";$("version").value="3.12";persist();status("Exemplo restaurado.")};
+$("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const start=e.target.selectionStart;const end=e.target.selectionEnd;e.target.setRangeText("    ",start,end,"end");persist()}});
+</script>
+</body>
+</html>
