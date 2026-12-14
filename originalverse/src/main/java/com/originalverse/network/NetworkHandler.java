@@ -59,7 +59,8 @@ public final class NetworkHandler {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new CombatSyncMessage(
                 CombatState.energy(player), CombatState.maxEnergy(player),
                 CombatState.stamina(player), 100, CombatState.combo(player),
-                CombatState.isGuarding(player)));
+                CombatState.isGuarding(player), CombatState.isAwakened(player),
+                CombatState.masteryLevel(player)));
     }
 
 
@@ -118,28 +119,38 @@ public final class NetworkHandler {
     public static final class CombatSyncMessage {
         private final int energy, maxEnergy, stamina, maxStamina, combo;
         private final boolean guarding;
-        public CombatSyncMessage(int energy, int maxEnergy, int stamina, int maxStamina, int combo, boolean guarding) {
+        private final boolean awakened;
+        private final int masteryLevel;
+        public CombatSyncMessage(int energy, int maxEnergy, int stamina, int maxStamina,
+                                 int combo, boolean guarding, boolean awakened, int masteryLevel) {
             this.energy = energy;
             this.maxEnergy = maxEnergy;
             this.stamina = stamina;
             this.maxStamina = maxStamina;
             this.combo = combo;
             this.guarding = guarding;
+            this.awakened = awakened;
+            this.masteryLevel = Math.max(0, Math.min(10, masteryLevel));
         }
         public void encode(FriendlyByteBuf buffer) {
             buffer.writeVarInt(energy); buffer.writeVarInt(maxEnergy);
             buffer.writeVarInt(stamina); buffer.writeVarInt(maxStamina);
-            buffer.writeVarInt(combo); buffer.writeBoolean(guarding);
+            buffer.writeVarInt(combo);
+            buffer.writeBoolean(guarding);
+            buffer.writeBoolean(awakened);
+            buffer.writeVarInt(masteryLevel);
         }
         public static CombatSyncMessage decode(FriendlyByteBuf buffer) {
             return new CombatSyncMessage(buffer.readVarInt(), buffer.readVarInt(),
-                    buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readBoolean());
+                    buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readBoolean(),
+                    buffer.readBoolean(), buffer.readVarInt());
         }
         public static void handle(CombatSyncMessage message, Supplier<NetworkEvent.Context> context) {
             NetworkEvent.Context ctx = context.get();
             ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                     () -> () -> com.originalverse.client.ClientPacketHandler.sync(message.energy,
-                            message.maxEnergy, message.stamina, message.maxStamina, message.combo, message.guarding)));
+                            message.maxEnergy, message.stamina, message.maxStamina, message.combo,
+                            message.guarding, message.awakened, message.masteryLevel)));
             ctx.setPacketHandled(true);
         }
     }
