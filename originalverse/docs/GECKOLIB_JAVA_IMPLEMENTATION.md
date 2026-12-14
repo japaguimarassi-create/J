@@ -14,4 +14,4 @@ The generator writes model files under assets/originalverse/geo/entity and anima
 The external HD pack scales entity texture PNGs to 512 px and updates the matching geometry texture dimensions and UV offsets. It also scales block/item textures to 128 px.
 
 ## Honest scope
-The new models are first-pass generated family and role rigs with original geometry add-ons. They are not individually sculpted Blockbench models for all 24 creatures and 20 NPCs. Actual player phenotype rendering, armor/accessory layers, and visual verification inside Minecraft remain pending. CI compilation is not the same as live in-game validation.
+The 44 archetype-specific models are first-pass procedural GeckoLib rigs. Each creature and NPC archetype has its own geometry file with deterministic silhouette details, generated from 12 family and six role templates. They are not yet individually hand-sculpted Blockbench models. Actual player phenotype rendering, armor/accessory layers, and visual verification inside Minecraft remain pending. CI compilation is not the same as live in-game validation.
