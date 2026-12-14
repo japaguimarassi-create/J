@@ -1,4 +1,4 @@
-import json, sys, tempfile, unittest, zipfile
+import gzip, json, struct, sys, tempfile, unittest, zipfile
 from pathlib import Path
 from PIL import Image
 TOOLS=Path(__file__).resolve().parents[1]
@@ -204,5 +204,66 @@ class ResourcePackContractTests(unittest.TestCase):
     self.assertEqual(len(face["uv"]),2)
     self.assertEqual(len(face["uv_size"]),2)
    self.assertTrue(archive.read("assets/originalverse/animations/entity/creature.animation.json"))
+
+
+ def test_natural_worldgen_structures_and_creature_spawn_rules(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  root=self.mod/"data/originalverse"
+  modifier=json.loads((root/"forge/biome_modifier/overworld_creatures.json").read_text(encoding="utf-8"))
+  self.assertEqual(modifier["type"],"forge:add_spawns")
+  self.assertEqual(modifier["biomes"],"#minecraft:is_overworld")
+  self.assertEqual(modifier["spawners"]["type"],"originalverse:creature")
+  expected={"frontier_outpost","mycelial_nest","void_arena","lumen_shrine"}
+  for identifier in expected:
+   structure=json.loads((root/"worldgen/structure"/(identifier+".json")).read_text(encoding="utf-8"))
+   pool=json.loads((root/"worldgen/template_pool"/identifier/"start.json").read_text(encoding="utf-8"))
+   structure_set=json.loads((root/"worldgen/structure_set"/(identifier+".json")).read_text(encoding="utf-8"))
+   self.assertEqual(structure["type"],"minecraft:jigsaw")
+   self.assertEqual(structure["start_pool"],"originalverse:"+identifier+"/start")
+   self.assertEqual(structure["project_start_to_heightmap"],"WORLD_SURFACE_WG")
+   self.assertEqual(structure["size"],1)
+   self.assertEqual(pool["elements"][0]["element"]["element_type"],"minecraft:single_pool_element")
+   self.assertEqual(pool["elements"][0]["element"]["location"],"originalverse:"+identifier)
+   placement=structure_set["placement"]
+   self.assertEqual(placement["type"],"minecraft:random_spread")
+   self.assertGreater(placement["spacing"],placement["separation"])
+   data=gzip.decompress((root/"structures"/(identifier+".nbt")).read_bytes())
+   self.assertEqual(data[0],10,"NBT root must be a compound")
+   self.assertIn(b"DataVersion",data)
+   self.assertIn(struct.pack(">i",3465),data)
+   self.assertIn(b"minecraft:",data)
+   self.assertIn(b"originalverse:",data)
+  creature_nbt=gzip.decompress((root/"structures/mycelial_nest.nbt").read_bytes())
+  self.assertIn(b"spore_walker",creature_nbt)
+  self.assertIn(b"thorn_crawler",creature_nbt)
+  arena_nbt=gzip.decompress((root/"structures/void_arena.nbt").read_bytes())
+  self.assertIn(b"void_sentinel",arena_nbt)
+  java=Path(__file__).resolve().parents[2]/"src/main/java/com/originalverse"
+  spawn=(java/"registry/ModSpawnPlacements.java").read_text(encoding="utf-8")
+  creature=(java/"entity/OriginalVerseCreature.java").read_text(encoding="utf-8")
+  self.assertIn("SpawnPlacementRegisterEvent",spawn)
+  self.assertIn("SpawnPlacements.Type.ON_GROUND",spawn)
+  self.assertIn("finalizeSpawn",creature)
+  self.assertIn("selectNaturalArchetype",creature)
+
+
+ def test_player_appearance_is_rendered_and_synced_multiplayer(self):
+  java=Path(__file__).resolve().parents[2]/"src/main/java/com/originalverse"
+  layer=(java/"client/render/PlayerPhenotypeLayer.java").read_text(encoding="utf-8")
+  cache=(java/"client/ClientPlayerAppearanceCache.java").read_text(encoding="utf-8")
+  client_events=(java/"client/ClientModEvents.java").read_text(encoding="utf-8")
+  network=(java/"network/NetworkHandler.java").read_text(encoding="utf-8")
+  profile=(java/"domain/CharacterProfile.java").read_text(encoding="utf-8")
+  tracking=(java/"PlayerProfileEvents.java").read_text(encoding="utf-8")
+  for token in ("PlayerPhenotypeLayer","PlayerModel","coloredCutoutModelCopyLayerRender","EquipmentSlot"):
+   self.assertIn(token,layer)
+  self.assertIn("textures/entity/player/",cache)
+  self.assertIn("EntityRenderersEvent.AddLayers",client_events)
+  self.assertIn("ModelLayers.PLAYER_SLIM",client_events)
+  self.assertIn("PlayerAppearanceMessage",network)
+  self.assertIn("PacketDistributor.ALL.noArg()",network)
+  self.assertIn("syncPlayerAppearance(serverPlayer)",profile)
+  self.assertIn("PlayerEvent.StartTracking",tracking)
+  self.assertIn("syncPlayerAppearanceTo(viewer, tracked)",tracking)
 
 if __name__=="__main__": unittest.main()
