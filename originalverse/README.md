@@ -1,25 +1,73 @@
-# OriginalVerse — Java Edition 0.2.0 Beta
+# OriginalVerse — Java Edition 0.3.0 Beta
 
-Minecraft Java 1.20.1 · Forge 47.4.28 recommended · Java 17.
+Minecraft Java Edition **1.20.1** · Forge **47.4.28** · Java **17** · GeckoLib Forge **4.8.6**.
 
-OriginalVerse is an original fantasy/action sandbox mod built around species, lineages, hybrid ancestry, classes, professions, independent energy disciplines, talents, mutations, awakenings, equipment and world regions. Inspirations are conceptual only: no other gameplay mod is a dependency and no third-party mod assets are bundled.
+OriginalVerse is an original fantasy/action RPG sandbox. It combines playable species and lineages, hybrid ancestry, character classes, professions, combat disciplines, animated creatures, NPC civilizations, structures and regional world generation. Third-party projects are visual or conceptual references only; their assets are not bundled.
 
-## Beta foundation
+## 0.3.0 expansion
 
-- 48 registered blocks and 24 registered items, with a dedicated creative tab.
-- 18 species and lineage definitions.
-- 13 energy disciplines in the design catalog, 32 classes and 24 professions.
-- 18 compatible hybrid pairs, each with four phenotype variants.
-- 320 generated PNGs: 48 block textures, 24 item icons, 72 base-species skins, 72 hybrid skins, 80 NPC skins and 24 creature textures.
-- Expanded design catalogs: 24 talents, 20 mutations, 16 awakenings, 24 creature archetypes, 18 world regions, 20 equipment families and 18 combat styles.
-- Persistent player profile with species/lineage selection, hybrid ancestry, phenotype, class and profession.
-- Server-authoritative combat: basic hit combos, Technique I, Technique II, guard, dash, energy/stamina resources and combat HUD.
-- 20 NPC archetypes with dialogue, training, contracts, trade, healing, guidance and trial interactions.
-- 24 hostile creature archetypes with melee AI, individual IDs/textures, size-based stats, signature hit effects and boss wind-up attacks.
-- Server-validated commands, active base attribute modifiers and runtime hybrid compatibility checks.
-- English and Brazilian Portuguese names; a shared asset generator keeps the standalone pack and mod assets aligned.
+### Character visuals
+- 18 species, 18 compatible hybrid pairs and four phenotype variants per hybrid pair.
+- 72 base-species skins and 72 hybrid skins, plus 80 NPC and 24 creature textures.
+- GeckoLib 4 renderers for all 20 NPC and 24 creature archetypes.
+- A phenotype-aware player skin layer is attached to both standard and slim player renderers.
+- The server sends the selected player's texture identity to other clients on profile changes, login and entity tracking.
+- Armor masks the corresponding body regions of the skin overlay; the normal Minecraft armor renderers remain active.
 
-## Character commands
+The player layer changes the visible skin texture, not the underlying skeleton or body proportions. Species-specific anatomy, player wings/tails/horns as live model parts, equipment layers and transformation models are still planned.
+
+### Combat and progression
+- Left-click: vanilla basic melee attacks; successful hits build a combo.
+- **R — Technique I:** short-range strike, 16 energy, 18-tick cooldown, up to three targets.
+- **F — Technique II:** forward energy wave, 34 energy, 75-tick cooldown, up to four targets.
+- **V — Technique III:** radial energy burst, 50 energy, 200-tick cooldown, up to six nearby targets; applies a short slow.
+- **G — Awakening:** spends 60 energy and 35 stamina, lasts 200 ticks (10 seconds), then enters a 1,200-tick (60-second) cooldown. During awakening, combat damage is multiplied by 1.5.
+- **C — Guard:** frontal damage reduction, initial stamina cost and stamina drain while held active.
+- **X — Dash:** directional evade, 22 stamina, 30-tick cooldown.
+- **K — Character screen** and **J — HUD toggle**.
+
+Training contributes to mastery from level 0 to 10. Each level adds 2.5% to the combat output multiplier. Successful melee hits, techniques, awakening and mentor training contribute training points. Energy and stamina, cooldowns, target checks and damage are validated on the server. The six action tiles are also clickable in the HUD for touch-oriented clients.
+
+The 13 energy disciplines are currently cataloged as character design data; the runtime still uses one shared energy reserve rather than 13 independent resource bars.
+
+### Natural creatures and structures
+- Fourteen non-boss creature archetypes can spawn naturally. The selected archetype is chosen from the biome family during natural spawn finalization.
+- Boss archetypes are deliberately excluded from ordinary natural spawns.
+- Four physical structure templates are generated as Minecraft structure NBT and wired to jigsaw template pools and structure sets:
+  - `frontier_outpost`: frontier guard and rune scholar.
+  - `mycelial_nest`: three hostile creatures.
+  - `void_arena`: Void Sentinel encounter.
+  - `lumen_shrine`: Spirit Medic.
+- The administrator structure command remains available for testing and controlled construction.
+
+Natural structure placement uses random-spread structure sets and biome allowlists. World generation is configured as data-driven Minecraft/Forge resources; actual placement frequency and terrain fit still need a live world-generation playtest.
+
+### GeckoLib models and resource pack
+- 44 individual model files: 24 creature archetypes and 20 NPC archetypes.
+- 12 creature-family and six NPC-role rig templates generate the first-pass geometry and archetype silhouette details.
+- Idle, walk, attack, hurt, special and greeting/wave animation clips.
+- 320 original PNG assets: 48 blocks, 24 items, 72 species skins, 72 hybrid skins, 80 NPC skins and 24 creature textures.
+- HD resource pack: entity textures scaled to 512 px; block/item textures to 128 px. Automatic box UVs are converted to explicit face mappings and scaled together with the texture atlas.
+
+The 44 rigs are procedural original models, not 44 individually hand-sculpted Blockbench projects. Nearest-neighbour upscaling preserves existing pixel art; it does not invent painted detail.
+
+## Controls
+
+| Input | Action |
+|---|---|
+| Left-click | Basic melee attack / combo |
+| R | Technique I |
+| F | Technique II |
+| V | Technique III |
+| G | Awakening |
+| C | Guard |
+| X | Dash |
+| K | Character creation |
+| J | Toggle HUD |
+
+Controls can be remapped in **Options → Controls → OriginalVerse**. Touch tiles are arranged as two rows of three: R/F/V and G/C/X.
+
+## Commands
 
 - `/originalverse catalog`
 - `/originalverse profile`
@@ -28,96 +76,34 @@ OriginalVerse is an original fantasy/action sandbox mod built around species, li
 - `/originalverse class <class_id>`
 - `/originalverse profession <profession_id>`
 - `/originalverse clear`
+- `/originalverse combat`
+- `/originalverse quest`
+- `/originalverse structures`
+- `/originalverse structure <id>` (operator/admin)
+- `/originalverse spawn npc <id>` (operator/admin)
+- `/originalverse spawn creature <id>` (operator/admin)
 
-The profile is stored in player persistent NBT and copied on player replacement. Pure and hybrid ancestry choices are validated against the project catalogs. Classes and professions are separate from ancestry.
+## Installation
 
-This is an evolving playable foundation, not the final combat design. Species vitality/agility and selected class roles affect base health, movement, damage or armor. Combat currently uses a shared energy reserve and stamina pool; the 13 cataloged disciplines do not yet have separate runtime economies. Player phenotype rendering and client profile synchronization remain pending. The current GeckoLib geometry is grouped into twelve creature families and six NPC roles; fully individual Blockbench models per archetype, deeper enemy behaviors, quest chains, transformations, weapon hitboxes and final balancing remain future milestones.
+1. Start Minecraft Java Edition 1.20.1 with Forge 47.4.28 and Java 17.
+2. Install **GeckoLib Forge 4.8.6** for Minecraft 1.20.1.
+3. Put the OriginalVerse 0.3.0 JAR and GeckoLib JAR in the instance's `mods` folder.
+4. Put the OriginalVerse 0.3.0 resource-pack ZIP in `resourcepacks` and enable it from Resource Packs.
 
-## Build
+GeckoLib is a required external runtime dependency and is not bundled inside the mod. Do not substitute GeckoLib 5, Fabric, NeoForge or another Minecraft target version.
 
-Requirements: 64-bit JDK 17, Gradle 8.8, Python 3.11+ and Pillow.
+## Build and validation
 
-Run `python -m pip install -r tools/requirements.txt`, then `python -m unittest discover -s tools/tests -v`, then `gradle build`.
+Requirements: JDK 17, Gradle 8.8, Python 3.12 and Pillow (installed from `tools/requirements.txt`).
 
-The standard resource pack is generated at `build/distributions/OriginalVerse-Resource-Pack-0.2.0.zip`. The HD pack is generated by the `OriginalVerse HD Resource Pack` workflow. The mod jar is generated under `build/libs`.
+From the `originalverse` directory:
 
-## Install
+```bash
+python -m pip install -r tools/requirements.txt
+python -m unittest discover -s tools/tests -v
+gradle --no-daemon clean build
+```
 
-Use Minecraft Java Edition 1.20.1 with Forge 47.4.28, Java 17 and GeckoLib 4.8.6 for Forge 1.20.1. Put the OriginalVerse JAR and GeckoLib JAR in the mods folder. Put the HD resource-pack ZIP in resourcepacks and enable it in the game's Resource Packs menu. The mod includes matching base textures, while the external pack provides the HD textures and original geo/animation assets. NPCs and all 24 creatures each load their own GeckoLib geometry file, with original family/role-derived silhouettes and individual textures.
+The build generates the base resource pack, GeckoLib assets, natural-spawn modifiers, structure NBT/templates and the reobfuscated Forge JAR. The CI pipeline runs contract tests, compiles Java and uploads the artifacts.
 
-See `BETA_STATUS.md`, `docs/VARIETY_AND_CONTENT_RULES.md`, `docs/PLAYER_PROFILE_RUNTIME.md` and `data/catalogs/EXPANSION_GUIDE.md`.
-
-
-## Interface de personagem (correção de beta)
-
-A seleção visual de personagem é aberta pela tecla **K** durante o jogo. A tela permite escolher espécie, linhagem, origem pura/híbrida, segunda espécie e linhagem, fenótipo híbrido, classe e profissão. O botão **Salvar personagem** envia as escolhas ao servidor usando os comandos de perfil do mod.
-
-A tecla **J** alterna o indicador compacto do OriginalVerse. Ambas as teclas aparecem em **Opções → Controles → OriginalVerse** e podem ser remapeadas.
-
-Esta interface é a primeira camada jogável de criação de personagem. Ela ainda não inclui preview 3D de skin, combate, transformações nem sincronização de HUD com atributos em tempo real.
-
-
-## Resource pack art direction — Living Realms
-
-The resource pack now uses a material-aware pixel-art pass rather than a shared speckle pattern. Each block family has its own surface grammar: ember fractures and cooled crust, faceted crystal and glass, living root and spore veins, tide strata and coral pores, brushed metal plates and rivets, rune geometry, porous bone and carved wood grain. Pixel highlights and dark bevels create readable relief at Minecraft scale.
-
-Item icons use silhouettes tailored to their purpose: crystals and shards, forged ingots, glass vials, tuning tools, organic seeds and engraved seals. Character skins receive layered hair, face markings, textile weave, shoulder guards, trim, insignia, belts, boots and four visibly different style treatments per lineage or hybrid pairing. The pack includes a dedicated 128×128 icon.
-
-Visual validation checks palette richness, non-flat surfaces, icon dimensions and unique block artwork. These checks supplement the existing path, count and dimension contracts.
-
-
-### Animated material accents
-
-Seven signature blocks use subtle four-frame animations: ember glass, prism clusters, spirit moss, fungal growth, abyssal vents, resonant stone and rune-seal stone. Four item icons receive restrained animated glints. The vertical PNG frame stacks use Minecraft `.png.mcmeta` metadata and are embedded both in the resource pack and mod assets.
-
-
-## Combat controls
-
-The vanilla left mouse button remains the basic melee attack. Successful hits build a short combo chain; selected class roles and combo count slightly scale server-calculated damage.
-
-- **R** — Technique I: short-range strike against up to three visible nearby targets; costs 16 energy; 18-tick cooldown.
-- **F** — Technique II: forward energy wave against up to four visible targets; costs 34 energy; 75-tick cooldown.
-- **C** — Guard: toggle a frontal guard for up to 6 seconds; drains stamina while active.
-- **X** — Dash: directional evade; costs 22 stamina; 30-tick cooldown.
-- **K** — character screen; **J** — toggle HUD.
-
-The compact HUD includes touch-friendly action tiles. Remap all controls in Options → Controls → OriginalVerse.
-
-## NPCs and enemies
-
-Right-click an OriginalVerse NPC to open its action menu. Mentors offer training, quest NPCs issue a three-creature hunt contract, traders exchange emeralds for a lineage token, healers restore health for emeralds, guides explain controls, and trial NPCs summon a Void Sentinel.
-
-Administrators can spawn archetypes using:
-- \`/originalverse spawn npc <archetype_id>\`
-- \`/originalverse spawn creature <creature_id>\`
-
-The 24 creature definitions are loaded from \`data/catalogs/creatures.json\`. This beta uses an extensible shared humanoid rig with distinct textures, names, size/health/damage profiles, selected signature effects and a telegraphed area attack for boss-sized archetypes. It does not yet include 24 bespoke 3D models or natural biome/structure spawning.
-
-Combat requests contain only action IDs; the server validates resource costs, cooldowns, targets, damage and knockback. NPC interaction packets are validated against entity type, distance, loaded chunk and role permissions before any service is performed.
-
-
-## Estruturas físicas — beta
-
-A beta inclui quatro estruturas construídas no mundo, com blocos e entidades reais:
-- \`frontier_outpost\`: posto de madeira/pedra, guarda de fronteira e rune scholar.
-- \`mycelial_nest\`: ninho de deepslate, magma, shroomlights e três criaturas hostis.
-- \`void_arena\`: arena de blackstone/obsidiana com Void Sentinel.
-- \`lumen_shrine\`: santuário de quartzo/sea lantern com Spirit Medic.
-
-Veja \`/originalverse structures\` para a lista. Administradores usam \`/originalverse structure <id>\`; a construção aparece alguns blocos à frente do jogador. O comando verifica limite do mundo, altura e chunks carregados antes de construir.
-
-Essas quatro plantas são construídas por comando nesta beta. Ainda não são estruturas distribuídas naturalmente no worldgen; isso exigirá StructureSets/Jigsaw ou um sistema de geração de estruturas específico.
-
-
-## GeckoLib 4 — Java Edition animated models
-
-OriginalVerse targets Minecraft **Java Edition 1.20.1**, Forge 47.4.28 and Java 17. GeckoLib **4.8.6 for Forge 1.20.1** is a required runtime dependency and is also declared in Gradle for compilation.
-
-The asset generator writes original `.geo.json` models and `.animation.json` files into the mod resources and the resource-pack archive. The GeoJSON files use GeckoLib's supported model interchange format; this is a Java Forge mod, not a Bedrock addon.
-
-The animated model set includes 24 individual creature models and 20 individual NPC models, generated from 12 creature-family and six NPC-role templates. Each archetype uses its own geometry file and texture. The HD pack scales entity textures and converts automatic box UVs into explicit per-face UV rectangles, scaling both origins and UV sizes to match the 512×512 atlas. The player avatar still needs its own phenotype-aware renderer; selected player skins are currently prepared assets, not yet automatically applied to the live player model.
-
-
-## Runtime dependency
-
-Install **GeckoLib 4.8.6 for Forge 1.20.1** alongside OriginalVerse. The mod does not bundle GeckoLib. Do not substitute GeckoLib 5, Fabric, NeoForge or a GeckoLib build for a different Minecraft version.
+A green CI run validates source contracts, data generation and compilation. It does not replace an in-game client/server test. Final visual proportions, actual natural structure placement rates, multiplayer animation presentation and game balance still require a Minecraft playtest.
