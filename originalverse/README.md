@@ -43,7 +43,7 @@ The standard resource pack is generated at `build/distributions/OriginalVerse-Re
 
 ## Install
 
-Use Minecraft Java Edition 1.20.1 with Forge 47.4.28, Java 17 and GeckoLib 4.8.6 for Forge 1.20.1. Put the OriginalVerse JAR and GeckoLib JAR in the mods folder. Put the HD resource-pack ZIP in resourcepacks and enable it in the game's Resource Packs menu. The mod includes matching base textures, while the external pack provides the HD textures and original geo/animation assets. NPCs use six role-specific GeckoLib rigs and creatures use twelve family-specific GeckoLib rigs, with individual textures per archetype.
+Use Minecraft Java Edition 1.20.1 with Forge 47.4.28, Java 17 and GeckoLib 4.8.6 for Forge 1.20.1. Put the OriginalVerse JAR and GeckoLib JAR in the mods folder. Put the HD resource-pack ZIP in resourcepacks and enable it in the game's Resource Packs menu. The mod includes matching base textures, while the external pack provides the HD textures and original geo/animation assets. NPCs and all 24 creatures each load their own GeckoLib geometry file, with original family/role-derived silhouettes and individual textures.
 
 See `BETA_STATUS.md`, `docs/VARIETY_AND_CONTENT_RULES.md`, `docs/PLAYER_PROFILE_RUNTIME.md` and `data/catalogs/EXPANSION_GUIDE.md`.
 
