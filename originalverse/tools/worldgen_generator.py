@@ -212,7 +212,7 @@ def generate(output):
             "spawn_overrides": {},
             "terrain_adaptation": "beard_thin",
             "start_pool": pool_id,
-            "size": 0,
+            "size": 1,
             "start_height": {"absolute": 0},
             "project_start_to_heightmap": "WORLD_SURFACE_WG",
             "max_distance_from_center": 80,
