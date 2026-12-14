@@ -192,7 +192,14 @@ class ResourcePackContractTests(unittest.TestCase):
    description=model["minecraft:geometry"][0]["description"]
    self.assertEqual((description["texture_width"],description["texture_height"]),(512,512))
    uv=model["minecraft:geometry"][0]["bones"][1]["cubes"][0]["uv"]
-   self.assertEqual(uv,[128,128])
+   self.assertIsInstance(uv,dict)
+   self.assertEqual(set(uv),{"north","south","east","west","up","down"})
+   self.assertEqual(uv["north"]["uv"],[160,160])
+   self.assertEqual(uv["north"]["uv_size"],[64,96])
+   self.assertEqual(uv["up"]["uv_size"],[64,32])
+   for face in uv.values():
+    self.assertEqual(len(face["uv"]),2)
+    self.assertEqual(len(face["uv_size"]),2)
    self.assertTrue(archive.read("assets/originalverse/animations/entity/creature.animation.json"))
 
 if __name__=="__main__": unittest.main()
