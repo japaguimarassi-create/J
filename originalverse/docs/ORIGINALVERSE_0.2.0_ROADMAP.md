@@ -18,8 +18,7 @@ Evolve the existing Minecraft Java Edition 1.20.1 Forge project into a coherent 
 
 ### A. Visual fidelity
 - Preserve the 18 species, 18 hybrid pairings, four phenotype slots per pairing, 32 classes, and 24 professions from the supplied asset/catalog baseline.
-- Refine the first-pass generated geo rigs into fully sculpted Blockbench models.
-- Refine the 44 archetype-specific generated models into individually hand-authored Blockbench rigs, UV layouts and animation sets; add model-specific attachments, facial anatomy and silhouette refinement.
+- Refine the 44 archetype-specific generated models into individually hand-authored Blockbench rigs, UV layouts and animation sets; add model-specific attachments, facial anatomy, and further silhouette refinement.
 - Implement the phenotype-aware player renderer so species, lineages and hybrid phenotypes appear on the actual player.
 - Add layered armor, hair, horns, tails, wings, accessories and held equipment.
 
