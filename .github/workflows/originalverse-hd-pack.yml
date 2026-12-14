@@ -28,6 +28,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: OriginalVerse-0.2.0-HD-Resource-Pack
-          path: originalverse/build/distributions/OriginalVerse-Resource-Pack-0.2.0-HD.zip
+          path: build/distributions/OriginalVerse-Resource-Pack-0.2.0-HD.zip
           if-no-files-found: error
           retention-days: 30
