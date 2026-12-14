@@ -13,14 +13,14 @@
 - Runtime JSON catalogs embedded by the resource generator, with startup consistency checks.
 - 320 deterministic PNG assets, including 24 creature textures, with automated resource/catalog contract tests.
 - Server-side combat resources, combos, two usable techniques, frontal guard, dash and attribute application.
-- Registered NPC and hostile creature entity types, renderers, NPC dialogue actions and archetype-driven enemy effects.
+- Registered NPC and hostile creature entities with GeckoLib 4.8.6 renderers, twelve creature-family geo rigs, six NPC-role geo rigs, idle/walk/attack/hurt/special/wave animation clips, NPC dialogue actions and archetype-driven enemy effects.
 
 ## Explicitly not implemented yet
 
 - Automatic player-skin rendering or client-side profile synchronization.
 - Per-discipline independent energy pools, deep attribute progression and advanced weapon/style combo trees.
 - Independent runtime pools for each of the 13 disciplines, weapon-specific hitboxes/style trees, skill trees and transformations.
-- Natural biome spawning and jigsaw/worldgen structures, reputation and long quest chains, unique 3D models/animations per archetype, and final recipe/balance pass.
+- Natural biome spawning and jigsaw/worldgen structures, reputation and long quest chains, individual Blockbench geometry for every single creature/NPC archetype (current models are grouped by family/role), player phenotype renderer, and final recipe/balance pass.
 
 The expansion catalogs are authored data; they are not claims that every entry is already active in gameplay. CI success verifies source tests, Forge compilation and packaging. It does not prove in-game balance, multiplayer presentation or a complete gameplay loop.
 
@@ -38,7 +38,7 @@ The current branch adds basic attack combos, two server-authoritative techniques
 
 NPCs are spawned by administrators with \`/originalverse spawn npc <id>\`. Right-click opens role-specific actions. The hunt contract tracks three kills of OriginalVerse creature entities. Hostile archetypes are spawned with \`/originalverse spawn creature <id>\`; each has an ID, texture, size profile, signature hit effect, and boss-sized archetypes have a telegraphed area attack.
 
-Still pending: separate runtime reserves for each energy discipline, unique 3D silhouettes and animations, natural biome spawning and structures, weapon-specific hitboxes/styles, boss phases, quest chains and a complete balance pass.
+Still pending: separate runtime reserves for each energy discipline, individually sculpted 3D silhouettes per archetype (the current GeckoLib implementation uses family/role rigs), a phenotype-aware live player renderer, natural biome spawning and structures, weapon-specific hitboxes/styles, deeper boss phases, quest chains and a complete balance pass.
 
 
 ## Estruturas da beta
@@ -51,3 +51,12 @@ A construção valida altura, limite do mundo e chunks já carregados. Worldgen 
 ## Structure blueprint milestone
 
 Four operator-built physical structures are now cataloged and implemented: Frontier Outpost, Mycelial Nest, Void Arena and Lumen Shrine. They place blocks and spawn their assigned NPCs or enemies. They are constructed by `/originalverse structure <id>` after listing with `/originalverse structures`. Natural biome distribution is not part of this milestone.
+
+
+## GeckoLib 4 visual milestone — Java Edition
+
+The 0.2.0 branch now declares GeckoLib 4.8.6 as a required Forge 1.20.1 dependency and replaces the shared vanilla NPC/creature render models with GeckoLib GeoEntity renderers. Geometry is currently selected by 12 creature families and six NPC roles. Animation resources include idle, walk, attack, hurt, special and NPC wave clips. The asset generator exports these files into both the built mod resources and the external resource pack.
+
+The HD pack scales entity textures to 512 px and block/item textures to 128 px, and scales the geo model UV coordinates to keep the texture mapping aligned. This is a resolution-preserving pass, not a claim that nearest-neighbour scaling creates newly painted detail.
+
+Not yet verified in a live Minecraft client: final in-game model proportions, animation blending, player appearance rendering and all role/family-specific silhouettes. CI success only confirms the automated build and packaging steps.
