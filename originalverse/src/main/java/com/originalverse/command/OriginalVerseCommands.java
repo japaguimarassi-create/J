@@ -234,6 +234,7 @@ public final class OriginalVerseCommands {
         OriginalVerseCreature creature = ModEntities.CREATURE.get().create(player.level());
         if (creature == null) return 0;
         creature.setCreatureId(id);
+        creature.setPersistenceRequired();
         creature.moveTo(player.getX() + 4.0, player.getY(), player.getZ(), player.getYRot(), 0.0F);
         player.level().addFreshEntity(creature);
         player.sendSystemMessage(Component.literal("Criatura criada: " + definition.name()
