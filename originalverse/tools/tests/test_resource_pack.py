@@ -252,6 +252,7 @@ class ResourcePackContractTests(unittest.TestCase):
    self.assertEqual(structure["type"],"minecraft:jigsaw")
    self.assertEqual(structure["start_pool"],"originalverse:"+identifier)
    self.assertEqual(structure["step"],"surface_structures")
+   self.assertEqual(structure["size"],1)
    self.assertEqual(pool["elements"][0]["element"]["location"],"originalverse:"+identifier)
    placement=structure_set["placement"]
    self.assertEqual(placement["type"],"minecraft:random_spread")
