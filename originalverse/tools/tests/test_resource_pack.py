@@ -266,4 +266,30 @@ class ResourcePackContractTests(unittest.TestCase):
   self.assertIn("PlayerEvent.StartTracking",tracking)
   self.assertIn("syncPlayerAppearanceTo(viewer, tracked)",tracking)
 
+
+ def test_extended_combat_awakened_state_mastery_and_mobile_actions(self):
+  java=Path(__file__).resolve().parents[2]/"src/main/java/com/originalverse"
+  actions=(java/"combat/CombatAction.java").read_text(encoding="utf-8")
+  service=(java/"combat/CombatService.java").read_text(encoding="utf-8")
+  state=(java/"domain/CombatState.java").read_text(encoding="utf-8")
+  network=(java/"network/NetworkHandler.java").read_text(encoding="utf-8")
+  client=(java/"client/OriginalVerseClient.java").read_text(encoding="utf-8")
+  client_data=(java/"client/ClientCombatData.java").read_text(encoding="utf-8")
+  command=(java/"command/OriginalVerseCommands.java").read_text(encoding="utf-8")
+  for action in ("TECHNIQUE_ONE","TECHNIQUE_TWO","TECHNIQUE_THREE","AWAKENING","DASH","GUARD_TOGGLE"):
+   self.assertIn(action,actions)
+   self.assertIn("CombatAction."+action,service)
+  for token in ("activateAwakening","awakening_until","masteryLevel","masteryMultiplier"):
+   self.assertIn(token,state)
+  self.assertIn('setCooldown(player, "awakening", 1200)',state)
+  self.assertIn('getGameTime() + 200L',state)
+  self.assertIn("CombatState.isAwakened(player)",network)
+  self.assertIn("CombatState.masteryLevel(player)",network)
+  self.assertIn("AWAKENED",client)
+  self.assertIn("MASTERY ",client)
+  self.assertIn("GLFW.GLFW_KEY_V",client)
+  self.assertIn("GLFW.GLFW_KEY_G",client)
+  self.assertIn("ClientCombatData.awakened",client_data)
+  self.assertIn("CombatState.masteryLevel(player)",command)
+
 if __name__=="__main__": unittest.main()
