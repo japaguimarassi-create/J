@@ -17,25 +17,40 @@ def target_size(path: str, size: tuple[int, int]) -> tuple[int, int]:
     return width * scale, height * scale
 
 
+def scale_face_uv(face: dict, scale: int) -> dict:
+    result = dict(face)
+    result["uv"] = [round(float(value) * scale, 4) for value in face["uv"]]
+    if "uv_size" in face:
+        result["uv_size"] = [round(float(value) * scale, 4) for value in face["uv_size"]]
+    return result
+
+
+def box_uv_to_faces(uv: list, size: list) -> dict:
+    u, v = (float(uv[0]), float(uv[1]))
+    x, y, z = (float(size[0]), float(size[1]), float(size[2]))
+    return {
+        "west": {"uv": [u, v + z], "uv_size": [z, y]},
+        "north": {"uv": [u + z, v + z], "uv_size": [x, y]},
+        "east": {"uv": [u + z + x, v + z], "uv_size": [z, y]},
+        "south": {"uv": [u + z + x + z, v + z], "uv_size": [x, y]},
+        "up": {"uv": [u + z, v], "uv_size": [x, z]},
+        "down": {"uv": [u + z + x, v], "uv_size": [x, z]}
+    }
+
+
 def scale_geo_model(payload: bytes, scale: int) -> bytes:
     document = json.loads(payload.decode("utf-8"))
-
-    def scale_uvs(value):
-        if isinstance(value, dict):
-            for key, child in value.items():
-                if key == "uv" and isinstance(child, list) and len(child) == 2:
-                    value[key] = [round(float(child[0]) * scale, 4), round(float(child[1]) * scale, 4)]
-                else:
-                    scale_uvs(child)
-        elif isinstance(value, list):
-            for child in value:
-                scale_uvs(child)
-
     for geometry in document.get("minecraft:geometry", []):
         description = geometry.get("description", {})
         description["texture_width"] = int(description.get("texture_width", 64) * scale)
         description["texture_height"] = int(description.get("texture_height", 64) * scale)
-        scale_uvs(geometry.get("bones", []))
+        for bone in geometry.get("bones", []):
+            for cube in bone.get("cubes", []):
+                uv = cube.get("uv")
+                if isinstance(uv, list) and len(uv) == 2:
+                    uv = box_uv_to_faces(uv, cube.get("size", [0, 0, 0]))
+                if isinstance(uv, dict):
+                    cube["uv"] = {face: scale_face_uv(data, scale) for face, data in uv.items()}
     return (json.dumps(document, indent=2) + "\n").encode("utf-8")
 
 
@@ -65,10 +80,10 @@ def build(source: Path, output: Path) -> int:
             "HD_README.txt",
             "OriginalVerse HD Resource Pack — Java Edition visual foundation\n"
             "Minecraft Java 1.20.1 / pack_format 15\n\n"
-            "This edition preserves original UV layouts and alpha while increasing entity textures to 512 px "
-            "and block/item textures to 128 px. Geo model UV coordinates are scaled with their matching "
-            "entity textures. Nearest-neighbour scaling preserves pixels; it does not invent painted detail. "
-            "The new geometry and animations are original first-pass assets generated for OriginalVerse.\n\n"
+            "Entity textures are scaled to 512 px and block/item textures to 128 px. Automatic box UVs are "
+            "converted into explicit per-face UV rectangles; UV origins and uv_size values are scaled with "
+            "the PNG atlas and geo texture dimensions. Nearest-neighbour scaling preserves original pixels "
+            "but does not invent painted detail.\n\n"
             "DMZ HD and Ultimate JujutsuCraft were visual/technical references only. No files from those packs are included.\n"
         )
         result.writestr(
@@ -80,8 +95,8 @@ def build(source: Path, output: Path) -> int:
                 "geckolib": "4.8.6",
                 "pack_format": 15,
                 "converted_textures": converted,
-                "conversion": "nearest-neighbour scale with UV coordinate synchronization",
-                "models": "12 creature families and 6 NPC role rigs",
+                "conversion": "nearest-neighbour; explicit per-face UV rectangles scaled with PNG atlas",
+                "models": "24 creature archetypes + 20 NPC archetypes; 12 family + 6 role templates",
                 "textures": manifest
             }, indent=2)
         )
