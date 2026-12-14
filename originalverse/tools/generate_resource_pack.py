@@ -3,6 +3,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 from asset_catalog import BLOCK_TEXTURES, ITEM_TEXTURES, PLAYER_ORIGINS, PLAYER_HYBRIDS, NPC_ARCHETYPES
 from gecko_asset_generator import generate_gecko_assets
+from worldgen_generator import generate_worldgen_assets
 
 P = {
 "human":((204,158,126),(85,57,43),(150,103,65),(76,95,74),(211,174,104)),
@@ -490,6 +491,7 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
 
     npc_model_catalog = json.loads((Path(__file__).resolve().parents[1]/"data"/"catalogs"/"npcs.json").read_text(encoding="utf-8"))
     generate_gecko_assets(pack_dir, mod_dir, creature_catalog, npc_model_catalog)
+    generate_worldgen_assets(mod_dir)
 
     lang={"itemGroup.originalverse.main":"OriginalVerse"}
     lang.update({
