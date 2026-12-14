@@ -13,7 +13,7 @@
 - Runtime JSON catalogs embedded by the resource generator, with startup consistency checks.
 - 320 deterministic PNG assets, including 24 creature textures, with automated resource/catalog contract tests.
 - Server-side combat resources, combos, two usable techniques, frontal guard, dash and attribute application.
-- Registered NPC and hostile creature entities with GeckoLib 4.8.6 renderers, twelve creature-family geo rigs, six NPC-role geo rigs, idle/walk/attack/hurt/special/wave animation clips, NPC dialogue actions and archetype-driven enemy effects.
+- Registered NPC and hostile creature entities with GeckoLib 4.8.6 renderers, 24 creature-archetype geo models and 20 NPC-archetype geo models, generated from twelve creature-family templates and six NPC-role templates, idle/walk/attack/hurt/special/wave animation clips, NPC dialogue actions and archetype-driven enemy effects.
 
 ## Explicitly not implemented yet
 
@@ -38,7 +38,7 @@ The current branch adds basic attack combos, two server-authoritative techniques
 
 NPCs are spawned by administrators with \`/originalverse spawn npc <id>\`. Right-click opens role-specific actions. The hunt contract tracks three kills of OriginalVerse creature entities. Hostile archetypes are spawned with \`/originalverse spawn creature <id>\`; each has an ID, texture, size profile, signature hit effect, and boss-sized archetypes have a telegraphed area attack.
 
-Still pending: separate runtime reserves for each energy discipline, individually sculpted 3D silhouettes per archetype (the current GeckoLib implementation uses family/role rigs), a phenotype-aware live player renderer, natural biome spawning and structures, weapon-specific hitboxes/styles, deeper boss phases, quest chains and a complete balance pass.
+Still pending: separate runtime reserves for each energy discipline, hand-sculpted Blockbench refinements, player phenotype renderer, accessory/armor layers, natural biome spawning and structures, a phenotype-aware live player renderer, natural biome spawning and structures, weapon-specific hitboxes/styles, deeper boss phases, quest chains and a complete balance pass.
 
 
 ## Estruturas da beta
@@ -55,7 +55,7 @@ Four operator-built physical structures are now cataloged and implemented: Front
 
 ## GeckoLib 4 visual milestone — Java Edition
 
-The 0.2.0 branch now declares GeckoLib 4.8.6 as a required Forge 1.20.1 dependency and replaces the shared vanilla NPC/creature render models with GeckoLib GeoEntity renderers. Geometry is currently selected by 12 creature families and six NPC roles. Animation resources include idle, walk, attack, hurt, special and NPC wave clips. The asset generator exports these files into both the built mod resources and the external resource pack.
+The 0.2.0 branch now declares GeckoLib 4.8.6 as a required Forge 1.20.1 dependency and replaces the shared vanilla NPC/creature render models with GeckoLib GeoEntity renderers. Each of the 24 creature archetypes and 20 NPC archetypes now loads its own geometry file, generated from 12 creature-family and six NPC-role templates with individual silhouette details. Animation resources include idle, walk, attack, hurt, special and NPC wave clips. The asset generator exports these files into both the built mod resources and the external resource pack.
 
 The HD pack scales entity textures to 512 px and block/item textures to 128 px, and scales the geo model UV coordinates to keep the texture mapping aligned. This is a resolution-preserving pass, not a claim that nearest-neighbour scaling creates newly painted detail.
 
