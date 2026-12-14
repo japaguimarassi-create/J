@@ -123,7 +123,7 @@ OriginalVerse targets Minecraft **Java Edition 1.20.1**, Forge 47.4.28 and Java 
 
 The asset generator writes original `.geo.json` models and `.animation.json` files into the mod resources and the resource-pack archive. The GeoJSON files use GeckoLib's supported model interchange format; this is a Java Forge mod, not a Bedrock addon.
 
-The animated model set includes 24 individual creature models and 20 individual NPC models, generated from 12 creature-family and six NPC-role templates. Each archetype uses its own geometry file and texture. The HD pack scales entity textures and converts automatic box UVs into explicit per-face UV rectangles, scaling both origins and UV sizes to match the 512×512 atlas. The player avatar still needs its own phenotype-aware renderer; selected player skins are currently prepared assets, not yet automatically applied to the live player model.
+The animated model set includes 24 individual creature models and 20 individual NPC models, generated from 12 creature-family and six NPC-role templates. Each archetype uses its own geometry file and texture. The HD pack scales entity textures to 512×512 and block/item textures to 128×128, adds restrained deterministic micrograin to block/item surfaces, and converts automatic box UVs into explicit per-face UV rectangles with matching UV origins and face sizes. The player avatar still needs its own phenotype-aware renderer; selected player skins are currently prepared assets, not yet automatically applied to the live player model.
 
 
 ## Runtime dependency
