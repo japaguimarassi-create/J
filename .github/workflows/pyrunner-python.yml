@@ -1,0 +1,87 @@
+name: PyRunner Lab - Python Job
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: Python source code (up to GitHub input limits)
+        required: true
+        type: string
+      requirements:
+        description: Optional pip packages, one per line
+        required: false
+        type: string
+      python_version:
+        description: Python version
+        required: true
+        default: "3.12"
+        type: choice
+        options:
+          - "3.10"
+          - "3.11"
+          - "3.12"
+          - "3.13"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pyrunner-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  execute:
+    name: Execute Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python_version }}
+
+      - name: Install requested packages
+        if: ${{ inputs.requirements != '' }}
+        env:
+          REQUIREMENTS_TEXT: ${{ inputs.requirements }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          lines = [line.strip() for line in os.environ["REQUIREMENTS_TEXT"].splitlines()]
+          lines = [line for line in lines if line and not line.startswith("#")]
+          if len(lines) > 30:
+              raise SystemExit("Maximum 30 package entries.")
+          Path("requirements.txt").write_text("\n".join(lines), encoding="utf-8")
+          PY
+          python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Execute submitted Python
+        env:
+          PYRUNNER_CODE: ${{ inputs.code }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          code = os.environ.get("PYRUNNER_CODE", "")
+          if not code.strip():
+              raise SystemExit("No Python code was provided.")
+          Path("main.py").write_text(code, encoding="utf-8")
+          PY
+          set +e
+          python -u main.py > output.txt 2>&1
+          code=$?
+          echo "$code" > exit-code.txt
+          cat output.txt
+          exit "$code"
+
+      - name: Preserve execution output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pyrunner-output-${{ github.run_id }}
+          path: |
+            output.txt
+            exit-code.txt
+          if-no-files-found: ignore
+          retention-days: 3
