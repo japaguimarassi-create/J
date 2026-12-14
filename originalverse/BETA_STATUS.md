@@ -59,7 +59,7 @@ Four physical structures are cataloged and implemented: Frontier Outpost, Myceli
 
 The 0.2.0 branch now declares GeckoLib 4.8.6 as a required Forge 1.20.1 dependency and replaces the shared vanilla NPC/creature render models with GeckoLib GeoEntity renderers. Each of the 24 creature archetypes and 20 NPC archetypes now loads its own geometry file, generated from 12 creature-family and six NPC-role templates with individual silhouette details. Animation resources include idle, walk, attack, hurt, special and NPC wave clips. The asset generator exports these files into both the built mod resources and the external resource pack.
 
-The HD pack scales entity textures to 512 px and block/item textures to 128 px. It converts shorthand box UVs into explicit per-face rectangles and scales both each face's UV origin and uv_size with the PNG atlas. This is a resolution-preserving pass, not a claim that nearest-neighbour scaling creates newly painted detail.
+The HD pack scales entity textures to 512 px and block/item textures to 128 px, applies restrained deterministic micrograin to block/item surfaces, and converts shorthand box UVs into explicit per-face rectangles with UV origins and uv_size scaled to the PNG atlas. This is procedural material finishing, not hand-painted new artwork.
 
 Not yet verified in a live Minecraft client: final in-game model proportions, animation blending, player appearance rendering and all role/family-specific silhouettes. CI success only confirms the automated build and packaging steps.
 
