@@ -78,6 +78,7 @@ public final class StructureService {
             OriginalVerseCreature creature = ModEntities.CREATURE.get().create(level);
             if (creature == null) continue;
             creature.setCreatureId(definition.creatures().get(i));
+            creature.setPersistenceRequired();
             double angle = (Math.PI * 2.0 * i) / Math.max(1, definition.creatures().size());
             double distance = definition.kind().equals("arena") ? 4.5 : 3.5;
             creature.moveTo(center.getX() + Math.cos(angle) * distance, center.getY() + 1,
