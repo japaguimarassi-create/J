@@ -126,4 +126,46 @@ class ResourcePackContractTests(unittest.TestCase):
   self.assertIn("assets/originalverse/textures/entity/player/hybrid_human_cinerian_balanced.png",names)
   self.assertIn("assets/originalverse/textures/entity/player/hybrid_human_cinerian_rare_mutation.png",names)
   self.assertIn("assets/originalverse/textures/entity/npc/oni_exile_moon.png",names)
+
+ def test_geckolib_models_animations_and_java_dependency(self):
+  generate_resource_pack(self.pack,self.mod,self.archive)
+  pack_assets=self.pack/"assets/originalverse"
+  mod_assets=self.mod/"assets/originalverse"
+  creature_models=sorted((pack_assets/"geo/entity/creature").glob("*.geo.json"))
+  npc_models=sorted((pack_assets/"geo/entity/npc").glob("*.geo.json"))
+  self.assertEqual(len(creature_models),12)
+  self.assertEqual(len(npc_models),6)
+  for model in creature_models+npc_models:
+   document=json.loads(model.read_text(encoding="utf-8"))
+   self.assertEqual(document["format_version"],"1.12.0",model.name)
+   geometry=document["minecraft:geometry"][0]
+   self.assertEqual(geometry["description"]["texture_width"],64,model.name)
+   self.assertEqual(geometry["description"]["texture_height"],64,model.name)
+   bones=geometry["bones"]
+   names={bone["name"] for bone in bones}
+   self.assertTrue({"root","body","head","left_arm","right_arm","left_leg","right_leg"}.issubset(names),model.name)
+   self.assertGreater(sum(len(bone.get("cubes",[])) for bone in bones),6,model.name)
+   self.assertTrue((mod_assets/model.relative_to(pack_assets)).is_file(),model.name)
+  for filename,prefix in (("creature.animation.json","creature"),("npc.animation.json","npc")):
+   animation_file=pack_assets/"animations/entity"/filename
+   document=json.loads(animation_file.read_text(encoding="utf-8"))
+   animations=document["animations"]
+   expected={f"animation.originalverse.{prefix}.{name}" for name in
+             ("idle","walk","attack","hurt","special","wave")}
+   self.assertTrue(expected.issubset(animations),filename)
+   self.assertTrue((mod_assets/animation_file.relative_to(pack_assets)).is_file(),filename)
+  java=Path(__file__).resolve().parents[2]
+  build=(java/"build.gradle").read_text(encoding="utf-8")
+  properties=(java/"gradle.properties").read_text(encoding="utf-8")
+  toml=(java/"src/main/resources/META-INF/mods.toml").read_text(encoding="utf-8")
+  creature=(java/"src/main/java/com/originalverse/entity/OriginalVerseCreature.java").read_text(encoding="utf-8")
+  npc=(java/"src/main/java/com/originalverse/entity/OriginalVerseNpc.java").read_text(encoding="utf-8")
+  for source in (creature,npc):
+   self.assertIn("implements GeoEntity",source)
+   self.assertIn("AnimatableInstanceCache",source)
+   self.assertIn("registerControllers",source)
+  self.assertIn("geckolib-forge-${minecraft_version}",build)
+  self.assertIn("geckolib_version=4.8.6",properties)
+  self.assertIn('modId="geckolib"',toml)
+
 if __name__=="__main__": unittest.main()
