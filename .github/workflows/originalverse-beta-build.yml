@@ -46,6 +46,8 @@ jobs:
           gradle-version: "8.8"
       - name: Compile mod and generate resource pack
         run: gradle --no-daemon clean build
+      - name: Verify built JAR and worldgen resources
+        run: python tools/verify_build_artifacts.py
       - name: Upload beta artifacts
         uses: actions/upload-artifact@v4
         with:
