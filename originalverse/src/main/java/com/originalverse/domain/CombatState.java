@@ -15,15 +15,58 @@ public final class CombatState {
         CompoundTag root = player.getPersistentData();
         if (!root.contains(NBT_KEY)) {
             CompoundTag tag = new CompoundTag();
-            tag.putInt("energy", maxEnergy(player));
             tag.putInt("stamina", MAX_STAMINA);
             tag.putInt("combo", 0);
             root.put(NBT_KEY, tag);
         }
-        return root.getCompound(NBT_KEY);
+        CompoundTag tag = root.getCompound(NBT_KEY);
+        if (!tag.getBoolean("discipline_pools_v1")) {
+            CharacterProfile profile = CharacterProfile.load(player);
+            String active = EnergyDiscipline.fromId(profile.energyDiscipline()).id();
+            boolean hasLegacyReserve = tag.contains("energy");
+            int legacyEnergy = hasLegacyReserve ? Math.max(0, tag.getInt("energy")) : maxEnergy(player, active);
+            for (String discipline : EnergyDiscipline.ids()) {
+                String key = poolKey(discipline);
+                if (!tag.contains(key)) {
+                    int initial = discipline.equals(active)
+                            ? Math.min(maxEnergy(player, discipline), legacyEnergy)
+                            : Math.max(1, maxEnergy(player, discipline) / 2);
+                    tag.putInt(key, initial);
+                }
+            }
+            tag.remove("energy");
+            tag.putBoolean("discipline_pools_v1", true);
+        }
+        return tag;
+    }
+
+    private static String poolKey(String discipline) {
+        return "energy_" + EnergyDiscipline.fromId(discipline).id();
+    }
+
+    public static String activeDiscipline(Player player) {
+        return EnergyDiscipline.fromId(CharacterProfile.load(player).energyDiscipline()).id();
+    }
+
+    public static boolean hasDisciplineAffinity(Player player, String discipline) {
+        CharacterProfile profile = CharacterProfile.load(player);
+        EnergyDiscipline affinity = EnergyDiscipline.affinityForSpecies(profile.primarySpecies());
+        if (affinity.id().equals(discipline)) return true;
+        if (profile.isHybrid()) {
+            return EnergyDiscipline.affinityForSpecies(profile.secondarySpecies()).id().equals(discipline);
+        }
+        return false;
+    }
+
+    public static int energyCost(Player player, int baseCost) {
+        return Math.max(1, Math.round(baseCost * (hasDisciplineAffinity(player, activeDiscipline(player)) ? 0.9F : 1.0F)));
     }
 
     public static int maxEnergy(Player player) {
+        return maxEnergy(player, activeDiscipline(player));
+    }
+
+    public static int maxEnergy(Player player, String discipline) {
         CharacterProfile profile = CharacterProfile.load(player);
         if (!profile.hasIdentity()) return 100;
         SpeciesDefinition primary = SpeciesCatalog.find(profile.primarySpecies());
@@ -41,17 +84,29 @@ public final class CombatState {
                 if ("rare_mutation".equals(profile.phenotype())) potential = Math.min(100, potential + 5);
             }
         }
-        return 80 + potential / 4;
+        int affinityBonus = hasDisciplineAffinity(player, discipline) ? 10 : 0;
+        return Math.min(160, 80 + potential / 4 + affinityBonus);
     }
 
     public static int energy(Player player) {
+        return energy(player, activeDiscipline(player));
+    }
+
+    public static int energy(Player player, String discipline) {
         CompoundTag tag = data(player);
-        int value = tag.getInt("energy");
-        if (!tag.contains("energy")) {
-            value = maxEnergy(player);
-            tag.putInt("energy", value);
+        String id = EnergyDiscipline.fromId(discipline).id();
+        String key = poolKey(id);
+        if (!tag.contains(key)) tag.putInt(key, Math.max(1, maxEnergy(player, id) / 2));
+        return Math.max(0, Math.min(maxEnergy(player, id), tag.getInt(key)));
+    }
+
+    public static String disciplinePoolSummary(Player player) {
+        StringBuilder result = new StringBuilder();
+        for (String id : EnergyDiscipline.ids()) {
+            if (result.length() > 0) result.append(" | ");
+            result.append(id).append(": ").append(energy(player, id)).append("/").append(maxEnergy(player, id));
         }
-        return Math.max(0, Math.min(maxEnergy(player), value));
+        return result.toString();
     }
 
     public static int stamina(Player player) {
@@ -61,8 +116,10 @@ public final class CombatState {
     }
 
     public static boolean spendEnergy(Player player, int amount) {
-        if (energy(player) < amount) return false;
-        data(player).putInt("energy", energy(player) - amount);
+        int cost = energyCost(player, amount);
+        String key = poolKey(activeDiscipline(player));
+        if (energy(player) < cost) return false;
+        data(player).putInt(key, energy(player) - cost);
         return true;
     }
 
@@ -73,7 +130,10 @@ public final class CombatState {
     }
 
     public static void restoreEnergy(Player player, int amount) {
-        data(player).putInt("energy", Math.min(maxEnergy(player), energy(player) + Math.max(0, amount)));
+        String key = poolKey(activeDiscipline(player));
+        int affinityRegen = hasDisciplineAffinity(player, activeDiscipline(player)) ? 1 : 0;
+        int restored = Math.max(0, amount) + affinityRegen;
+        data(player).putInt(key, Math.min(maxEnergy(player), energy(player) + restored));
     }
 
     public static void restoreStamina(Player player, int amount) {
