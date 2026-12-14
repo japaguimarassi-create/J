@@ -11,7 +11,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
-import com.originalverse.entity.OriginalVerseNpc;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.Zombie;
@@ -19,15 +18,43 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class OriginalVerseCreature extends Zombie {
+public final class OriginalVerseCreature extends Zombie implements GeoEntity {
     private static final EntityDataAccessor<String> CREATURE_ID =
             SynchedEntityData.defineId(OriginalVerseCreature.class, EntityDataSerializers.STRING);
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.originalverse.creature.idle");
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.originalverse.creature.walk");
+    private static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("animation.originalverse.creature.attack");
+    private static final RawAnimation HURT = RawAnimation.begin().thenPlay("animation.originalverse.creature.hurt");
+    private static final RawAnimation SPECIAL = RawAnimation.begin().thenPlay("animation.originalverse.creature.special");
+    private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private int bossWindup = -1;
 
     public OriginalVerseCreature(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
         this.setPersistenceRequired();
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "locomotion", 3, state ->
+                state.setAndContinue(state.isMoving() ? WALK : IDLE)));
+        controllers.add(new AnimationController<>(this, "actions", 0, state -> PlayState.STOP)
+                .triggerableAnim("attack", ATTACK)
+                .triggerableAnim("hurt", HURT)
+                .triggerableAnim("special", SPECIAL));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.animationCache;
     }
 
     @Override
@@ -89,6 +116,7 @@ public final class OriginalVerseCreature extends Zombie {
     @Override
     public boolean doHurtTarget(net.minecraft.world.entity.Entity entity) {
         boolean hit = super.doHurtTarget(entity);
+        if (hit && !level().isClientSide) this.triggerAnim("actions", "attack");
         if (hit && entity instanceof LivingEntity target) {
             switch (getCreatureId()) {
                 case "cinder_mite", "ash_colossus" -> target.setSecondsOnFire(3);
@@ -105,6 +133,13 @@ public final class OriginalVerseCreature extends Zombie {
     }
 
     @Override
+    public boolean hurt(DamageSource source, float amount) {
+        boolean damaged = super.hurt(source, amount);
+        if (damaged && !level().isClientSide) this.triggerAnim("actions", "hurt");
+        return damaged;
+    }
+
+    @Override
     public void tick() {
         super.tick();
         if (level().isClientSide || !(level() instanceof ServerLevel serverLevel)) return;
@@ -117,10 +152,9 @@ public final class OriginalVerseCreature extends Zombie {
         }
         if (bossWindup < 0 && tickCount % 100 == 0) {
             bossWindup = 18;
-            serverLevel.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.2, getZ(),
-                    18, 1.0, 0.2, 1.0, 0.06);
-            serverLevel.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 0.3,
-                    target.getZ(), 12, 0.5, 0.25, 0.5, 0.03);
+            this.triggerAnim("actions", "special");
+            serverLevel.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.2, getZ(), 18, 1.0, 0.2, 1.0, 0.06);
+            serverLevel.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 0.3, target.getZ(), 12, 0.5, 0.25, 0.5, 0.03);
         } else if (bossWindup > 0) {
             bossWindup--;
             if (bossWindup == 0) {
@@ -131,8 +165,7 @@ public final class OriginalVerseCreature extends Zombie {
                     victim.hurt(damageSources().mobAttack(this), 7.0F);
                     victim.knockback(0.8, victim.getX() - getX(), victim.getZ() - getZ());
                 }
-                serverLevel.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.5, getZ(),
-                        2, 1.3, 0.5, 1.3, 0.0);
+                serverLevel.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.5, getZ(), 2, 1.3, 0.5, 1.3, 0.0);
                 bossWindup = -1;
             }
         }
