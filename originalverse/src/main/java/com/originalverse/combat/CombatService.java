@@ -29,6 +29,8 @@ public final class CombatService {
         switch (action) {
             case TECHNIQUE_ONE -> techniqueOne(player);
             case TECHNIQUE_TWO -> techniqueTwo(player);
+            case TECHNIQUE_THREE -> techniqueThree(player);
+            case AWAKENING -> awakening(player);
             case DASH -> dash(player);
             case GUARD_TOGGLE -> guard(player);
         }
@@ -47,7 +49,8 @@ public final class CombatService {
                 target -> target != player && !(target instanceof OriginalVerseNpc) && target.isAlive() && player.hasLineOfSight(target)
                         && target.position().subtract(player.position()).normalize().dot(look) > 0.28)
                 .stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).limit(3).toList();
-        float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.95 + 2.5);
+        float damage = (float) ((player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.95 + 2.5)
+                * outputMultiplier(player));
         for (LivingEntity target : targets) {
             target.hurt(player.damageSources().playerAttack(player), damage);
             target.knockback(0.45, -look.x, -look.z);
@@ -56,6 +59,7 @@ public final class CombatService {
         }
         burst(player.serverLevel(), player.position().add(look.scale(1.4)).add(0, 1.0, 0),
                 disciplineParticle(player), 12, 0.55);
+        if (!targets.isEmpty()) CombatState.addTraining(player, 3);
         CombatState.combo(player);
         NetworkHandlerSync(player);
     }
@@ -81,7 +85,8 @@ public final class CombatService {
                         && target.position().subtract(origin).normalize().dot(look) > 0.82
                         && target.distanceToSqr(player) <= 144.0)
                 .stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).limit(4).toList();
-        float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.45 + 5.0);
+        float damage = (float) ((player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.45 + 5.0)
+                * outputMultiplier(player));
         for (LivingEntity target : targets) {
             target.hurt(player.damageSources().playerAttack(player), damage);
             target.knockback(0.9, -look.x, -look.z);
@@ -89,7 +94,85 @@ public final class CombatService {
                     ParticleTypes.END_ROD, 14, 0.65);
         }
         burst(level, origin.add(look.scale(12)), ParticleTypes.END_ROD, 22, 0.9);
+        if (!targets.isEmpty()) CombatState.addTraining(player, 3);
         NetworkHandlerSync(player);
+    }
+
+    private static void techniqueThree(ServerPlayer player) {
+        if (CombatState.coolingDown(player, "technique_three")) {
+            feedback(player, "Técnica III ainda está recarregando.");
+            return;
+        }
+        if (!CombatState.spendEnergy(player, 50)) {
+            feedback(player, "Reserva insuficiente para Técnica III.");
+            return;
+        }
+        CombatState.setCooldown(player, "technique_three", 200);
+        ServerLevel level = player.serverLevel();
+        Vec3 center = player.position().add(0, 0.9, 0);
+        ParticleOptions particle = disciplineParticle(player);
+        for (int i = 0; i < 36; i++) {
+            double angle = Math.PI * 2.0 * i / 36.0;
+            double x = center.x + Math.cos(angle) * 5.2;
+            double z = center.z + Math.sin(angle) * 5.2;
+            level.sendParticles(particle, x, center.y, z, 2, 0.04, 0.16, 0.04, 0.015);
+        }
+        List<LivingEntity> targets = player.level().getEntitiesOfClass(LivingEntity.class,
+                player.getBoundingBox().inflate(5.5, 2.0, 5.5),
+                target -> target != player && !(target instanceof OriginalVerseNpc)
+                        && target.isAlive() && player.hasLineOfSight(target)
+                        && target.distanceToSqr(player) <= 36.0)
+                .stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).limit(6).toList();
+        float damage = (float) ((player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.25 + 6.0)
+                * outputMultiplier(player));
+        for (LivingEntity target : targets) {
+            target.hurt(player.damageSources().playerAttack(player), damage);
+            target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
+            target.knockback(0.78, target.getX() - player.getX(), target.getZ() - player.getZ());
+            burst(level, target.position().add(0, target.getBbHeight() * 0.5, 0),
+                    particle, 10, 0.55);
+        }
+        burst(level, center, particle, 26, 1.2);
+        if (!targets.isEmpty()) CombatState.addTraining(player, 5);
+        NetworkHandlerSync(player);
+    }
+
+    private static void awakening(ServerPlayer player) {
+        if (CombatState.isAwakened(player)) {
+            feedback(player, "O despertar já está ativo.");
+            return;
+        }
+        if (CombatState.coolingDown(player, "awakening")) {
+            int seconds = (CombatState.cooldownRemaining(player, "awakening") + 19) / 20;
+            feedback(player, "Despertar em recarga: " + seconds + "s.");
+            return;
+        }
+        if (CombatState.energy(player) < 60 || CombatState.stamina(player) < 35) {
+            feedback(player, "Despertar exige 60 de energia e 35 de fôlego.");
+            return;
+        }
+        if (!CombatState.activateAwakening(player)) {
+            feedback(player, "Não foi possível ativar o despertar.");
+            return;
+        }
+        ServerLevel level = player.serverLevel();
+        ParticleOptions particle = disciplineParticle(player);
+        Vec3 center = player.position().add(0, 1.0, 0);
+        for (int i = 0; i < 24; i++) {
+            double angle = Math.PI * 2.0 * i / 24.0;
+            double radius = 1.0 + (i % 3) * 0.22;
+            level.sendParticles(particle, center.x + Math.cos(angle) * radius,
+                    center.y + (i % 4) * 0.28, center.z + Math.sin(angle) * radius,
+                    2, 0.05, 0.08, 0.05, 0.025);
+        }
+        feedback(player, "DESPERTAR ATIVADO — poder ampliado por 10 segundos.");
+        NetworkHandlerSync(player);
+    }
+
+    private static float outputMultiplier(ServerPlayer player) {
+        float mastery = CombatState.masteryMultiplier(player);
+        return mastery * (CombatState.isAwakened(player) ? 1.5F : 1.0F);
     }
 
     private static void dash(ServerPlayer player) {
@@ -145,7 +228,8 @@ public final class CombatService {
         CharacterProfile profile = CharacterProfile.load(attacker);
         float classBonus = profile.classId().equals("duelist") || profile.classId().equals("blade_dancer") ? 1.06F
                 : profile.classId().equals("berserker") ? 1.10F : 1.0F;
-        return classBonus * (1.0F + Math.max(0, combo - 1) * 0.035F);
+        CombatState.addTraining(attacker, 1);
+        return classBonus * (1.0F + Math.max(0, combo - 1) * 0.035F) * outputMultiplier(attacker);
     }
 
     private static ParticleOptions disciplineParticle(ServerPlayer player) {
