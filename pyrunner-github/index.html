@@ -60,15 +60,17 @@ for number in range(1, 6):
 <button id="download">Baixar .py</button>
 <button id="reset">Restaurar exemplo</button>
 </div>
-<div class="status" id="message">Selecione um arquivo .py ou cole o código no editor.</div>
+<div class="status" id="message">Selecione um arquivo .py ou cole o código. Para executar, conecte seu token restrito do GitHub.</div>
 </div>
 <div class="panel">
 <div class="panel-head"><strong>Enviar para o runner remoto</strong><span class="subtle">Até 30 minutos por job</span></div>
 <div class="side">
-<p>O site prepara os dados. Para iniciar a execução, abra o workflow oficial, preencha os campos e pressione <b>Run workflow</b>.</p>
+<p>Conecte um token do GitHub com permissão restrita a Actions neste repositório. O token fica somente nesta sessão e permite iniciar a execução diretamente daqui.</p>
+<div style="margin:12px 0"><label for="githubToken">Token GitHub (Fine-grained PAT)</label><input id="githubToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_..."><p class="subtle">Permissão necessária: somente este repositório → Actions: Read and write. Não será salvo.</p></div>
 <div class="small-actions">
-<button class="primary full" id="openActions">Abrir GitHub Actions ↗</button>
-<button id="copyRequest">Copiar ID da execução</button>
+<button class="primary full" id="execute">▶ Executar agora</button>
+<button id="openActions">Ver execuções ↗</button>
+<button id="copyRequest">Copiar ID</button>
 </div>
 <div class="notice"><strong>ID desta execução</strong><p id="requestId" style="font-family:ui-monospace,monospace;overflow-wrap:anywhere"></p></div>
 </div>
@@ -78,15 +80,14 @@ for number in range(1, 6):
 <div class="panel"><div class="side">
 <h2>Fluxo de execução</h2>
 <ol>
-<li>Toque em <b>Carregar arquivo .py</b> e escolha o script no celular.</li>
-<li>O conteúdo será colocado no editor; você também pode editá-lo.</li>
-<li>Abra o workflow PyRunner Python.</li>
-<li>Preencha <b>request_id</b> com o ID mostrado aqui.</li>
-<li>Cole o código em <b>code</b> e os pacotes em <b>requirements</b>.</li>
-<li>Escolha a versão Python e inicie o workflow.</li>
-<li>Acompanhe os logs e baixe o artefato de saída.</li>
+<li>Carregue um arquivo .py ou escreva no editor.</li>
+<li>Crie um Fine-grained personal access token no GitHub, limitado ao repositório <b>J</b>, com <b>Actions: Read and write</b>.</li>
+<li>Cole o token no campo de conexão. Ele fica somente na memória desta página.</li>
+<li>Toque em <b>Executar agora</b>.</li>
+<li>O site envia o código e acompanha o status do job automaticamente.</li>
+<li>Quando terminar, abra a execução para consultar logs e baixar o artefato.</li>
 </ol>
-<div class="notice"><strong>Limite de arquivo</strong><p>O arquivo deve ser .py e ter até 48 KB. O conteúdo é carregado localmente no navegador; não é enviado ao GitHub até você iniciar o workflow.</p></div>
+<div class="notice"><strong>Limite de arquivo</strong><p>O arquivo deve ser .py e ter até 48 KB. O código é enviado ao GitHub Actions somente quando você toca em Executar agora. Nunca cole um token clássico ou com acesso amplo.</p></div>
 <div class="notice"><strong>Execução temporária</strong><p>O runner é uma máquina temporária do GitHub. Arquivos criados durante o job não permanecem no runner depois que ele termina. A saída é armazenada como artefato por 3 dias.</p></div>
 </div></div>
 <div class="panel"><div class="side">
@@ -115,7 +116,8 @@ $("fileInput").addEventListener("change",async event=>{const file=event.target.f
 $("copyCode").onclick=()=>copy($("code").value,"Código Python");
 $("copyPackages").onclick=()=>copy($("packages").value,"Lista de pacotes");
 $("copyRequest").onclick=()=>copy(requestId,"ID da execução");
-$("openActions").onclick=()=>{const code=$("code").value;const packages=$("packages").value;const lines=packages.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!code.trim()){status("O editor está vazio.");return}if(new TextEncoder().encode(code).length>48000){status("O código ultrapassa 48 KB.");return}if(lines.length>30){status("O limite é de 30 pacotes.");return}if(new TextEncoder().encode(packages).length>3000){status("A lista de pacotes ultrapassa 3 KB.");return}persist();window.open(workflow,"_blank","noopener");status("Workflow aberto. Copie o código, o ID e os pacotes para os campos correspondentes do GitHub Actions.")};
+$("openActions").onclick=()=>window.open("https://github.com/japaguimarassi-create/J/actions","_blank","noopener");
+$("execute").onclick=async()=>{const token=$("githubToken").value.trim();const code=$("code").value;const packages=$("packages").value;const lines=packages.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!token){status("Cole seu Fine-grained token do GitHub.");return}if(!code.trim()){status("O editor está vazio.");return}if(new TextEncoder().encode(code).length>48000){status("O código ultrapassa 48 KB.");return}if(lines.length>30){status("O limite é de 30 pacotes.");return}if(new TextEncoder().encode(packages).length>3000){status("A lista de pacotes ultrapassa 3 KB.");return}const button=$("execute");button.disabled=true;requestId=makeId();$("requestId").textContent=requestId;persist();status("Enviando código ao GitHub Actions...");const headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};try{const response=await fetch("https://api.github.com/repos/japaguimarassi-create/J/actions/workflows/pyrunner-python.yml/dispatches",{method:"POST",headers,body:JSON.stringify({ref:"main",inputs:{request_id:requestId,code,requirements:packages,python_version:$("version").value}})});if(response.status!==204){let detail="HTTP "+response.status;try{const data=await response.json();detail=data.message||detail}catch{}throw new Error(detail)}status("Execução enviada! Aguardando o GitHub iniciar o runner...");const api="https://api.github.com/repos/japaguimarassi-create/J/actions/workflows/pyrunner-python.yml/runs?branch=main&per_page=30";let run=null;for(let attempt=0;attempt<360;attempt++){await new Promise(resolve=>setTimeout(resolve,5000));const check=await fetch(api,{headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"}});if(!check.ok)throw new Error("Falha ao consultar status: HTTP "+check.status);const data=await check.json();run=(data.workflow_runs||[]).find(item=>item.name==="PyRunner-"+requestId||item.display_title==="PyRunner-"+requestId);if(run){if(run.status==="completed"){status((run.conclusion==="success"?"Execução concluída com sucesso.":"Execução finalizada: "+run.conclusion)+" Abra o resultado para ver logs e artefatos.");window.open(run.html_url,"_blank","noopener");break}status("Runner: "+run.status+(run.run_started_at?" · iniciado":"")+". Atualizando automaticamente...")}else status("Solicitação recebida. Aguardando a fila do GitHub Actions...");if(attempt===359)status("O job ainda pode estar executando. Abra a lista de execuções para acompanhar.")} }catch(error){status("Não foi possível executar: "+error.message+". Confira o token e a permissão Actions: Read and write.")}finally{button.disabled=false}};
 $("download").onclick=()=>{const blob=new Blob([$("code").value],{type:"text/x-python;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=currentFileName;a.click();URL.revokeObjectURL(url);status("Arquivo "+currentFileName+" preparado para baixar.")};
 $("reset").onclick=()=>{$("code").value=starter;currentFileName="main.py";$("fileName").textContent="Nenhum arquivo carregado";$("packages").value="";$("version").value="3.12";persist();status("Exemplo restaurado.")};
 $("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const start=e.target.selectionStart;const end=e.target.selectionEnd;e.target.setRangeText("    ",start,end,"end");persist()}});
