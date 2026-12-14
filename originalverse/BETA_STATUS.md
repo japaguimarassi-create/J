@@ -19,7 +19,7 @@ Target: Minecraft Java Edition 1.20.1, Forge 47.4.28, Java 17 and GeckoLib Forge
 - Training-derived mastery from level 0–10, with a 2.5% combat multiplier per level.
 - HUD synchronization includes energy, stamina, combo, guard, awakening and mastery.
 - HUD action tiles support mouse/touch interaction as well as configurable keyboard mappings.
-- The 13 energy disciplines are cataloged but still share a common runtime energy reserve.
+- Thirteen independent, persistent energy reserves are implemented. The selected discipline is changed through character creation or `/originalverse discipline <id>`; `/originalverse disciplines` lists all reserves. Only the active reserve regenerates, and legacy energy migrates into the active pool.
 
 ### NPCs, creatures and world
 - 20 NPC archetypes with role-specific actions and GeckoLib models.
@@ -37,7 +37,7 @@ Target: Minecraft Java Edition 1.20.1, Forge 47.4.28, Java 17 and GeckoLib Forge
 
 ## Remaining work
 
-- Independent energy pools and unique mechanics for the 13 disciplines.
+- Fully unique mechanical behavior, techniques and progression for each of the 13 disciplines; separate energy reserves and species-affinity bonuses are implemented, but the full discipline-specific combat identity remains planned.
 - Species-specific anatomy as real live model geometry: tails, wings, horns, body types, facial options and hybrid-specific attachments.
 - Fully sculpted Blockbench models and deeper animation sets per archetype.
 - Armor/accessory render layers that integrate with species geometry.
