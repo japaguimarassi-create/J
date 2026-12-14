@@ -2,6 +2,7 @@ import argparse
 import io
 import json
 import zipfile
+import zlib
 from pathlib import Path
 from PIL import Image
 
@@ -15,6 +16,35 @@ def target_size(path: str, size: tuple[int, int]) -> tuple[int, int]:
     else:
         scale = 1
     return width * scale, height * scale
+
+
+def add_material_microdetail(image: Image.Image, path: str) -> Image.Image:
+    if "/textures/entity/" in path:
+        return image
+    result = image.convert("RGBA")
+    pixels = result.load()
+    width, height = result.size
+    seed = zlib.crc32(path.encode("utf-8"))
+    is_block = "/textures/block/" in path
+    for y in range(height):
+        for x in range(width):
+            red, green, blue, alpha = pixels[x, y]
+            if alpha == 0:
+                continue
+            grain = ((x * 17 + y * 29 + seed) % 9) - 4 if is_block else ((x * 11 + y * 7 + seed) % 5) - 2
+            if is_block:
+                grain += 2 if (x * 3 + y * 5 + seed) % 37 == 0 else 0
+                if x == 0 or y == 0:
+                    grain += 2
+                elif x == width - 1 or y == height - 1:
+                    grain -= 3
+            pixels[x, y] = (
+                max(0, min(255, red + grain)),
+                max(0, min(255, green + grain)),
+                max(0, min(255, blue + grain)),
+                alpha
+            )
+    return result
 
 
 def scale_face_uv(face: dict, scale: int) -> dict:
@@ -68,6 +98,7 @@ def build(source: Path, output: Path) -> int:
                 target = target_size(name, original)
                 if target != original:
                     image = image.resize(target, Image.Resampling.NEAREST)
+                    image = add_material_microdetail(image, name)
                     buffer = io.BytesIO()
                     image.save(buffer, "PNG", optimize=True)
                     payload = buffer.getvalue()
@@ -83,19 +114,19 @@ def build(source: Path, output: Path) -> int:
             "Entity textures are scaled to 512 px and block/item textures to 128 px. Automatic box UVs are "
             "converted into explicit per-face UV rectangles; UV origins and uv_size values are scaled with "
             "the PNG atlas and geo texture dimensions. Nearest-neighbour scaling preserves original pixels "
-            "but does not invent painted detail.\n\n"
+            "and adds restrained deterministic micrograin to block/item surfaces; this is procedural material finishing, not hand-painted new artwork.\n\n"
             "DMZ HD and Ultimate JujutsuCraft were visual/technical references only. No files from those packs are included.\n"
         )
         result.writestr(
             "originalverse_hd_manifest.json",
             json.dumps({
-                "version": "0.2.0-geckolib-hd",
+                "version": "0.3.0-geckolib-hd",
                 "minecraft": "Java 1.20.1",
                 "loader": "Forge 47.4.28",
                 "geckolib": "4.8.6",
                 "pack_format": 15,
                 "converted_textures": converted,
-                "conversion": "nearest-neighbour; explicit per-face UV rectangles scaled with PNG atlas",
+                "conversion": "nearest-neighbour; deterministic block/item micrograin; explicit per-face UV rectangles scaled with PNG atlas",
                 "models": "24 creature archetypes + 20 NPC archetypes; 12 family + 6 role templates",
                 "textures": manifest
             }, indent=2)
