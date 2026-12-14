@@ -1,4 +1,4 @@
-name: OriginalVerse HD Resource Pack
+name: OriginalVerse 0.3.0 HD Resource Pack
 
 on:
   push:
@@ -23,11 +23,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check pillow
-      - run: python tools/generate_resource_pack.py --pack-dir build/generated/originalverse-resource-pack --mod-resources build/generated/originalverse-mod-resources --archive build/distributions/OriginalVerse-Resource-Pack-0.1.0.zip
-      - run: python tools/build_hd_resource_pack.py build/distributions/OriginalVerse-Resource-Pack-0.1.0.zip build/distributions/OriginalVerse-Resource-Pack-0.2.0-HD.zip
+      - run: python tools/generate_resource_pack.py --pack-dir build/generated/originalverse-resource-pack --mod-resources build/generated/originalverse-mod-resources --archive build/distributions/OriginalVerse-Resource-Pack-0.3.0.zip
+      - run: python tools/build_hd_resource_pack.py build/distributions/OriginalVerse-Resource-Pack-0.1.0.zip build/distributions/OriginalVerse-Resource-Pack-0.3.0-HD.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: OriginalVerse-0.2.0-HD-Resource-Pack
+          name: OriginalVerse-0.3.0-HD-Resource-Pack
           path: originalverse/build/distributions/OriginalVerse-Resource-Pack-0.2.0-HD.zip
           if-no-files-found: error
           retention-days: 30
