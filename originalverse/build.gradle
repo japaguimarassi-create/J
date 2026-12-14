@@ -38,7 +38,7 @@ dependencies {
 
 def generatedModResources = layout.buildDirectory.dir('generated/originalverse-mod-resources')
 def generatedPackDirectory = layout.buildDirectory.dir('generated/originalverse-resource-pack')
-def generatedPackArchive = layout.buildDirectory.file('distributions/OriginalVerse-Resource-Pack-0.2.0.zip')
+def generatedPackArchive = layout.buildDirectory.file('distributions/OriginalVerse-Resource-Pack-0.3.0.zip')
 def generatedWorldgenResources = layout.buildDirectory.dir('generated/originalverse-worldgen-resources')
 sourceSets.main.resources.srcDir(generatedWorldgenResources)
 sourceSets.main.resources.srcDir(generatedModResources)
