@@ -419,9 +419,9 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
     for p in (pack_dir,mod_dir):
         if p.exists(): shutil.rmtree(p)
         p.mkdir(parents=True,exist_ok=True)
-    (pack_dir/"pack.mcmeta").write_text(json.dumps({"pack":{"pack_format":15,"description":"OriginalVerse Beta 0.0.1 — expanded original textures and skins"}},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (pack_dir/"pack.mcmeta").write_text(json.dumps({"pack":{"pack_format":15,"description":"OriginalVerse 0.3.0 — expanded RPG, HD textures, player phenotypes and world structures"}},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     make_pack_icon(pack_dir/"pack.png")
-    (pack_dir/"README.txt").write_text("OriginalVerse Resource Pack — Minecraft Java 1.20.1\nA handcrafted pixel-art identity for a living fantasy world.\n48 material-aware block textures, 24 individually designed item icons, 224 character/NPC skins and 24 creature textures.\nBlocks use distinct ember, crystal, living, tide, metal, arcane, bone and stone surface languages.\nPlayer skins are currently selectable cosmetics after the character renderer integration. NPC skins are prepared for entity renderers.\nAll artwork is original and generated specifically for OriginalVerse.\n",encoding="utf-8")
+    (pack_dir/"README.txt").write_text("OriginalVerse 0.3.0 Resource Pack — Minecraft Java 1.20.1\nEnable this pack alongside GeckoLib 4.8.6 and the OriginalVerse mod.\nIncludes species and hybrid skins, NPC and creature textures, material-aware blocks/items and GeckoLib HD model UVs.\n\n48 material-aware block textures, 24 individually designed item icons, 224 character/NPC skins and 24 creature textures.\nBlocks use distinct ember, crystal, living, tide, metal, arcane, bone and stone surface languages.\nPlayer skins are currently selectable cosmetics after the character renderer integration. NPC skins are prepared for entity renderers.\nAll artwork is original and generated specifically for OriginalVerse.\n",encoding="utf-8")
     def putjson(path,data):
         path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     catalog_root=Path(__file__).resolve().parents[1]/"data"/"catalogs"
@@ -549,7 +549,7 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
     pt_items={"cinerary_core":"Núcleo Cinerário","cinerary_shard":"Fragmento Cinerário","spirit_shard":"Fragmento Espiritual","rune_seal":"Selo Rúnico","prism_fragment":"Fragmento Prismático","abyssal_pearl":"Pérola Abissal","ferrous_ingot":"Lingote Ferroso","resonant_chime":"Sino Ressonante","mycelium_spore":"Esporo Miceliano","lineage_token":"Token de Linhagem","hybrid_sigil":"Sigilo Híbrido","awakening_ember":"Brasa do Despertar"}
     for k,v in item_labels.items(): pt["item.originalverse."+k]=pt_items.get(k,v)
     putjson(mod_dir/"assets/originalverse/lang/pt_br.json",pt)
-    putjson(mod_dir/"pack.mcmeta",{"pack":{"pack_format":15,"description":"OriginalVerse — Living Realms pixel-art pack"}})
+    putjson(mod_dir/"pack.mcmeta",{"pack":{"pack_format":15,"description":"OriginalVerse 0.3.0 — Living Realms RPG pack"}})
     archive.parent.mkdir(parents=True,exist_ok=True)
     if archive.exists(): archive.unlink()
     with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
