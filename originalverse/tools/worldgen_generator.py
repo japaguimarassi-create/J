@@ -33,7 +33,7 @@ def _compound(fields):
 
 
 def _compound_list(values):
-    return _list(10, values, _compound)
+    return _list(10, values, lambda value: value)
 
 
 def _int_list(values):
