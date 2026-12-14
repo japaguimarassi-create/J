@@ -20,7 +20,8 @@ public final class OriginalVerseCreatureRenderer extends GeoEntityRenderer<Origi
     @Override
     public void preRender(PoseStack poseStack, OriginalVerseCreature entity, BakedGeoModel model,
                           @Nullable MultiBufferSource bufferSource, @Nullable VertexConsumer buffer,
-                          boolean isReRender, float partialTick, int packedLight, int packedOverlay, int colour) {
+                          boolean isReRender, float partialTick, int packedLight, int packedOverlay,
+                          float red, float green, float blue, float alpha) {
         if (!isReRender) {
             CreatureCatalog.Definition definition = CreatureCatalog.find(entity.getCreatureId());
             float scale = definition == null ? 0.9F : switch (definition.size()) {
@@ -32,6 +33,6 @@ public final class OriginalVerseCreatureRenderer extends GeoEntityRenderer<Origi
             poseStack.scale(scale, scale, scale);
         }
         super.preRender(poseStack, entity, model, bufferSource, buffer,
-                isReRender, partialTick, packedLight, packedOverlay, colour);
+                isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
     }
 }
