@@ -33,7 +33,7 @@ jobs:
   execute:
     name: Execute Python
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -52,7 +52,7 @@ jobs:
           lines = [line for line in lines if line and not line.startswith("#")]
           if len(lines) > 30:
               raise SystemExit("Maximum 30 package entries.")
-          Path("requirements.txt").write_text("\n".join(lines), encoding="utf-8")
+          Path("requirements.txt").write_text("\\n".join(lines), encoding="utf-8")
           PY
           python -m pip install --disable-pip-version-check -r requirements.txt
 
