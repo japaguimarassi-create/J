@@ -20,18 +20,40 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
-import java.util.List;
-
-public final class OriginalVerseNpc extends PathfinderMob {
+public final class OriginalVerseNpc extends PathfinderMob implements GeoEntity {
     private static final EntityDataAccessor<String> ARCHETYPE =
             SynchedEntityData.defineId(OriginalVerseNpc.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> VARIANT =
             SynchedEntityData.defineId(OriginalVerseNpc.class, EntityDataSerializers.STRING);
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.originalverse.npc.idle");
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.originalverse.npc.walk");
+    private static final RawAnimation WAVE = RawAnimation.begin().thenPlay("animation.originalverse.npc.wave");
+    private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
 
     public OriginalVerseNpc(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
         this.setPersistenceRequired();
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "locomotion", 4, state ->
+                state.setAndContinue(state.isMoving() ? WALK : IDLE)));
+        controllers.add(new AnimationController<>(this, "actions", 0, state -> PlayState.STOP)
+                .triggerableAnim("wave", WAVE));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.animationCache;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -87,6 +109,7 @@ public final class OriginalVerseNpc extends PathfinderMob {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!this.level().isClientSide && player instanceof ServerPlayer serverPlayer) {
+            this.triggerAnim("actions", "wave");
             NetworkHandler.openNpcMenu(serverPlayer, this, NpcCatalog.actions(getArchetype()));
         }
         return InteractionResult.sidedSuccess(this.level().isClientSide);
