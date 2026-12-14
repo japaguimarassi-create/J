@@ -230,18 +230,20 @@ public final class CombatService {
     }
 
     private static ParticleOptions disciplineParticle(ServerPlayer player) {
-        String species = CharacterProfile.load(player).primarySpecies();
-        if (species.equals("cinerian") || species.equals("emberkin") || species.equals("wyrmblood"))
-            return ParticleTypes.FLAME;
-        if (species.equals("riftbound") || species.equals("umbral") || species.equals("hollowborn"))
-            return ParticleTypes.SOUL;
-        if (species.equals("glassborn") || species.equals("resonant") || species.equals("astral"))
-            return ParticleTypes.END_ROD;
-        if (species.equals("verdant") || species.equals("mycelian"))
-            return ParticleTypes.HAPPY_VILLAGER;
-        if (species.equals("abyssari") || species.equals("tideborn"))
-            return ParticleTypes.BUBBLE;
-        return ParticleTypes.CRIT;
+        return switch (CharacterProfile.load(player).energyDiscipline()) {
+            case "dread_current" -> ParticleTypes.SOUL;
+            case "breath_forms", "aerial_flow" -> ParticleTypes.CLOUD;
+            case "hemal_arts" -> ParticleTypes.CRIT;
+            case "mana" -> ParticleTypes.ENCHANT;
+            case "spirit_essence" -> ParticleTypes.SOUL_FIRE_FLAME;
+            case "cinerary_core" -> ParticleTypes.FLAME;
+            case "resonance" -> ParticleTypes.END_ROD;
+            case "void_tension" -> ParticleTypes.PORTAL;
+            case "verdant_pulse" -> ParticleTypes.HAPPY_VILLAGER;
+            case "tidal_pressure" -> ParticleTypes.BUBBLE;
+            case "lumen" -> ParticleTypes.GLOW;
+            default -> ParticleTypes.CRIT;
+        };
     }
 
     private static void burst(ServerLevel level, Vec3 position, ParticleOptions particle, int count, double spread) {
