@@ -39,6 +39,8 @@ dependencies {
 def generatedModResources = layout.buildDirectory.dir('generated/originalverse-mod-resources')
 def generatedPackDirectory = layout.buildDirectory.dir('generated/originalverse-resource-pack')
 def generatedPackArchive = layout.buildDirectory.file('distributions/OriginalVerse-Resource-Pack-0.2.0.zip')
+def generatedWorldgenResources = layout.buildDirectory.dir('generated/originalverse-worldgen-resources')
+sourceSets.main.resources.srcDir(generatedWorldgenResources)
 sourceSets.main.resources.srcDir(generatedModResources)
 
 tasks.register('generateOriginalVerseAssets', Exec) {
@@ -53,6 +55,12 @@ tasks.register('generateOriginalVerseAssets', Exec) {
         '--pack-dir', generatedPackDirectory.get().asFile.absolutePath,
         '--mod-resources', generatedModResources.get().asFile.absolutePath,
         '--archive', generatedPackArchive.get().asFile.absolutePath
+}
+tasks.register('generateOriginalVerseWorldgen', Exec) {
+    inputs.file('tools/worldgen_generator.py')
+    outputs.dir(generatedWorldgenResources)
+    commandLine 'python3', 'tools/worldgen_generator.py',
+        '--output', generatedWorldgenResources.get().asFile.absolutePath
 }
 tasks.named('processResources').configure {
     dependsOn tasks.named('generateOriginalVerseAssets')
