@@ -25,9 +25,9 @@ Resolution is not a substitute for detail. Nearest-neighbour upscaling preserves
 
 ## Current HD foundation
 
-The script at tools/build_hd_resource_pack.py builds an HD distribution from the generated resource pack. It scales entity textures to a maximum 512 px long side and block/item textures to a maximum 128 px long side, preserving alpha, aspect ratio, animation-strip layout, and original file paths. The archive includes a manifest describing every converted image.
+The script at tools/build_hd_resource_pack.py builds an HD distribution from the generated resource pack. It scales entity textures to a maximum 512 px long side and block/item textures to a maximum 128 px long side, preserving alpha, aspect ratio, animation-strip layout, and original file paths. Block and item surfaces receive restrained deterministic micrograin after scaling; this adds controlled material variation without changing silhouettes or alpha. Automatic box UVs are converted to explicit per-face rectangles and both UV origins and face sizes are scaled with the atlas. The archive includes a manifest describing every converted image.
 
-This is a resolution-preserving foundation, not the final high-detail model system. Current NPC and creature renderers still use shared vanilla model families. The next visual milestone is to add GeckoLib 4 for Forge 1.20.1, migrate the entity renderers to original geo models, and create animation controllers for idle, locomotion, attacks, hit reactions, and special abilities.
+This is a resolution-preserving foundation, not the final high-detail model system. NPC and creature entities now use GeckoLib 4 renderers with 44 archetype-specific procedural geometry files and idle, locomotion, attack, hit-reaction and special-action clips. These are still first-pass procedural rigs; hand-authored Blockbench anatomy, phenotype-aware player rendering and layered equipment remain the next visual milestones.
 
 ## Validation gates
 
