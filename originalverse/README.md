@@ -24,11 +24,13 @@ The player layer changes the visible skin texture, not the underlying skeleton o
 - **G — Awakening:** spends 60 energy and 35 stamina, lasts 200 ticks (10 seconds), then enters a 1,200-tick (60-second) cooldown. During awakening, combat damage is multiplied by 1.5.
 - **C — Guard:** frontal damage reduction, initial stamina cost and stamina drain while held active.
 - **X — Dash:** directional evade, 22 stamina, 30-tick cooldown.
-- **K — Character screen** and **J — HUD toggle**.
+- **K — Character screen** and **J — HUD toggle**. The character screen also lets you choose the active energy discipline.
 
 Training contributes to mastery from level 0 to 10. Each level adds 2.5% to the combat output multiplier. Successful melee hits, techniques, awakening and mentor training contribute training points. Energy and stamina, cooldowns, target checks and damage are validated on the server. The six action tiles are also clickable in the HUD for touch-oriented clients.
 
-The 13 energy disciplines are currently cataloged as character design data; the runtime still uses one shared energy reserve rather than 13 independent resource bars.
+The 13 energy disciplines now have **13 independent persistent reserves**. The selected discipline is managed from the character creation screen or with `/originalverse discipline <id>`; `/originalverse disciplines` lists every reserve. Only the active reserve regenerates, and switching disciplines does not erase the others. Older saves migrate their previous common energy value into the active discipline; inactive pools begin partially charged.
+
+Species and hybrid ancestry grant affinity bonuses to their matching disciplines: +10 maximum capacity, 10% lower technique cost and +1 extra energy per regeneration tick. Not every discipline has a species affinity. The HUD shows the active discipline alongside its current mastery.
 
 ### Natural creatures and structures
 - Fourteen non-boss creature archetypes can spawn naturally. The selected archetype is chosen from the biome family during natural spawn finalization.
