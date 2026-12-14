@@ -488,7 +488,8 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
         dest=mod_dir/"assets/originalverse/textures/entity/creature"/(name+".png")
         dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(out,dest)
 
-    generate_gecko_assets(pack_dir, mod_dir, creature_catalog, NPC_ARCHETYPES)
+    npc_model_catalog = json.loads((Path(__file__).resolve().parents[1]/"data"/"catalogs"/"npcs.json").read_text(encoding="utf-8"))
+    generate_gecko_assets(pack_dir, mod_dir, creature_catalog, npc_model_catalog)
 
     lang={"itemGroup.originalverse.main":"OriginalVerse"}
     lang.update({
