@@ -286,11 +286,48 @@ class ResourcePackContractTests(unittest.TestCase):
   self.assertIn("CombatState.isAwakened(player)",network)
   self.assertIn("CombatState.masteryLevel(player)",network)
   self.assertIn("AWAKENED",client)
-  self.assertIn("MASTERY ",client)
+  self.assertIn("disciplineLabel",client)
   self.assertIn("GLFW.GLFW_KEY_V",client)
   self.assertIn("GLFW.GLFW_KEY_G",client)
   self.assertIn("boolean awakened",client_data)
   self.assertIn("ClientCombatData.awakened",client)
   self.assertIn("CombatState.masteryLevel(player)",command)
+
+
+ def test_energy_disciplines_use_independent_persistent_reserves(self):
+  java=Path(__file__).resolve().parents[2]/"src/main/java/com/originalverse"
+  discipline=(java/"domain/EnergyDiscipline.java").read_text(encoding="utf-8")
+  profile=(java/"domain/CharacterProfile.java").read_text(encoding="utf-8")
+  state=(java/"domain/CombatState.java").read_text(encoding="utf-8")
+  catalog=(java/"domain/CharacterCatalog.java").read_text(encoding="utf-8")
+  commands=(java/"command/OriginalVerseCommands.java").read_text(encoding="utf-8")
+  screen=(java/"client/screen/CharacterCreationScreen.java").read_text(encoding="utf-8")
+  network=(java/"network/NetworkHandler.java").read_text(encoding="utf-8")
+  hud=(java/"client/OriginalVerseClient.java").read_text(encoding="utf-8")
+  client_state=(java/"client/ClientCombatData.java").read_text(encoding="utf-8")
+  resource_catalog=json.loads((Path(__file__).resolve().parents[2]/"data/catalogs/energy_disciplines.json").read_text(encoding="utf-8"))
+  ids=[entry["id"] for entry in resource_catalog]
+  self.assertEqual(len(ids),13)
+  self.assertEqual(len(set(ids)),13)
+  for identifier in ids:
+   self.assertIn(identifier,discipline)
+  for token in ("energyDiscipline","withEnergyDiscipline","putString(\"energy_discipline\""):
+   self.assertIn(token,profile)
+  for token in ("discipline_pools_v1","energy_","activeDiscipline","energy(Player player, String discipline)",
+                "disciplinePoolSummary","energyCost","hasDisciplineAffinity","restoreEnergy"):
+   self.assertIn(token,state)
+  self.assertIn('tag.remove("energy")',state)
+  self.assertIn('tag.putBoolean("discipline_pools_v1", true)',state)
+  self.assertIn('Commands.literal("discipline")',commands)
+  self.assertIn('Commands.literal("disciplines")',commands)
+  self.assertIn("energyDisciplineIds()",catalog)
+  self.assertIn("screen.originalverse.energy_discipline",screen)
+  self.assertIn('sendCommand("originalverse discipline " + currentDiscipline())',screen)
+  self.assertIn("CombatState.activeDiscipline(player)",network)
+  self.assertIn("disciplineId",network)
+  self.assertIn("ClientCombatData.disciplineId",hud)
+  self.assertIn("String disciplineId",client_state)
+  generator=(Path(__file__).resolve().parents[2]/"tools/generate_resource_pack.py").read_text(encoding="utf-8")
+  self.assertIn("screen.originalverse.energy_discipline",generator)
 
 if __name__=="__main__": unittest.main()
