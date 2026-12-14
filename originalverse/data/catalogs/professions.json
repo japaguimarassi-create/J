@@ -1,0 +1,98 @@
+[
+  {
+    "id": "blacksmith",
+    "name": "Blacksmith"
+  },
+  {
+    "id": "artificer",
+    "name": "Artificer"
+  },
+  {
+    "id": "alchemist",
+    "name": "Alchemist"
+  },
+  {
+    "id": "runecrafter",
+    "name": "Runecrafter"
+  },
+  {
+    "id": "medic",
+    "name": "Medic"
+  },
+  {
+    "id": "field_surgeon",
+    "name": "Field Surgeon"
+  },
+  {
+    "id": "cook",
+    "name": "Cook"
+  },
+  {
+    "id": "cartographer",
+    "name": "Cartographer"
+  },
+  {
+    "id": "beast_keeper",
+    "name": "Beast Keeper"
+  },
+  {
+    "id": "relic_researcher",
+    "name": "Relic Researcher"
+  },
+  {
+    "id": "miner",
+    "name": "Miner"
+  },
+  {
+    "id": "herbalist",
+    "name": "Herbalist"
+  },
+  {
+    "id": "tanner",
+    "name": "Tanner"
+  },
+  {
+    "id": "tailor",
+    "name": "Tailor"
+  },
+  {
+    "id": "engineer",
+    "name": "Engineer"
+  },
+  {
+    "id": "archaeologist",
+    "name": "Archaeologist"
+  },
+  {
+    "id": "courier",
+    "name": "Courier"
+  },
+  {
+    "id": "bounty_broker",
+    "name": "Bounty Broker"
+  },
+  {
+    "id": "spirit_medium",
+    "name": "Spirit Medium"
+  },
+  {
+    "id": "architect",
+    "name": "Architect"
+  },
+  {
+    "id": "jeweler",
+    "name": "Jeweler"
+  },
+  {
+    "id": "fisher",
+    "name": "Fisher"
+  },
+  {
+    "id": "scribe",
+    "name": "Scribe"
+  },
+  {
+    "id": "relic_appraiser",
+    "name": "Relic Appraiser"
+  }
+]

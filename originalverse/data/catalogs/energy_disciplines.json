@@ -1,0 +1,80 @@
+[
+  {
+    "id": "vital_force",
+    "name": "Vital Force",
+    "resource": "vitality",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "dread_current",
+    "name": "Dread Current",
+    "resource": "dread",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "breath_forms",
+    "name": "Breath Forms",
+    "resource": "breath",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "hemal_arts",
+    "name": "Hemal Arts",
+    "resource": "blood_reserve",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "mana",
+    "name": "Mana",
+    "resource": "mana",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "spirit_essence",
+    "name": "Spirit Essence",
+    "resource": "spirit",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "cinerary_core",
+    "name": "Cinerary Core",
+    "resource": "core_heat",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "resonance",
+    "name": "Resonance",
+    "resource": "harmonics",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "void_tension",
+    "name": "Void Tension",
+    "resource": "void_charge",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "verdant_pulse",
+    "name": "Verdant Pulse",
+    "resource": "sap",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "tidal_pressure",
+    "name": "Tidal Pressure",
+    "resource": "pressure",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "aerial_flow",
+    "name": "Aerial Flow",
+    "resource": "airflow",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  },
+  {
+    "id": "lumen",
+    "name": "Lumen",
+    "resource": "radiance",
+    "rule": "Affinity improves learning; it does not grant mastery."
+  }
+]

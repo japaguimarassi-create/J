@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="originalverse"
+version="${version}"
+displayName="OriginalVerse"
+authors="OriginalVerse Team"
+description='''
+An original fantasy action sandbox with expandable species, lineages, hybrid looks, classes, professions and independent energy disciplines.
+'''
+
+[[dependencies.originalverse]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.originalverse]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

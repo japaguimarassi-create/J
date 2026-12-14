@@ -1,0 +1,236 @@
+[
+  {
+    "id": "boxing",
+    "name": "Boxing",
+    "category": "unarmed",
+    "identity": "footwork_and_combinations",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "kickboxing",
+    "name": "Kickboxing",
+    "category": "unarmed",
+    "identity": "hands_and_legs",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "karate",
+    "name": "Karate",
+    "category": "unarmed",
+    "identity": "linear_precision",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "jujutsu",
+    "name": "Jujutsu",
+    "category": "unarmed",
+    "identity": "grappling_and_control",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "muay_thai",
+    "name": "Muay Thai",
+    "category": "unarmed",
+    "identity": "close_range_pressure",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "taekwondo",
+    "name": "Taekwondo",
+    "category": "unarmed",
+    "identity": "kicks_and_mobility",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "wrestling",
+    "name": "Wrestling",
+    "category": "unarmed",
+    "identity": "throws_and_pins",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "kung_fu",
+    "name": "Kung Fu",
+    "category": "unarmed",
+    "identity": "flow_and_redirect",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "sword_discipline",
+    "name": "Sword Discipline",
+    "category": "weapon",
+    "identity": "edge_alignment",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "lance_form",
+    "name": "Lance Form",
+    "category": "weapon",
+    "identity": "reach_management",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "archery_form",
+    "name": "Archery Form",
+    "category": "ranged",
+    "identity": "draw_and_release",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "rift_dueling",
+    "name": "Rift Dueling",
+    "category": "hybrid",
+    "identity": "distance_manipulation",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "cinerary_flow",
+    "name": "Cinerary Flow",
+    "category": "energy",
+    "identity": "core_timing",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "resonant_guard",
+    "name": "Resonant Guard",
+    "category": "defense",
+    "identity": "vibration_parry",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "tide_counter",
+    "name": "Tide Counter",
+    "category": "defense",
+    "identity": "redirect_and_pressure",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "aerial_step",
+    "name": "Aerial Step",
+    "category": "mobility",
+    "identity": "air_control",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "rune_sequence",
+    "name": "Rune Sequence",
+    "category": "caster",
+    "identity": "prepared_patterns",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  },
+  {
+    "id": "spirit_binding",
+    "name": "Spirit Binding",
+    "category": "caster",
+    "identity": "contracts_and_seals",
+    "masteryStages": [
+      "novice",
+      "trained",
+      "adept",
+      "master",
+      "transcendent"
+    ]
+  }
+]
