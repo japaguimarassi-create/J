@@ -17,6 +17,11 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.AABB;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -39,7 +44,6 @@ public final class OriginalVerseCreature extends Zombie implements GeoEntity {
 
     public OriginalVerseCreature(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
-        this.setPersistenceRequired();
     }
 
     @Override
@@ -55,6 +59,43 @@ public final class OriginalVerseCreature extends Zombie implements GeoEntity {
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.animationCache;
+    }
+
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
+                                        MobSpawnType spawnType, SpawnGroupData groupData,
+                                        CompoundTag dataTag) {
+        SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnType, groupData, dataTag);
+        if (spawnType == MobSpawnType.NATURAL || spawnType == MobSpawnType.CHUNK_GENERATION) {
+            String biome = level.getBiome(blockPosition()).unwrapKey()
+                    .map(key -> key.location().getPath()).orElse("plains");
+            setCreatureId(selectNaturalArchetype(biome, random));
+        }
+        return result;
+    }
+
+    private static String selectNaturalArchetype(String biome, RandomSource random) {
+        String[] options;
+        if (biome.contains("desert") || biome.contains("badlands")) {
+            options = new String[]{"cinder_mite", "drakelet", "ironback_grazer"};
+        } else if (biome.contains("savanna")) {
+            options = new String[]{"cinder_mite", "drakelet", "ironback_grazer"};
+        } else if (biome.contains("dark_forest") || biome.contains("swamp") || biome.contains("mushroom")) {
+            options = new String[]{"spore_walker", "hollow_stalker", "thorn_crawler"};
+        } else if (biome.contains("forest") || biome.contains("jungle") || biome.contains("taiga")) {
+            options = new String[]{"thorn_crawler", "spore_walker", "lumen_moth", "glass_stag"};
+        } else if (biome.contains("meadow") || biome.contains("flower") || biome.contains("plains")) {
+            options = new String[]{"lumen_moth", "glass_stag", "echo_wisp"};
+        } else if (biome.contains("windswept") || biome.contains("jagged") || biome.contains("frozen")
+                || biome.contains("stony") || biome.contains("snowy")) {
+            options = new String[]{"storm_ray", "glass_stag", "resonant_beetle"};
+        } else if (biome.contains("cave") || biome.contains("deep_dark")) {
+            options = new String[]{"resonant_beetle", "hollow_stalker", "echo_wisp"};
+        } else {
+            options = new String[]{"cinder_mite", "echo_wisp", "thorn_crawler"};
+        }
+        return options[random.nextInt(options.length)];
     }
 
     @Override
