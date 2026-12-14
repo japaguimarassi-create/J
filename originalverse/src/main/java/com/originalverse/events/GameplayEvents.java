@@ -59,6 +59,7 @@ public final class GameplayEvents {
             CombatState.energy(player);
             CombatState.stamina(player);
             com.originalverse.network.NetworkHandler.syncCombat(player);
+            com.originalverse.network.NetworkHandler.syncAllPlayerAppearances(player);
         }
     }
 }
