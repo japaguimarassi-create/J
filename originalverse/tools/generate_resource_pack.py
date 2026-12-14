@@ -2,6 +2,7 @@ import argparse, json, random, shutil, zipfile
 from pathlib import Path
 from PIL import Image, ImageDraw
 from asset_catalog import BLOCK_TEXTURES, ITEM_TEXTURES, PLAYER_ORIGINS, PLAYER_HYBRIDS, NPC_ARCHETYPES
+from gecko_asset_generator import generate_gecko_assets
 
 P = {
 "human":((204,158,126),(85,57,43),(150,103,65),(76,95,74),(211,174,104)),
@@ -486,6 +487,8 @@ def generate_resource_pack(pack_dir,mod_dir,archive):
         skin_tex(name,palette,sum(map(ord,name))%4,out)
         dest=mod_dir/"assets/originalverse/textures/entity/creature"/(name+".png")
         dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(out,dest)
+
+    generate_gecko_assets(pack_dir, mod_dir, creature_catalog, NPC_ARCHETYPES)
 
     lang={"itemGroup.originalverse.main":"OriginalVerse"}
     lang.update({
