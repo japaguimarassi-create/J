@@ -1,4 +1,4 @@
-# OriginalVerse — Java Edition 0.2.0 Beta
+# OriginalVerse — Java Edition 0.3.0 Beta
 
 Minecraft Java 1.20.1 · Forge 47.4.28 recommended · Java 17.
 
@@ -45,7 +45,7 @@ The standard resource pack is generated at `build/distributions/OriginalVerse-Re
 
 Use Minecraft Java Edition 1.20.1 with Forge 47.4.28, Java 17 and GeckoLib 4.8.6 for Forge 1.20.1. Put the OriginalVerse JAR and GeckoLib JAR in the mods folder. Put the HD resource-pack ZIP in resourcepacks and enable it in the game's Resource Packs menu. The mod includes matching base textures, while the external pack provides the HD textures and original geo/animation assets. NPCs and all 24 creatures each load their own GeckoLib geometry file, with original family/role-derived silhouettes and individual textures.
 
-See `BETA_STATUS.md`, `docs/VARIETY_AND_CONTENT_RULES.md`, `docs/PLAYER_PROFILE_RUNTIME.md` and `data/catalogs/EXPANSION_GUIDE.md`.
+See `BETA_STATUS.md`, `docs/ORIGINALVERSE_0.3.0_WORLDGEN.md`, `docs/VARIETY_AND_CONTENT_RULES.md`, `docs/PLAYER_PROFILE_RUNTIME.md` and `data/catalogs/EXPANSION_GUIDE.md`.
 
 
 ## Interface de personagem (correção de beta)
@@ -91,7 +91,7 @@ Administrators can spawn archetypes using:
 - \`/originalverse spawn npc <archetype_id>\`
 - \`/originalverse spawn creature <creature_id>\`
 
-The 24 creature definitions are loaded from \`data/catalogs/creatures.json\`. This beta uses an extensible shared humanoid rig with distinct textures, names, size/health/damage profiles, selected signature effects and a telegraphed area attack for boss-sized archetypes. It does not yet include 24 bespoke 3D models or natural biome/structure spawning.
+The 24 creature definitions are loaded from \`data/catalogs/creatures.json\`. Each of the 24 creature archetypes and 20 NPC archetypes loads its own GeckoLib geometry file, generated from family/role templates with individual textures. Creatures retain size-based stats, signature effects and telegraphed boss attacks. Natural surface spawns now use biome modifiers and a biome-aware archetype director. The four structure blueprints also have generated Jigsaw/NBT worldgen definitions for new chunks.
 
 Combat requests contain only action IDs; the server validates resource costs, cooldowns, targets, damage and knockback. NPC interaction packets are validated against entity type, distance, loaded chunk and role permissions before any service is performed.
 
@@ -106,7 +106,15 @@ A beta inclui quatro estruturas construídas no mundo, com blocos e entidades re
 
 Veja \`/originalverse structures\` para a lista. Administradores usam \`/originalverse structure <id>\`; a construção aparece alguns blocos à frente do jogador. O comando verifica limite do mundo, altura e chunks carregados antes de construir.
 
-Essas quatro plantas são construídas por comando nesta beta. Ainda não são estruturas distribuídas naturalmente no worldgen; isso exigirá StructureSets/Jigsaw ou um sistema de geração de estruturas específico.
+Além da construção por comando, a versão 0.3.0 inclui templates NBT e StructureSets/Jigsaw para geração natural em biomas compatíveis, em chunks novos. São estruturas individuais de peça única nesta etapa; não são ainda complexos modulares conectados.
+
+
+## Ecologia natural e geração de mundo — 0.3.0
+
+Nove Forge biome modifiers registram o tipo de criatura OriginalVerse em biomas vanilla selecionados. Na finalização do spawn natural, o diretor consulta o bioma e escolhe um arquétipo compatível. Criaturas comuns podem despawnar; chefes são raros e persistentes. O conjunto atual cobre ecologias de cinzas, prismas, fungos, cavernas, coração-verde, terras altas, pradarias Lumen, regiões esquecidas e End. Criaturas aquáticas e habitats oceânicos ainda aguardam uma entidade com locomoção aquática própria.
+
+As quatro estruturas usam templates NBT, template pools, definições Jigsaw e StructureSets com espaçamento/separação próprios. A geração vale para chunks novos e respeita a lista de biomas definida em cada estrutura. Os comandos administrativos continuam disponíveis para testes e construção manual.
+
 
 
 ## GeckoLib 4 — Java Edition animated models
