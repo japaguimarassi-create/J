@@ -182,7 +182,7 @@ def void_arena():
     for step in range(1, 5):
         b.set(8, 1 + step, 1 + step, "minecraft:crying_obsidian")
         b.set(8, 1 + step, 15 - step, "minecraft:crying_obsidian")
-    b.set(8, 1, 8, "minecraft:respawn_anchor")
+    b.set(8, 1, 8, "minecraft:crying_obsidian")
     b.entity("originalverse:creature", ("originalverse_creature", "void_sentinel"), 8, 1, 8)
     return b
 
@@ -216,7 +216,7 @@ def generate_worldgen_assets(mod_resources):
     structure_biomes = {
         "frontier_outpost": ["minecraft:plains", "minecraft:forest", "minecraft:taiga", "minecraft:savanna"],
         "mycelial_nest": ["minecraft:dark_forest", "minecraft:swamp", "minecraft:mushroom_fields", "minecraft:old_growth_birch_forest"],
-        "void_arena": ["minecraft:badlands", "minecraft:eroded_badlands", "minecraft:windswept_hills", "minecraft:deep_dark"],
+        "void_arena": ["minecraft:badlands", "minecraft:eroded_badlands", "minecraft:windswept_hills", "minecraft:old_growth_pine_taiga"],
         "lumen_shrine": ["minecraft:meadow", "minecraft:flower_forest", "minecraft:sunflower_plains", "minecraft:birch_forest"]
     }
     placements = {
