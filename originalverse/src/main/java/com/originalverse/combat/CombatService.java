@@ -49,8 +49,7 @@ public final class CombatService {
                 target -> target != player && !(target instanceof OriginalVerseNpc) && target.isAlive() && player.hasLineOfSight(target)
                         && target.position().subtract(player.position()).normalize().dot(look) > 0.28)
                 .stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).limit(3).toList();
-        float damage = (float) ((player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.95 + 2.5)
-                * outputMultiplier(player));
+        float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.95 + 2.5);
         for (LivingEntity target : targets) {
             target.hurt(player.damageSources().playerAttack(player), damage);
             target.knockback(0.45, -look.x, -look.z);
@@ -85,8 +84,7 @@ public final class CombatService {
                         && target.position().subtract(origin).normalize().dot(look) > 0.82
                         && target.distanceToSqr(player) <= 144.0)
                 .stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).limit(4).toList();
-        float damage = (float) ((player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.45 + 5.0)
-                * outputMultiplier(player));
+        float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.45 + 5.0);
         for (LivingEntity target : targets) {
             target.hurt(player.damageSources().playerAttack(player), damage);
             target.knockback(0.9, -look.x, -look.z);
@@ -123,8 +121,7 @@ public final class CombatService {
                         && target.isAlive() && player.hasLineOfSight(target)
                         && target.distanceToSqr(player) <= 36.0)
                 .stream().sorted(Comparator.comparingDouble(player::distanceToSqr)).limit(6).toList();
-        float damage = (float) ((player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.25 + 6.0)
-                * outputMultiplier(player));
+        float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.25 + 6.0);
         for (LivingEntity target : targets) {
             target.hurt(player.damageSources().playerAttack(player), damage);
             target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
