@@ -128,11 +128,46 @@ public final class CombatState {
 
     public static void addTraining(Player player, int amount) {
         CompoundTag tag = data(player);
-        tag.putInt("training", Math.max(0, tag.getInt("training") + amount));
+        tag.putInt("training", Math.min(1000, Math.max(0, tag.getInt("training") + amount)));
     }
 
     public static int training(Player player) {
         return data(player).getInt("training");
+    }
+
+    public static int masteryLevel(Player player) {
+        return Math.min(10, training(player) / 100);
+    }
+
+    public static float masteryMultiplier(Player player) {
+        return 1.0F + masteryLevel(player) * 0.025F;
+    }
+
+    public static boolean isAwakened(Player player) {
+        CompoundTag tag = data(player);
+        long until = tag.getLong("awakening_until");
+        if (until <= 0L) return false;
+        if (player.level().getGameTime() >= until) {
+            tag.remove("awakening_until");
+            return false;
+        }
+        return true;
+    }
+
+    public static int awakeningTicksRemaining(Player player) {
+        long remaining = data(player).getLong("awakening_until") - player.level().getGameTime();
+        return (int) Math.max(0L, Math.min(200L, remaining));
+    }
+
+    public static boolean activateAwakening(Player player) {
+        if (isAwakened(player) || coolingDown(player, "awakening")) return false;
+        if (energy(player) < 60 || stamina(player) < 35) return false;
+        spendEnergy(player, 60);
+        spendStamina(player, 35);
+        data(player).putLong("awakening_until", player.level().getGameTime() + 200L);
+        setCooldown(player, "awakening", 1200);
+        addTraining(player, 5);
+        return true;
     }
 
     public static String activeQuest(Player player) {
