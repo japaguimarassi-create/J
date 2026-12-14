@@ -25,7 +25,16 @@
 | Guard | C | 8 initial stamina | up to 120 ticks | Front-facing damage reduction with stamina drain |
 | Dash | X | 22 stamina | 30 ticks | Directional evade |
 
-Combat actions are requests to the server. Costs, cooldowns, target filtering, damage, effects and state are resolved on the server. The HUD receives energy, stamina, combo, guard, awakening and mastery state.
+Combat actions are requests to the server. Costs, cooldowns, target filtering, damage, effects and state are resolved on the server. The HUD receives energy, stamina, combo, guard, awakening, active energy discipline and mastery state.
+
+### Thirteen independent energy reserves
+- Each of the 13 disciplines has an independent persistent NBT reserve.
+- The active reserve is selected in character creation or via `/originalverse discipline <id>`.
+- `/originalverse disciplines` lists current and maximum energy for all 13 reserves.
+- Only the active discipline regenerates. Switching does not erase inactive reserves.
+- Older saves migrate their former shared energy value into the active discipline; other pools start partially charged.
+- Species/hybrid affinities grant +10 maximum capacity, 10% technique-cost discount and +1 energy per regeneration interval for matching disciplines.
+- The HUD displays the current discipline beside mastery.
 
 ### Mastery progression
 - Training points are persistent in player NBT.
@@ -71,7 +80,7 @@ Forge CI compiles the Java mod and packages the artifacts after the contract tes
 ## Limitations that remain
 - The player still uses Minecraft's humanoid skeleton; species-specific live tails, wings, horns, face shapes and body proportions need dedicated geometry and attachment layers.
 - The 44 mob models are first-pass procedural rigs, not 44 individually hand-authored Blockbench projects.
-- The 13 energy disciplines still share a single runtime energy reserve.
+- Each discipline has its own reserve and switching system. Fully unique mechanics/technique trees per discipline are still planned.
 - World generation and rendering need live single-player and dedicated-server playtesting.
 - Balance, advanced boss phases, regional progression, reputation, quests, weapon styles, and final art refinement remain future milestones.
 
