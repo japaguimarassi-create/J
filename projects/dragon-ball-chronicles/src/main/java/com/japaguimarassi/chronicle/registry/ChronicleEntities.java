@@ -4,6 +4,8 @@ import com.japaguimarassi.chronicle.ChronicleMod;
 import com.japaguimarassi.chronicle.entity.ChronicleCombatantEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -15,6 +17,8 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ChronicleEntities {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
         DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ChronicleMod.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS =
+        DeferredRegister.create(ForgeRegistries.ITEMS, ChronicleMod.MOD_ID);
 
     public static final RegistryObject<EntityType<ChronicleCombatantEntity>> RED_RIBBON_SOLDIER =
         ENTITY_TYPES.register("red_ribbon_soldier", () -> EntityType.Builder
@@ -31,11 +35,19 @@ public final class ChronicleEntities {
             .of(ChronicleCombatantEntity::new, MobCategory.MONSTER)
             .sized(0.75F, 1.15F).clientTrackingRange(8).build("saibaman"));
 
+    public static final RegistryObject<Item> RED_RIBBON_SPAWN_EGG = ITEMS.register("red_ribbon_soldier_spawn_egg",
+        () -> new SpawnEggItem(RED_RIBBON_SOLDIER, 0x9D2B32, 0xD8C2A3, new Item.Properties()));
+    public static final RegistryObject<Item> FRIEZA_FORCE_SPAWN_EGG = ITEMS.register("frieza_force_scout_spawn_egg",
+        () -> new SpawnEggItem(FRIEZA_FORCE_SCOUT, 0x6E4AA8, 0xD7D5E8, new Item.Properties()));
+    public static final RegistryObject<Item> SAIBAMAN_SPAWN_EGG = ITEMS.register("saibaman_spawn_egg",
+        () -> new SpawnEggItem(SAIBAMAN, 0x4B8A32, 0xD7C44D, new Item.Properties()));
+
     private ChronicleEntities() {
     }
 
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);
+        ITEMS.register(bus);
     }
 
     @Mod.EventBusSubscriber(modid = ChronicleMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
