@@ -238,3 +238,156 @@ These are research references, not automatic permission to redistribute or bundl
 - M7 — Dragon Ball adapter and cross-mod regression tests.
 
 No milestone beyond M0 is started in this branch.
+
+
+## 13. Universal compatibility framework — expanded design
+
+The project is intended to support **any action/combat-oriented mod family**: anime, manga, cartoons, superhero settings, fantasy, sci-fi, monsters, martial arts, RPG combat, firearms, magic, and original creature mods. "Universal" describes the stable integration contract and fallback behavior; it does not mean the mod can safely infer every custom mechanic from an arbitrary jar file. Deep compatibility is supplied by a small adapter, a public API exposed by the other mod, or a declarative profile.
+
+### 13.1 Three compatibility levels
+
+- **Level A — automatic generic support:** discover living entities, receive damage/death events, read normal attributes/equipment where exposed, apply generic injury state when the entity permits it, and avoid changing unknown abilities. No franchise assumptions.
+- **Level B — declarative profile:** a datapack or JSON profile describes species, anatomy mapping, damage channels, regeneration flags, blood/fluid behavior, resistance tags, and death policy. Suitable for mods whose entities use ordinary Minecraft damage and attributes.
+- **Level C — native adapter:** a dedicated integration uses the target mod's supported API/events to read or spend Ki, mana, chakra, cursed energy, stamina, rage, transformations, barriers, armor forms, resurrection, or other custom mechanics. Required when special combat rules must be respected.
+
+An integration may combine levels. If a mod is absent, its adapter must not load. If its API version is unsupported, disable only that adapter and report the reason.
+
+### 13.2 Universal entity taxonomy
+
+Do not impose one shared supernatural category. Profiles use neutral tags and optional setting-specific taxonomies:
+
+- biological: human, animal, alien, mutant, cyborg, android, plant-like;
+- supernatural: spirit, ghost, demon, curse, undead, deity, summoned entity;
+- constructed: robot, golem, machine, artificial life;
+- combat role: fighter, civilian, boss, minion, summon, companion, neutral creature;
+- body plan: biped, quadruped, serpentine, winged, amorphous, multipart, non-humanoid.
+
+These are descriptive tags, not automatic lore conclusions. A mod adapter may define its own taxonomy and map it to the neutral profile only where behavior is genuinely shared.
+
+### 13.3 Universal damage-channel vocabulary
+
+The core understands named channels without assuming they exist in every setting:
+
+- physical / projectile / impact;
+- fire / cold / electric / sonic / chemical / energy;
+- magic / holy / shadow / spiritual;
+- Ki / chakra / cursed energy / mana / aura / psionic;
+- healing / regeneration / anti-regeneration / sealing.
+
+The core does not invent an energy meter. Each adapter declares whether a channel exists, how the target receives it, and which external resource owner authorizes or pays for it. Unknown channels are rejected safely rather than converted into generic damage.
+
+### 13.4 Adapter lifecycle
+
+1. Detect the target mod by stable mod ID and compatible version range.
+2. Verify the target API class or integration contract without hard-linking absent classes.
+3. Register entity profile providers and damage-channel bridges.
+4. Register optional UI labels and configuration defaults.
+5. Subscribe to supported combat, transformation, healing and death events.
+6. Run compatibility self-tests in development and emit a concise status report.
+7. On shutdown/unload, release adapter-owned registrations and cached references.
+
+Adapters must be isolated: a failure in one anime integration cannot disable weapons, injury simulation, NPCs or other adapters.
+
+### 13.5 Adapter manifest
+
+Each integration declares:
+- adapter ID, display name, target mod IDs and tested versions;
+- loader and Minecraft compatibility;
+- API strategy and optional dependencies;
+- entity profile providers;
+- supported damage and energy channels;
+- read-only resource queries and authorized resource spending operations;
+- transformation, resurrection and death hooks;
+- optional canonical vengeance mappings;
+- limitations, test coverage and attribution/license notes.
+
+### 13.6 Declarative profile format
+
+Use versioned JSON/datapack definitions for entities that do not require custom API calls. Profiles should support inheritance and tags, but reject unknown fields and invalid ranges. Every profile includes an explicit source and priority. Resolution order: native adapter > server-authorized datapack override > bundled generic profile > safe unknown-entity fallback. Server configuration may disable external overrides.
+
+### 13.7 Weapon compatibility
+
+The 12 base weapons remain usable against ordinary targets. Other mods may expose custom armor, shields, barriers, dodging, projectile immunity, parrying or damage caps. The integration layer asks the target's public damage interface to resolve the hit; it must not bypass the target mod's defense logic by directly editing health. Weapon effects can be mapped to channels by server configuration or adapter rules.
+
+### 13.8 Anatomy and hit-region fallback
+
+The core supports a common body-region vocabulary, but does not assume every entity has a human skeleton. Each profile maps available model bones or hitboxes to supported regions. Non-humanoids can define head/core/limb/tail/wings or custom regions. If no reliable map exists, use a single generic impact region and disable critical-region multipliers. Never guess a heart or neck hitbox from an arbitrary model.
+
+### 13.9 Regeneration, immortality and resurrection
+
+These are separate properties:
+- regeneration repairs damage over time;
+- healing consumes an external ability/resource;
+- immortality prevents a defined death condition;
+- resurrection restores an entity after death;
+- transformation replaces or changes an entity form.
+
+The adapter defines order and priority. The core must not treat a resurrection trigger as a vengeance-eligible death unless the target integration explicitly confirms a final death. Regeneration may close wounds, reduce bleeding or restore health according to the profile, without silently overriding the target mod's own system.
+
+### 13.10 Vengeance system as an extensible consequence pipeline
+
+Vengeance is one possible post-death rule, not a global conversion rule. Each setting adapter declares:
+- eligible source categories and exclusions;
+- whether the transformation is lore-valid for that setting;
+- canonical outcomes and exact matching conditions;
+- generated visual/behavior archetypes allowed for that setting;
+- retained memories, abilities, energy type and faction relations;
+- whether the original entity is replaced, respawned, or remains dead.
+
+For non-JJK settings, adapters can define different consequences: spirit, revenant, corrupted fighter, summoned echo, clone, cybernetic reconstruction, or no transformation. The system never turns Goku into a curse merely because he died.
+
+### 13.11 Cross-mod conflict policy
+
+- Never assume load order solves compatibility.
+- Never mutate another mod's private fields or overwrite its registries.
+- Avoid direct dependencies from the core to individual anime mods.
+- Resolve duplicate profile claims using explicit priority and log conflicts.
+- Use stable entity IDs and server-side validation.
+- Keep optional integrations in separate source sets/modules or guarded packages.
+- Add regression tests for each supported mod combination and for the absence of each optional mod.
+
+### 13.12 Compatibility matrix
+
+| Mod feature | Generic level | Native adapter needed |
+|---|---|---|
+| Standard living entity and health | A | No |
+| Custom anatomy / non-human hit zones | B | Sometimes |
+| Standard armor and attributes | A | No |
+| Custom barrier or damage immunity | B | Yes if private/custom logic |
+| Ki, chakra, mana, cursed energy counters | No spending by core | Yes |
+| Transformation and form-specific stats | B | Yes for custom transitions |
+| Regeneration using ordinary health | A/B | Yes if proprietary |
+| Resurrection / soul return | No assumption | Yes |
+| Canonical vengeance transformation | No assumption | Yes |
+| Custom projectile/parry system | Limited generic events | Yes for full fidelity |
+
+### 13.13 Planned integration families
+
+The compatibility catalogue is open-ended and organized by mechanics rather than only franchise names:
+
+- anime and manga combat;
+- cartoons and animated series;
+- superheroes and comic-book settings;
+- fantasy magic, monsters and mythologies;
+- sci-fi, aliens, robots and power armor;
+- martial arts, sword combat and tournament systems;
+- RPG classes, skills, status effects and bosses;
+- creature, dinosaur and monster ecosystems;
+- custom energy, aura, stamina and transformation systems.
+
+Each family gets examples and test targets after the exact mod list is selected. The architecture itself is franchise-neutral.
+
+## 14. Revised project milestones
+
+- M0 — planning scaffold, repository layout and source/license ledger. **Complete.**
+- M0.5 — universal compatibility contract, profile schema and adapter lifecycle. **Planning added; not implemented.**
+- M1 — weapon and NPC visual prototypes.
+- M2 — profile API and hit-region prototype on test entities.
+- M3 — bleeding, downed state and safe recovery.
+- M4 — two base NPC archetypes.
+- M5 — first JJK adapter and one canonical vengeance outcome.
+- M6 — generated vengeance profile pipeline.
+- M7 — first non-JJK adapter (Dragon Ball) and cross-mod regression tests.
+- M8 — compatibility test matrix and adapter authoring guide.
+
+No Java/gameplay code or model assets have been started.
