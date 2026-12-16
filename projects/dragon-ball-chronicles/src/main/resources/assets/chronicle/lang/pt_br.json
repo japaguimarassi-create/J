@@ -6,5 +6,11 @@
   "block.chronicle.red_ribbon_alloy": "Liga do Exército Red Ribbon",
   "block.chronicle.divine_sandstone": "Arenito Divino",
   "block.chronicle.ki_crystal_ore": "Minério de Cristal de Ki",
-  "block.chronicle.red_terrace_tile": "Telha Vermelha de Terraço"
+  "block.chronicle.red_terrace_tile": "Telha Vermelha de Terraço",
+  "entity.chronicle.red_ribbon_soldier": "Soldado Red Ribbon",
+  "entity.chronicle.frieza_force_scout": "Batedor da Força Freeza",
+  "entity.chronicle.saibaman": "Saibaiman",
+  "item.chronicle.red_ribbon_soldier_spawn_egg": "Ovo de Soldado Red Ribbon",
+  "item.chronicle.frieza_force_scout_spawn_egg": "Ovo de Batedor da Força Freeza",
+  "item.chronicle.saibaman_spawn_egg": "Ovo de Saibaiman"
 }
