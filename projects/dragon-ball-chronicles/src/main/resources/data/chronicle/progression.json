@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "attributes": [
+    "power",
+    "vitality",
+    "control",
+    "focus",
+    "agility",
+    "ki_capacity"
+  ],
+  "training": {
+    "daily_soft_cap": 40,
+    "diminishing_returns_after": 20,
+    "rest_regeneration_multiplier": 1.5,
+    "training_methods": [
+      "sparring",
+      "gravity_room",
+      "meditation",
+      "master_instruction",
+      "survival_trial"
+    ]
+  },
+  "rank_curve": [
+    {
+      "rank": 1,
+      "xp": 0
+    },
+    {
+      "rank": 2,
+      "xp": 250
+    },
+    {
+      "rank": 3,
+      "xp": 700
+    },
+    {
+      "rank": 4,
+      "xp": 1500
+    },
+    {
+      "rank": 5,
+      "xp": 3000
+    },
+    {
+      "rank": 6,
+      "xp": 6000
+    },
+    {
+      "rank": 7,
+      "xp": 12000
+    },
+    {
+      "rank": 8,
+      "xp": 24000
+    },
+    {
+      "rank": 9,
+      "xp": 48000
+    },
+    {
+      "rank": 10,
+      "xp": 96000
+    }
+  ],
+  "rules": {
+    "no_infinite_training_exploit": true,
+    "story_unlocks_required_for_divine_forms": true,
+    "branch_specific_forms_do_not_cross_unlock": true
+  }
+}
