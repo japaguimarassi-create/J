@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "sets": [
+    {
+      "id": "earth",
+      "required_balls": 7,
+      "radar_range": 128,
+      "wishes": [
+        {
+          "id": "restore",
+          "description": "Restore health and recover from non-fatal status effects."
+        },
+        {
+          "id": "power",
+          "description": "Grant a bounded amount of Chronicle training experience."
+        },
+        {
+          "id": "health",
+          "description": "Increase maximum vitality within the current progression tier."
+        },
+        {
+          "id": "immortality",
+          "description": "Unlock a temporary survival blessing; does not grant permanent invulnerability."
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "consume_all_balls": true,
+    "one_wish_per_summon": true,
+    "server_authoritative": true,
+    "prevent_duplicate_rewards": true
+  }
+}
