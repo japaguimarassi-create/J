@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "ki_blast",
+      "name": "Rajada de Ki",
+      "delivery": "projectile",
+      "ki_cost": 10,
+      "unlock": "training_or_story",
+      "animation": "chronicle:ki_blast"
+    },
+    {
+      "id": "beam",
+      "name": "Onda de Energia",
+      "delivery": "beam",
+      "ki_cost": 35,
+      "unlock": "training_or_story",
+      "animation": "chronicle:beam"
+    },
+    {
+      "id": "burst",
+      "name": "Explosão de Ki",
+      "delivery": "area",
+      "ki_cost": 45,
+      "unlock": "training_or_story",
+      "animation": "chronicle:burst"
+    },
+    {
+      "id": "afterimage",
+      "name": "Pós-imagem",
+      "delivery": "mobility",
+      "ki_cost": 25,
+      "unlock": "training_or_story",
+      "animation": "chronicle:afterimage"
+    },
+    {
+      "id": "flight",
+      "name": "Voo",
+      "delivery": "mobility_tick",
+      "ki_cost": 2,
+      "unlock": "training_or_story",
+      "animation": "chronicle:flight"
+    },
+    {
+      "id": "solar_flare",
+      "name": "Taiyoken",
+      "delivery": "blind",
+      "ki_cost": 30,
+      "unlock": "training_or_story",
+      "animation": "chronicle:solar_flare"
+    },
+    {
+      "id": "destructo_disc",
+      "name": "Kienzan",
+      "delivery": "piercing_projectile",
+      "ki_cost": 55,
+      "unlock": "training_or_story",
+      "animation": "chronicle:destructo_disc"
+    },
+    {
+      "id": "special_beam_cannon",
+      "name": "Makankosappo",
+      "delivery": "charge_beam",
+      "ki_cost": 70,
+      "unlock": "training_or_story",
+      "animation": "chronicle:special_beam_cannon"
+    },
+    {
+      "id": "masenko",
+      "name": "Masenko",
+      "delivery": "beam",
+      "ki_cost": 40,
+      "unlock": "training_or_story",
+      "animation": "chronicle:masenko"
+    },
+    {
+      "id": "kamehameha",
+      "name": "Kamehameha",
+      "delivery": "charge_beam",
+      "ki_cost": 60,
+      "unlock": "training_or_story",
+      "animation": "chronicle:kamehameha"
+    },
+    {
+      "id": "final_flash",
+      "name": "Final Flash",
+      "delivery": "charge_beam",
+      "ki_cost": 90,
+      "unlock": "training_or_story",
+      "animation": "chronicle:final_flash"
+    },
+    {
+      "id": "spirit_bomb",
+      "name": "Genki Dama",
+      "delivery": "charge_ultimate",
+      "ki_cost": 100,
+      "unlock": "training_or_story",
+      "animation": "chronicle:spirit_bomb"
+    },
+    {
+      "id": "instant_transmission",
+      "name": "Teletransporte",
+      "delivery": "mobility",
+      "ki_cost": 50,
+      "unlock": "training_or_story",
+      "animation": "chronicle:instant_transmission"
+    },
+    {
+      "id": "kaioken",
+      "name": "Kaioken",
+      "delivery": "self_buff",
+      "ki_cost": 25,
+      "unlock": "training_or_story",
+      "animation": "chronicle:kaioken"
+    },
+    {
+      "id": "majin_beam",
+      "name": "Raio Majin",
+      "delivery": "beam",
+      "ki_cost": 45,
+      "unlock": "training_or_story",
+      "animation": "chronicle:majin_beam"
+    },
+    {
+      "id": "death_beam",
+      "name": "Raio da Morte",
+      "delivery": "precision_projectile",
+      "ki_cost": 40,
+      "unlock": "training_or_story",
+      "animation": "chronicle:death_beam"
+    },
+    {
+      "id": "galick_gun",
+      "name": "Galick Ho",
+      "delivery": "beam",
+      "ki_cost": 55,
+      "unlock": "training_or_story",
+      "animation": "chronicle:galick_gun"
+    },
+    {
+      "id": "big_bang_attack",
+      "name": "Big Bang Attack",
+      "delivery": "projectile",
+      "ki_cost": 65,
+      "unlock": "training_or_story",
+      "animation": "chronicle:big_bang_attack"
+    },
+    {
+      "id": "wolf_fang_fist",
+      "name": "Punho do Lobo",
+      "delivery": "melee_combo",
+      "ki_cost": 15,
+      "unlock": "training_or_story",
+      "animation": "chronicle:wolf_fang_fist"
+    },
+    {
+      "id": "drum_breath",
+      "name": "Sopro Demoníaco",
+      "delivery": "cone",
+      "ki_cost": 30,
+      "unlock": "training_or_story",
+      "animation": "chronicle:drum_breath"
+    }
+  ]
+}
