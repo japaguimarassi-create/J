@@ -1,10 +1,10 @@
 {
-  "itemGroup.chronicle": "Dragon Ball: Chronicles",
-  "command.chronicle.status": "Dragon Ball: Chronicles — Observador independente",
-  "item.chronicle.chronicle_journal": "Diário do Observador",
-  "item.chronicle.witness_seal": "Selo do Observador",
-  "item.chronicle.dragon_radar": "Radar do Dragão",
-  "item.chronicle.senzu_bean": "Semente dos Deuses",
-  "item.chronicle.ki_crystal": "Cristal de Ki",
-  "entity.chronicle.chronicle_witness": "Observador das Crônicas"
+  "block.chronicle.kame_coral_plaster": "Reboco Coral da Casa do Mestre Kame",
+  "block.chronicle.capsule_composite": "Compósito da Corporação Cápsula",
+  "block.chronicle.capsule_blue_panel": "Painel Azul da Corporação Cápsula",
+  "block.chronicle.namekian_carved_stone": "Pedra Entalhada Namekuseijin",
+  "block.chronicle.red_ribbon_alloy": "Liga do Exército Red Ribbon",
+  "block.chronicle.divine_sandstone": "Arenito Divino",
+  "block.chronicle.ki_crystal_ore": "Minério de Cristal de Ki",
+  "block.chronicle.red_terrace_tile": "Telha Vermelha de Terraço"
 }
