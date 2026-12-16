@@ -1,9 +1,10 @@
 {
-  "itemGroup.chronicle": "Dragon Ball: Chronicles",
-  "item.chronicle.chronicle_journal": "Chronicle Journal",
-  "item.chronicle.witness_seal": "Witness Seal",
-  "item.chronicle.dragon_radar": "Dragon Radar",
-  "item.chronicle.senzu_bean": "Senzu Bean",
-  "item.chronicle.ki_crystal": "Ki Crystal",
-  "entity.chronicle.chronicle_witness": "Chronicle Witness"
+  "block.chronicle.kame_coral_plaster": "Kame House Coral Plaster",
+  "block.chronicle.capsule_composite": "Capsule Corporation Composite",
+  "block.chronicle.capsule_blue_panel": "Capsule Corporation Blue Panel",
+  "block.chronicle.namekian_carved_stone": "Namekian Carved Stone",
+  "block.chronicle.red_ribbon_alloy": "Red Ribbon Alloy",
+  "block.chronicle.divine_sandstone": "Divine Sandstone",
+  "block.chronicle.ki_crystal_ore": "Ki Crystal Ore",
+  "block.chronicle.red_terrace_tile": "Red Terrace Tile"
 }
