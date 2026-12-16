@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "archetypes": [
+    {
+      "id": "red_ribbon_soldier",
+      "faction": "red_ribbon",
+      "role": "ranged_grunt",
+      "behavior": [
+        "patrol",
+        "alert_allies",
+        "take_cover",
+        "retreat_when_outnumbered"
+      ],
+      "drops": [
+        "red_ribbon_badge",
+        "scouter_scrap"
+      ],
+      "hostility": "hostile"
+    },
+    {
+      "id": "pilaf_robot",
+      "faction": "pilaf",
+      "role": "mechanical_raider",
+      "behavior": [
+        "guard_route",
+        "melee_charge",
+        "short_range_blast",
+        "stagger_on_impact"
+      ],
+      "drops": [
+        "robot_scrap",
+        "capsule_component"
+      ],
+      "hostility": "hostile"
+    },
+    {
+      "id": "namekian_villager",
+      "faction": "namekian",
+      "role": "civilian",
+      "behavior": [
+        "social_idle",
+        "flee_from_combat",
+        "seek_shelter",
+        "call_for_help"
+      ],
+      "drops": [],
+      "hostility": "passive"
+    },
+    {
+      "id": "capsule_researcher",
+      "faction": "capsule_corp",
+      "role": "civilian_technician",
+      "behavior": [
+        "workstation_loop",
+        "evacuate_during_attack",
+        "repair_nearby_devices"
+      ],
+      "drops": [
+        "research_note"
+      ],
+      "hostility": "passive"
+    },
+    {
+      "id": "frieza_force_scout",
+      "faction": "frieza_force",
+      "role": "scouter",
+      "behavior": [
+        "scan_power_level",
+        "report_target",
+        "ranged_suppression",
+        "retreat_to_reinforcements"
+      ],
+      "drops": [
+        "scouter",
+        "force_insignia"
+      ],
+      "hostility": "hostile"
+    },
+    {
+      "id": "saibaman",
+      "faction": "saiyan",
+      "role": "ambush_creature",
+      "behavior": [
+        "burrow_idle",
+        "detect_ki",
+        "leap_attack",
+        "self_destruct_warning"
+      ],
+      "drops": [
+        "saibaman_seed"
+      ],
+      "hostility": "hostile"
+    },
+    {
+      "id": "cell_jr",
+      "faction": "cell",
+      "role": "elite_minion",
+      "behavior": [
+        "circle_target",
+        "combo_attack",
+        "assist_boss",
+        "retreat_if_boss_defeated"
+      ],
+      "drops": [
+        "bio_sample"
+      ],
+      "hostility": "hostile"
+    },
+    {
+      "id": "majin_spawn",
+      "faction": "majin",
+      "role": "chaotic_minion",
+      "behavior": [
+        "wander",
+        "elastic_strike",
+        "split_attention",
+        "regenerate_slowly"
+      ],
+      "drops": [
+        "majin_fragment"
+      ],
+      "hostility": "hostile"
+    }
+  ],
+  "safety_rules": {
+    "protect_civilians": true,
+    "combat_damage_to_civilians": false,
+    "escort_injured_to_safe_zone": true,
+    "call_emergency_services_before_transport": true,
+    "server_authoritative_combat": true
+  }
+}
