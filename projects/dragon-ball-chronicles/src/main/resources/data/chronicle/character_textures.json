@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "texture_size": [
+    128,
+    128
+  ],
+  "uv_layout": "minecraft_player_64x64_scaled_2x",
+  "style": "chronicle_anime_cel_hd",
+  "textures": [
+    {
+      "id": "goku_classic",
+      "character": "goku",
+      "continuity": "classic_z",
+      "variant": "base_orange_gi",
+      "texture": "chronicle:textures/entity/characters/goku_classic.png",
+      "layers": [
+        "base"
+      ],
+      "status": "first_pass"
+    },
+    {
+      "id": "vegeta_saiyan",
+      "character": "vegeta",
+      "continuity": "z",
+      "variant": "saiyan_armor",
+      "texture": "chronicle:textures/entity/characters/vegeta_saiyan.png",
+      "layers": [
+        "base"
+      ],
+      "status": "first_pass"
+    },
+    {
+      "id": "piccolo_guardian",
+      "character": "piccolo",
+      "continuity": "z",
+      "variant": "guardian_cape",
+      "texture": "chronicle:textures/entity/characters/piccolo_guardian.png",
+      "layers": [
+        "base"
+      ],
+      "status": "first_pass"
+    },
+    {
+      "id": "frieza_final",
+      "character": "frieza",
+      "continuity": "z",
+      "variant": "final_form",
+      "texture": "chronicle:textures/entity/characters/frieza_final.png",
+      "layers": [
+        "base"
+      ],
+      "status": "first_pass"
+    }
+  ],
+  "palette": "chronicle:textures/entity/chronicle_material_palette.png"
+}
