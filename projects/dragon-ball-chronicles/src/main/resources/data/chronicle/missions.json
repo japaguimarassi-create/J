@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "mission_generation": "observer_campaign_templates",
+  "entries": [
+    {
+      "id": "evacuation",
+      "title": "Evacuação de civis",
+      "type": "rescue",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    },
+    {
+      "id": "field_research",
+      "title": "Pesquisa de campo",
+      "type": "investigation",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    },
+    {
+      "id": "artifact_recovery",
+      "title": "Recuperação de artefato",
+      "type": "recovery",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    },
+    {
+      "id": "scouter_trace",
+      "title": "Rastreamento de energia",
+      "type": "tracking",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    },
+    {
+      "id": "tournament_support",
+      "title": "Apoio ao torneio",
+      "type": "support",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    },
+    {
+      "id": "patrol_assist",
+      "title": "Apoio à Patrulha Galáctica",
+      "type": "support",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    },
+    {
+      "id": "dragon_ball_search",
+      "title": "Busca pelas Esferas",
+      "type": "exploration",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    },
+    {
+      "id": "temporal_anomaly",
+      "title": "Anomalia temporal",
+      "type": "investigation",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    },
+    {
+      "id": "medical_supply",
+      "title": "Entrega de suprimentos",
+      "type": "delivery",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    },
+    {
+      "id": "witness_report",
+      "title": "Relatório de testemunha",
+      "type": "observation",
+      "objectives": [
+        {
+          "id": "reach",
+          "description": "Alcance a região designada.",
+          "kind": "location"
+        },
+        {
+          "id": "evidence",
+          "description": "Recolha três evidências.",
+          "kind": "collect",
+          "count": 3
+        },
+        {
+          "id": "return",
+          "description": "Entregue o relatório ao Observador.",
+          "kind": "interact"
+        }
+      ],
+      "rewards": {
+        "chronicle_xp": 100,
+        "ki_control": 1
+      },
+      "canon_effect": "none"
+    }
+  ]
+}
