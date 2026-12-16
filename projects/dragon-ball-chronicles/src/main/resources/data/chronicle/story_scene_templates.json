@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "scenes": [
+    {
+      "id": "battle_aftermath_evacuation",
+      "trigger": "major_battle_finished",
+      "camera": "wide_to_ground_follow",
+      "beats": [
+        "distant_energy_flash",
+        "dust_fall",
+        "observer_enters_frame",
+        "npc_calls_for_help",
+        "escort_wounded_to_safe_zone",
+        "ambulance_arrives",
+        "medical_transfer",
+        "journal_update"
+      ],
+      "canon_effect": "none"
+    },
+    {
+      "id": "first_dragon_summon",
+      "trigger": "seven_balls_collected",
+      "camera": "orbital_slow_pan",
+      "beats": [
+        "dragon_balls_glow",
+        "sky_darkens",
+        "dragon_appears",
+        "wish_prompt",
+        "wish_resolves",
+        "dragon_balls_scatter"
+      ],
+      "canon_effect": "wish_is_player_side_content"
+    },
+    {
+      "id": "witness_record",
+      "trigger": "milestone_seen",
+      "camera": "over_shoulder_journal",
+      "beats": [
+        "observer_looks_toward_event",
+        "short_context_caption",
+        "journal_opens",
+        "entry_is_saved"
+      ],
+      "canon_effect": "none"
+    },
+    {
+      "id": "boss_phase_transition",
+      "trigger": "boss_phase_changed",
+      "camera": "combat_focus_cut",
+      "beats": [
+        "boss_energy_gathers",
+        "environment_reacts",
+        "boss_changes_stance",
+        "combat_resumes"
+      ],
+      "canon_effect": "fixed_outcome"
+    }
+  ],
+  "camera_policy": {
+    "skip_allowed": true,
+    "disable_camera_for_multiplayer": true,
+    "never_force_camera_during_player_control": true
+  }
+}
