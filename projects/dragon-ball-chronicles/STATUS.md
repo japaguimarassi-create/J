@@ -32,3 +32,12 @@ Data registries are not the same as completed gameplay. A character or boss entr
 - GitHub Actions Forge CI has been triggered for the new block, mob and structure code. Latest runs are still queued/in progress at this update; no successful JAR is claimed.
 - The command-built Kame House and hostile mobs are initial functional implementations, not final world generation or complete faction AI.
 - The 128x128 character skins are an initial pass, not final high-detail model-specific texture atlases.
+
+
+## Estruturas — planejamento arquitetônico v2 — 2026-12-16
+
+- Adicionado `STRUCTURE_LAYOUT.md` com dimensões, áreas reservadas, larguras de ruas, folgas e ordem de produção.
+- Adicionado `structure_blueprints_v2.json` com módulos e offsets para Casa do Kame, West City/Cápsula, Kami's Lookout, Torre do Karin, base Red Ribbon, vila Namekuseijin e Templo do Bills.
+- Expandida a paleta com os blocos Tijolo de Coral Kame e Tijolo de Pedra Namekuseijin, incluindo registro Forge, blockstates, modelos de bloco/item e traduções pt-BR/en-US. As variantes reutilizam os materiais-base intencionalmente.
+- O escopo desta etapa exclui Ki, cabelo, formas e efeitos. Ainda não há alegação de estruturas completas geradas automaticamente: os blueprints são especificações de construção e a Casa do Kame continua sendo o único protótipo de colocação existente.
+- CI disparada após os commits dos novos blocos; validar o resultado final antes de declarar compilação aprovada.
