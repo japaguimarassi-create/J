@@ -6,5 +6,11 @@
   "block.chronicle.red_ribbon_alloy": "Red Ribbon Alloy",
   "block.chronicle.divine_sandstone": "Divine Sandstone",
   "block.chronicle.ki_crystal_ore": "Ki Crystal Ore",
-  "block.chronicle.red_terrace_tile": "Red Terrace Tile"
+  "block.chronicle.red_terrace_tile": "Red Terrace Tile",
+  "entity.chronicle.red_ribbon_soldier": "Red Ribbon Soldier",
+  "entity.chronicle.frieza_force_scout": "Frieza Force Scout",
+  "entity.chronicle.saibaman": "Saibaman",
+  "item.chronicle.red_ribbon_soldier_spawn_egg": "Red Ribbon Soldier Spawn Egg",
+  "item.chronicle.frieza_force_scout_spawn_egg": "Frieza Force Scout Spawn Egg",
+  "item.chronicle.saibaman_spawn_egg": "Saibaman Spawn Egg"
 }
