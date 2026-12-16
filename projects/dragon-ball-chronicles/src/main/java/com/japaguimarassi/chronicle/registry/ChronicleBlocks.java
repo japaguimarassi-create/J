@@ -33,6 +33,11 @@ public final class ChronicleBlocks {
     public static final RegistryObject<Block> RED_TERRACE_TILE = register("red_terrace_tile",
         MapColor.COLOR_RED, 1.8F, 6.0F, SoundType.STONE);
 
+    public static final RegistryObject<Block> KAME_CORAL_BRICK = register("kame_coral_brick",
+        MapColor.COLOR_PINK, 1.6F, 6.0F, SoundType.STONE);
+    public static final RegistryObject<Block> NAMEKIAN_STONE_BRICK = register("namekian_stone_brick",
+        MapColor.COLOR_GREEN, 2.0F, 7.0F, SoundType.STONE);
+
     private ChronicleBlocks() {
     }
 
