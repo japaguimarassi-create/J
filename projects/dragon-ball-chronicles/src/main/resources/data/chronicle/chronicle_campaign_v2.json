@@ -1,0 +1,317 @@
+{
+  "schema": 2,
+  "updated_as_of": "2026-12-16",
+  "player_role": "independent_observer",
+  "design_rule": "The player never replaces the central cast or changes fixed outcomes. The player undertakes parallel missions, protects civilians, investigates locations, gathers evidence and witnesses events.",
+  "continuity_policy": "Anime, manga, films, Daima and GT are separate tracks. Divergences are never silently merged.",
+  "latest_manga_status": {
+    "series": "Dragon Ball Super",
+    "latest_numbered_chapter": 104,
+    "chapter_105": "not_published_as_of_2026-12-16",
+    "status": "hiatus_no_official_return_date",
+    "note": "Toyotarou's 2026 promotional short is supplemental material, not a numbered chapter."
+  },
+  "continuities": [
+    {
+      "id": "main_classic_z",
+      "title": "Dragon Ball Classic and Z — main manga continuity",
+      "chapters": [
+        {
+          "id": "classic_pilaf",
+          "title": "classic pilaf",
+          "milestones": [
+            "classic_pilaf_witnessed"
+          ]
+        },
+        {
+          "id": "classic_tournament_21",
+          "title": "classic tournament 21",
+          "milestones": [
+            "classic_tournament_21_witnessed"
+          ]
+        },
+        {
+          "id": "classic_red_ribbon",
+          "title": "classic red ribbon",
+          "milestones": [
+            "classic_red_ribbon_witnessed"
+          ]
+        },
+        {
+          "id": "classic_uranai_baba",
+          "title": "classic uranai baba",
+          "milestones": [
+            "classic_uranai_baba_witnessed"
+          ]
+        },
+        {
+          "id": "classic_tournament_22",
+          "title": "classic tournament 22",
+          "milestones": [
+            "classic_tournament_22_witnessed"
+          ]
+        },
+        {
+          "id": "classic_king_piccolo",
+          "title": "classic king piccolo",
+          "milestones": [
+            "classic_king_piccolo_witnessed"
+          ]
+        },
+        {
+          "id": "classic_tournament_23",
+          "title": "classic tournament 23",
+          "milestones": [
+            "classic_tournament_23_witnessed"
+          ]
+        },
+        {
+          "id": "z_saiyan",
+          "title": "z saiyan",
+          "milestones": [
+            "z_saiyan_witnessed"
+          ]
+        },
+        {
+          "id": "z_namek",
+          "title": "z namek",
+          "milestones": [
+            "z_namek_witnessed"
+          ]
+        },
+        {
+          "id": "z_frieza",
+          "title": "z frieza",
+          "milestones": [
+            "z_frieza_witnessed"
+          ]
+        },
+        {
+          "id": "z_androids",
+          "title": "z androids",
+          "milestones": [
+            "z_androids_witnessed"
+          ]
+        },
+        {
+          "id": "z_cell",
+          "title": "z cell",
+          "milestones": [
+            "z_cell_witnessed"
+          ]
+        },
+        {
+          "id": "z_buu",
+          "title": "z buu",
+          "milestones": [
+            "z_buu_witnessed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z_anime_only",
+      "title": "Dragon Ball Z — anime-only material",
+      "chapters": [
+        {
+          "id": "z_garlic_jr",
+          "title": "Garlic Jr.",
+          "milestones": [
+            "z_garlic_jr_witnessed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z_movies",
+      "title": "Dragon Ball Z theatrical films — separate film continuity",
+      "chapters": [
+        {
+          "id": "movie_dead_zone",
+          "title": "movie dead zone",
+          "milestones": [
+            "movie_dead_zone_witnessed"
+          ]
+        },
+        {
+          "id": "movie_world_strongest",
+          "title": "movie world strongest",
+          "milestones": [
+            "movie_world_strongest_witnessed"
+          ]
+        },
+        {
+          "id": "movie_tree_might",
+          "title": "movie tree might",
+          "milestones": [
+            "movie_tree_might_witnessed"
+          ]
+        },
+        {
+          "id": "movie_lord_slug",
+          "title": "movie lord slug",
+          "milestones": [
+            "movie_lord_slug_witnessed"
+          ]
+        },
+        {
+          "id": "movie_cooler",
+          "title": "movie cooler",
+          "milestones": [
+            "movie_cooler_witnessed"
+          ]
+        },
+        {
+          "id": "movie_bio_broly",
+          "title": "movie bio broly",
+          "milestones": [
+            "movie_bio_broly_witnessed"
+          ]
+        },
+        {
+          "id": "movie_fusion_reborn",
+          "title": "movie fusion reborn",
+          "milestones": [
+            "movie_fusion_reborn_witnessed"
+          ]
+        },
+        {
+          "id": "movie_hell",
+          "title": "movie hell",
+          "milestones": [
+            "movie_hell_witnessed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "super_anime",
+      "title": "Dragon Ball Super — anime and films",
+      "chapters": [
+        {
+          "id": "super_battle_of_gods",
+          "title": "super battle of gods",
+          "milestones": [
+            "super_battle_of_gods_witnessed"
+          ]
+        },
+        {
+          "id": "super_golden_frieza",
+          "title": "super golden frieza",
+          "milestones": [
+            "super_golden_frieza_witnessed"
+          ]
+        },
+        {
+          "id": "super_universe_6",
+          "title": "super universe 6",
+          "milestones": [
+            "super_universe_6_witnessed"
+          ]
+        },
+        {
+          "id": "super_future_trunks",
+          "title": "super future trunks",
+          "milestones": [
+            "super_future_trunks_witnessed"
+          ]
+        },
+        {
+          "id": "super_tournament_power",
+          "title": "super tournament power",
+          "milestones": [
+            "super_tournament_power_witnessed"
+          ]
+        },
+        {
+          "id": "super_broly",
+          "title": "super broly",
+          "milestones": [
+            "super_broly_witnessed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "super_manga",
+      "title": "Dragon Ball Super — manga",
+      "chapters": [
+        {
+          "id": "manga_moro",
+          "title": "manga moro",
+          "milestones": [
+            "manga_moro_witnessed"
+          ]
+        },
+        {
+          "id": "manga_granolah",
+          "title": "manga granolah",
+          "milestones": [
+            "manga_granolah_witnessed"
+          ]
+        },
+        {
+          "id": "super_hero",
+          "title": "super hero",
+          "milestones": [
+            "super_hero_witnessed"
+          ]
+        },
+        {
+          "id": "manga_chapter_104",
+          "title": "manga chapter 104",
+          "milestones": [
+            "manga_chapter_104_witnessed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daima_branch",
+      "title": "Dragon Ball Daima — distinct anime branch",
+      "chapters": [
+        {
+          "id": "daima",
+          "title": "Dragon Ball Daima",
+          "milestones": [
+            "daima_witnessed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gt_branch",
+      "title": "Dragon Ball GT — alternate continuity",
+      "chapters": [
+        {
+          "id": "gt_black_star",
+          "title": "gt black star",
+          "milestones": [
+            "gt_black_star_witnessed"
+          ]
+        },
+        {
+          "id": "gt_baby",
+          "title": "gt baby",
+          "milestones": [
+            "gt_baby_witnessed"
+          ]
+        },
+        {
+          "id": "gt_super_17",
+          "title": "gt super 17",
+          "milestones": [
+            "gt_super_17_witnessed"
+          ]
+        },
+        {
+          "id": "gt_shadow_dragons",
+          "title": "gt shadow dragons",
+          "milestones": [
+            "gt_shadow_dragons_witnessed"
+          ]
+        }
+      ]
+    }
+  ]
+}
