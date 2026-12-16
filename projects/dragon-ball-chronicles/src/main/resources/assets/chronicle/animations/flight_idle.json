@@ -1,0 +1,74 @@
+{
+  "length": 1.2,
+  "loop": true,
+  "bones": {
+    "body": {
+      "position": [
+        {
+          "time": 0,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 0.6,
+          "value": [
+            0,
+            0.18,
+            0
+          ]
+        },
+        {
+          "time": 1.2,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "right_leg": {
+      "rotation": [
+        {
+          "time": 0,
+          "value": [
+            -8,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 1.2,
+          "value": [
+            -8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "left_leg": {
+      "rotation": [
+        {
+          "time": 0,
+          "value": [
+            -8,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 1.2,
+          "value": [
+            -8,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}
