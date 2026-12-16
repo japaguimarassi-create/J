@@ -1,0 +1,669 @@
+{
+  "schema_version": 2,
+  "units": "minecraft_blocks",
+  "coordinate_policy": {
+    "origin": "center_of_primary_structure",
+    "axes": "x east-west; z north-south; y vertical",
+    "placement": "snap all footprints to 4-block planning grid",
+    "minimum_clearance": 16,
+    "village_building_gap": 12,
+    "city_building_gap": 8,
+    "major_landmark_gap": 32,
+    "roads": {
+      "local_width": 5,
+      "regional_width": 9,
+      "main_avenue_width": 15,
+      "pedestrian_margin": 2
+    },
+    "vertical_clearance": 12,
+    "notes": "Distances are edge-to-edge unless explicitly marked center-to-center. Reserve terrain and road corridors before placing structures."
+  },
+  "settlement_templates": [
+    {
+      "id": "kame_house_island",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        32,
+        12,
+        32
+      ],
+      "water_buffer": 24,
+      "components": [
+        {
+          "id": "main_house",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            18,
+            9,
+            14
+          ]
+        },
+        {
+          "id": "dock",
+          "offset": [
+            0,
+            0,
+            12
+          ],
+          "size": [
+            10,
+            2,
+            8
+          ]
+        },
+        {
+          "id": "garden",
+          "offset": [
+            -10,
+            0,
+            -8
+          ],
+          "size": [
+            8,
+            1,
+            8
+          ]
+        },
+        {
+          "id": "palm_a",
+          "offset": [
+            -12,
+            0,
+            10
+          ],
+          "size": [
+            5,
+            7,
+            5
+          ]
+        },
+        {
+          "id": "palm_b",
+          "offset": [
+            12,
+            0,
+            9
+          ],
+          "size": [
+            5,
+            7,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "west_city_capsule_corp",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        160,
+        48,
+        128
+      ],
+      "districts": [
+        {
+          "id": "capsule_hq",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            44,
+            32,
+            44
+          ]
+        },
+        {
+          "id": "research_wing",
+          "offset": [
+            36,
+            0,
+            0
+          ],
+          "size": [
+            28,
+            18,
+            36
+          ]
+        },
+        {
+          "id": "gravity_training",
+          "offset": [
+            -34,
+            0,
+            4
+          ],
+          "size": [
+            28,
+            14,
+            28
+          ]
+        },
+        {
+          "id": "vehicle_yard",
+          "offset": [
+            0,
+            0,
+            48
+          ],
+          "size": [
+            48,
+            8,
+            28
+          ]
+        },
+        {
+          "id": "service_block",
+          "offset": [
+            -44,
+            0,
+            -34
+          ],
+          "size": [
+            24,
+            12,
+            24
+          ]
+        }
+      ],
+      "road_width": 15,
+      "minimum_building_gap": 12
+    },
+    {
+      "id": "kami_lookout",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        56,
+        28,
+        56
+      ],
+      "elevation": 192,
+      "components": [
+        {
+          "id": "main_platform",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            56,
+            5,
+            56
+          ]
+        },
+        {
+          "id": "central_palace",
+          "offset": [
+            0,
+            5,
+            0
+          ],
+          "size": [
+            28,
+            16,
+            24
+          ]
+        },
+        {
+          "id": "training_annex",
+          "offset": [
+            -20,
+            5,
+            0
+          ],
+          "size": [
+            10,
+            8,
+            12
+          ]
+        },
+        {
+          "id": "chamber_gate",
+          "offset": [
+            20,
+            5,
+            0
+          ],
+          "size": [
+            8,
+            12,
+            8
+          ]
+        }
+      ],
+      "approach": "cloud_route_or_flight_only"
+    },
+    {
+      "id": "korin_tower",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        20,
+        240,
+        20
+      ],
+      "elevation": 0,
+      "components": [
+        {
+          "id": "base_shrine",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            20,
+            8,
+            20
+          ]
+        },
+        {
+          "id": "shaft",
+          "offset": [
+            0,
+            8,
+            0
+          ],
+          "size": [
+            8,
+            208,
+            8
+          ]
+        },
+        {
+          "id": "summit_temple",
+          "offset": [
+            0,
+            216,
+            0
+          ],
+          "size": [
+            24,
+            16,
+            24
+          ]
+        }
+      ],
+      "clearance_radius": 20
+    },
+    {
+      "id": "red_ribbon_forward_base",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        88,
+        28,
+        72
+      ],
+      "components": [
+        {
+          "id": "command_hall",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            28,
+            16,
+            24
+          ]
+        },
+        {
+          "id": "hangar",
+          "offset": [
+            -28,
+            0,
+            8
+          ],
+          "size": [
+            32,
+            14,
+            28
+          ]
+        },
+        {
+          "id": "barracks",
+          "offset": [
+            24,
+            0,
+            20
+          ],
+          "size": [
+            20,
+            10,
+            16
+          ]
+        },
+        {
+          "id": "watchtowers",
+          "offsets": [
+            [
+              -36,
+              0,
+              -28
+            ],
+            [
+              36,
+              0,
+              -28
+            ],
+            [
+              -36,
+              0,
+              28
+            ],
+            [
+              36,
+              0,
+              28
+            ]
+          ],
+          "size": [
+            8,
+            18,
+            8
+          ]
+        }
+      ],
+      "perimeter_wall": true,
+      "gate_width": 9
+    },
+    {
+      "id": "namekian_village",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        112,
+        20,
+        96
+      ],
+      "layout": "loose_cluster",
+      "components": [
+        {
+          "id": "elder_house",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            20,
+            12,
+            18
+          ]
+        },
+        {
+          "id": "dwelling_a",
+          "offset": [
+            -28,
+            0,
+            -18
+          ],
+          "size": [
+            14,
+            9,
+            14
+          ]
+        },
+        {
+          "id": "dwelling_b",
+          "offset": [
+            28,
+            0,
+            -16
+          ],
+          "size": [
+            14,
+            9,
+            14
+          ]
+        },
+        {
+          "id": "dwelling_c",
+          "offset": [
+            -24,
+            0,
+            22
+          ],
+          "size": [
+            14,
+            9,
+            14
+          ]
+        },
+        {
+          "id": "dwelling_d",
+          "offset": [
+            30,
+            0,
+            24
+          ],
+          "size": [
+            14,
+            9,
+            14
+          ]
+        },
+        {
+          "id": "healing_pool",
+          "offset": [
+            0,
+            0,
+            30
+          ],
+          "size": [
+            18,
+            3,
+            12
+          ]
+        }
+      ],
+      "building_gap": 16,
+      "paths_width": 5
+    },
+    {
+      "id": "beerus_temple",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        64,
+        24,
+        64
+      ],
+      "components": [
+        {
+          "id": "temple_platform",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            64,
+            4,
+            64
+          ]
+        },
+        {
+          "id": "main_temple",
+          "offset": [
+            0,
+            4,
+            0
+          ],
+          "size": [
+            28,
+            18,
+            24
+          ]
+        },
+        {
+          "id": "food_court",
+          "offset": [
+            22,
+            4,
+            18
+          ],
+          "size": [
+            16,
+            8,
+            14
+          ]
+        },
+        {
+          "id": "training_garden",
+          "offset": [
+            -22,
+            4,
+            -18
+          ],
+          "size": [
+            18,
+            1,
+            18
+          ]
+        }
+      ]
+    }
+  ],
+  "regional_spacing": [
+    {
+      "pair": "Kame House ↔ nearest mainland shore",
+      "edge_to_edge": 24,
+      "reason": "island identity and clear boat approach"
+    },
+    {
+      "pair": "Kame House ↔ nearest populated settlement",
+      "edge_to_edge": 320,
+      "reason": "quiet isolated island"
+    },
+    {
+      "pair": "West City district ↔ Red Ribbon forward base",
+      "edge_to_edge": 640,
+      "reason": "separate urban and military zones"
+    },
+    {
+      "pair": "West City ↔ Korin Tower base",
+      "edge_to_edge": 1800,
+      "reason": "regional landmark journey"
+    },
+    {
+      "pair": "Korin Tower ↔ Kami's Lookout vertical projection",
+      "center_to_center": 0,
+      "vertical_offset": 192,
+      "reason": "sacred vertical progression"
+    },
+    {
+      "pair": "Namekian village ↔ nearest other village",
+      "edge_to_edge": 480,
+      "reason": "open alien landscape"
+    },
+    {
+      "pair": "Major settlements on a planet",
+      "center_to_center": 1200,
+      "reason": "avoid visible overlap and preserve exploration"
+    },
+    {
+      "pair": "Major landmark ↔ minor landmark",
+      "edge_to_edge": 256,
+      "reason": "readable travel rhythm"
+    }
+  ],
+  "block_families": [
+    {
+      "family": "kame_coral",
+      "blocks": [
+        "kame_coral_plaster",
+        "kame_coral_brick",
+        "kame_coral_smooth"
+      ],
+      "shared_material": "coral_plaster"
+    },
+    {
+      "family": "kame_roof",
+      "blocks": [
+        "red_terrace_tile",
+        "red_roof_shingle"
+      ],
+      "shared_material": "red_terrace_tile"
+    },
+    {
+      "family": "capsule",
+      "blocks": [
+        "capsule_composite",
+        "capsule_blue_panel",
+        "capsule_white_panel",
+        "capsule_blue_trim"
+      ],
+      "shared_material": "capsule_composite"
+    },
+    {
+      "family": "namekian",
+      "blocks": [
+        "namekian_carved_stone",
+        "namekian_polished_stone",
+        "namekian_stone_brick",
+        "namekian_green_clay"
+      ],
+      "shared_material": "namekian_carved_stone"
+    },
+    {
+      "family": "red_ribbon",
+      "blocks": [
+        "red_ribbon_alloy",
+        "red_ribbon_panel",
+        "red_ribbon_warning"
+      ],
+      "shared_material": "red_ribbon_alloy"
+    },
+    {
+      "family": "divine",
+      "blocks": [
+        "divine_sandstone",
+        "divine_sandstone_brick",
+        "divine_sandstone_pillar"
+      ],
+      "shared_material": "divine_sandstone"
+    }
+  ],
+  "implementation_constraints": [
+    "Every major structure uses a 4-block planning grid.",
+    "Repeated blocks are intentional; variation comes from orientation, trim, inset, roof edge, corner, pillar and damaged variants.",
+    "Do not generate every structure as a solid cuboid; use shells, interior rooms, roofs, supports, openings and terrain blending.",
+    "Reserve entrance, service and future expansion space before placement.",
+    "All structure placements must be deterministic from a seed and avoid overwriting non-replaceable player blocks.",
+    "Structure pieces must support rotation and mirror transforms.",
+    "Keep a structure's maximum footprint and bounding box explicit for collision and spacing checks."
+  ]
+}
