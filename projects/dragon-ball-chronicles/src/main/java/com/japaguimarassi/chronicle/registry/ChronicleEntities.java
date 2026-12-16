@@ -36,11 +36,11 @@ public final class ChronicleEntities {
             .sized(0.75F, 1.15F).clientTrackingRange(8).build("saibaman"));
 
     public static final RegistryObject<Item> RED_RIBBON_SPAWN_EGG = ITEMS.register("red_ribbon_soldier_spawn_egg",
-        () -> new SpawnEggItem(RED_RIBBON_SOLDIER, 0x9D2B32, 0xD8C2A3, new Item.Properties()));
+        () -> new SpawnEggItem(RED_RIBBON_SOLDIER.get(), 0x9D2B32, 0xD8C2A3, new Item.Properties()));
     public static final RegistryObject<Item> FRIEZA_FORCE_SPAWN_EGG = ITEMS.register("frieza_force_scout_spawn_egg",
-        () -> new SpawnEggItem(FRIEZA_FORCE_SCOUT, 0x6E4AA8, 0xD7D5E8, new Item.Properties()));
+        () -> new SpawnEggItem(FRIEZA_FORCE_SCOUT.get(), 0x6E4AA8, 0xD7D5E8, new Item.Properties()));
     public static final RegistryObject<Item> SAIBAMAN_SPAWN_EGG = ITEMS.register("saibaman_spawn_egg",
-        () -> new SpawnEggItem(SAIBAMAN, 0x4B8A32, 0xD7C44D, new Item.Properties()));
+        () -> new SpawnEggItem(SAIBAMAN.get(), 0x4B8A32, 0xD7C44D, new Item.Properties()));
 
     private ChronicleEntities() {
     }
