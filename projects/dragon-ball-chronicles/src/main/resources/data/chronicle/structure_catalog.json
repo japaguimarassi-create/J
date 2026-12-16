@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "structures": [
+    {
+      "id": "kame_house",
+      "continuity": "classic_z",
+      "dimension": "minecraft:overworld",
+      "biome_tags": [
+        "is_beach"
+      ],
+      "footprint": [
+        24,
+        12,
+        18
+      ],
+      "style": "tropical_house",
+      "materials": [
+        "chronicle:coral_plaster",
+        "chronicle:painted_roof_red",
+        "chronicle:wood_palm"
+      ],
+      "landmarks": [
+        "pink_house",
+        "training_dock",
+        "garden"
+      ],
+      "story_hooks": [
+        "turtle_school_training",
+        "early_witness_records"
+      ]
+    },
+    {
+      "id": "capsule_corp_west_city",
+      "continuity": "classic_z",
+      "dimension": "minecraft:overworld",
+      "footprint": [
+        72,
+        28,
+        64
+      ],
+      "style": "retro_future_capsule",
+      "materials": [
+        "chronicle:capsule_white",
+        "chronicle:capsule_blue",
+        "chronicle:reinforced_glass"
+      ],
+      "landmarks": [
+        "main_dome",
+        "research_wing",
+        "vehicle_yard",
+        "gravity_room"
+      ],
+      "story_hooks": [
+        "capsule_tech_research",
+        "android_saga_archive"
+      ]
+    },
+    {
+      "id": "kami_lookout",
+      "continuity": "z",
+      "dimension": "minecraft:overworld",
+      "footprint": [
+        44,
+        18,
+        44
+      ],
+      "style": "floating_sacred_palace",
+      "materials": [
+        "chronicle:lookout_stone",
+        "chronicle:white_marble",
+        "chronicle:gold_trim"
+      ],
+      "landmarks": [
+        "central_palace",
+        "hyperbolic_time_chamber_gate",
+        "korin_route"
+      ],
+      "story_hooks": [
+        "guardian_trials",
+        "temporal_training"
+      ]
+    },
+    {
+      "id": "namekian_village",
+      "continuity": "z",
+      "dimension": "minecraft:overworld",
+      "footprint": [
+        48,
+        16,
+        48
+      ],
+      "style": "namekian_organic_architecture",
+      "materials": [
+        "chronicle:namek_stone",
+        "chronicle:green_clay",
+        "chronicle:water_crystal"
+      ],
+      "landmarks": [
+        "elder_house",
+        "healing_pool",
+        "village_huts"
+      ],
+      "story_hooks": [
+        "namekian_culture",
+        "dragon_ball_search"
+      ]
+    },
+    {
+      "id": "red_ribbon_base",
+      "continuity": "classic_z",
+      "dimension": "minecraft:overworld",
+      "footprint": [
+        56,
+        22,
+        40
+      ],
+      "style": "military_industrial",
+      "materials": [
+        "chronicle:red_ribbon_metal",
+        "chronicle:concrete_reinforced",
+        "chronicle:warning_yellow"
+      ],
+      "landmarks": [
+        "command_hall",
+        "hangar",
+        "research_lab"
+      ],
+      "story_hooks": [
+        "android_project_files",
+        "evacuation_event"
+      ]
+    },
+    {
+      "id": "beerus_temple",
+      "continuity": "super_anime",
+      "dimension": "chronicle:beerus_world",
+      "footprint": [
+        40,
+        22,
+        40
+      ],
+      "style": "divine_minimalist",
+      "materials": [
+        "chronicle:divine_sandstone",
+        "chronicle:purple_crystal",
+        "chronicle:gold_trim"
+      ],
+      "landmarks": [
+        "temple_platform",
+        "food_court",
+        "training_garden"
+      ],
+      "story_hooks": [
+        "destroyer_trials",
+        "angel_observation"
+      ]
+    }
+  ]
+}
