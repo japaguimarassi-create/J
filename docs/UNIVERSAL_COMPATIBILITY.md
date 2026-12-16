@@ -1,0 +1,86 @@
+# Universal Mod Compatibility — Adapter Authoring Guide
+
+## Purpose
+
+Arsenal Anomaly is designed to coexist with any Minecraft mod focused on combat, action, characters, creatures, transformations or supernatural abilities. This document defines how to add compatibility without making the core depend on a particular franchise.
+
+## Compatibility promise
+
+The framework has three tiers:
+
+1. **Generic detection:** living entities and standard Minecraft damage behavior work without a special integration.
+2. **Data profile:** a JSON/datapack profile teaches the mod about an entity's species, hit regions, regeneration and resistances.
+3. **Native adapter:** a small optional integration module uses the other mod's supported API for custom energy, forms, barriers, resurrection, damage rules and special deaths.
+
+A truly universal framework cannot safely guess undocumented behavior inside every mod. Unknown targets receive safe generic behavior; complete franchise fidelity requires a supported API or a maintained adapter.
+
+## Adapter responsibilities
+
+An adapter must:
+- identify its target mod using stable mod IDs and supported version ranges;
+- load only when that mod is present;
+- avoid direct references to absent classes;
+- register profiles, damage channels and optional event listeners;
+- delegate custom defense and damage resolution to the target mod's public API;
+- read or spend energy only through authorized API methods;
+- distinguish regeneration, healing, immortality, resurrection and transformation;
+- identify final death before allowing a post-death consequence;
+- expose limitations and compatibility status;
+- fail closed without disabling the base mod.
+
+## Profile resolution
+
+Priority order:
+1. Native adapter profile.
+2. Server-approved datapack override.
+3. Bundled generic profile.
+4. Safe unknown-entity profile.
+
+A profile may describe biological/supernatural/constructed taxonomy, body plan, model-region mapping, conventional damage response, armor, regeneration, fluid, damage channels, external resource requirements, death policy and optional vengeance outcome.
+
+Unknown or unverified anatomy uses one generic hit region. It must not receive guessed head, neck or heart critical zones.
+
+## Damage and energy
+
+Core damage channels are labels, not universal powers. Physical, projectile, impact, fire, cold, electric, magic, spiritual, Ki, chakra, mana and cursed energy are distinct channels. The core never creates duplicate external energy bars and never converts an unsupported channel into a bypass.
+
+## Consequence and vengeance
+
+Vengeance is opt-in per setting. Each adapter explicitly declares eligible categories, exclusions, canonical templates, generated archetypes and whether the source death is final. A Saiyan, superhero, demon, robot or cartoon character is never automatically converted into a JJK curse.
+
+## Suggested adapter package layout
+
+- `integration-<modid>/manifest.json` — target IDs, versions, API strategy and status.
+- `profiles/` — entity profiles and mappings.
+- `damage/` — channel translation and damage delegation.
+- `energy/` — resource queries and authorized costs.
+- `forms/` — transformations and form-specific profiles.
+- `death/` — final-death detection and consequence rules.
+- `tests/` — integration tests and supported-version fixtures.
+- `README.md` — setup, limitations, attribution and troubleshooting.
+
+## Required test cases
+
+- Target mod absent.
+- Target mod installed at each supported version.
+- Unsupported target version.
+- Unknown entity from target mod.
+- Standard damage, armor and immunity.
+- Custom energy present, depleted and unavailable.
+- Regeneration during active bleeding.
+- Transformation during combat.
+- Resurrection after a death event.
+- Final death and duplicate event delivery.
+- Multiplayer server/client synchronization.
+- Two adapters claiming the same entity.
+- Datapack override disabled by server policy.
+
+## Initial integration sequence
+
+1. JJK: cursed spirits, sorcerers, cursed users, cursed energy, reversed energy and canonical vengeance mapping.
+2. Dragon Ball: species, Ki, transformations, durability and regeneration.
+3. Generic fantasy/magic adapter test.
+4. Superhero/sci-fi adapter test.
+5. Community-authored profiles and adapters.
+
+The order is a development sequence, not a restriction on which mods may eventually be supported.
