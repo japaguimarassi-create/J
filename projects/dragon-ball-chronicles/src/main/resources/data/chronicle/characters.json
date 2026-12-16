@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "goku",
+      "name": "Son Goku",
+      "role": "hero",
+      "species": "saiyan",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "bulma",
+      "name": "Bulma",
+      "role": "ally",
+      "species": "human",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "krillin",
+      "name": "Kuririn",
+      "role": "ally",
+      "species": "human",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "yamcha",
+      "name": "Yamcha",
+      "role": "ally",
+      "species": "human",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "tien",
+      "name": "Tenshinhan",
+      "role": "ally",
+      "species": "human",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "roshi",
+      "name": "Mestre Kame",
+      "role": "mentor",
+      "species": "human",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "piccolo",
+      "name": "Piccolo",
+      "role": "hero",
+      "species": "namekian",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "gohan",
+      "name": "Son Gohan",
+      "role": "hero",
+      "species": "hybrid_saiyan",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "vegeta",
+      "name": "Vegeta",
+      "role": "hero",
+      "species": "saiyan",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "trunks",
+      "name": "Trunks",
+      "role": "hero",
+      "species": "hybrid_saiyan",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "goten",
+      "name": "Son Goten",
+      "role": "hero",
+      "species": "hybrid_saiyan",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "android_18",
+      "name": "Androide 18",
+      "role": "ally",
+      "species": "android",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "android_17",
+      "name": "Androide 17",
+      "role": "ally",
+      "species": "android",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "cell",
+      "name": "Cell",
+      "role": "antagonist",
+      "species": "bio_android",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "frieza",
+      "name": "Freeza",
+      "role": "antagonist",
+      "species": "frieza_race",
+      "first_world": "namek",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "king_cold",
+      "name": "Rei Cold",
+      "role": "antagonist",
+      "species": "frieza_race",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "bardock",
+      "name": "Bardock",
+      "role": "historical",
+      "species": "saiyan",
+      "first_world": "planet_vegeta",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "raditz",
+      "name": "Raditz",
+      "role": "antagonist",
+      "species": "saiyan",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "nappa",
+      "name": "Nappa",
+      "role": "antagonist",
+      "species": "saiyan",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "beerus",
+      "name": "Beerus",
+      "role": "deity",
+      "species": "destroyer",
+      "first_world": "beerus_world",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "whis",
+      "name": "Whis",
+      "role": "mentor",
+      "species": "angel",
+      "first_world": "beerus_world",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "zeno",
+      "name": "Zen-oh",
+      "role": "deity",
+      "species": "omni_king",
+      "first_world": "zeno_palace",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "broly",
+      "name": "Broly",
+      "role": "hero",
+      "species": "saiyan",
+      "first_world": "vampa",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "jaco",
+      "name": "Jaco",
+      "role": "ally",
+      "species": "galactic_patrol",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "moro",
+      "name": "Moro",
+      "role": "antagonist",
+      "species": "sorcerer",
+      "first_world": "new_namek",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "granolah",
+      "name": "Granolah",
+      "role": "ally",
+      "species": "cerelian",
+      "first_world": "cereal",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "gas",
+      "name": "Gas",
+      "role": "antagonist",
+      "species": "heeter",
+      "first_world": "cereal",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "gamma_1",
+      "name": "Gamma 1",
+      "role": "ally",
+      "species": "android",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "gamma_2",
+      "name": "Gamma 2",
+      "role": "ally",
+      "species": "android",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "dende",
+      "name": "Dende",
+      "role": "ally",
+      "species": "namekian",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "majin_buu",
+      "name": "Majin Boo",
+      "role": "ally",
+      "species": "majin",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "supreme_kai",
+      "name": "Kaiohshin",
+      "role": "deity",
+      "species": "kai",
+      "first_world": "sacred_world",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "cabba",
+      "name": "Cabba",
+      "role": "ally",
+      "species": "saiyan",
+      "first_world": "universe_6",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "hit",
+      "name": "Hit",
+      "role": "rival",
+      "species": "assassin",
+      "first_world": "universe_6",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "jiren",
+      "name": "Jiren",
+      "role": "rival",
+      "species": "pride_trooper",
+      "first_world": "universe_11",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "toppo",
+      "name": "Toppo",
+      "role": "rival",
+      "species": "pride_trooper",
+      "first_world": "universe_11",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "caulifla",
+      "name": "Caulifla",
+      "role": "ally",
+      "species": "saiyan",
+      "first_world": "universe_6",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "kale",
+      "name": "Kale",
+      "role": "ally",
+      "species": "saiyan",
+      "first_world": "universe_6",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "zamasu",
+      "name": "Zamasu",
+      "role": "antagonist",
+      "species": "kai",
+      "first_world": "future_timeline",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "goku_black",
+      "name": "Goku Black",
+      "role": "antagonist",
+      "species": "kai_saiyan",
+      "first_world": "future_timeline",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "pilaf",
+      "name": "Imperador Pilaf",
+      "role": "antagonist",
+      "species": "earthling",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "mai",
+      "name": "Mai",
+      "role": "ally",
+      "species": "human",
+      "first_world": "earth",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "glorio",
+      "name": "Glorio",
+      "role": "ally",
+      "species": "demon",
+      "first_world": "demon_realm",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "panzy",
+      "name": "Panzy",
+      "role": "ally",
+      "species": "demon",
+      "first_world": "demon_realm",
+      "status": "profile_data_only"
+    },
+    {
+      "id": "gomah",
+      "name": "Rei Gomah",
+      "role": "antagonist",
+      "species": "demon",
+      "first_world": "demon_realm",
+      "status": "profile_data_only"
+    }
+  ]
+}
