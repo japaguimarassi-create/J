@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "base",
+      "name": "Base",
+      "requirement": "all",
+      "multiplier": 1,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "ozaru",
+      "name": "Oozaru",
+      "requirement": "saiyan_tail",
+      "multiplier": 10,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "kaioken",
+      "name": "Kaioken",
+      "requirement": "trained",
+      "multiplier": 2,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "super_saiyan",
+      "name": "Super Saiyajin",
+      "requirement": "saiyan",
+      "multiplier": 50,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "super_saiyan_2",
+      "name": "Super Saiyajin 2",
+      "requirement": "saiyan",
+      "multiplier": 100,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "super_saiyan_3",
+      "name": "Super Saiyajin 3",
+      "requirement": "saiyan",
+      "multiplier": 400,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "golden_ozaru",
+      "name": "Oozaru Dourado",
+      "requirement": "saiyan_tail",
+      "multiplier": 500,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "super_saiyan_4",
+      "name": "Super Saiyajin 4",
+      "requirement": "gt_saiyan",
+      "multiplier": 4000,
+      "continuity": "branch_specific"
+    },
+    {
+      "id": "super_saiyan_god",
+      "name": "Super Saiyajin God",
+      "requirement": "saiyan_god_ritual",
+      "multiplier": 500,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "super_saiyan_blue",
+      "name": "Super Saiyajin Blue",
+      "requirement": "saiyan_god_ki",
+      "multiplier": 1000,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "blue_evolution",
+      "name": "Blue Evolution",
+      "requirement": "saiyan_god_ki",
+      "multiplier": 1500,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "ultra_instinct_sign",
+      "name": "Instinto Superior Sinal",
+      "requirement": "divine_training",
+      "multiplier": 2000,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "ultra_instinct",
+      "name": "Instinto Superior Completo",
+      "requirement": "divine_training",
+      "multiplier": 5000,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "ultra_ego",
+      "name": "Ultra Ego",
+      "requirement": "destroyer_training",
+      "multiplier": 5000,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "potential_unleashed",
+      "name": "Potencial Despertado",
+      "requirement": "potential_ritual",
+      "multiplier": 300,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "orange",
+      "name": "Orange Piccolo",
+      "requirement": "namekian_potential",
+      "multiplier": 1000,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "beast",
+      "name": "Gohan Beast",
+      "requirement": "hybrid_potential",
+      "multiplier": 3000,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "golden",
+      "name": "Forma Dourada",
+      "requirement": "frieza_race",
+      "multiplier": 1000,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "black_frieza",
+      "name": "Black Freeza",
+      "requirement": "frieza_race_manga",
+      "multiplier": 5000,
+      "continuity": "branch_specific"
+    },
+    {
+      "id": "legendary_super_saiyan",
+      "name": "Lendário",
+      "requirement": "saiyan_mutant",
+      "multiplier": 1000,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "super_saiyan_rose",
+      "name": "Super Saiyajin Rosé",
+      "requirement": "divine_saiyan",
+      "multiplier": 1000,
+      "continuity": "shared_mechanics"
+    },
+    {
+      "id": "super_saiyan_4_limit_breaker",
+      "name": "SSJ4 Limit Breaker",
+      "requirement": "gt_branch",
+      "multiplier": 6000,
+      "continuity": "branch_specific"
+    }
+  ]
+}
