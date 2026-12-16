@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "pilaf_mech",
+      "name": "Máquina de Pilaf",
+      "chapter": "classic_pilaf",
+      "difficulty": "low",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "general_blue",
+      "name": "General Blue",
+      "chapter": "classic_red_ribbon",
+      "difficulty": "mid",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "tao",
+      "name": "Tao Pai Pai",
+      "chapter": "classic_red_ribbon",
+      "difficulty": "high",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "piccolo_daimaoh",
+      "name": "Piccolo Daimaoh",
+      "chapter": "classic_king_piccolo",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "raditz",
+      "name": "Raditz",
+      "chapter": "z_saiyan",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "nappa",
+      "name": "Nappa",
+      "chapter": "z_saiyan",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "vegeta_saiyan",
+      "name": "Vegeta",
+      "chapter": "z_saiyan",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "recoome",
+      "name": "Recoome",
+      "chapter": "z_namek",
+      "difficulty": "elite",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "captain_ginyu",
+      "name": "Capitão Ginyu",
+      "chapter": "z_namek",
+      "difficulty": "elite",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "frieza_final",
+      "name": "Freeza",
+      "chapter": "z_namek",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "android_19",
+      "name": "Androide 19",
+      "chapter": "z_androids",
+      "difficulty": "elite",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "android_20",
+      "name": "Dr. Gero",
+      "chapter": "z_androids",
+      "difficulty": "elite",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "cell_perfect",
+      "name": "Cell Perfeito",
+      "chapter": "z_cell",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "super_buu",
+      "name": "Super Boo",
+      "chapter": "z_buu",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "kid_buu",
+      "name": "Kid Boo",
+      "chapter": "z_buu",
+      "difficulty": "final_boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "beerus",
+      "name": "Beerus",
+      "chapter": "super_battle_of_gods",
+      "difficulty": "story_boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "golden_frieza",
+      "name": "Golden Freeza",
+      "chapter": "super_golden_frieza",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "hit",
+      "name": "Hit",
+      "chapter": "super_universe_6",
+      "difficulty": "rival",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "zamasu_fused",
+      "name": "Zamasu Fundido",
+      "chapter": "super_future_trunks",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "jiren",
+      "name": "Jiren",
+      "chapter": "super_tournament_power",
+      "difficulty": "rival",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "broly",
+      "name": "Broly",
+      "chapter": "super_broly",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "moro",
+      "name": "Moro",
+      "chapter": "manga_moro",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "gas",
+      "name": "Gas",
+      "chapter": "manga_granolah",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "cell_max",
+      "name": "Cell Max",
+      "chapter": "super_hero",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "gomah",
+      "name": "Gomah",
+      "chapter": "daima",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "baby",
+      "name": "Baby",
+      "chapter": "gt_baby",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "super_17",
+      "name": "Super 17",
+      "chapter": "gt_super_17",
+      "difficulty": "boss",
+      "story_outcome": "fixed_observer_support"
+    },
+    {
+      "id": "omega_shenron",
+      "name": "Omega Shenlong",
+      "chapter": "gt_shadow_dragons",
+      "difficulty": "final_boss",
+      "story_outcome": "fixed_observer_support"
+    }
+  ]
+}
