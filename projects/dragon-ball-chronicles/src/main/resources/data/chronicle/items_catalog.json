@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "chronicle_journal",
+      "type": "utility",
+      "stack": 1,
+      "description": "Records chapters, evidence, and witnessed events."
+    },
+    {
+      "id": "witness_seal",
+      "type": "summon",
+      "stack": 16,
+      "description": "Summons the Chronicle Witness."
+    },
+    {
+      "id": "dragon_radar",
+      "type": "tracking",
+      "stack": 1,
+      "description": "Tracks nearby Dragon Ball signatures."
+    },
+    {
+      "id": "senzu_bean",
+      "type": "consumable",
+      "stack": 16,
+      "description": "Restores health and Ki."
+    },
+    {
+      "id": "ki_crystal",
+      "type": "material",
+      "stack": 64,
+      "description": "Crafting and training resource."
+    },
+    {
+      "id": "dragon_ball_1",
+      "type": "quest_artifact",
+      "stack": 1,
+      "description": "One-star Dragon Ball."
+    },
+    {
+      "id": "dragon_ball_2",
+      "type": "quest_artifact",
+      "stack": 1,
+      "description": "Two-star Dragon Ball."
+    },
+    {
+      "id": "dragon_ball_3",
+      "type": "quest_artifact",
+      "stack": 1,
+      "description": "Three-star Dragon Ball."
+    },
+    {
+      "id": "dragon_ball_4",
+      "type": "quest_artifact",
+      "stack": 1,
+      "description": "Four-star Dragon Ball."
+    },
+    {
+      "id": "dragon_ball_5",
+      "type": "quest_artifact",
+      "stack": 1,
+      "description": "Five-star Dragon Ball."
+    },
+    {
+      "id": "dragon_ball_6",
+      "type": "quest_artifact",
+      "stack": 1,
+      "description": "Six-star Dragon Ball."
+    },
+    {
+      "id": "dragon_ball_7",
+      "type": "quest_artifact",
+      "stack": 1,
+      "description": "Seven-star Dragon Ball."
+    }
+  ]
+}
