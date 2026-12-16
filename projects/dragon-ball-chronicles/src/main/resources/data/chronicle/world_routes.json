@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "routes": [
+    {
+      "from": "earth",
+      "to": "moon",
+      "unlock": "rocket_or_flight",
+      "travel": "space_transition"
+    },
+    {
+      "from": "earth",
+      "to": "namek",
+      "unlock": "story_z_namek",
+      "travel": "spaceship"
+    },
+    {
+      "from": "earth",
+      "to": "king_kai_planet",
+      "unlock": "afterlife_permission",
+      "travel": "snake_way"
+    },
+    {
+      "from": "earth",
+      "to": "yardrat",
+      "unlock": "super_manga_or_training",
+      "travel": "spaceship"
+    },
+    {
+      "from": "earth",
+      "to": "beerus_world",
+      "unlock": "whis_invitation",
+      "travel": "divine_transport"
+    },
+    {
+      "from": "earth",
+      "to": "vampa",
+      "unlock": "broly_story",
+      "travel": "spaceship"
+    },
+    {
+      "from": "earth",
+      "to": "cereal",
+      "unlock": "granolah_story",
+      "travel": "spaceship"
+    },
+    {
+      "from": "earth",
+      "to": "demon_realm",
+      "unlock": "daima_branch",
+      "travel": "demon_portal"
+    },
+    {
+      "from": "earth",
+      "to": "zeno_palace",
+      "unlock": "tournament_of_power_story",
+      "travel": "divine_transport"
+    },
+    {
+      "from": "earth",
+      "to": "hyperbolic_time_chamber",
+      "unlock": "lookout_access",
+      "travel": "portal"
+    }
+  ],
+  "rules": {
+    "dimension_separation": true,
+    "branch_travel_requires_confirmation": true,
+    "world_state_persists": true
+  }
+}
