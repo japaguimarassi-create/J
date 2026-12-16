@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "earth",
+      "name": "Terra",
+      "kind": "planet",
+      "unlock": "main_hub"
+    },
+    {
+      "id": "moon",
+      "name": "Lua",
+      "kind": "satellite",
+      "unlock": "classic"
+    },
+    {
+      "id": "planet_vegeta",
+      "name": "Planeta Vegeta",
+      "kind": "planet",
+      "unlock": "historical"
+    },
+    {
+      "id": "namek",
+      "name": "Namekusei",
+      "kind": "planet",
+      "unlock": "major_saga"
+    },
+    {
+      "id": "new_namek",
+      "name": "Novo Namekusei",
+      "kind": "planet",
+      "unlock": "moro_saga"
+    },
+    {
+      "id": "king_kai_planet",
+      "name": "Planeta do Senhor Kaioh",
+      "kind": "afterlife",
+      "unlock": "training"
+    },
+    {
+      "id": "sacred_world",
+      "name": "Planeta Sagrado dos Kaiohshins",
+      "kind": "divine_world",
+      "unlock": "divine_training"
+    },
+    {
+      "id": "beerus_world",
+      "name": "Planeta de Beerus",
+      "kind": "divine_world",
+      "unlock": "divine_training"
+    },
+    {
+      "id": "vampa",
+      "name": "Vampa",
+      "kind": "planet",
+      "unlock": "broly_saga"
+    },
+    {
+      "id": "cereal",
+      "name": "Cereal",
+      "kind": "planet",
+      "unlock": "manga_saga"
+    },
+    {
+      "id": "yardrat",
+      "name": "Yardrat",
+      "kind": "planet",
+      "unlock": "technique_training"
+    },
+    {
+      "id": "demon_realm",
+      "name": "Reino dos Demônios",
+      "kind": "dimension",
+      "unlock": "daima_branch"
+    },
+    {
+      "id": "zeno_palace",
+      "name": "Palácio de Zen-oh",
+      "kind": "dimension",
+      "unlock": "super_branch"
+    },
+    {
+      "id": "hyperbolic_time_chamber",
+      "name": "Sala do Tempo",
+      "kind": "pocket_dimension",
+      "unlock": "training"
+    },
+    {
+      "id": "lookout",
+      "name": "Templo de Kami",
+      "kind": "structure",
+      "unlock": "earth_hub"
+    },
+    {
+      "id": "karin_tower",
+      "name": "Torre de Karin",
+      "kind": "structure",
+      "unlock": "earth_hub"
+    }
+  ]
+}
