@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "id": "martial_artist",
+      "ai": "melee_combo_counter",
+      "guard": true,
+      "dodge": true,
+      "ki_usage": "balanced"
+    },
+    {
+      "id": "ki_specialist",
+      "ai": "ranged_charge_release",
+      "guard": true,
+      "dodge": true,
+      "ki_usage": "high"
+    },
+    {
+      "id": "bruiser",
+      "ai": "pressure_heavy_attacks",
+      "guard": true,
+      "dodge": false,
+      "ki_usage": "low"
+    },
+    {
+      "id": "speed_assassin",
+      "ai": "teleport_flank",
+      "guard": false,
+      "dodge": true,
+      "ki_usage": "medium"
+    },
+    {
+      "id": "boss_scripted",
+      "ai": "phase_director",
+      "guard": true,
+      "dodge": true,
+      "ki_usage": "adaptive"
+    }
+  ],
+  "combat_rules": {
+    "observer_damage_to_canon_cast": "disabled",
+    "boss_phase_transitions": "health_and_story_flags",
+    "civilian_damage": "avoid_and_rescue",
+    "flight_energy_drain_per_second": 1,
+    "guard_stamina_drain": 0.8,
+    "perfect_dodge_window_ticks": 4
+  }
+}
