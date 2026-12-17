@@ -1,0 +1,31 @@
+name: HostHere checks
+
+on:
+  push:
+    branches:
+      - hosthere-chatbot-rebuild
+    paths:
+      - "hosthere/**"
+      - ".github/workflows/hosthere-check.yml"
+  pull_request:
+    paths:
+      - "hosthere/**"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        working-directory: hosthere
+        run: npm run check
+      - name: Check required files
+        run: |
+          test -s hosthere/index.html
+          test -s hosthere/styles.css
+          test -s hosthere/app.js
+          test -s hosthere/api/chat.js
+          test -s hosthere/vercel.json
