@@ -6,6 +6,7 @@ import com.japaguimarassi.arsenalanomaly.injury.InjuryRules;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryStorage;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -149,6 +151,13 @@ public final class WeaponItem extends Item {
         player.getCooldowns().addCooldown(this, spec.cooldownTicks());
         level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
                 SoundSource.PLAYERS, 0.8F, 0.75F + (float) (spec.damage() / 30.0));
+        if (level instanceof ServerLevel serverLevel) {
+            Vec3 muzzle = player.getEyePosition().add(player.getLookAngle().scale(0.45));
+            serverLevel.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z,
+                    2, 0.025, 0.025, 0.025, 0.005);
+            serverLevel.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z,
+                    1, 0.015, 0.015, 0.015, 0.002);
+        }
 
         int armTrauma = Math.max(
                 Math.max(InjuryStorage.woundLevel(player, BodyRegion.LEFT_ARM),
@@ -234,5 +243,9 @@ public final class WeaponItem extends Item {
         LivingEntity hitTarget = target;
         InjuryEvents.withWeaponImpact(hitTarget, region,
                 () -> hitTarget.hurt(player.damageSources().playerAttack(player), (float) damage));
+        if (level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.CRIT, impactPosition.x, impactPosition.y, impactPosition.z,
+                    3, 0.06, 0.06, 0.06, 0.02);
+        }
     }
 }
