@@ -139,16 +139,39 @@ public final class InjuryRules {
     }
 
     public static BodyRegion resolveRegion(double normalizedHeight, boolean hasHumanoidAnatomy) {
+        return resolveRegion(normalizedHeight, -1.0, hasHumanoidAnatomy);
+    }
+
+    public static BodyRegion resolveRegion(
+            double normalizedHeight,
+            double normalizedLateral,
+            boolean hasHumanoidAnatomy
+    ) {
         if (!hasHumanoidAnatomy || !Double.isFinite(normalizedHeight)) {
             return BodyRegion.GENERIC;
         }
 
         double height = Math.max(0.0, Math.min(1.0, normalizedHeight));
+        double lateral = Double.isFinite(normalizedLateral)
+                ? Math.max(-1.0, Math.min(1.0, normalizedLateral))
+                : 0.0;
+        boolean left = lateral < 0.0;
+        boolean outerSide = Math.abs(lateral) >= 0.58;
+
         if (height >= 0.86) return BodyRegion.HEAD;
-        if (height >= 0.64) return BodyRegion.CHEST;
-        if (height >= 0.46) return BodyRegion.ABDOMEN;
+        if (height >= 0.64) {
+            if (outerSide) return left ? BodyRegion.LEFT_ARM : BodyRegion.RIGHT_ARM;
+            return BodyRegion.CHEST;
+        }
+        if (height >= 0.46) {
+            if (outerSide && Math.abs(lateral) >= 0.76) {
+                return left ? BodyRegion.LEFT_ARM : BodyRegion.RIGHT_ARM;
+            }
+            return BodyRegion.ABDOMEN;
+        }
         if (height >= 0.34) return BodyRegion.PELVIS;
-        if (height >= 0.12) return BodyRegion.LEFT_LEG;
-        return BodyRegion.LEFT_FOOT;
+        if (height >= 0.23) return left ? BodyRegion.LEFT_THIGH : BodyRegion.RIGHT_THIGH;
+        if (height >= 0.12) return left ? BodyRegion.LEFT_LEG : BodyRegion.RIGHT_LEG;
+        return left ? BodyRegion.LEFT_FOOT : BodyRegion.RIGHT_FOOT;
     }
 }
