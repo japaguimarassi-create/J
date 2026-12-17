@@ -1,4 +1,4 @@
-name: MORSE-256 Advanced 5000x25
+name: MORSE-256 Advanced 5000x250
 
 on:
   workflow_run:
