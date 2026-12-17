@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from .advanced_benchmark import QUESTION_COUNT, VARIANT_COUNT, Task, build_epoch_tasks
+from .advanced_benchmark import QUESTION_COUNT, ROUND_COUNT, VARIANT_COUNT, Task, build_epoch_tasks
 from .model import Morse256
 from .train import sequence_for
 
@@ -25,7 +25,7 @@ def save_checkpoint(path, model, optimizer, epoch, cursor, step, seed, started_t
         "step": step,
         "seed": seed,
         "started_total_seconds": started_total,
-        "stage": "advanced-5000x250",
+        "stage": "advanced-5000x25-250rounds",
     }, path)
 
 
@@ -53,7 +53,7 @@ def append_manifest(path: Path, epoch: int, tasks: list[Task]):
     with path.open("a", encoding="utf-8") as handle:
         for task in tasks:
             handle.write(json.dumps({
-                "epoch": epoch + 1,
+                "round": epoch + 1,
                 "question_id": task.question_id,
                 "variant": task.variant,
                 "domain": task.domain,
@@ -85,7 +85,7 @@ def train(args):
         step = int(saved.get("step", 0))
         args.seed = int(saved.get("seed", args.seed))
         started_total = float(saved.get("started_total_seconds", 0.0))
-        print(json.dumps({"status": "resumed", "epoch": epoch + 1, "cursor": cursor, "step": step}), flush=True)
+        print(json.dumps({"status": "resumed", "round": epoch + 1, "cursor": cursor, "step": step}), flush=True)
     elif initial_path.exists():
         saved = torch.load(initial_path, map_location=device, weights_only=False)
         model.load_state_dict(saved["model"])
@@ -103,7 +103,7 @@ def train(args):
     run_started = time.monotonic()
     local_steps = 0
 
-    while epoch < VARIANT_COUNT and time.monotonic() < deadline:
+    while epoch < ROUND_COUNT and time.monotonic() < deadline:
         tasks = build_epoch_tasks(args.seed, epoch, QUESTION_COUNT)
         if cursor == 0:
             append_manifest(manifest_path, epoch, tasks)
@@ -135,7 +135,7 @@ def train(args):
                 report = evaluate(model, validation_tasks, device)
                 row = {
                     "stage": "advanced-5000x25",
-                    "epoch": epoch + 1,
+                    "round": epoch + 1,
                     "cursor": cursor,
                     "step": step,
                     "training_question_id": task.question_id,
@@ -157,7 +157,7 @@ def train(args):
         else:
             break
 
-    complete = epoch >= VARIANT_COUNT
+    complete = epoch >= ROUND_COUNT
     total_presentations = epoch * QUESTION_COUNT + cursor
     status = {
         "stage": "advanced-5000x25",
@@ -165,8 +165,9 @@ def train(args):
         "seed": args.seed,
         "questions_per_epoch": QUESTION_COUNT,
         "variants_per_question": VARIANT_COUNT,
-        "total_variant_presentations": QUESTION_COUNT * VARIANT_COUNT,
-        "completed_epochs": epoch,
+        "total_rounds": ROUND_COUNT,
+        "total_question_presentations": QUESTION_COUNT * ROUND_COUNT,
+        "completed_rounds": epoch,
         "cursor_in_current_epoch": cursor,
         "presentations_completed": total_presentations,
         "optimizer_steps": step,
