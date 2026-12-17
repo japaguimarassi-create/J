@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -57,7 +58,7 @@ def validate_teacher_report(path: Path | None = None) -> dict[str, Any]:
         return {"valid": False, "reason": "Model version and evaluation metadata are required."}
 
     actual_artifact_hash = sha256_file(artifact_path)
-    if not hashlib.compare_digest(actual_artifact_hash, fingerprint.lower()):
+    if not hmac.compare_digest(actual_artifact_hash, fingerprint.lower()):
         return {"valid": False, "reason": "The supplied teacher artifact does not match its reported SHA-256 fingerprint."}
 
     actual_report_hash = report.get("report_sha256")
