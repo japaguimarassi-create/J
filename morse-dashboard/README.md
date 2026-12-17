@@ -18,3 +18,5 @@ The site is static and designed for GitHub Pages. It does not require a continuo
 The public GitHub REST API is read directly by the browser. Refreshing is rate-limited to reduce anonymous API usage. Training data files are downloaded from the Actions artifact page and imported locally; they are not uploaded. The dashboard does not fabricate training progress: without a stage-two status file, advanced rounds remain unconfirmed. The branch currently has a main training workflow and an advanced benchmark-check workflow; a successful benchmark check is not a stage-two training run.
 
 Loss, reward, and token accuracy are diagnostic metrics, not proof of general reasoning ability. Checkpoints are binary model/optimizer states and cannot be previewed as text.
+
+The Pages deployment workflow is kept on the repository default branch so GitHub Pages deployment permissions remain compatible with the existing Pages environment. The dashboard source code and monitoring logic remain on this MORSE-256 training branch. After the dashboard checks pass, that workflow publishes this folder under `/morse-dashboard/` while retaining the existing PyRunner site at the root.
