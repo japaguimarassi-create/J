@@ -17,6 +17,7 @@ public final class ArsenalAnomaly {
     public ArsenalAnomaly() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModItems.ITEMS.register(modBus);
+        modBus.addListener(ModItems::addToCreativeTab);
         ProfileRegistry.registerDefaults();
         MinecraftForge.EVENT_BUS.register(new com.japaguimarassi.arsenalanomaly.injury.InjuryEvents());
         LOGGER.info("Arsenal Anomaly initialized");
