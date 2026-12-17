@@ -24,6 +24,9 @@ public final class ProfileRegistry {
         registerVanillaHumanoid("vindicator");
         registerVanillaHumanoid("evoker");
         registerVanillaHumanoid("illusioner");
+        EntityProfile arsenalHuman = new EntityProfile("arsenalanomaly:human_faction_npc", true, true, 0.0);
+        register(new ResourceLocation("arsenalanomaly", "bandit"), arsenalHuman);
+        register(new ResourceLocation("arsenalanomaly", "police"), arsenalHuman);
     }
 
     private static void registerVanillaHumanoid(String path) {
