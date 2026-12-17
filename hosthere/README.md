@@ -15,8 +15,9 @@ HostHere is a mobile-first AI website creation assistant.
 
 1. Import this GitHub repository into Vercel.
 2. Set the project Root Directory to `hosthere`.
-3. Add the environment variable `OPENROUTER_API_KEY` in Project Settings → Environment Variables.
-4. Deploy.
+3. Add `OPENROUTER_API_KEY` in Project Settings → Environment Variables.
+4. Optionally set `HOSTHERE_ALLOWED_ORIGIN=https://hosthere.usegreat.site` (this is the default) or the exact frontend origin.
+5. Deploy.
 
 The API key is used only by the serverless function and is never shipped to the browser.
 
@@ -32,7 +33,7 @@ The static frontend files are `index.html`, `styles.css`, and `app.js`. To embed
 <script>window.HOSTHERE_API_URL = "https://YOUR-VERCEL-DOMAIN.vercel.app/api/chat";</script>
 ```
 
-The backend must remain deployed separately because a static GreatPages page cannot safely store the OpenRouter API key.
+The backend must remain deployed separately because a static GreatPages page cannot safely store the OpenRouter API key. The API enables CORS for the configured origin and Vercel preview/production domains.
 
 ## Supported attachments
 
