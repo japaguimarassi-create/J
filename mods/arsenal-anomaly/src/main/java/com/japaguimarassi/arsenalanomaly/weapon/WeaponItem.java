@@ -61,6 +61,7 @@ public final class WeaponItem extends Item {
                 + " | Range: " + String.format(java.util.Locale.ROOT, "%.0f", spec.range())));
         tooltip.add(Component.literal("Ammunition: " + spec.ammunitionType().name()));
         tooltip.add(Component.literal("Spread: " + String.format(java.util.Locale.ROOT, "%.2f", spec.spreadDegrees()) + "°"));
+        tooltip.add(Component.literal("Recoil: " + String.format(java.util.Locale.ROOT, "%.2f", stack.getOrCreateTag().getDouble(RECOIL_TAG)) + "°"));
         if (spec.pellets() > 1) {
             tooltip.add(Component.literal("Pellets: " + spec.pellets()));
         }
@@ -103,6 +104,20 @@ public final class WeaponItem extends Item {
         player.sendSystemMessage(Component.literal("Loaded " + (loaded + added) + "/" + spec.magazineSize() + " rounds."));
     }
 
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(stack, level, entity, slot, selected);
+        if (level.isClientSide || !stack.hasTag()) {
+            return;
+        }
+        double recoil = stack.getOrCreateTag().getDouble(RECOIL_TAG);
+        if (recoil <= 0.06) {
+            stack.getOrCreateTag().remove(RECOIL_TAG);
+        } else {
+            stack.getOrCreateTag().putDouble(RECOIL_TAG, recoil - 0.06);
+        }
+    }
+
     private static Vec3 applySpread(Vec3 direction, double spreadDegrees, Player player) {
         Vec3 forward = direction.normalize();
         if (spreadDegrees <= 0.0) {
@@ -140,7 +155,16 @@ public final class WeaponItem extends Item {
                 Math.max(InjuryStorage.woundLevel(player, BodyRegion.LEFT_HAND),
                         InjuryStorage.woundLevel(player, BodyRegion.RIGHT_HAND))
         );
-        double effectiveSpread = Math.min(15.0, spec.spreadDegrees() + armTrauma * 0.35);
+        double recoil = Math.max(0.0, Math.min(5.0, weapon.getOrCreateTag().getDouble(RECOIL_TAG)));
+        double movementSpread = player.getDeltaMovement().horizontalDistanceSqr() > 0.0036 ? 0.8 : 0.0;
+        double sprintSpread = player.isSprinting() ? 1.2 : 0.0;
+        double airSpread = player.onGround() ? 0.0 : 0.6;
+        double effectiveSpread = Math.min(
+                15.0,
+                spec.spreadDegrees() + armTrauma * 0.35 + recoil + movementSpread + sprintSpread + airSpread
+        );
+        weapon.getOrCreateTag().putDouble(RECOIL_TAG,
+                Math.min(5.0, recoil + 0.25 + spec.spreadDegrees() * 0.04));
         double pelletDamage = spec.damage() / spec.pellets();
         Vec3 start = player.getEyePosition();
 
