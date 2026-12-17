@@ -18,8 +18,8 @@ class MorseTests(unittest.TestCase):
         families = {}
         for task in tasks:
             families[task.family] = families.get(task.family, 0) + 1
-        self.assertEqual(len(tasks), 400)
-        self.assertEqual(len(families), 16)
+        self.assertEqual(len(tasks), 500)
+        self.assertEqual(len(families), 20)
         self.assertTrue(all(count == 25 for count in families.values()))
 
     def test_task_ids_are_unique(self):
