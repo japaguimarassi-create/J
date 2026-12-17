@@ -31,6 +31,7 @@ public final class InjuryRecoveryEvents {
 
         InjurySnapshot recovered = InjuryRules.recover(current, ArsenalConfig.BED_RECOVERY_BLOOD.get());
         InjuryStorage.write(player, recovered);
+        InjuryStorage.clearWounds(player);
         clearDownedEffects(player);
         player.setHealth(Math.max(1.0F, player.getHealth()));
         player.setDeltaMovement(0.0, 0.0, 0.0);
