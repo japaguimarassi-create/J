@@ -2,15 +2,14 @@ package com.japaguimarassi.arsenalanomaly.client;
 
 import com.japaguimarassi.arsenalanomaly.ArsenalAnomaly;
 import com.japaguimarassi.arsenalanomaly.entity.ArsenalNpc;
+import com.japaguimarassi.arsenalanomaly.entity.Faction;
 import com.japaguimarassi.arsenalanomaly.entity.ModEntities;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
-import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -26,13 +25,18 @@ public final class ArsenalNpcRenderers {
     }
 
     private static final class ArsenalNpcRenderer extends HumanoidMobRenderer<ArsenalNpc, PlayerModel<ArsenalNpc>> {
+        private static final ResourceLocation BANDIT_TEXTURE =
+                new ResourceLocation(ArsenalAnomaly.MOD_ID, "textures/entity/bandit.png");
+        private static final ResourceLocation POLICE_TEXTURE =
+                new ResourceLocation(ArsenalAnomaly.MOD_ID, "textures/entity/police.png");
+
         private ArsenalNpcRenderer(EntityRendererProvider.Context context) {
             super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
         }
 
         @Override
         public ResourceLocation getTextureLocation(ArsenalNpc entity) {
-            return DefaultPlayerSkin.getDefaultSkin(entity.getUUID());
+            return entity.getFaction() == Faction.BANDIT ? BANDIT_TEXTURE : POLICE_TEXTURE;
         }
     }
 }
