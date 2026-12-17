@@ -62,6 +62,10 @@ def append_manifest(path: Path, epoch: int, tasks: list[Task]):
 
 
 def train(args):
+    if not 0 < args.hours <= 5.4:
+        raise ValueError("--hours must be greater than 0 and no more than 5.4")
+    if args.validation_tasks < 1 or args.save_every < 1 or args.eval_every < 1:
+        raise ValueError("validation-tasks, save-every, and eval-every must be positive")
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
