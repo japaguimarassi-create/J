@@ -3,6 +3,7 @@ package com.japaguimarassi.arsenalanomaly.weapon;
 import com.japaguimarassi.arsenalanomaly.injury.BodyRegion;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryEvents;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryRules;
+import com.japaguimarassi.arsenalanomaly.injury.InjuryStorage;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import net.minecraft.network.chat.Component;
@@ -131,7 +132,14 @@ public final class WeaponItem extends Item {
                 SoundSource.PLAYERS, 0.8F, 0.75F + (float) (spec.damage() / 30.0));
 
         Vec3 start = player.getEyePosition();
-        Vec3 direction = applySpread(player.getLookAngle(), spec.spreadDegrees(), player);
+        int armTrauma = Math.max(
+                Math.max(InjuryStorage.woundLevel(player, BodyRegion.LEFT_ARM),
+                        InjuryStorage.woundLevel(player, BodyRegion.RIGHT_ARM)),
+                Math.max(InjuryStorage.woundLevel(player, BodyRegion.LEFT_HAND),
+                        InjuryStorage.woundLevel(player, BodyRegion.RIGHT_HAND))
+        );
+        double effectiveSpread = Math.min(15.0, spec.spreadDegrees() + armTrauma * 0.35);
+        Vec3 direction = applySpread(player.getLookAngle(), effectiveSpread, player);
         Vec3 end = start.add(direction.scale(spec.range()));
         BlockHitResult blockHit = level.clip(new ClipContext(
                 start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player
@@ -167,7 +175,17 @@ public final class WeaponItem extends Item {
         if (target != null && impactPosition != null) {
             EntityProfile profile = ProfileRegistry.resolve(target);
             double normalizedHeight = (impactPosition.y - target.getY()) / Math.max(target.getBbHeight(), 0.001);
-            BodyRegion region = InjuryRules.resolveRegion(normalizedHeight, profile.humanoidAnatomy());
+            Vec3 localRight = target.getLookAngle().cross(new Vec3(0.0, 1.0, 0.0));
+            if (localRight.lengthSqr() < 0.0001) {
+                localRight = new Vec3(1.0, 0.0, 0.0);
+            } else {
+                localRight = localRight.normalize();
+            }
+            double normalizedLateral = impactPosition.subtract(target.getBoundingBox().getCenter())
+                    .dot(localRight) / Math.max(target.getBbWidth() * 0.5, 0.001);
+            BodyRegion region = InjuryRules.resolveRegion(
+                    normalizedHeight, normalizedLateral, profile.humanoidAnatomy()
+            );
             LivingEntity hitTarget = target;
             InjuryEvents.withWeaponImpact(hitTarget, region,
                     () -> hitTarget.hurt(player.damageSources().playerAttack(player), (float) spec.damage()));
