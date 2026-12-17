@@ -27,7 +27,7 @@ public final class VengeanceReloadListener extends SimpleJsonResourceReloadListe
     ) {
         Map<ResourceLocation, VengeanceRule> loaded = new HashMap<>();
         resources.entrySet().stream()
-                .sorted(Map.Entry.comparingByKey(Comparator.comparing(ResourceLocation::toString)))
+                .sorted(Comparator.comparing(entry -> entry.getKey().toString()))
                 .forEach(entry -> {
                     try {
                         JsonObject json = GsonHelper.convertToJsonObject(entry.getValue(), "vengeance profile");
