@@ -1,7 +1,7 @@
 # Arsenal Anomaly — Research & Architecture Foundation
 
-> Status: planning-only scaffold. No Java, assets, binaries, generated models or gameplay code are included in this branch.
-> Target baseline: Minecraft Java 1.20.1 / Forge, pending confirmation before implementation.
+> Status: first executable Forge foundation is now under `mods/arsenal-anomaly`. It includes 12 registered firearm items, original pixel-art icons, ammunition, basic hitscan use, injury state/persistence and explicit vanilla entity profiles. NPCs, full recovery and franchise adapters remain planned.
+> Target baseline: Minecraft Java 1.20.1 / Forge 47.4.26 / Java 17.
 
 ## 1. Product definition
 
@@ -237,7 +237,7 @@ These are research references, not automatic permission to redistribute or bundl
 - M6 — generated vengeance profile pipeline.
 - M7 — Dragon Ball adapter and cross-mod regression tests.
 
-No milestone beyond M0 is started in this branch.
+M1 foundation has started. The current implementation status is tracked in `mods/arsenal-anomaly/README.md` and `docs/superpowers/plans/2026-12-16-arsenal-anomaly-foundation.md`.
 
 
 ## 13. Universal compatibility framework — expanded design
@@ -380,7 +380,8 @@ Each family gets examples and test targets after the exact mod list is selected.
 ## 14. Revised project milestones
 
 - M0 — planning scaffold, repository layout and source/license ledger. **Complete.**
-- M0.5 — universal compatibility contract, profile schema and adapter lifecycle. **Planning added; not implemented.**
+- M0.5 — universal compatibility contract, profile schema and adapter lifecycle. **Design documented; adapter runtime remains unimplemented.**
+- M1.0 — isolated Forge workspace, 12 registered firearm items, pixel-art icons, ammunition, hitscan firing and initial injury/profile foundation. **Implemented; Forge CI verification in progress.**
 - M1 — weapon and NPC visual prototypes.
 - M2 — profile API and hit-region prototype on test entities.
 - M3 — bleeding, downed state and safe recovery.
@@ -390,4 +391,4 @@ Each family gets examples and test targets after the exact mod list is selected.
 - M7 — first non-JJK adapter (Dragon Ball) and cross-mod regression tests.
 - M8 — compatibility test matrix and adapter authoring guide.
 
-No Java/gameplay code or model assets have been started.
+The current foundation contains Java gameplay code and 2D item icons. Full 3D weapon models, animated entities, NPCs, safe recovery and external-mod adapters remain unimplemented.
