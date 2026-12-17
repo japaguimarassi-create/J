@@ -3,6 +3,7 @@ package com.japaguimarassi.arsenalanomaly;
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryEvents;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryRecoveryEvents;
+import com.japaguimarassi.arsenalanomaly.entity.ModEntities;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import com.japaguimarassi.arsenalanomaly.weapon.ModItems;
 import net.minecraftforge.common.MinecraftForge;
@@ -22,6 +23,8 @@ public final class ArsenalAnomaly {
     public ArsenalAnomaly() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModItems.ITEMS.register(modBus);
+        ModEntities.ENTITY_TYPES.register(modBus);
+        modBus.addListener(ModEntities::registerAttributes);
         modBus.addListener(ModItems::addToCreativeTab);
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ArsenalConfig.SPEC);
         ProfileRegistry.registerDefaults();
