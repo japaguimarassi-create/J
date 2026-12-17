@@ -8,6 +8,8 @@ public final class ArsenalConfig {
     public static final ForgeConfigSpec.IntValue CRITICAL_BLEED_OUT_SECONDS;
     public static final ForgeConfigSpec.DoubleValue INCAPACITATION_BLOOD_THRESHOLD;
     public static final ForgeConfigSpec.DoubleValue SHOCK_THRESHOLD;
+    public static final ForgeConfigSpec.BooleanValue BED_RECOVERY_ENABLED;
+    public static final ForgeConfigSpec.DoubleValue BED_RECOVERY_BLOOD;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -28,6 +30,14 @@ public final class ArsenalConfig {
         SHOCK_THRESHOLD = builder
                 .comment("Shock threshold from 0 to 1 that causes incapacitation.")
                 .defineInRange("shockThreshold", 0.75, 0.0, 1.0);
+
+        BED_RECOVERY_ENABLED = builder
+                .comment("Allow incapacitated players to recover by interacting with a bed.")
+                .define("bedRecoveryEnabled", true);
+
+        BED_RECOVERY_BLOOD = builder
+                .comment("Blood reserve restored by bed recovery, from 1 to 100.")
+                .defineInRange("bedRecoveryBlood", 65.0, 1.0, 100.0);
 
         builder.pop();
         SPEC = builder.build();
