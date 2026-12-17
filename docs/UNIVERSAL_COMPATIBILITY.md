@@ -6,7 +6,7 @@ Arsenal Anomaly is designed to coexist with any Minecraft mod focused on combat,
 
 ## Current implementation status
 
-The core currently has a neutral entity-profile record, a registry, explicit vanilla humanoid profiles and a safe unknown-entity fallback. Unknown entities do not automatically receive human anatomy or blood behavior. Native JJK, Dragon Ball and other franchise adapters are still planned; the compatibility promise below describes the target architecture, not completed support for every mod.
+The runtime now has a neutral entity-profile record, ordered native provider hooks, explicit built-in profiles, datapack JSON overrides, a reload listener and a safe unknown-entity fallback. The current runtime schema covers humanoid anatomy, bleeding support and bleeding resistance. Energy systems, transformations, regeneration policies, final-death rules and native JJK/Dragon Ball adapters are still planned; this guide describes the target architecture, not completed support for every mod.
 
 ## Compatibility promise
 
@@ -24,7 +24,7 @@ An adapter must:
 - identify its target mod using stable mod IDs and supported version ranges;
 - load only when that mod is present;
 - avoid direct references to absent classes;
-- register profiles, damage channels and optional event listeners;
+- register profiles, damage channels and optional event listeners through the provider hook;
 - delegate custom defense and damage resolution to the target mod's public API;
 - read or spend energy only through authorized API methods;
 - distinguish regeneration, healing, immortality, resurrection and transformation;
@@ -51,6 +51,22 @@ Core damage channels are labels, not universal powers. Physical, projectile, imp
 ## Consequence and vengeance
 
 Vengeance is opt-in per setting. Each adapter explicitly declares eligible categories, exclusions, canonical templates, generated archetypes and whether the source death is final. A Saiyan, superhero, demon, robot or cartoon character is never automatically converted into a JJK curse.
+
+## Datapack profile format
+
+Place JSON files in `data/<namespace>/entity_profiles/<file>.json`. Each file declares one entity type:
+
+```json
+{
+  "entity": "minecraft:zombie",
+  "profile": "example:undead_humanoid",
+  "humanoidAnatomy": true,
+  "supportsBleeding": false,
+  "bleedingResistance": 1.0
+}
+```
+
+Datapack profiles override bundled profiles. Native provider hooks take precedence over datapack profiles. Invalid files are logged and skipped rather than disabling the mod.
 
 ## Suggested adapter package layout
 
