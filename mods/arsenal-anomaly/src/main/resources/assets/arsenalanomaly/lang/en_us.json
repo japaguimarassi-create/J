@@ -44,5 +44,7 @@
   "message.arsenalanomaly.no_compatible_ammo": "No compatible ammunition.",
   "message.arsenalanomaly.reloaded": "Loaded %s/%s rounds.",
   "message.arsenalanomaly.empty_magazine": "Empty magazine. Sneak and use to reload.",
-  "message.arsenalanomaly.bed_recovery": "You recovered enough to regain consciousness. Bleeding has been stabilized."
+  "message.arsenalanomaly.bed_recovery": "You recovered enough to regain consciousness. Bleeding has been stabilized.",
+  "tooltip.arsenalanomaly.fire_mode_auto": "Fire mode: FULL-AUTO (hold to fire)",
+  "tooltip.arsenalanomaly.fire_mode_semi": "Fire mode: SEMI-AUTO"
 }
