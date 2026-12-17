@@ -84,3 +84,16 @@ Optional franchise adapters added: DragonMineZ is identified by mod ID `dragonmi
 - Added a datapack example and documented that canonical JJK eligibility is still not inferred: the current provider does not yet validate cursed energy, techniques, sorcerer/user status or a character's specific vengeance condition. Exact Jujutsu Craft source/replacement IDs must be verified before a default mapping is added.
 - Added core verification for rule validation and registry lookup. The latest pure Java harness continues to pass medical treatment, exact critical bleed-out timing, left/right impact-region mapping and all 12 weapon catalog invariants.
 - This framework has not yet been Forge-build verified or tested in-game. The last green Forge CI still predates the newest source additions; a fresh workflow result is required before release.
+
+
+## Weapons, NPC combat and emergency extraction — 2026-12-17
+
+- Added a semi/full-auto firing mode flag to each WeaponSpec. The machine pistol, SMGs, AK-pattern rifle, modular rifle and LMG now fire continuously while held; pistol, revolver, shotguns, battle rifle and bolt sniper remain semi/manual. Automatic fire respects per-weapon cooldowns and stops at an empty magazine.
+- Added catalog assertions for firing-mode assignments. English and Brazilian Portuguese firing-mode labels are present.
+- Pump-action shotgun now fires eight individual hitscan pellet rays per shell; double-barrel fires ten. Each pellet uses a share of the weapon's configured damage, so the shell has a controlled total damage budget.
+- Added faction firearm behavior for NPCs: bandits use the AK-pattern profile, police use the modular-rifle profile, both maintain NBT magazines, reload after emptying, respect line of sight/range and damage the nearest living target along a block-obstructed ray. Their muzzle/impact effects use server-side particles.
+- Bandits now spawn with leather armor and an AK-pattern firearm; Police spawn with iron armor and a modular rifle. The client renderer draws armor and an explicit ItemInHandLayer so equipment is visibly rendered.
+- Added delayed safe extraction for incapacitated server players. After the configured default 90 seconds, the system checks the saved respawn location and then the world spawn, searching nearby loaded chunks only. It requires dry feet/head space, a solid floor, world-border inclusion, no collision and no nearby monsters. A failed search schedules a retry rather than forcing a teleport.
+- Added config values for extraction enablement, delay and restored blood reserve; safe-extraction notices and firearm reload/tooltips are localized in English and pt-BR.
+- The previous Forge CI at Actions run 50045797695 completed successfully and published artifact arsenal-anomaly-1.20.1-forge (92,747 bytes). It validates the branch at commit 7bd2aceb34dc0c72c3135aa4a28119edf3a4f3a4, before the newly added ItemInHandLayer and automatic-fire implementation.
+- A newer workflow was triggered for those source changes and was visible as run 50046422440 (run 182) while in progress; subsequent README/architecture documentation commits followed. The current branch head still requires a final green CI result after those commits. No in-game or multiplayer validation is claimed.
