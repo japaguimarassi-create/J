@@ -1,8 +1,19 @@
 const MAX_MESSAGES = 16;
-const MAX_TEXT = 12000;
+const MAX_TEXT = 60000;
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  const origin = req.headers.origin || "";
+  const allowedOrigin = process.env.HOSTHERE_ALLOWED_ORIGIN || "https://hosthere.usegreat.site";
+  const originAllowed = !origin || origin === allowedOrigin || /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin);
+  if (!originAllowed) return res.status(403).json({ error: "Origem não autorizada." });
+  if (origin) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Método não permitido." });
@@ -20,7 +31,7 @@ export default async function handler(req, res) {
   for (const item of messages) {
     if (!item || !["user", "assistant"].includes(item.role)) continue;
     if (typeof item.content === "string") {
-      if (item.content.length > MAX_TEXT) return res.status(413).json({ error: "Uma mensagem ultrapassou o limite de 12.000 caracteres." });
+      if (item.content.length > MAX_TEXT) return res.status(413).json({ error: "Uma mensagem ultrapassou o limite de 60.000 caracteres." });
       normalized.push({ role: item.role, content: item.content });
     } else if (item.role === "user" && Array.isArray(item.content)) {
       const safeParts = [];
