@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { getHealth, planGame, sendChat } from "./lib/api";
+import { getConnectomeGraph, getHealth, planGame, sendChat } from "./lib/api";
+import type { NeuralGraph as NeuralGraphData } from "./components/NeuralScene";
+import NeuralScene from "./components/NeuralScene";
 import { languageTargets } from "./lib/languages";
 
 type View = "chat" | "games" | "training" | "brain";
@@ -18,9 +20,18 @@ function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [busy, setBusy] = useState(false);
   const [apiOnline, setApiOnline] = useState(false);
+  const [neuralGraph, setNeuralGraph] = useState<NeuralGraphData | null>(null);
+  const [connectomeMessage, setConnectomeMessage] = useState("Verificando dados anatômicos...");
 
   useEffect(() => {
-    getHealth().then(() => setApiOnline(true)).catch(() => setApiOnline(false));
+    let active = true;
+    getHealth().then(() => { if (active) setApiOnline(true); }).catch(() => { if (active) setApiOnline(false); });
+    getConnectomeGraph().then((result) => {
+      if (!active) return;
+      setNeuralGraph(result.graph);
+      setConnectomeMessage(result.message);
+    });
+    return () => { active = false; };
   }, []);
 
   async function submit(value = draft) {
@@ -39,7 +50,7 @@ function App() {
     chat: ["Converse sem limites de formato.", "Uma interface para raciocínio, criação, código e ferramentas."],
     games: ["Entre no jogo. Com permissão.", "Descreva o jogo. A Flyer prepara um plano e solicita as permissões necessárias."],
     training: ["Cada etapa precisa provar seu resultado.", "Morse → binário → 55+ idiomas → aprendizado por reforço."],
-    brain: ["Uma arquitetura neural observável.", "A estrutura computacional será conectada a dados neurais verificados."]
+    brain: ["Uma arquitetura neural observável.", "Explore o grafo 3D quando os dados reais estiverem conectados."]
   }[view];
 
   return (
@@ -156,8 +167,8 @@ function App() {
 
           {view === "brain" && (
             <div className="brain-board">
-              <div className="brain-visual"><div className="brain-orbit orbit-a" /><div className="brain-orbit orbit-b" /><div className="brain-orbit orbit-c" /><div className="brain-center">F</div><span className="node n1" /><span className="node n2" /><span className="node n3" /><span className="node n4" /><span className="node n5" /></div>
-              <div className="brain-copy"><div className="card-kicker">NEURAL ARCHITECTURE</div><h2>Biologia como referência.<br /><em>Aprendizado como evolução.</em></h2><p>O núcleo prevê uma via para grafo neural esparso, modelo de linguagem, memória e política de ações. A visualização completa será conectada aos dados anatômicos normalizados e ao fluxo real de atividade.</p><div className="brain-metrics"><div><b>0</b><span>NEURÔNIOS IMPORTADOS</span></div><div><b>0</b><span>SINAPSES VALIDADAS</span></div><div><b>—</b><span>ATIVIDADE REAL</span></div></div></div>
+              <div className="brain-visual"><NeuralScene graph={neuralGraph} /></div>
+              <div className="brain-copy"><div className="card-kicker">NEURAL ARCHITECTURE</div><h2>Biologia como referência.<br /><em>Aprendizado como evolução.</em></h2><p>O grafo 3D renderiza a estrutura anatômica quando os arquivos normalizados são conectados. A atividade neural dinâmica só será exibida quando houver dados de simulação ou inferência.</p><div className="connectome-status">{connectomeMessage}</div><div className="brain-metrics"><div><b>{(neuralGraph?.nodes.length ?? 0).toLocaleString("pt-BR")}</b><span>NEURÔNIOS EXIBIDOS</span></div><div><b>{(neuralGraph?.edges.length ?? 0).toLocaleString("pt-BR")}</b><span>SINAPSES EXIBIDAS</span></div><div><b>{neuralGraph ? "ESTRUTURAL" : "—"}</b><span>ATIVIDADE REAL</span></div></div></div>
             </div>
           )}
         </section>
