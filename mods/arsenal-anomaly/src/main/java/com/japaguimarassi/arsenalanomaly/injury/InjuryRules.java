@@ -163,11 +163,15 @@ public final class InjuryRules {
             if (outerSide) return left ? BodyRegion.LEFT_ARM : BodyRegion.RIGHT_ARM;
             return BodyRegion.CHEST;
         }
-        if (height >= 0.46) {
-            if (outerSide && Math.abs(lateral) >= 0.76) {
+        if (height >= 0.55) {
+            if (Math.abs(lateral) >= 0.62) {
                 return left ? BodyRegion.LEFT_ARM : BodyRegion.RIGHT_ARM;
             }
             return BodyRegion.ABDOMEN;
+        }
+        if (height >= 0.46) return BodyRegion.ABDOMEN;
+        if (height >= 0.38 && Math.abs(lateral) >= 0.58) {
+            return left ? BodyRegion.LEFT_HAND : BodyRegion.RIGHT_HAND;
         }
         if (height >= 0.34) return BodyRegion.PELVIS;
         if (height >= 0.23) return left ? BodyRegion.LEFT_THIGH : BodyRegion.RIGHT_THIGH;
