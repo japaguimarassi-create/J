@@ -1,0 +1,128 @@
+name: MORSE-256 Advanced 5000x25
+
+on:
+  workflow_run:
+    workflows:
+      - MORSE-256 Training
+    types:
+      - completed
+    branches:
+      - morse-256-training
+  workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: "Previous successful training run whose artifact contains the checkpoint"
+        required: true
+        type: string
+      seed:
+        description: "Random seed retained across continuation sessions"
+        required: false
+        default: "256"
+        type: string
+      hours:
+        description: "Hours for this runner session (maximum 5.4)"
+        required: false
+        default: "5.4"
+        type: string
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: morse256-stage2
+  cancel-in-progress: false
+
+jobs:
+  advanced-train:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout training branch
+        uses: actions/checkout@v4
+        with:
+          ref: morse-256-training
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Download previous checkpoint artifact
+        uses: actions/download-artifact@v4
+        with:
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          run-id: \${{ github.event.workflow_run.id || inputs.resume_run_id }}
+          path: incoming
+
+      - name: Select stage-one or latest stage-two checkpoint
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          STAGE_TWO="$(find incoming -type f -name 'morse256-stage2.pt' -print -quit)"
+          STAGE_ONE="$(find incoming -type f -name 'morse256.pt' -print -quit)"
+          if [ -n "$STAGE_TWO" ]; then
+            cp "$STAGE_TWO" artifacts/morse256-stage2.pt
+            echo "Restored stage-two checkpoint."
+          elif [ -n "$STAGE_ONE" ]; then
+            cp "$STAGE_ONE" artifacts/morse256-stage1.pt
+            echo "Initialized from the completed stage-one checkpoint."
+          else
+            echo "No usable checkpoint was found in the previous workflow artifact."
+            find incoming -maxdepth 4 -type f -print
+            exit 1
+          fi
+          PREVIOUS_METRICS="$(find incoming -type f -name 'stage2_metrics.jsonl' -print -quit)"
+          PREVIOUS_MANIFEST="$(find incoming -type f -name 'stage2_manifest.jsonl' -print -quit)"
+          if [ -n "$PREVIOUS_METRICS" ]; then cp "$PREVIOUS_METRICS" artifacts/stage2_metrics.jsonl; fi
+          if [ -n "$PREVIOUS_MANIFEST" ]; then cp "$PREVIOUS_MANIFEST" artifacts/stage2_manifest.jsonl; fi
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate core and advanced benchmark
+        run: python -m unittest discover -s tests -v
+
+      - name: Run randomized 5000-question curriculum
+        id: train
+        env:
+          SEED: \${{ inputs.seed || github.event.workflow_run.id || '256' }}
+          TRAIN_HOURS: \${{ inputs.hours || '5.4' }}
+        run: |
+          python -m morse256.advanced_train \
+            --hours "$TRAIN_HOURS" \
+            --seed "$SEED" \
+            --initial artifacts/morse256-stage1.pt \
+            --resume artifacts/morse256-stage2.pt \
+            --metrics artifacts/stage2_metrics.jsonl \
+            --manifest artifacts/stage2_manifest.jsonl \
+            --status artifacts/stage2_status.json
+
+      - name: Upload checkpoint, metrics, status, and randomized manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: morse256-stage2-\${{ github.run_number }}
+          path: |
+            artifacts/morse256-stage2.pt
+            artifacts/stage2_metrics.jsonl
+            artifacts/stage2_manifest.jsonl
+            artifacts/stage2_status.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Queue the next resumable session
+        if: success() && steps.train.outputs.complete != 'true'
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          SEED: \${{ steps.train.outputs.seed }}
+          TRAIN_HOURS: \${{ inputs.hours || '5.4' }}
+        run: |
+          gh workflow run morse256-stage2.yml \
+            --repo japaguimarassi-create/J \
+            --ref main \
+            -f resume_run_id="$GITHUB_RUN_ID" \
+            -f seed="$SEED" \
+            -f hours="$TRAIN_HOURS"
