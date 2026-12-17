@@ -1,0 +1,37 @@
+name: MORSE-256 Dashboard Checks
+
+on:
+  push:
+    branches:
+      - morse-256-training
+    paths:
+      - "morse-dashboard/**"
+      - ".github/workflows/morse256-dashboard-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: morse-256-training
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate dashboard JavaScript syntax
+        run: node --check morse-dashboard/app.js
+      - name: Validate manifest JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('morse-dashboard/manifest.webmanifest','utf8'))"
+      - name: Verify required pages and assets
+        run: |
+          test -s morse-dashboard/index.html
+          test -s morse-dashboard/styles.css
+          test -s morse-dashboard/app.js
+          test -s morse-dashboard/sw.js
+          grep -q 'morse-256-training' morse-dashboard/index.html
+          grep -q 'actions/runs' morse-dashboard/app.js
+          grep -q 'stage2_status.json' morse-dashboard/index.html
