@@ -7,6 +7,7 @@ public record WeaponSpec(
         double damage,
         double range,
         int cooldownTicks,
+        double spreadDegrees,
         AmmoType ammunitionType
 ) {
     public WeaponSpec {
@@ -16,8 +17,9 @@ public record WeaponSpec(
         if (registryName == null || !registryName.matches("[a-z0-9_]+")) {
             throw new IllegalArgumentException("Invalid weapon registry name");
         }
-        if (magazineSize < 1 || damage <= 0.0 || range <= 0.0 || cooldownTicks < 1) {
-            throw new IllegalArgumentException("Weapon values must be positive");
+        if (magazineSize < 1 || damage <= 0.0 || range <= 0.0 || cooldownTicks < 1
+                || !Double.isFinite(spreadDegrees) || spreadDegrees < 0.0 || spreadDegrees > 15.0) {
+            throw new IllegalArgumentException("Weapon values must be positive and spread must be between 0 and 15 degrees");
         }
     }
 }
