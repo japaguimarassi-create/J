@@ -2,7 +2,7 @@
 "use strict";
 const REPO="japaguimarassi-create/J",BRANCH="morse-256-training",API="https://api.github.com/repos/"+REPO;
 const $=id=>document.getElementById(id);
-let runs=[],jobs=[],artifacts=[],metrics=[],stage2Status=null,refreshing=false,lastRefresh=0;
+let runs=[],jobs=[],stage2Jobs=[],artifacts=[],metrics=[],stage2Status=null,refreshing=false,lastRefresh=0;
 const pages={overview:"Visão geral",runs:"Execuções",curriculum:"Currículo avançado",metrics:"Métricas",architecture:"Arquitetura",artifacts:"Checkpoints e arquivos"};
 const domains=["Matemática pura","Teoria dos números","Álgebra abstrata","Cálculo","Álgebra linear","Combinatória","Probabilidade","Estatística","Geometria","Pesquisa operacional","Mecânica clássica","Sistemas de energia","Termodinâmica","Engenharia elétrica","Mecânica dos fluidos","Ciência dos materiais","Processamento de sinais","Engenharia de controle","Mecânica quântica","Química analítica","Biologia molecular","Epidemiologia","Teoria dos grafos","Programação dinâmica","Algoritmos de strings","Engenharia de bancos de dados","Python","C++17","Java 21","Depuração de software","Redes de computadores","Sistemas operacionais","Construção de compiladores","Teoria da informação","Lógica formal","Microeconomia","Matemática financeira","Gerenciamento de projetos","Arquitetura de computadores","Engenharia estrutural","Geofísica","Astronomia","Teoria musical","Arte digital","Sistemas distribuídos","Criptografia clássica","Métricas de machine learning","Robótica","Método histórico","Raciocínio jurídico formal","Linguística","Análise literária","Ecologia","Ciência agrícola","Psicometria","Pesquisa em educação","Cibersegurança defensiva","Sistemas de comunicação","Manufatura","Geografia","Raciocínio ético","Bioquímica","Estruturas de dados","Sistemas de transporte"];
 function fmtDate(s){if(!s)return"—";const d=new Date(s);return isNaN(d)?"—":d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
@@ -14,33 +14,51 @@ function runType(r){const path=r.path||"";if(path.includes("morse256-training.ym
 async function api(path){const r=await fetch(API+path,{headers:{"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});if(!r.ok){let msg="HTTP "+r.status;try{const d=await r.json();msg=d.message||msg}catch(e){}throw new Error(msg)}return r.json()}
 function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("pageTitle").textContent=pages[name]||"MORSE-256";if(name==="runs")drawRuns();if(name==="artifacts")drawArtifacts();if(name==="metrics")drawMetrics()}
 function setApi(ok,msg){$("apiDot").style.background=ok?"var(--green)":"var(--red)";$("apiText").textContent=msg;$("apiText").parentElement.classList.toggle("ok",ok)}
-function latest(type){return runs.find(r=>runType(r)===type)||null}
+function latest(type){
+ const matches=runs.filter(r=>runType(r)===type);
+ return matches.find(r=>r.status==="in_progress")||matches.find(r=>["queued","waiting","pending"].includes(r.status))||matches[0]||null;
+}
 function elapsedRun(r){if(!r)return null;const start=r.run_started_at||r.created_at;const end=r.status==="completed"?(r.updated_at||new Date().toISOString()):new Date().toISOString();return Math.max(0,(new Date(end)-new Date(start))/1000)}
 function setText(id,value){$(id).textContent=value}
 function renderState(){
- const main=latest("principal"),adv=latest("checks"),s2=latest("stage2");
- if(!main){setText("globalStatus","Sem execução principal");setText("globalStatusSub","Nenhum run encontrado nesta branch");$("globalPulse").className="pulse";setText("mainRunState","—");setText("mainRunMeta","Nenhum run detectado");setText("currentStep","—");setText("currentStepMeta","Sem jobs");setText("elapsed","—");setText("runNumber","RUN —");$("pipeline").innerHTML='<div class="empty">Nenhuma execução principal encontrada.</div>';}
- else{
+ const main=latest("principal"),stage2=latest("stage2");
+ if(!main){
+  setText("globalStatus","Sem execução principal");setText("globalStatusSub","Nenhum run encontrado na branch MORSE-256");
+  $("globalPulse").className="pulse";setText("mainRunState","—");setText("mainRunMeta","Nenhum run detectado");
+  setText("currentStep","—");setText("currentStepMeta","Sem jobs");setText("elapsed","—");setText("runNumber","RUN —");
+  $("pipeline").innerHTML='<div class="empty">Nenhuma execução principal encontrada.</div>';
+ }else{
   const label=stateLabel(main.status,main.conclusion),active=main.status==="in_progress"||main.status==="queued";
   setText("globalStatus",label);setText("globalStatusSub","MORSE-256 Training · #"+main.run_number);
   $("globalPulse").className="pulse "+(active?"running":main.conclusion==="success"?"success":main.conclusion==="failure"?"failure":"");
   setText("mainRunState",label);setText("mainRunMeta","#"+main.run_number+" · "+fmtDate(main.created_at));
-  setText("elapsed",fmtDur(elapsedRun(main)));setText("elapsedMeta",main.status==="completed"?"Sessão encerrada": "Tempo desde o início do run");
-  setText("runNumber","RUN #"+main.run_number);
-  $("mainRunLink").href=main.html_url;
-  drawPipeline(jobs);
-  const job=jobs[0],steps=job&&job.steps||[],current=steps.find(s=>s.status==="in_progress")||steps[steps.length-1];
+  setText("elapsed",fmtDur(elapsedRun(main)));setText("elapsedMeta",main.status==="completed"?"Sessão encerrada":"Tempo desde o início do run");
+  setText("runNumber","RUN #"+main.run_number);$("mainRunLink").href=main.html_url;
+  drawPipeline(jobs,"pipeline");
+  const job=jobs[0],steps=job&&job.steps||[],current=steps.find(x=>x.status==="in_progress")||steps[steps.length-1];
   setText("currentStep",current?current.name:"Aguardando job");
   setText("currentStepMeta",current?stateLabel(current.status,current.conclusion)+" · "+fmtDate(current.started_at):"Jobs ainda não iniciados");
  }
- const latestSteps=jobs.reduce((n,j)=>n+(j.steps||[]).filter(s=>s.status==="completed").length,0);
+ if(stage2){
+  const label=stateLabel(stage2.status,stage2.conclusion),job=stage2Jobs[0],steps=job&&job.steps||[];
+  const current=steps.find(x=>x.status==="in_progress")||steps[steps.length-1];
+  $("stage2State").textContent=label.toUpperCase();
+  $("stage2RunDetail").textContent="Run #"+stage2.run_number+" · "+fmtDate(stage2.created_at)+" · "+fmtDur(elapsedRun(stage2))+(current?" · Etapa: "+current.name:"")+".";
+  $("stage2RunLink").href=stage2.html_url;
+  drawPipeline(stage2Jobs,"stage2Pipeline");
+ }else{
+  $("stage2State").textContent="NÃO INICIADO";
+  $("stage2RunDetail").textContent="Nenhuma execução MORSE-256 Stage 2 encontrada na main.";
+  $("stage2RunLink").href="https://github.com/"+REPO+"/actions/workflows/morse256-stage2.yml";
+  $("stage2Pipeline").innerHTML='<div class="empty">A etapa avançada ainda não foi iniciada.</div>';
+ }
+ const latestSteps=jobs.reduce((n,j)=>n+(j.steps||[]).filter(x=>x.status==="completed").length,0);
  setText("runnerLabel",jobs.length?jobs.length+" job(s) · "+latestSteps+" etapas concluídas":"GitHub-hosted runner");
  setText("artifactCount",String(artifacts.length));setText("artifactMeta",artifacts.length?"Artefatos MORSE encontrados":"Sem artefatos detectados");
- if(adv){const el=$("recentActivity");}
  setText("updatedAt","Atualizado "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}));
 }
-function drawPipeline(jobList){
- const p=$("pipeline");p.textContent="";
+function drawPipeline(jobList,targetId){
+ const p=$(targetId||"pipeline");p.textContent="";
  const stepList=(jobList[0]&&jobList[0].steps)||[];
  if(!stepList.length){p.innerHTML='<div class="empty">Detalhes de etapa ainda não disponíveis.</div>';return}
  stepList.forEach(step=>{
@@ -143,11 +161,17 @@ function getProgressFromJob(){
 async function refresh(){
  if(refreshing)return;refreshing=true;$("refreshBtn").disabled=true;setApi(false,"Atualizando…");
  try{
-  const data=await api("/actions/runs?branch="+encodeURIComponent(BRANCH)+"&per_page=30");
-  runs=(data.workflow_runs||[]).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  const main=latest("principal");
-  jobs=main?((await api("/actions/runs/"+main.id+"/jobs?per_page=50")).jobs||[]):[];
-  const art=await api("/actions/artifacts?per_page=100");
+  const data=await api("/actions/runs?per_page=100");
+  runs=(data.workflow_runs||[]).filter(r=>runType(r)!=="other"&&(r.head_branch===BRANCH||r.head_branch==="main")).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const main=latest("principal"),stage2=latest("stage2");
+  const requests=await Promise.all([
+   main?api("/actions/runs/"+main.id+"/jobs?per_page=50"):Promise.resolve({jobs:[]}),
+   stage2?api("/actions/runs/"+stage2.id+"/jobs?per_page=50"):Promise.resolve({jobs:[]}),
+   api("/actions/artifacts?per_page=100")
+  ]);
+  jobs=requests[0].jobs||[];
+  stage2Jobs=requests[1].jobs||[];
+  const art=requests[2];
   artifacts=(art.artifacts||[]).filter(a=>/^morse256/i.test(a.name)&&!a.expired).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   setApi(true,"GitHub API conectada");setText("artifactCount",artifacts.length);renderState();drawRuns();drawRecent();drawArtifacts();getProgressFromJob();
   const advanced=latest("checks"),stage2=latest("stage2");
@@ -172,7 +196,7 @@ function init(){
  try{const saved=JSON.parse(localStorage.getItem("morse256.metrics")||"[]");if(Array.isArray(saved))metrics=saved}catch(e){}
  try{const s=JSON.parse(localStorage.getItem("morse256.stage2")||"null");if(s){stage2Status=s;setRoundProgress(s)}}catch(e){}
  drawMetrics();refresh();
- setInterval(()=>{if(Date.now()-lastRefresh>240000)refresh();else if(latest("principal")&&latest("principal").status==="in_progress")renderState()},30000);
+ setInterval(()=>{if(Date.now()-lastRefresh>360000)refresh();else if(latest("principal")&&latest("principal").status==="in_progress")renderState()},30000);
 }
 init();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
