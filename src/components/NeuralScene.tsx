@@ -29,7 +29,7 @@ function createSceneContent(scene: THREE.Scene, graph: NeuralGraph | null) {
         new THREE.TorusGeometry(radius, 0.006, 8, 144),
         new THREE.MeshBasicMaterial({ color, wireframe: true, transparent: true, opacity: 0.68 })
       );
-      mesh.rotation.set(...rotation);
+      mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
       group.add(mesh);
     });
     group.add(new THREE.Mesh(
