@@ -38,3 +38,12 @@ The backend must remain deployed separately because a static GreatPages page can
 ## Supported attachments
 
 Text/code: TXT, Markdown, JSON, CSV, HTML, CSS, JS, XML and SVG. Images: PNG, JPEG and WebP. Maximum file size: 500 KB each.
+
+## Current deployment
+
+A production deployment has been created on Vercel:
+
+- https://hosthere-ai.vercel.app
+- Vercel project: `hosthere-ai`
+
+The first build completed successfully. Chat requests remain disabled until `OPENROUTER_API_KEY` is added in Vercel Project Settings → Environment Variables and a new deployment is created. The original GreatPages address has not been changed; its DNS and GreatPages publishing settings require access to that account.
