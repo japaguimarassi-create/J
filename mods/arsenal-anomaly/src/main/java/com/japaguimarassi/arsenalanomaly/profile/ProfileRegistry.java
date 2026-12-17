@@ -9,8 +9,25 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class ProfileRegistry {
     private static final Map<ResourceLocation, EntityProfile> PROFILES = new ConcurrentHashMap<>();
+    private static final EntityProfile VANILLA_HUMANOID =
+            new EntityProfile("arsenalanomaly:vanilla_humanoid", true, true, 0.0);
 
     private ProfileRegistry() {
+    }
+
+    public static void registerDefaults() {
+        registerVanillaHumanoid("player");
+        registerVanillaHumanoid("villager");
+        registerVanillaHumanoid("wandering_trader");
+        registerVanillaHumanoid("witch");
+        registerVanillaHumanoid("pillager");
+        registerVanillaHumanoid("vindicator");
+        registerVanillaHumanoid("evoker");
+        registerVanillaHumanoid("illusioner");
+    }
+
+    private static void registerVanillaHumanoid(String path) {
+        register(new ResourceLocation("minecraft", path), VANILLA_HUMANOID);
     }
 
     public static void register(ResourceLocation entityTypeId, EntityProfile profile) {
