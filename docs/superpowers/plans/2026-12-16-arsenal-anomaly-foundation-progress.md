@@ -33,3 +33,16 @@ CI correction: the first full compile of the extended code found four Java type 
 
 
 Optional franchise adapters added: DragonMineZ is identified by mod ID `dragonminez`; its adapter uses reflection against the documented public StatsCapability/StatsData/Character/Resources surface so the base mod has no hard dependency. It reads race, active form, Ki and stamina values when available and currently uses race only for injury-profile selection. Jujutsu Craft is identified by the `jujutsucraft` namespace; the profile provider maps player characters and recognized cursed-spirit registry-name patterns to conservative injury profiles. Neither adapter yet changes external damage mitigation, consumes external energy, reads cursed-energy reserves, or creates canonical/generated vengeance entities. The latest DragonMineZ adapter build run remained in progress when this ledger was updated; the earlier successful run validates the base, NPC, downed recovery and datapack-profile runtime, not the newly added reflection adapter.
+
+
+## 2026-12-17 implementation continuation
+
+- Added modular medical treatment rules and the registered Bandage and First Aid Kit items. Bandages reduce bleeding and shock; first-aid kits stop bleeding, restore blood reserve and reduce shock. Both can be used on the player or another supported living entity.
+- Added English and Brazilian Portuguese item names and treatment feedback, item models and two crafting recipes.
+- Added regression assertions for medical stabilization, recovery thresholds and the rule that minor treatment cannot force an incapacitated patient awake.
+- Added PoliceAidGoal: Police NPCs search a 24-block area for incapacitated supported players, path toward the nearest patient, stabilize them, notify them and apply a short patient-side aid cooldown to prevent multiple officers repeatedly treating the same person.
+- Added server-configurable fatal exsanguination. When a supported entity's blood reserve reaches zero and the setting is enabled, the injury system applies lethal damage.
+- Corrected firearm reload accounting: each ammunition item now loads one round, partial magazines are supported, multiple inventory stacks are consumed as needed, and creative players can fill magazines without ammunition.
+- Updated the mod README, architecture status and adapter guide to match implemented behavior and clearly distinguish profile recognition from full JJK/DragonMineZ gameplay integration.
+- Validation status: the latest successful Forge build remains Actions run 49954598534 at commit 0ac66828fe0be43f9937c33e2bf272b534ac51de. No workflow run is currently attached to the newer medical/rescue/exsanguination commits, so these latest Forge-facing additions are not yet compile-verified or game-tested. A direct container clone attempt was blocked by unavailable DNS; do not report the newer source as build-approved.
+- Remaining high-value work: dedicated weapon and medical textures/models; true per-region persistent wounds and precise hit volumes; synced injury/ammunition HUD; arrest, backup and casualty transport; verified external JJK/DragonMineZ mechanics; canonical/generated vengeance pipeline; and an in-game multiplayer test matrix.
