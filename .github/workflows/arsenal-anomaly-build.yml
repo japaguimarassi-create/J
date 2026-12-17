@@ -13,6 +13,10 @@ on:
       - '.github/workflows/arsenal-anomaly-build.yml'
   workflow_dispatch:
 
+concurrency:
+  group: arsenal-anomaly-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
