@@ -14,5 +14,9 @@
   "item.arsenalanomaly.pistol_ammo": "Munição de Pistola",
   "item.arsenalanomaly.heavy_ammo": "Munição Pesada",
   "item.arsenalanomaly.shotgun_shells": "Cartuchos de Espingarda",
-  "item.arsenalanomaly.rifle_ammo": "Munição de Rifle"
+  "item.arsenalanomaly.rifle_ammo": "Munição de Rifle",
+  "item.arsenalanomaly.bandit_spawn_egg": "Ovo de Geração de Bandido",
+  "item.arsenalanomaly.police_spawn_egg": "Ovo de Geração de Policial",
+  "entity.arsenalanomaly.bandit": "Bandido",
+  "entity.arsenalanomaly.police": "Policial"
 }
