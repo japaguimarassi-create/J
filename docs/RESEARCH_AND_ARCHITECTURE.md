@@ -1,6 +1,6 @@
 # Arsenal Anomaly — Research & Architecture Foundation
 
-> Status: executable Forge foundation exists under `mods/arsenal-anomaly`. It includes 12 firearm items, ammunition and hitscan firing; persistent injury, bleeding, shock, incapacitation and fatal exsanguination; bandage/first-aid items; bed recovery; two human faction NPCs with original skins; police emergency stabilization; datapack profiles; and optional DragonMineZ/Jujutsu Craft profile providers. Dedicated 3D weapon presentation, detailed anatomy, transport/rescue extraction, full native power-system integration and vengeance transformation remain unfinished.
+> Status: executable Forge foundation exists under `mods/arsenal-anomaly`. It includes 12 firearm items, four ammunition classes, hitscan, semi/full-auto fire, shotgun pellet rays, spread/recoil and reload; persistent injury, regional trauma, bleeding, shock, incapacitation, fatal exsanguination, medical items and safe player extraction; two armed/armored human faction NPCs with police stabilization; datapack profiles and vengeance mappings; and optional DragonMineZ/Jujutsu Craft profile providers. Dedicated 3D weapon presentation, model-bone anatomy, arrest/transport, deep native power-system integration and canon-specific vengeance eligibility remain unfinished.
 > Target baseline: Minecraft Java 1.20.1 / Forge 47.4.26 / Java 17.
 
 ## 1. Product definition
@@ -34,10 +34,10 @@ The original design directories remain scaffolded with `.gitkeep`; executable co
 
 ### 3.1 Modules
 
-1. **arsenal-core** — implemented foundation: 12 registered item archetypes, four ammo categories, magazine state, manual reload, hitscan firing and cooldown. Advanced recoil, animations, durability and networking refinements remain.
-2. **injury-core** — implemented foundation: wound state, blood reserve, bleeding, shock, coarse humanoid hit regions, persistent per-region trauma, left/right limb mapping, downed restrictions, configurable fatal blood loss, bandage/first-aid treatment and player bed recovery. Model-bone hitboxes, synchronized graphical HUD and safe-location extraction remain.
+1. **arsenal-core** — implemented foundation: 12 registered firearm archetypes, four ammo categories, magazines, per-round reload consumption, server-side hitscan, semi/full-auto modes, eight/ten-pellet shotguns, weapon-specific spread, movement/trauma/recoil accuracy modifiers, muzzle/impact particles and localized tooltips. Physical projectiles, penetration, bullet drop, custom 3D models, shell animations and original audio remain.
+2. **injury-core** — implemented foundation: wound state, blood reserve, bleeding, shock, persistent per-region trauma, left/right limb/hand mapping, leg movement penalties, arm/hand aim penalties, incapacitation restrictions, configurable fatal blood loss, bandage/first-aid treatment, police stabilization, bed recovery and delayed safe player extraction. Model-bone hitboxes, graphical HUD and NPC casualty transport remain.
 3. **entity-profile-api** — implemented foundation: neutral profile records, provider hooks, built-in profiles, safe unknown fallback and datapack JSON overrides. Expanded energy, regeneration, taxonomy and death-policy fields remain.
-4. **faction-npcs** — two registered human archetypes (Bandit and Police) with original faction skins, spawn eggs and faction-aware melee targeting. Police can locate incapacitated players and stabilize them. Ranged equipment, arrest, dispatch and casualty transport remain.
+4. **faction-npcs** — two registered human archetypes (Bandit and Police) with original faction skins, spawn eggs, iron/leather faction armor, equipped firearms, ranged hitscan behavior and faction-aware targeting. Police can locate incapacitated players and stabilize them. Arrest, dispatch and casualty transport remain.
 5. **vengeance-core** — death-event listener, eligibility rules, template matching, generated visual profiles, spawn placement and lifecycle.
 6. **integration-jjk** — a guarded Jujutsu Craft profile provider recognizes configured player/entity patterns. Cursed-energy APIs, reliable sorcerer-vs-cursed-user classification and vengeance outcomes remain.
 7. **integration-dragon-ball** — the optional DragonMineZ bridge reads the exposed race/form/Ki/stamina snapshot and currently uses race for profile mapping only. Ki-based mitigation, stamina costs and transformations remain unimplemented. Saiyans and other species retain their own taxonomy.
@@ -111,13 +111,13 @@ Bleeding should be a continuous server-side simulation with configurable curves,
 
 ### 5.3 Incapacitation and recovery
 
-At severe blood loss or shock, transition to an incapacitated state. Implemented recovery options are medical supplies, police stabilization and configurable bed interaction. Blood reaching zero can cause death when enabled. Safe-bed relocation, protected extraction points and inventory penalty policies remain planned; no automatic teleport is currently performed.
+At severe blood loss or shock, transition to an incapacitated state. Recovery options include medical supplies, police stabilization and configurable bed interaction. Blood reaching zero can cause death when enabled. A delayed player extraction system searches a saved respawn location and then the world spawn, checking only loaded chunks, solid dry ground, collision, world border and nearby monsters. It retries safely rather than forcing a dangerous teleport. NPC casualty extraction and transport remain planned.
 
 NPCs may enter a downed state and be stabilized, rescued or removed according to faction and world rules.
 
 ### 5.4 Counterplay and clarity
 
-A configurable action-bar indicator now reports blood reserve, bleeding rate, shock and consciousness while a player is injured; English and Brazilian Portuguese strings are present. Full graphical HUD, wound audio, reduced-effects palettes, screen-shake controls and relocation settings remain planned.
+A configurable action-bar indicator now reports blood reserve, bleeding rate, shock, total regional trauma and consciousness while a player is injured; English and Brazilian Portuguese strings are present. Medical and firearm feedback messages are localized. Full graphical HUD, custom wound audio, reduced-effects palettes and screen-shake controls remain planned.
 
 ## 6. Supernatural interaction rules
 
@@ -165,7 +165,7 @@ These are distinct design families, not one generic monster reskin. Each require
 
 ### 7.3 Current runtime boundary
 
-The Forge foundation now supports explicit datapack mappings from one exact registered living-entity ID to one replacement living-entity ID. The mapping listener reloads `data/<namespace>/vengeance_profiles/*.json`; the server death handler preserves the source custom name, prevents recursive transformations, and searches collision-free positions in already-loaded nearby chunks. `vengeanceEnabled` is a server-side kill switch.
+The Forge foundation now supports explicit datapack mappings from one exact registered living-entity ID to one replacement living-entity ID. The mapping listener reloads `data/<namespace>/vengeance_profiles/*.json`; the server death handler preserves the source custom name, prevents recursive transformations, and searches collision-free, dry, solid-ground positions in already-loaded nearby chunks. `vengeanceEnabled` is a server-side kill switch.
 
 This is the execution mechanism only. The current Jujutsu Craft provider does not yet expose or validate cursed-energy state, techniques, whether the deceased was a sorcerer versus cursed user, or the character-specific canonical vengeance condition. No Naoya or other JJK default mapping is included until the exact entity IDs and eligibility rules are verified. Generated visual/behavior profiles, lineage persistence, ability budgets and canonical template assets remain future work.
 
@@ -391,10 +391,10 @@ Each family gets examples and test targets after the exact mod list is selected.
 
 - M0 — planning scaffold, repository layout and source/license ledger. **Complete.**
 - M0.5 — universal compatibility contract, profile schema, provider hooks and datapack reload. **Implemented at foundation level.**
-- M1.0 — isolated Forge workspace, 12 firearms, four ammunition types, original item icons, hitscan firing and magazine handling. **Implemented; reload now consumes ammunition per round.**
+- M1.0 — isolated Forge workspace, 12 firearms, four ammunition types, original item icons, hitscan, semi/full-auto fire, shotgun pellet rays, recoil/spread handling and magazine reload. **Implemented at gameplay-foundation level; 3D assets/animations/projectile physics remain.**
 - M2 — profile API, coarse left/right hit-region resolution and persistent regional trauma. **Foundation implemented; detailed model-aligned hitboxes remain.**
-- M3 — bleeding, incapacitation and recovery. **Bleeding/shock/knockdown, configurable fatal blood loss, bandage/first-aid treatment, regional trauma penalties and bed recovery implemented; safe-location teleport remains.**
-- M4 — two base NPC archetypes. **Bandit and Police with skins, faction AI and police stabilization implemented; ranged law enforcement and casualty transport remain.**
+- M3 — bleeding, incapacitation and recovery. **Bleeding/shock/knockdown, fatal blood loss, regional trauma penalties, medical items, police stabilization, bed recovery and delayed safe player extraction implemented.**
+- M4 — two base NPC archetypes. **Bandit and Police with skins, faction armor, equipped firearms, ranged combat and police stabilization implemented; arrest and casualty transport remain.**
 - M5 — JJK adapter. **Initial Jujutsu Craft profile provider implemented; cursed-energy mechanics and canon eligibility remain. Generic exact-ID datapack vengeance mappings are implemented, but no JJK mapping is bundled.**
 - M6 — generated/canonical vengeance pipeline. **A generic datapack source-to-replacement engine is implemented with safe placement and recursion prevention; automatic eligibility, canon templates, generated forms, lineage and abilities remain.**
 - M7 — Dragon Ball adapter. **Initial DragonMineZ reflection bridge and race-profile mapping implemented; Ki/transform mechanics remain.**
