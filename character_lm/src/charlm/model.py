@@ -178,14 +178,15 @@ class CharacterTransformer(nn.Module):
             if high_value == 68:
                 next_id = EOS_ID
             else:
-                high_embed = self.high_embedding(high)
+                high_embed = self.high_embedding(high).squeeze(1)
                 middle_logits = self.middle_head(hidden + high_embed).float()
                 if high_value == 3:
                     middle_logits[:, 48:64] = float("-inf")
                 middle = sample_logits(middle_logits, temperature, top_k)
                 middle_value = int(middle.item())
 
-                low_context = hidden + high_embed + self.middle_embedding(middle)
+                middle_embed = self.middle_embedding(middle).squeeze(1)
+                low_context = hidden + high_embed + middle_embed
                 low_logits = self.low_head(low_context).float()
                 low = sample_logits(low_logits, temperature, top_k)
                 low_value = int(low.item())
