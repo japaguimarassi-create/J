@@ -67,3 +67,60 @@ def training_status() -> dict[str, Any]:
 @app.get("/api/v1/version")
 def version() -> dict[str, str]:
     return {"name": "Flyer-AI", "version": "0.1.0", "branch": "Flyer-AI"}
+
+
+@app.get("/api/v1/connectome/graph")
+def connectome_graph(node_limit: int = 30000, edge_limit: int = 60000) -> dict[str, Any]:
+    from pathlib import Path
+
+    neurons_path = os.getenv("FLYER_CONNECTOME_NEURONS")
+    edges_path = os.getenv("FLYER_CONNECTOME_EDGES")
+    if not neurons_path or not edges_path:
+        return {"ready": False, "state": "dataset_not_configured", "message": "Conectoma real ainda não foi conectado ao servidor.", "graph": None}
+    if not 1 <= node_limit <= 100000 or not 1 <= edge_limit <= 180000:
+        return {"ready": False, "state": "invalid_limits", "message": "Limites de visualização inválidos.", "graph": None}
+    try:
+        from flyer.connectome.loader import load_normalized_connectome
+        graph = load_normalized_connectome(Path(neurons_path), Path(edges_path))
+        selected_nodes = []
+        old_to_new: dict[int, str] = {}
+        for old_index, neuron in enumerate(graph.neurons):
+            if len(selected_nodes) >= node_limit:
+                break
+            if neuron.coordinates is None:
+                continue
+            key = f"{neuron.sex}:{neuron.neuron_id}"
+            old_to_new[old_index] = key
+            x, y, z = neuron.coordinates
+            selected_nodes.append({"id": key, "sex": neuron.sex, "x": x, "y": y, "z": z})
+        source_indices = graph.edge_index[0].tolist()
+        target_indices = graph.edge_index[1].tolist()
+        weights = graph.edge_weight.tolist()
+        selected_edges = []
+        for source, target, weight in zip(source_indices, target_indices, weights):
+            source_key = old_to_new.get(source)
+            target_key = old_to_new.get(target)
+            if source_key is None or target_key is None:
+                continue
+            selected_edges.append({"source": source_key, "target": target_key, "weight": weight})
+            if len(selected_edges) >= edge_limit:
+                break
+        if not selected_nodes:
+            return {"ready": False, "state": "coordinates_missing", "message": "Conectoma encontrado, mas sem coordenadas 3D utilizáveis.", "graph": None}
+        return {
+            "ready": True,
+            "state": "structural_graph_loaded",
+            "message": "Grafo anatômico carregado. Atividade neural dinâmica ainda não foi simulada.",
+            "graph": {
+                "nodes": selected_nodes,
+                "edges": selected_edges,
+                "metadata": {
+                    **graph.metadata,
+                    "displayed_nodes": len(selected_nodes),
+                    "displayed_edges": len(selected_edges),
+                    "activity_data_available": False
+                }
+            }
+        }
+    except (OSError, ValueError, KeyError) as error:
+        return {"ready": False, "state": "connectome_load_error", "message": f"Falha ao carregar conectoma normalizado: {error}", "graph": None}
