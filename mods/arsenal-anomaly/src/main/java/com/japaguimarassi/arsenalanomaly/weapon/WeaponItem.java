@@ -59,6 +59,7 @@ public final class WeaponItem extends Item {
         tooltip.add(Component.literal("Damage: " + String.format(java.util.Locale.ROOT, "%.1f", spec.damage())
                 + " | Range: " + String.format(java.util.Locale.ROOT, "%.0f", spec.range())));
         tooltip.add(Component.literal("Ammunition: " + spec.ammunitionType().name()));
+        tooltip.add(Component.literal("Spread: " + String.format(java.util.Locale.ROOT, "%.2f", spec.spreadDegrees()) + "°"));
     }
 
     private void reload(ItemStack weapon, Player player) {
@@ -98,6 +99,23 @@ public final class WeaponItem extends Item {
         player.sendSystemMessage(Component.literal("Loaded " + (loaded + added) + "/" + spec.magazineSize() + " rounds."));
     }
 
+    private static Vec3 applySpread(Vec3 direction, double spreadDegrees, Player player) {
+        Vec3 forward = direction.normalize();
+        if (spreadDegrees <= 0.0) {
+            return forward;
+        }
+
+        Vec3 reference = Math.abs(forward.y) > 0.96
+                ? new Vec3(0.0, 0.0, 1.0)
+                : new Vec3(0.0, 1.0, 0.0);
+        Vec3 right = forward.cross(reference).normalize();
+        Vec3 up = right.cross(forward).normalize();
+        double radius = Math.tan(Math.toRadians(spreadDegrees));
+        double horizontal = (player.getRandom().nextDouble() * 2.0 - 1.0) * radius;
+        double vertical = (player.getRandom().nextDouble() * 2.0 - 1.0) * radius;
+        return forward.add(right.scale(horizontal)).add(up.scale(vertical)).normalize();
+    }
+
     private void fire(ItemStack weapon, Player player, Level level) {
         int loaded = weapon.getOrCreateTag().getInt(MAGAZINE_TAG);
         if (loaded <= 0) {
@@ -111,7 +129,8 @@ public final class WeaponItem extends Item {
                 SoundSource.PLAYERS, 0.8F, 0.75F + (float) (spec.damage() / 30.0));
 
         Vec3 start = player.getEyePosition();
-        Vec3 end = start.add(player.getLookAngle().scale(spec.range()));
+        Vec3 direction = applySpread(player.getLookAngle(), spec.spreadDegrees(), player);
+        Vec3 end = start.add(direction.scale(spec.range()));
         BlockHitResult blockHit = level.clip(new ClipContext(
                 start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player
         ));
