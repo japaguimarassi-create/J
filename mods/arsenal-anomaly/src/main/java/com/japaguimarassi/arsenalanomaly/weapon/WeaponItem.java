@@ -42,13 +42,23 @@ public final class WeaponItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (level.isClientSide) {
-            return InteractionResultHolder.sidedSuccess(stack, true);
+        if (player.isShiftKeyDown()) {
+            if (!level.isClientSide) {
+                reload(stack, player);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
 
-        if (player.isShiftKeyDown()) {
-            reload(stack, player);
-            return InteractionResultHolder.sidedSuccess(stack, false);
+        if (spec.automatic()) {
+            player.startUsingItem(hand);
+            if (!level.isClientSide) {
+                fire(stack, player, level);
+            }
+            return InteractionResultHolder.consume(stack);
+        }
+
+        if (level.isClientSide) {
+            return InteractionResultHolder.sidedSuccess(stack, true);
         }
 
         fire(stack, player, level);
@@ -56,10 +66,32 @@ public final class WeaponItem extends Item {
     }
 
     @Override
+    public int getUseDuration(ItemStack stack) {
+        return spec.automatic() ? 72000 : 0;
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingUseDuration) {
+        if (level.isClientSide || !(entity instanceof Player player)
+                || !spec.automatic() || player.getCooldowns().isOnCooldown(this)) {
+            return;
+        }
+        if (stack.getOrCreateTag().getInt(MAGAZINE_TAG) <= 0) {
+            player.sendSystemMessage(Component.translatable("message.arsenalanomaly.empty_magazine"));
+            player.stopUsingItem();
+            return;
+        }
+        fire(stack, player, level);
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         int loaded = Math.max(0, Math.min(spec.magazineSize(), stack.getOrCreateTag().getInt(MAGAZINE_TAG)));
         tooltip.add(Component.translatable("tooltip.arsenalanomaly.magazine", loaded, spec.magazineSize()));
+        tooltip.add(Component.translatable(spec.automatic()
+                ? "tooltip.arsenalanomaly.fire_mode_auto"
+                : "tooltip.arsenalanomaly.fire_mode_semi"));
         tooltip.add(Component.translatable("tooltip.arsenalanomaly.damage_range",
                 String.format(java.util.Locale.ROOT, "%.1f", spec.damage()),
                 String.format(java.util.Locale.ROOT, "%.0f", spec.range())));
