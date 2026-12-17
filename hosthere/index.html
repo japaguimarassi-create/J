@@ -15,8 +15,9 @@
 <div class="app-shell">
 <header class="topbar">
   <a class="brand" href="./" aria-label="HostHere início"><span class="brand-mark">H</span><span>hosthere<span class="brand-dot">.</span></span></a>
-  <div class="topbar-right"><span class="free-pill"><i></i> IA gratuita</span><button id="new-chat" class="new-chat">＋ <span>Nova conversa</span></button></div>
+  <div class="topbar-right"><button id="history-toggle" class="new-chat">☷ <span>Conversas salvas</span></button><span class="free-pill"><i></i> IA gratuita</span><button id="new-chat" class="new-chat">＋ <span>Nova conversa</span></button></div>
 </header>
+<div id="history-panel" class="history-panel hidden"><div class="history-heading">Conversas salvas <button id="close-history" type="button">×</button></div><div id="conversation-list"></div></div>
 <main class="main">
   <section class="intro" id="intro">
     <div class="eyebrow"><span class="spark">✳</span> SEU ESTÚDIO DE CRIAÇÃO</div>
