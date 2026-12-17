@@ -63,3 +63,14 @@ Optional franchise adapters added: DragonMineZ is identified by mod ID `dragonmi
 - Hitscan direction now samples a uniform point within a circular angular cone, avoiding square-distribution corner bias. Spread is also displayed in the item tooltip.
 - WeaponCatalogTest now validates every spread value and asserts that the sniper rifle is more accurate than the pump shotgun.
 - A fresh Forge Actions run was observed starting for commit 3f0719e66b73b75acee66de6979ec537d59f378b (run 50041750136). The run was in progress at the time of this ledger update; no success or failure is claimed yet.
+
+
+## Regional trauma system — 2026-12-17
+
+- Expanded the hit resolver to distinguish left/right arms, thighs, legs and feet from height plus lateral impact position. Unknown/non-humanoid anatomy still falls back to generic damage.
+- Added persistent per-region trauma scores in entity NBT, capped per region, with total trauma tracking and a deterministic highest-severity-first treatment reducer.
+- Leg trauma now reduces movement speed; arm/hand trauma increases effective firearm spread. Action-bar injury status now includes total regional trauma.
+- Bandages and first-aid kits reduce regional trauma in addition to treating bleeding, blood reserve, shock and health. Police stabilization repairs some trauma; full bed recovery clears all regional trauma.
+- Corrected critical-region bleed-out arithmetic so the configured duration remains exact even with bleeding resistance and global multipliers. Added a regression test that checks just before and at the configured expiration time.
+- Added tests for left/right arm, leg and foot hit mapping. Local Java 21 assertion harness passes medical stabilization, partial-treatment safeguards, exact modified critical bleed-out timing, region mapping and 12-weapon balance validation.
+- The Forge workflow currently associated with commit 32332e88c1ec5ed159972811c380c000a2823754 was active during development, but later regional-trauma changes were pushed afterward. The newest branch head still requires a fresh successful Forge CI run; no game-runtime validation has been performed.
