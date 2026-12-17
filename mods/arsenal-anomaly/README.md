@@ -29,6 +29,7 @@ The distributable JAR is written to `build/libs/`. GitHub Actions runs the same 
 - Injury state model with blood reserve, bleeding, shock and consciousness.
 - Downed-state movement restrictions and combat/item-use lockout while incapacitated.
 - Configurable bed recovery that stabilizes bleeding, clears shock and restores consciousness.
+- Two registered human faction NPCs: Bandit and Police, with faction-aware hostile targeting and spawn eggs.
 - Server-side injury persistence on living entities.
 - Explicit blood-bearing profiles for selected vanilla humanoids.
 - Safe generic fallback for unknown entities and entities without blood support.
@@ -42,7 +43,7 @@ The distributable JAR is written to `build/libs/`. GitHub Actions runs the same 
 - Original 3D weapon models, first-person arms, reload animations and dedicated sound assets.
 - Full anatomical hitboxes for each body region.
 - NPC rescue and transport to safe recovery points; current bed recovery is player-initiated.
-- Bandit and Police entities and their AI.
+- Dedicated faction uniforms, custom skins and ranged police equipment; current NPCs use generic player-model skins and melee combat.
 - JJK and Dragon Ball native adapters.
 - Canonical or generated vengeance entities.
 - Datapack-driven profile loading and full adapter discovery.
