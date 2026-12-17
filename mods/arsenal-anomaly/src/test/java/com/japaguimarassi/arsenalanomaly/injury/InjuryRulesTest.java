@@ -9,6 +9,7 @@ public final class InjuryRulesTest {
         criticalWoundsInCriticalRegionsCauseRapidBleeding();
         nonHumanoidAnatomyUsesGenericRegion();
         lowBloodCausesIncapacitation();
+        bleedingResistanceReducesBloodLoss();
     }
 
     private static void bloodNeverExceedsBounds() {
@@ -40,6 +41,14 @@ public final class InjuryRulesTest {
         InjurySnapshot updated = InjuryRules.applyWound(wounded, BodyRegion.GENERIC, WoundSeverity.MINOR);
         require(updated.consciousness() == ConsciousnessState.INCAPACITATED,
                 "Blood at or below 30 must cause incapacitation");
+    }
+
+    private static void bleedingResistanceReducesBloodLoss() {
+        InjurySnapshot wounded = InjuryRules.applyWound(
+                InjurySnapshot.healthy(), BodyRegion.GENERIC, WoundSeverity.SEVERE, 0.5
+        );
+        require(Math.abs(wounded.bleedingPerSecond() - 0.325) < 0.000001,
+                "50 percent resistance must halve bleeding intensity");
     }
 
     private static void require(boolean condition, String message) {
