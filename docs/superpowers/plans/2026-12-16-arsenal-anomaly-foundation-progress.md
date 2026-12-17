@@ -1,0 +1,20 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-12-16-arsenal-anomaly-foundation.md
+
+Pre-flight: Task 2 produces the injury domain types consumed by Task 3; signatures are aligned. Task 4 is independent except that ModItems consumes WeaponCatalog and WeaponSpec; those IDs and names match the catalog.
+
+Ruling: repository root is already associated with the unrelated Cursed Collision project and contains no Gradle workspace — the mod is isolated under mods/arsenal-anomaly to avoid collisions. Cost if wrong: a separate subproject adds one directory of navigation.
+
+Ruling: execution container has no DNS/network access and no Gradle installation — GitHub Actions is the authoritative Forge build environment; pure Java domain logic is additionally checked with local javac. Cost if wrong: issues in Forge integration may only be found by CI.
+
+Ruling: use dependency-free Java assertion tests instead of JUnit — this allows the core logic to be compiled and executed locally without downloading test dependencies, while the same runner is invoked by Gradle. Cost if wrong: less integration with IDE test discovery.
+
+Task 1: workspace files, Forge metadata, mod entry point and CI workflow created. Initial CI run failed because WeaponCatalog.java was not created in the first file batch; the missing file was added in commit ab9fa4f8f9dd4672212f0ffcf708765361133b0a. Awaiting a post-fix CI result.
+
+Task 2: injury model, wound severity, region fallback, blood clamping, bleeding, shock and consciousness rules implemented. Local Java 17 compile and assertion runner passed after the critical-region bleed-out test was added and implemented.
+
+Task 3: entity profiles, explicit vanilla humanoid profile registration, persistent injury storage and server-side Forge events implemented. Forge CI compilation pending.
+
+Task 4: twelve unique weapon specs, four ammo types, twelve registered items, magazine/reload/hitscan behavior, combat creative tab, item translations, 16 original pixel-art icons and four ammunition recipes added. Forge CI compilation pending.
+
+Ruling: the current hit-region resolver uses vertical hit position only and maps to coarse head/chest/abdomen/pelvis/leg/foot zones — it does not infer heart, neck or individual arm zones from the vanilla bounding box. Cost if wrong: hit-region fidelity is lower until multipart anatomical hitboxes are implemented.
+
