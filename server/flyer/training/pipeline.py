@@ -69,7 +69,7 @@ def validate_teacher_report(path: Path | None = None) -> dict[str, Any]:
     payload.pop("report_sha256", None)
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
     expected_report_hash = hashlib.sha256(canonical).hexdigest()
-    if not hashlib.compare_digest(expected_report_hash, actual_report_hash.lower()):
+    if not hmac.compare_digest(expected_report_hash, actual_report_hash.lower()):
         return {"valid": False, "reason": "Teacher report integrity hash does not match."}
 
     return {
