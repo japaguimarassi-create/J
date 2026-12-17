@@ -67,7 +67,7 @@ public final class InjuryRules {
             double bloodThreshold,
             double shockThreshold
     ) {
-        if (!Double.isFinite(seconds) || seconds <= 0.0 || state.bleedingPerSecond() <= 0.0) {
+        if (!Double.isFinite(seconds) || seconds <= 0.0) {
             return state;
         }
 
