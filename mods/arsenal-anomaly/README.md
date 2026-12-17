@@ -34,12 +34,14 @@ The distributable JAR is written to `build/libs/`. The repository workflow runs 
 ### Injuries and recovery
 
 - Persistent injury state on living entities with blood reserve, bleeding rate, shock and consciousness.
-- Region-aware wound severity for supported humanoids, with conservative generic handling when anatomy is unknown.
+- Separate persistent trauma scores for supported body regions, including left/right arms, hands, thighs, legs and feet.
+- Region-aware wound severity for supported humanoids, including left/right limb mapping from impact position, with conservative generic handling when anatomy is unknown.
+- Severe leg trauma applies movement penalties; arm/hand trauma increases the user's firearm spread until treated.
 - Incapacitation restricts movement and blocks normal attacks and item use.
 - Configurable blood-loss thresholds, shock threshold, critical wound bleed-out window, global bleeding multiplier and fatal exsanguination.
-- Bandages reduce bleeding and slightly reduce shock; first-aid kits stop bleeding and restore blood/shock.
+- Bandages reduce bleeding, repair some regional trauma and slightly reduce shock; first-aid kits stop bleeding, repair more trauma and restore blood/shock.
 - Medical supplies can treat the user or another supported living entity and restore a small amount of Minecraft health.
-- An optional action-bar injury indicator shows blood, bleeding, shock and consciousness while the player is injured.
+- An optional action-bar injury indicator shows blood, bleeding, shock, total regional trauma and consciousness while the player is injured.
 - Bed interaction can recover an incapacitated player when enabled in server config.
 - Police NPCs search for nearby incapacitated players and perform emergency stabilization.
 
