@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -48,6 +49,16 @@ public final class WeaponItem extends Item {
 
         fire(stack, player, level);
         return InteractionResultHolder.sidedSuccess(stack, false);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, level, tooltip, flag);
+        int loaded = Math.max(0, Math.min(spec.magazineSize(), stack.getOrCreateTag().getInt(MAGAZINE_TAG)));
+        tooltip.add(Component.literal("Magazine: " + loaded + "/" + spec.magazineSize()));
+        tooltip.add(Component.literal("Damage: " + String.format(java.util.Locale.ROOT, "%.1f", spec.damage())
+                + " | Range: " + String.format(java.util.Locale.ROOT, "%.0f", spec.range())));
+        tooltip.add(Component.literal("Ammunition: " + spec.ammunitionType().name()));
     }
 
     private void reload(ItemStack weapon, Player player) {
