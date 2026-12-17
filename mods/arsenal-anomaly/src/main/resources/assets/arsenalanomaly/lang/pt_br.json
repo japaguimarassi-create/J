@@ -28,5 +28,21 @@
   "hud.arsenalanomaly.injury": "Sangue: %s%% | Sangramento: %s/s | Choque: %s%% | Trauma: %s | %s",
   "hud.arsenalanomaly.incapacitated": "INCONSCIENTE",
   "hud.arsenalanomaly.conscious": "ESTÁVEL",
-  "message.arsenalanomaly.safe_extraction": "Resgate de emergência concluído. Você foi levado para um ponto seguro de recuperação."
+  "message.arsenalanomaly.safe_extraction": "Resgate de emergência concluído. Você foi levado para um ponto seguro de recuperação.",
+  "item.arsenalanomaly.ammo_type.pistol": "Munição de pistola",
+  "item.arsenalanomaly.ammo_type.heavy": "Munição pesada",
+  "item.arsenalanomaly.ammo_type.shotgun": "Cartuchos de espingarda",
+  "item.arsenalanomaly.ammo_type.rifle": "Munição de rifle",
+  "tooltip.arsenalanomaly.magazine": "Carregador: %s/%s",
+  "tooltip.arsenalanomaly.damage_range": "Dano: %s | Alcance: %s",
+  "tooltip.arsenalanomaly.ammunition": "Munição: %s",
+  "tooltip.arsenalanomaly.spread": "Dispersão base: %s°",
+  "tooltip.arsenalanomaly.recoil": "Recuo: %s°",
+  "tooltip.arsenalanomaly.pellets": "Projéteis por cartucho: %s",
+  "message.arsenalanomaly.magazine_full": "O carregador já está cheio.",
+  "message.arsenalanomaly.magazine_filled": "Carregador abastecido.",
+  "message.arsenalanomaly.no_compatible_ammo": "Não há munição compatível.",
+  "message.arsenalanomaly.reloaded": "Carregado: %s/%s projéteis.",
+  "message.arsenalanomaly.empty_magazine": "Carregador vazio. Agache e use para recarregar.",
+  "message.arsenalanomaly.bed_recovery": "Você recuperou a consciência. O sangramento foi estabilizado."
 }
