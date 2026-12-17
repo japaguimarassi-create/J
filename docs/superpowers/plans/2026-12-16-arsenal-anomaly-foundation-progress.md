@@ -74,3 +74,13 @@ Optional franchise adapters added: DragonMineZ is identified by mod ID `dragonmi
 - Corrected critical-region bleed-out arithmetic so the configured duration remains exact even with bleeding resistance and global multipliers. Added a regression test that checks just before and at the configured expiration time.
 - Added tests for left/right arm, leg and foot hit mapping. Local Java 21 assertion harness passes medical stabilization, partial-treatment safeguards, exact modified critical bleed-out timing, region mapping and 12-weapon balance validation.
 - The Forge workflow currently associated with commit 32332e88c1ec5ed159972811c380c000a2823754 was active during development, but later regional-trauma changes were pushed afterward. The newest branch head still requires a fresh successful Forge CI run; no game-runtime validation has been performed.
+
+
+## Datapack vengeance framework — 2026-12-17
+
+- Added a validated `VengeanceRule` (source entity ID → replacement entity ID), immutable datapack registry, and `vengeance_profiles` JSON reload listener.
+- Added server-side `LivingDeathEvent` handling at low priority. Exact configured source entities spawn a registered living replacement after death, preserving the source custom name. The engine avoids recursive transformations, checks loaded chunks only, and searches nearby collision-free positions before spawning.
+- Added server toggle `vengeanceEnabled`; no mapping is bundled, so the feature is inert unless a datapack explicitly configures an exact source/replacement pair.
+- Added a datapack example and documented that canonical JJK eligibility is still not inferred: the current provider does not yet validate cursed energy, techniques, sorcerer/user status or a character's specific vengeance condition. Exact Jujutsu Craft source/replacement IDs must be verified before a default mapping is added.
+- Added core verification for rule validation and registry lookup. The latest pure Java harness continues to pass medical treatment, exact critical bleed-out timing, left/right impact-region mapping and all 12 weapon catalog invariants.
+- This framework has not yet been Forge-build verified or tested in-game. The last green Forge CI still predates the newest source additions; a fresh workflow result is required before release.
