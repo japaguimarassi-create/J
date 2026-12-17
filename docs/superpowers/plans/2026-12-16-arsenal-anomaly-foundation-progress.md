@@ -46,3 +46,12 @@ Optional franchise adapters added: DragonMineZ is identified by mod ID `dragonmi
 - Updated the mod README, architecture status and adapter guide to match implemented behavior and clearly distinguish profile recognition from full JJK/DragonMineZ gameplay integration.
 - Validation status: the latest successful Forge build remains Actions run 49954598534 at commit 0ac66828fe0be43f9937c33e2bf272b534ac51de. No workflow run is currently attached to the newer medical/rescue/exsanguination commits, so these latest Forge-facing additions are not yet compile-verified or game-tested. A direct container clone attempt was blocked by unavailable DNS; do not report the newer source as build-approved.
 - Remaining high-value work: dedicated weapon and medical textures/models; true per-region persistent wounds and precise hit volumes; synced injury/ammunition HUD; arrest, backup and casualty transport; verified external JJK/DragonMineZ mechanics; canonical/generated vengeance pipeline; and an in-game multiplayer test matrix.
+
+
+## Additional polish — 2026-12-17
+
+- Medical supplies now also restore a small amount of Minecraft health, and police stabilization removes the downed movement/weakness effects when the patient crosses the recovery thresholds.
+- Added a configurable, server-delivered action-bar injury indicator with blood percentage, bleeding per second, shock percentage and consciousness state. English and pt-BR translations are included.
+- Added firearm item tooltips for current magazine rounds, magazine size, damage, range and ammunition category.
+- Ran a local Java 21 verification harness over the pure injury domain classes: medical stabilization, incomplete-treatment safeguards and critical-region bleed-out assertions passed. This was a focused logic check, not a Forge compilation.
+- Full Forge build remains unverified for commits after 0ac66828fe0be43f9937c33e2bf272b534ac51de; no new GitHub Actions run is attached to the current branch head.
