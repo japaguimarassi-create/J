@@ -2,7 +2,6 @@ package com.japaguimarassi.arsenalanomaly.entity;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -12,7 +11,6 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.Level;
@@ -71,15 +69,4 @@ public final class ArsenalNpc extends PathfinderMob {
         }
     }
 
-    @Override
-    public boolean canAttack(LivingEntity target) {
-        if (target instanceof ArsenalNpc npc && npc.getFaction() == faction) {
-            return false;
-        }
-        if (target instanceof Player player && faction == Faction.POLICE
-                && !player.getLastHurtMobTimestampEquals(tickCount)) {
-            return super.canAttack(target);
-        }
-        return super.canAttack(target);
-    }
 }
