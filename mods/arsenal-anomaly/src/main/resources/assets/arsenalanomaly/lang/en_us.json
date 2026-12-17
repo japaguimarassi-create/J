@@ -18,5 +18,11 @@
   "item.arsenalanomaly.bandit_spawn_egg": "Bandit Spawn Egg",
   "item.arsenalanomaly.police_spawn_egg": "Police Spawn Egg",
   "entity.arsenalanomaly.bandit": "Bandit",
-  "entity.arsenalanomaly.police": "Police Officer"
+  "entity.arsenalanomaly.police": "Police Officer",
+  "item.arsenalanomaly.bandage": "Bandage",
+  "item.arsenalanomaly.first_aid_kit": "First Aid Kit",
+  "message.arsenalanomaly.bandage_used": "Wound dressed. Bleeding reduced.",
+  "message.arsenalanomaly.first_aid_used": "First aid applied. Bleeding stabilized and blood reserve restored.",
+  "message.arsenalanomaly.received_aid": "You received emergency medical treatment.",
+  "message.arsenalanomaly.police_aid": "A police officer has stabilized your injuries."
 }
