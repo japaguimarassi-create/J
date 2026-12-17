@@ -551,6 +551,12 @@ def _energy_control(r):
     return f"A first-order RC circuit has R={resistance} ohms and C={capacitance} nF. Calculate time constant RC in seconds.", f"{tau_seconds:.9f}"
 
 
+def _quantum(r):
+    a, b = r.randint(1, 1000), r.randint(1, 1000)
+    total = a*a + b*b
+    return f"A normalized two-state quantum system has real amplitudes proportional to {a} for state |0> and {b} for state |1>. Give both measurement probabilities as simplified fractions.", f"P(0)={_fraction(a*a,total)}; P(1)={_fraction(b*b,total)}"
+
+
 GENERATORS: dict[str, Callable] = {
     "modular": _modular, "gcd": _gcd, "linear_system": _linear_system,
     "derivative": _derivative, "matrix": _matrix, "combinations": _combinations,
@@ -573,7 +579,7 @@ GENERATORS: dict[str, Callable] = {
     "cyber_defense": _cyber_defense, "communication": _communication,
     "manufacturing": _manufacturing, "geography": _geography,
     "ethics": _ethics, "data_structures": _data_structures,
-    "astronomy": _astronomy, "control": _energy_control,
+    "astronomy": _astronomy, "control": _energy_control, "quantum": _quantum,
 }
 
 
