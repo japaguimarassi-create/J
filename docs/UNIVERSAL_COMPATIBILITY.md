@@ -6,7 +6,7 @@ Arsenal Anomaly is designed to coexist with any Minecraft mod focused on combat,
 
 ## Current implementation status
 
-The runtime now has a neutral entity-profile record, ordered native provider hooks, explicit built-in profiles, datapack JSON overrides, a reload listener and a safe unknown-entity fallback. The current runtime schema covers humanoid anatomy, bleeding support and bleeding resistance. Energy systems, transformations, regeneration policies, final-death rules and native JJK/Dragon Ball adapters are still planned; this guide describes the target architecture, not completed support for every mod.
+The runtime has a neutral entity-profile record, ordered provider hooks, explicit built-in profiles, datapack JSON overrides, a reload listener and a safe unknown-entity fallback. The current profile schema covers humanoid anatomy, bleeding support and bleeding resistance. Two guarded profile bridges are now present: a reflection-based DragonMineZ provider and a registry-pattern-based Jujutsu Craft provider. They do not yet implement external energy/damage rules, transformation logic or vengeance outcomes. The injury engine now also includes bandage/first-aid treatment, fatal blood loss and a police-NPC stabilization action; these are base-mod behaviors rather than compatibility guarantees.
 
 ## Verified first-party integration targets
 
