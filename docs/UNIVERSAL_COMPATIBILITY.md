@@ -62,6 +62,21 @@ Core damage channels are labels, not universal powers. Physical, projectile, imp
 
 Vengeance is opt-in per setting. Each adapter explicitly declares eligible categories, exclusions, canonical templates, generated archetypes and whether the source death is final. A Saiyan, superhero, demon, robot or cartoon character is never automatically converted into a JJK curse.
 
+## Datapack-defined vengeance consequences
+
+The base mod now includes a server-side final-death consequence registry. A datapack may map one exact source entity registry ID to one exact replacement entity registry ID. Add a JSON file at `data/<namespace>/vengeance_profiles/<profile>.json`:
+
+```json
+{
+  "source": "myjjkaddon:eligible_sorcerer",
+  "replacement": "myjjkaddon:vengeful_spirit"
+}
+```
+
+The replacement must be a registered living entity. The server checks nearby already-loaded chunks and collision-free positions before spawning it; it never loads chunks to place a consequence. The replacement inherits the source entity's custom name, and a persistent marker prevents recursive transformation chains. The server config key `vengeanceEnabled` can disable all configured consequences. There are no bundled mappings by default.
+
+This mechanism is an explicit mapping engine, not automatic canon recognition. The current Jujutsu Craft profile provider does not yet verify cursed-energy, technique, sorcerer/cursed-user status or final-death eligibility. A JJK-specific datapack should only be authored after exact source and replacement entity IDs and the mod's lore eligibility rules are verified. No default Naoya or other character mapping is guessed.
+
 ## Datapack profile format
 
 Place JSON files in `data/<namespace>/entity_profiles/<file>.json`. Each file declares one entity type:
