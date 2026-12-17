@@ -9,6 +9,7 @@ import com.japaguimarassi.arsenalanomaly.profile.ProfileReloadEvents;
 import com.japaguimarassi.arsenalanomaly.integration.dragonminez.DragonMineZProfileProvider;
 import com.japaguimarassi.arsenalanomaly.integration.jjk.JujutsuCraftProfileProvider;
 import com.japaguimarassi.arsenalanomaly.weapon.ModItems;
+import com.japaguimarassi.arsenalanomaly.vengeance.VengeanceEvents;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -36,6 +37,7 @@ public final class ArsenalAnomaly {
         MinecraftForge.EVENT_BUS.register(new InjuryEvents());
         MinecraftForge.EVENT_BUS.register(new InjuryRecoveryEvents());
         MinecraftForge.EVENT_BUS.register(new ProfileReloadEvents());
+        MinecraftForge.EVENT_BUS.register(new VengeanceEvents());
         LOGGER.info("Arsenal Anomaly initialized");
     }
 }
