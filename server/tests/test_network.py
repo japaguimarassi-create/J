@@ -24,6 +24,7 @@ def test_network_combines_sparse_graph_context_with_language_and_action_heads():
     output = model(input_ids, graph_context=graph_context)
     assert output["logits"].shape == (1, 4, 259)
     assert output["action_logits"].shape == (1, 9)
+    assert output["state_values"].shape == (1,)
 
 
 def test_sparse_layer_rejects_invalid_edge_indices():
