@@ -18,5 +18,11 @@
   "item.arsenalanomaly.bandit_spawn_egg": "Ovo de Geração de Bandido",
   "item.arsenalanomaly.police_spawn_egg": "Ovo de Geração de Policial",
   "entity.arsenalanomaly.bandit": "Bandido",
-  "entity.arsenalanomaly.police": "Policial"
+  "entity.arsenalanomaly.police": "Policial",
+  "item.arsenalanomaly.bandage": "Atadura",
+  "item.arsenalanomaly.first_aid_kit": "Kit de Primeiros Socorros",
+  "message.arsenalanomaly.bandage_used": "Ferimento enfaixado. Sangramento reduzido.",
+  "message.arsenalanomaly.first_aid_used": "Primeiros socorros aplicados. Sangramento estancado e reserva de sangue restaurada.",
+  "message.arsenalanomaly.received_aid": "Você recebeu atendimento médico de emergência.",
+  "message.arsenalanomaly.police_aid": "Um policial estabilizou seus ferimentos."
 }
