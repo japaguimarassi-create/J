@@ -59,14 +59,19 @@ public final class WeaponItem extends Item {
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         int loaded = Math.max(0, Math.min(spec.magazineSize(), stack.getOrCreateTag().getInt(MAGAZINE_TAG)));
-        tooltip.add(Component.literal("Magazine: " + loaded + "/" + spec.magazineSize()));
-        tooltip.add(Component.literal("Damage: " + String.format(java.util.Locale.ROOT, "%.1f", spec.damage())
-                + " | Range: " + String.format(java.util.Locale.ROOT, "%.0f", spec.range())));
-        tooltip.add(Component.literal("Ammunition: " + spec.ammunitionType().name()));
-        tooltip.add(Component.literal("Spread: " + String.format(java.util.Locale.ROOT, "%.2f", spec.spreadDegrees()) + "°"));
-        tooltip.add(Component.literal("Recoil: " + String.format(java.util.Locale.ROOT, "%.2f", stack.getOrCreateTag().getDouble(RECOIL_TAG)) + "°"));
+        tooltip.add(Component.translatable("tooltip.arsenalanomaly.magazine", loaded, spec.magazineSize()));
+        tooltip.add(Component.translatable("tooltip.arsenalanomaly.damage_range",
+                String.format(java.util.Locale.ROOT, "%.1f", spec.damage()),
+                String.format(java.util.Locale.ROOT, "%.0f", spec.range())));
+        tooltip.add(Component.translatable("tooltip.arsenalanomaly.ammunition",
+                Component.translatable("item.arsenalanomaly.ammo_type."
+                        + spec.ammunitionType().name().toLowerCase(java.util.Locale.ROOT))));
+        tooltip.add(Component.translatable("tooltip.arsenalanomaly.spread",
+                String.format(java.util.Locale.ROOT, "%.2f", spec.spreadDegrees())));
+        tooltip.add(Component.translatable("tooltip.arsenalanomaly.recoil",
+                String.format(java.util.Locale.ROOT, "%.2f", stack.getOrCreateTag().getDouble(RECOIL_TAG))));
         if (spec.pellets() > 1) {
-            tooltip.add(Component.literal("Pellets: " + spec.pellets()));
+            tooltip.add(Component.translatable("tooltip.arsenalanomaly.pellets", spec.pellets()));
         }
     }
 
@@ -74,13 +79,13 @@ public final class WeaponItem extends Item {
         int loaded = Math.max(0, Math.min(spec.magazineSize(), weapon.getOrCreateTag().getInt(MAGAZINE_TAG)));
         int needed = spec.magazineSize() - loaded;
         if (needed <= 0) {
-            player.sendSystemMessage(Component.literal("Magazine already full."));
+            player.sendSystemMessage(Component.translatable("message.arsenalanomaly.magazine_full"));
             return;
         }
 
         if (player.getAbilities().instabuild) {
             weapon.getOrCreateTag().putInt(MAGAZINE_TAG, spec.magazineSize());
-            player.sendSystemMessage(Component.literal("Magazine filled."));
+            player.sendSystemMessage(Component.translatable("message.arsenalanomaly.magazine_filled"));
             return;
         }
 
@@ -99,12 +104,12 @@ public final class WeaponItem extends Item {
         }
 
         if (added <= 0) {
-            player.sendSystemMessage(Component.literal("No compatible ammunition."));
+            player.sendSystemMessage(Component.translatable("message.arsenalanomaly.no_compatible_ammo"));
             return;
         }
 
         weapon.getOrCreateTag().putInt(MAGAZINE_TAG, loaded + added);
-        player.sendSystemMessage(Component.literal("Loaded " + (loaded + added) + "/" + spec.magazineSize() + " rounds."));
+        player.sendSystemMessage(Component.translatable("message.arsenalanomaly.reloaded", loaded + added, spec.magazineSize()));
     }
 
     @Override
@@ -143,7 +148,7 @@ public final class WeaponItem extends Item {
     private void fire(ItemStack weapon, Player player, Level level) {
         int loaded = weapon.getOrCreateTag().getInt(MAGAZINE_TAG);
         if (loaded <= 0) {
-            player.sendSystemMessage(Component.literal("Empty magazine. Sneak and use to reload."));
+            player.sendSystemMessage(Component.translatable("message.arsenalanomaly.empty_magazine"));
             return;
         }
 
