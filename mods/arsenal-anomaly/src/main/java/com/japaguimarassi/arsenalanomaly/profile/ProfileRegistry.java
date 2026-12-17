@@ -1,14 +1,19 @@
 package com.japaguimarassi.arsenalanomaly.profile;
 
+import com.japaguimarassi.arsenalanomaly.ArsenalAnomaly;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class ProfileRegistry {
     private static final Map<ResourceLocation, EntityProfile> PROFILES = new ConcurrentHashMap<>();
+    private static final List<EntityProfileProvider> PROVIDERS = new CopyOnWriteArrayList<>();
     private static final EntityProfile VANILLA_HUMANOID =
             new EntityProfile("arsenalanomaly:vanilla_humanoid", true, true, 0.0);
 
@@ -37,7 +42,28 @@ public final class ProfileRegistry {
         PROFILES.put(entityTypeId, profile);
     }
 
+    public static void registerProvider(EntityProfileProvider provider) {
+        if (provider != null && !PROVIDERS.contains(provider)) {
+            PROVIDERS.add(provider);
+        }
+    }
+
+    public static void unregisterProvider(EntityProfileProvider provider) {
+        PROVIDERS.remove(provider);
+    }
+
     public static EntityProfile resolve(LivingEntity entity) {
+        for (EntityProfileProvider provider : PROVIDERS) {
+            try {
+                Optional<EntityProfile> profile = provider.getProfile(entity);
+                if (profile != null && profile.isPresent()) {
+                    return profile.get();
+                }
+            } catch (RuntimeException exception) {
+                ArsenalAnomaly.LOGGER.warn("Entity profile provider failed; continuing with fallback resolution", exception);
+            }
+        }
+
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
         if (id == null) {
             return EntityProfile.unknown();
