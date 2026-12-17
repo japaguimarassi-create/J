@@ -1,22 +1,30 @@
-# MORSE-256 Training Control
+# MORSE-256 Neural Research Workspace
 
-Static monitoring dashboard for the `morse-256-training` branch.
+Mobile-first static research interface for the `morse-256-training` branch.
 
-## What it monitors
+## Interface
 
-- GitHub Actions runs for stage one and advanced benchmark checks on this branch, plus the stage-two training workflow orchestrated from the repository default branch.
-- Real job steps and their status, run duration, and recent execution history.
-- MORSE-named artifacts published by Actions, linked to the run page for download.
-- Local import of `metrics.jsonl`, `stage2_metrics.jsonl`, and `stage2_status.json` to plot measured loss, reward, token accuracy, round and presentation progress.
+- Unified navigation for overview, training workspace, neural architecture, curriculum, evaluations, performance, checkpoints, history, logs, conversation lab, and settings.
+- Responsive sidebar drawer on phones, compact navigation on desktop, and local accessibility preferences.
+- Interactive architecture component inspector based on the actual six-layer MORSE-256 model.
+- Training timeline, workflow history, expandable workflow event metadata, and artifact inventory.
+- SVG metric charts populated only from imported JSONL records.
+- Local import of `metrics.jsonl`, `stage2_metrics.jsonl`, and `stage2_status.json`.
+
+## Live data
+
+The browser reads public GitHub Actions metadata for the MORSE-256 stage-one workflow, stage-two workflow, job steps, and non-expired artifacts. Automatic refresh is intentionally limited to six minutes to respect the unauthenticated GitHub API rate limit.
+
+Training metrics and stage-two status files are imported locally in the browser. They are not uploaded. The dashboard does not infer completed tasks from workflow duration or successful CI checks.
+
+## Operational boundaries
+
+- The current model is a Morse sequence encoder/decoder: six GRU layers, hidden size 256, 261-entry embedding, LayerNorm, and four output logits.
+- AdamW and supervised cross-entropy are used by the trainers. The first-stage trainer also includes an approximate policy-gradient term; adversarial prompts are used in both stages.
+- The trainer does not currently publish live in-memory question state, failed-task counts, per-domain evaluation scores, regression baselines, or a general-purpose inference/chat API. The UI labels these as unavailable or planned.
+- The architecture diagram is a structural schematic, not a live visualization of weights or activations.
+- Checkpoint restore and model comparison are not exposed as dashboard actions. Artifact links open the corresponding GitHub Actions run.
 
 ## Hosting
 
-The site is static and designed for GitHub Pages. It does not require a continuously running server. The Pages workflow packages the existing PyRunner site at the root and publishes this dashboard under `/morse-dashboard/`.
-
-## Data and limitations
-
-The public GitHub REST API is read directly by the browser. Refreshing is rate-limited to reduce anonymous API usage. Training data files are downloaded from the Actions artifact page and imported locally; they are not uploaded. The dashboard does not fabricate training progress: without a stage-two status file, advanced rounds remain unconfirmed. The stage-two workflow is stored on the default branch but checks out the model code from this training branch. A successful advanced benchmark check is not the same as a completed stage-two training run.
-
-Loss, reward, and token accuracy are diagnostic metrics, not proof of general reasoning ability. Checkpoints are binary model/optimizer states and cannot be previewed as text.
-
-The Pages deployment workflow is kept on the repository default branch so GitHub Pages deployment permissions remain compatible with the existing Pages environment. The dashboard source code and monitoring logic remain on this MORSE-256 training branch. After the dashboard checks pass, that workflow publishes this folder under `/morse-dashboard/` while retaining the existing PyRunner site at the root.
+The static site is deployed by the existing GitHub Pages workflow at `/morse-dashboard/`. That workflow remains on the default branch to preserve Pages permissions. Dashboard source and training code remain on `morse-256-training`; training workflows are not modified by the UI reconstruction.
