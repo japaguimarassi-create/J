@@ -3,12 +3,19 @@ package com.japaguimarassi.arsenalanomaly.injury;
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -18,6 +25,8 @@ import java.util.Locale;
 
 public final class InjuryEvents {
     private static final ThreadLocal<WeaponImpact> ACTIVE_IMPACT = new ThreadLocal<>();
+    private static final String INCAPACITATED_SINCE_TAG = "arsenalanomaly_incapacitated_since";
+    private static final String EXTRACTION_RETRY_TAG = "arsenalanomaly_extraction_retry";
 
     public static void withWeaponImpact(LivingEntity target, BodyRegion region, Runnable action) {
         ACTIVE_IMPACT.set(new WeaponImpact(target, region));
@@ -79,6 +88,30 @@ public final class InjuryEvents {
         );
         InjuryStorage.write(entity, current);
 
+        if (entity instanceof ServerPlayer player) {
+            long gameTime = entity.level().getGameTime();
+            if (current.consciousness() == ConsciousnessState.INCAPACITATED) {
+                var data = player.getPersistentData();
+                if (!data.contains(INCAPACITATED_SINCE_TAG)) {
+                    data.putLong(INCAPACITATED_SINCE_TAG, gameTime);
+                }
+                long since = data.getLong(INCAPACITATED_SINCE_TAG);
+                long retryAt = data.getLong(EXTRACTION_RETRY_TAG);
+                long delay = ArsenalConfig.SAFE_EXTRACTION_DELAY_SECONDS.get() * 20L;
+                if (ArsenalConfig.SAFE_EXTRACTION_ENABLED.get()
+                        && gameTime >= retryAt
+                        && gameTime - since >= delay) {
+                    if (extractToSafeLocation(player, current)) {
+                        return;
+                    }
+                    data.putLong(EXTRACTION_RETRY_TAG, gameTime + 600L);
+                }
+            } else {
+                player.getPersistentData().remove(INCAPACITATED_SINCE_TAG);
+                player.getPersistentData().remove(EXTRACTION_RETRY_TAG);
+            }
+        }
+
         if (current.blood() <= 0.0 && ArsenalConfig.BLEED_OUT_CAUSES_DEATH.get()) {
             entity.hurt(entity.damageSources().generic(), Math.max(1.0F, entity.getHealth() + 1.0F));
             return;
@@ -122,6 +155,100 @@ public final class InjuryEvents {
                     MobEffects.MOVEMENT_SLOWDOWN, 30, legTrauma >= 6 ? 1 : 0, false, false, true
             ));
         }
+    }
+
+
+    private static boolean extractToSafeLocation(ServerPlayer player, InjurySnapshot current) {
+        ServerLevel currentLevel = player.serverLevel();
+        ServerLevel destinationLevel = null;
+        BlockPos destination = null;
+        float destinationYaw = player.getYRot();
+
+        if (player.getRespawnPosition() != null) {
+            ServerLevel bedLevel = currentLevel.getServer().getLevel(player.getRespawnDimension());
+            if (bedLevel != null) {
+                destination = findSafePosition(bedLevel, player, player.getRespawnPosition());
+                if (destination != null) {
+                    destinationLevel = bedLevel;
+                    destinationYaw = player.getRespawnAngle();
+                }
+            }
+        }
+
+        if (destination == null) {
+            destination = findSafePosition(currentLevel, player, currentLevel.getSharedSpawnPos());
+            destinationLevel = currentLevel;
+            destinationYaw = player.getYRot();
+        }
+
+        if (destination == null || destinationLevel == null) {
+            return false;
+        }
+
+        player.teleportTo(
+                destinationLevel,
+                destination.getX() + 0.5,
+                destination.getY(),
+                destination.getZ() + 0.5,
+                destinationYaw,
+                0.0F
+        );
+
+        InjuryStorage.write(player, InjuryRules.recover(current, ArsenalConfig.SAFE_EXTRACTION_BLOOD.get()));
+        InjuryStorage.clearWounds(player);
+        player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        player.removeEffect(MobEffects.WEAKNESS);
+        player.setHealth(Math.max(player.getHealth(), player.getMaxHealth() * 0.25F));
+        player.setDeltaMovement(Vec3.ZERO);
+        player.fallDistance = 0.0F;
+        player.getPersistentData().remove(INCAPACITATED_SINCE_TAG);
+        player.getPersistentData().remove(EXTRACTION_RETRY_TAG);
+        player.displayClientMessage(Component.translatable("message.arsenalanomaly.safe_extraction"), true);
+        return true;
+    }
+
+    private static BlockPos findSafePosition(ServerLevel level, ServerPlayer player, BlockPos origin) {
+        for (int radius = 0; radius <= 8; radius++) {
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) {
+                        continue;
+                    }
+                    for (int dy = -1; dy <= 2; dy++) {
+                        BlockPos feet = origin.offset(dx, dy, dz);
+                        BlockPos floor = feet.below();
+                        if (!level.hasChunkAt(feet)
+                                || !level.hasChunkAt(feet.above())
+                                || !level.getFluidState(feet).isEmpty()
+                                || !level.getFluidState(feet.above()).isEmpty()
+                                || !level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP)) {
+                            continue;
+                        }
+
+                        double x = feet.getX() + 0.5;
+                        double y = feet.getY();
+                        double z = feet.getZ() + 0.5;
+                        AABB box = player.getBoundingBox().move(
+                                x - player.getX(),
+                                y - player.getY(),
+                                z - player.getZ()
+                        );
+                        if (!level.getWorldBorder().isWithinBounds(box) || !level.noCollision(player, box)) {
+                            continue;
+                        }
+                        if (!level.getEntitiesOfClass(
+                                Monster.class,
+                                box.inflate(8.0, 3.0, 8.0),
+                                Monster::isAlive
+                        ).isEmpty()) {
+                            continue;
+                        }
+                        return feet;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     private static void enforceDownedState(LivingEntity entity) {
