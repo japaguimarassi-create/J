@@ -42,7 +42,7 @@ public final class ArsenalNpc extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, faction == Faction.POLICE ? 1.15 : 1.1, true));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
         goalSelector.addGoal(7, new RandomStrollGoal(this, 0.8));
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -57,16 +57,14 @@ public final class ArsenalNpc extends PathfinderMob {
                 target -> target.getFaction() != faction
         ));
 
-        if (faction == Faction.BANDIT) {
-            targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
-                    this,
-                    Player.class,
-                    10,
-                    true,
-                    false,
-                    player -> !player.isCreative() && !player.isSpectator()
-            ));
-        }
+        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
+                this,
+                Player.class,
+                10,
+                true,
+                false,
+                player -> faction == Faction.BANDIT && !player.isCreative() && !player.isSpectator()
+        ));
     }
 
 }
