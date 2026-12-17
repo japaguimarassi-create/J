@@ -4,7 +4,7 @@ Static monitoring dashboard for the `morse-256-training` branch.
 
 ## What it monitors
 
-- GitHub Actions runs for the main training workflow and advanced benchmark checks.
+- GitHub Actions runs for stage one and advanced benchmark checks on this branch, plus the stage-two training workflow orchestrated from the repository default branch.
 - Real job steps and their status, run duration, and recent execution history.
 - MORSE-named artifacts published by Actions, linked to the run page for download.
 - Local import of `metrics.jsonl`, `stage2_metrics.jsonl`, and `stage2_status.json` to plot measured loss, reward, token accuracy, round and presentation progress.
@@ -15,7 +15,7 @@ The site is static and designed for GitHub Pages. It does not require a continuo
 
 ## Data and limitations
 
-The public GitHub REST API is read directly by the browser. Refreshing is rate-limited to reduce anonymous API usage. Training data files are downloaded from the Actions artifact page and imported locally; they are not uploaded. The dashboard does not fabricate training progress: without a stage-two status file, advanced rounds remain unconfirmed. The branch currently has a main training workflow and an advanced benchmark-check workflow; a successful benchmark check is not a stage-two training run.
+The public GitHub REST API is read directly by the browser. Refreshing is rate-limited to reduce anonymous API usage. Training data files are downloaded from the Actions artifact page and imported locally; they are not uploaded. The dashboard does not fabricate training progress: without a stage-two status file, advanced rounds remain unconfirmed. The stage-two workflow is stored on the default branch but checks out the model code from this training branch. A successful advanced benchmark check is not the same as a completed stage-two training run.
 
 Loss, reward, and token accuracy are diagnostic metrics, not proof of general reasoning ability. Checkpoints are binary model/optimizer states and cannot be previewed as text.
 
