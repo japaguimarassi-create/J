@@ -12,6 +12,7 @@ public final class InjuryRulesTest {
         nonHumanoidAnatomyUsesGenericRegion();
         lowBloodCausesIncapacitation();
         bleedingResistanceReducesBloodLoss();
+        bedRecoveryStopsBleedingAndRestoresConsciousness();
     }
 
     private static void bloodNeverExceedsBounds() {
@@ -67,6 +68,16 @@ public final class InjuryRulesTest {
         );
         require(Math.abs(wounded.bleedingPerSecond() - 0.325) < 0.000001,
                 "50 percent resistance must halve bleeding intensity");
+    }
+
+    private static void bedRecoveryStopsBleedingAndRestoresConsciousness() {
+        InjurySnapshot wounded = new InjurySnapshot(12.0, 2.5, 0.9, ConsciousnessState.INCAPACITATED);
+        InjurySnapshot recovered = InjuryRules.recover(wounded, 65.0);
+        require(recovered.blood() == 65.0, "Bed recovery must restore the configured blood reserve");
+        require(recovered.bleedingPerSecond() == 0.0, "Bed recovery must stop bleeding");
+        require(recovered.shock() == 0.0, "Bed recovery must clear shock");
+        require(recovered.consciousness() == ConsciousnessState.CONSCIOUS,
+                "Bed recovery must restore consciousness");
     }
 
     private static void require(boolean condition, String message) {
