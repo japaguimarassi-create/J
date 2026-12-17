@@ -51,6 +51,13 @@ The distributable JAR is written to `build/libs/`. The repository workflow runs 
 - Faction-aware targeting, retaliation, wandering, spawn eggs and separate original pixel-art skins.
 - Bandits can target non-creative/non-spectator players; police target hostile opposing-faction NPCs and can aid downed players.
 
+### Vengeance consequence framework
+
+- Datapack-defined final-death mappings can replace a configured living entity with another registered living entity.
+- The replacement is spawned only in already-loaded nearby chunks and only at a collision-free position; the source entity's custom name is preserved.
+- Generated replacements are tagged to prevent recursive transformation chains. A server config toggle can disable the feature.
+- No default JJK mappings are bundled. A maintained JJK adapter/datapack must declare verified source and replacement entity IDs; cursed-energy eligibility and canon-specific Naoya rules are not guessed.
+
 ### Compatibility foundation
 
 - Entity profile registry with provider support and datapack JSON reload.
@@ -68,6 +75,19 @@ The distributable JAR is written to `build/libs/`. The repository workflow runs 
 - Use a medical supply while targeting another supported living entity to treat them.
 - Police NPCs can independently stabilize incapacitated nearby players.
 - Interact with a bed while incapacitated for configured recovery.
+
+## Datapack vengeance mapping
+
+Add a JSON file at `data/<your_namespace>/vengeance_profiles/<name>.json`:
+
+```json
+{
+  "source": "your_jjk_addon:eligible_sorcerer",
+  "replacement": "your_jjk_addon:vengeful_spirit"
+}
+```
+
+The IDs must be exact registered entity IDs. Mappings are applied after a living entity's death, and the replacement must be a living entity. The engine checks loaded chunks and collision-free nearby positions; it never forces chunk loading. No mapping is enabled by default.
 
 ## Server configuration
 
