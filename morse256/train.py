@@ -20,7 +20,20 @@ def sequence_for(prompt: str, answer: str, device: torch.device):
     inputs = source + [BOS] + [SYMBOL_BASE + token for token in target[:-1]]
     labels = [-100] * len(source) + target
     return (torch.tensor([inputs], dtype=torch.long, device=device),
-            torch.tensor([labels], dtype=torch.long, device=device))
+            torch.tensor([labels], dtype=torch.long, device=device), target)
+
+
+def similarity(left: list[int], right: list[int]) -> float:
+    if not left and not right:
+        return 1.0
+    previous = list(range(len(right) + 1))
+    for i, a in enumerate(left, 1):
+        current = [i]
+        for j, b in enumerate(right, 1):
+            current.append(min(current[-1] + 1, previous[j] + 1,
+                               previous[j - 1] + (a != b)))
+        previous = current
+    return 1.0 - previous[-1] / max(len(left), len(right), 1)
 
 
 def train(args):
@@ -47,7 +60,7 @@ def train(args):
                 break
             adversarial = step % 2 == 1
             prompt = adversarial_prompt(task.prompt, step) if adversarial else task.prompt
-            inputs, labels = sequence_for(prompt, task.answer, device)
+            inputs, labels, target = sequence_for(prompt, task.answer, device)
             model.train()
             optimizer.zero_grad(set_to_none=True)
             logits = model(inputs)
@@ -55,37 +68,57 @@ def train(args):
             selected_logits = logits[active]
             selected_labels = labels[active]
             supervised_loss = F.cross_entropy(selected_logits, selected_labels)
+            policy_loss = torch.zeros((), device=device)
+            reward = float((selected_logits.detach().argmax(dim=-1) == selected_labels).float().mean())
 
-            with torch.no_grad():
-                predicted = selected_logits.argmax(dim=-1)
-                token_reward = (predicted == selected_labels).float().mean().item()
-                exact_reward = float(torch.equal(predicted, selected_labels))
-                reward = 0.8 * token_reward + 0.2 * exact_reward
+            if step % args.policy_every == 0:
+                sampled, log_probs = model.sample(
+                    prompt,
+                    max_new_tokens=min(max(len(target) + 8, 32), args.max_sample_tokens),
+                    temperature=args.temperature,
+                )
+                reward = similarity(sampled, target)
+                advantage = max(-1.0, min(1.0, reward - baseline))
                 baseline = 0.98 * baseline + 0.02 * reward
+                if log_probs:
+                    policy_loss = -advantage * torch.stack(log_probs).sum() / len(log_probs)
 
-            advantage = max(-1.0, min(1.0, reward - baseline))
-            log_probs = F.log_softmax(selected_logits, dim=-1)
-            chosen_log_prob = log_probs.gather(1, selected_labels.unsqueeze(1)).mean()
-            policy_loss = -advantage * chosen_log_prob
-            loss = supervised_loss + 0.05 * policy_loss
+            loss = supervised_loss + args.policy_weight * policy_loss
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
             step += 1
 
             if step % args.log_every == 0:
-                row = {"step": step, "loss": float(loss.detach()), "supervised_loss": float(supervised_loss.detach()),
-                       "reward": reward, "baseline": baseline, "adversarial": adversarial,
-                       "family": task.family, "device": str(device), "elapsed_seconds": round(time.monotonic()-started, 2)}
+                row = {
+                    "step": step,
+                    "loss": float(loss.detach()),
+                    "supervised_loss": float(supervised_loss.detach()),
+                    "policy_loss": float(policy_loss.detach()),
+                    "reward": reward,
+                    "baseline": baseline,
+                    "adversarial": adversarial,
+                    "family": task.family,
+                    "device": str(device),
+                    "elapsed_seconds": round(time.monotonic() - started, 2),
+                }
                 metrics.append(row)
                 print(json.dumps(row), flush=True)
                 torch.save({"model": model.state_dict(), "step": step, "config": vars(args)}, checkpoint)
-                metrics_path.write_text("\n".join(json.dumps(item) for item in metrics) + "\n", encoding="utf-8")
+                metrics_path.write_text(
+                    "\n".join(json.dumps(item) for item in metrics) + "\n", encoding="utf-8"
+                )
 
     torch.save({"model": model.state_dict(), "step": step, "config": vars(args)}, checkpoint)
-    metrics_path.write_text("\n".join(json.dumps(item) for item in metrics) + ("\n" if metrics else ""), encoding="utf-8")
-    print(json.dumps({"status": "completed", "steps": step, "checkpoint": str(checkpoint),
-                      "elapsed_seconds": round(time.monotonic()-started, 2)}), flush=True)
+    metrics_path.write_text(
+        "\n".join(json.dumps(item) for item in metrics) + ("\n" if metrics else ""), encoding="utf-8"
+    )
+    print(json.dumps({
+        "status": "completed",
+        "steps": step,
+        "checkpoint": str(checkpoint),
+        "elapsed_seconds": round(time.monotonic() - started, 2),
+    }), flush=True)
 
 
 def main():
@@ -97,6 +130,10 @@ def main():
     parser.add_argument("--output", default="artifacts/morse256.pt")
     parser.add_argument("--metrics", default="artifacts/metrics.jsonl")
     parser.add_argument("--log-every", type=int, default=10)
+    parser.add_argument("--policy-every", type=int, default=4)
+    parser.add_argument("--policy-weight", type=float, default=0.02)
+    parser.add_argument("--temperature", type=float, default=1.0)
+    parser.add_argument("--max-sample-tokens", type=int, default=256)
     parser.add_argument("--cpu", action="store_true")
     train(parser.parse_args())
 
