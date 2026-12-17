@@ -13,6 +13,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class ProfileRegistry {
     private static final Map<ResourceLocation, EntityProfile> PROFILES = new ConcurrentHashMap<>();
+    private static final Map<ResourceLocation, EntityProfile> DATAPACK_PROFILES = new ConcurrentHashMap<>();
     private static final List<EntityProfileProvider> PROVIDERS = new CopyOnWriteArrayList<>();
     private static final EntityProfile VANILLA_HUMANOID =
             new EntityProfile("arsenalanomaly:vanilla_humanoid", true, true, 0.0);
@@ -42,6 +43,11 @@ public final class ProfileRegistry {
         PROFILES.put(entityTypeId, profile);
     }
 
+    public static void replaceDatapackProfiles(Map<ResourceLocation, EntityProfile> profiles) {
+        DATAPACK_PROFILES.clear();
+        DATAPACK_PROFILES.putAll(profiles);
+    }
+
     public static void registerProvider(EntityProfileProvider provider) {
         if (provider != null && !PROVIDERS.contains(provider)) {
             PROVIDERS.add(provider);
@@ -67,6 +73,10 @@ public final class ProfileRegistry {
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
         if (id == null) {
             return EntityProfile.unknown();
+        }
+        EntityProfile datapackProfile = DATAPACK_PROFILES.get(id);
+        if (datapackProfile != null) {
+            return datapackProfile;
         }
         return PROFILES.getOrDefault(id, EntityProfile.unknown());
     }
