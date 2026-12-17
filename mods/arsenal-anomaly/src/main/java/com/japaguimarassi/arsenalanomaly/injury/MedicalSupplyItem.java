@@ -92,12 +92,12 @@ public final class MedicalSupplyItem extends Item {
             stack.shrink(1);
         }
         user.getCooldowns().addCooldown(this, 20);
-        String message = treatment == Treatment.BANDAGE
-                ? "Wound dressed. Bleeding reduced."
-                : "First aid applied. Bleeding stabilized and blood reserve restored.";
-        user.sendSystemMessage(Component.literal(message));
+        String messageKey = treatment == Treatment.BANDAGE
+                ? "message.arsenalanomaly.bandage_used"
+                : "message.arsenalanomaly.first_aid_used";
+        user.sendSystemMessage(Component.translatable(messageKey));
         if (target instanceof Player patient && patient != user) {
-            patient.displayClientMessage(Component.literal("You received emergency medical treatment."), true);
+            patient.displayClientMessage(Component.translatable("message.arsenalanomaly.received_aid"), true);
         }
         if (treated.consciousness() == ConsciousnessState.CONSCIOUS
                 && current.consciousness() == ConsciousnessState.INCAPACITATED) {
