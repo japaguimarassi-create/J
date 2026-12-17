@@ -1,5 +1,10 @@
 package com.japaguimarassi.arsenalanomaly.weapon;
 
+import com.japaguimarassi.arsenalanomaly.injury.BodyRegion;
+import com.japaguimarassi.arsenalanomaly.injury.InjuryEvents;
+import com.japaguimarassi.arsenalanomaly.injury.InjuryRules;
+import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
+import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -93,6 +98,7 @@ public final class WeaponItem extends Item {
                 entity -> entity instanceof LivingEntity && entity.isPickable() && !entity.isSpectator());
 
         LivingEntity target = null;
+        Vec3 impactPosition = null;
         double nearestDistance = start.distanceToSqr(end);
 
         for (Entity candidate : candidates) {
@@ -105,11 +111,17 @@ public final class WeaponItem extends Item {
             if (distance < nearestDistance) {
                 nearestDistance = distance;
                 target = (LivingEntity) candidate;
+                impactPosition = hit.get();
             }
         }
 
-        if (target != null) {
-            target.hurt(player.damageSources().playerAttack(player), (float) spec.damage());
+        if (target != null && impactPosition != null) {
+            EntityProfile profile = ProfileRegistry.resolve(target);
+            double normalizedHeight = (impactPosition.y - target.getY()) / Math.max(target.getBbHeight(), 0.001);
+            BodyRegion region = InjuryRules.resolveRegion(normalizedHeight, profile.humanoidAnatomy());
+            LivingEntity hitTarget = target;
+            InjuryEvents.withWeaponImpact(hitTarget, region,
+                    () -> hitTarget.hurt(player.damageSources().playerAttack(player), (float) spec.damage()));
         }
     }
 }
