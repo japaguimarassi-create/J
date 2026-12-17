@@ -21,12 +21,20 @@ public final class WeaponCatalogTest {
             require(spec.cooldownTicks() > 0, "Cooldowns must be positive");
             require(spec.spreadDegrees() >= 0.0 && spec.spreadDegrees() <= 15.0,
                     "Weapon spread must remain in the supported range");
+            require(spec.pellets() >= 1 && spec.pellets() <= 16,
+                    "Pellet counts must remain in the supported range");
         }
 
         require(ids.size() == WeaponId.values().length, "Every declared weapon ID must have a catalog entry");
         require(WeaponCatalog.byId(WeaponId.BOLT_SNIPER).spreadDegrees()
                         < WeaponCatalog.byId(WeaponId.PUMP_SHOTGUN).spreadDegrees(),
                 "The sniper rifle must be more accurate than the pump shotgun");
+        require(WeaponCatalog.byId(WeaponId.PUMP_SHOTGUN).pellets() == 8,
+                "The pump shotgun must fire eight pellets per shell");
+        require(WeaponCatalog.byId(WeaponId.DOUBLE_BARREL).pellets() == 10,
+                "The double-barrel shotgun must fire ten pellets per shell");
+        require(WeaponCatalog.byId(WeaponId.GLOCK).pellets() == 1,
+                "A pistol round must remain a single projectile ray");
     }
 
     private static void require(boolean condition, String message) {
