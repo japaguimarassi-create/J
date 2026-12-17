@@ -25,7 +25,7 @@ def save_checkpoint(path, model, optimizer, epoch, cursor, step, seed, started_t
         "step": step,
         "seed": seed,
         "started_total_seconds": started_total,
-        "stage": "advanced-5000x25",
+        "stage": "advanced-5000x250",
     }, path)
 
 
