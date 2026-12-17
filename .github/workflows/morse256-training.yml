@@ -11,6 +11,7 @@ on:
       - "morse256/train.py"
       - "tests/test_core.py"
       - "requirements.txt"
+      - ".github/workflows/morse256-training.yml"
   workflow_dispatch:
     inputs:
       hours:
@@ -25,7 +26,7 @@ permissions:
 
 concurrency:
   group: morse256-training
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   train:
