@@ -74,6 +74,7 @@ public final class PoliceAidGoal extends Goal {
         InjurySnapshot current = InjuryStorage.read(patient);
         InjurySnapshot treated = InjuryRules.treat(current, 0.9, 24.0, 0.3, 30.0, 0.75);
         InjuryStorage.write(patient, treated);
+        InjuryStorage.reduceWounds(patient, 3);
         patient.heal(4.0F);
         if (treated.consciousness() == ConsciousnessState.CONSCIOUS
                 && current.consciousness() == ConsciousnessState.INCAPACITATED) {
