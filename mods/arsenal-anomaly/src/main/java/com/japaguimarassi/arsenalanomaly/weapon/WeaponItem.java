@@ -29,6 +29,7 @@ import java.util.Optional;
 
 public final class WeaponItem extends Item {
     private static final String MAGAZINE_TAG = "ArsenalAnomalyMagazine";
+    private static final String RECOIL_TAG = "arsenalanomaly_recoil";
     private final WeaponSpec spec;
 
     public WeaponItem(WeaponSpec spec, Properties properties) {
@@ -219,7 +220,7 @@ public final class WeaponItem extends Item {
 
         EntityProfile profile = ProfileRegistry.resolve(target);
         double normalizedHeight = (impactPosition.y - target.getY()) / Math.max(target.getBbHeight(), 0.001);
-        Vec3 localRight = target.new Vec3(0.0, 1.0, 0.0).cross(target.getLookAngle());
+        Vec3 localRight = new Vec3(0.0, 1.0, 0.0).cross(target.getLookAngle());
         if (localRight.lengthSqr() < 0.0001) {
             localRight = new Vec3(1.0, 0.0, 0.0);
         } else {
