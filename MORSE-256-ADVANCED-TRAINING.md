@@ -18,7 +18,7 @@ The variants alter problem data and sometimes the concrete task, not only superf
 
 The bank spans mathematics, number theory, algebra, calculus, linear algebra, probability, statistics, geometry, optimization, physics, mechanics, energy, thermodynamics, electrical engineering, fluid mechanics, materials science, signal processing, control systems, quantum mechanics, chemistry, molecular biology, genetics, epidemiology, graph theory, dynamic programming, string algorithms, databases, Python, C++17, Java 21, debugging, computer networks, operating systems, compiler construction, information theory, formal logic, economics, finance, project management, computer architecture, geophysics, astronomy, music, digital art, distributed systems, classical cryptography, machine-learning metrics, robotics, historical source analysis, formal legal reasoning, linguistics, literary constraints, ecology, agriculture, psychology, education research, defensive cybersecurity, communication systems, manufacturing, geography, ethics, and data structures.
 
-The topics are a broad curriculum, not a literal enumeration of every possible field of human knowledge.
+The current bank covers 64 named subject areas through 61 domain-specific generators; closely related subjects may share a generator while receiving separately labeled questions. This is a broad multidisciplinary curriculum, not a literal enumeration of every possible field of human knowledge.
 
 ## Training and recovery
 
