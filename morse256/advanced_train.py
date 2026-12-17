@@ -97,6 +97,7 @@ def train(args):
     checkpoint = resume_path
     metrics_path = Path(args.metrics)
     metrics_path.parent.mkdir(parents=True, exist_ok=True)
+    metrics_path.touch(exist_ok=True)
     manifest_path = Path(args.manifest)
     validation_tasks = build_epoch_tasks(args.seed ^ 0x5EED256, 24, args.validation_tasks)
     run_started = time.monotonic()
