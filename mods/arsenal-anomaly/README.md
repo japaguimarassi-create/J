@@ -24,7 +24,7 @@ The distributable JAR is written to `build/libs/`. GitHub Actions runs the same 
 - Forge mod entry point and metadata.
 - Twelve registered firearm items with separate fictional gameplay definitions.
 - Original pixel-art item icons and English/Brazilian Portuguese names.
-- Four ammunition categories, available in the Combat creative tab.
+- Four ammunition categories, available in the Combat creative tab and craftable through four recipes.
 - Magazine state, manual reload and server-side hitscan damage.
 - Injury state model with blood reserve, bleeding, shock and consciousness.
 - Server-side injury persistence on living entities.
@@ -33,6 +33,7 @@ The distributable JAR is written to `build/libs/`. GitHub Actions runs the same 
 - Height-based hit-region mapping for supported humanoids; critical anatomy is never guessed from an unknown model.
 - Neutral entity profile contract and registry foundation.
 - Dependency-free core assertions executed by the Gradle test lifecycle.
+- Server-authoritative injury updates for explicitly registered blood-bearing profiles.
 
 ## Not implemented yet
 
