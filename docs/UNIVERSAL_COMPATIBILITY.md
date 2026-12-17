@@ -4,6 +4,10 @@
 
 Arsenal Anomaly is designed to coexist with any Minecraft mod focused on combat, action, characters, creatures, transformations or supernatural abilities. This document defines how to add compatibility without making the core depend on a particular franchise.
 
+## Current implementation status
+
+The core currently has a neutral entity-profile record, a registry, explicit vanilla humanoid profiles and a safe unknown-entity fallback. Unknown entities do not automatically receive human anatomy or blood behavior. Native JJK, Dragon Ball and other franchise adapters are still planned; the compatibility promise below describes the target architecture, not completed support for every mod.
+
 ## Compatibility promise
 
 The framework has three tiers:
