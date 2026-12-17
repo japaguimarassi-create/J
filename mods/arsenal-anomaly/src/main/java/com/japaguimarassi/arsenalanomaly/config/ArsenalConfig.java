@@ -13,6 +13,9 @@ public final class ArsenalConfig {
     public static final ForgeConfigSpec.BooleanValue INJURY_ACTIONBAR_ENABLED;
     public static final ForgeConfigSpec.BooleanValue VENGEANCE_ENABLED;
     public static final ForgeConfigSpec.DoubleValue BED_RECOVERY_BLOOD;
+    public static final ForgeConfigSpec.BooleanValue SAFE_EXTRACTION_ENABLED;
+    public static final ForgeConfigSpec.IntValue SAFE_EXTRACTION_DELAY_SECONDS;
+    public static final ForgeConfigSpec.DoubleValue SAFE_EXTRACTION_BLOOD;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -49,6 +52,18 @@ public final class ArsenalConfig {
         BED_RECOVERY_ENABLED = builder
                 .comment("Allow incapacitated players to recover by interacting with a bed.")
                 .define("bedRecoveryEnabled", true);
+
+        SAFE_EXTRACTION_ENABLED = builder
+                .comment("Automatically extract incapacitated players to a safe bed spawn or world spawn.")
+                .define("safeExtractionEnabled", true);
+
+        SAFE_EXTRACTION_DELAY_SECONDS = builder
+                .comment("Seconds an eligible player must remain incapacitated before safe extraction.")
+                .defineInRange("safeExtractionDelaySeconds", 90, 10, 600);
+
+        SAFE_EXTRACTION_BLOOD = builder
+                .comment("Blood reserve restored after safe extraction, from 1 to 100.")
+                .defineInRange("safeExtractionBlood", 55.0, 1.0, 100.0);
 
         BED_RECOVERY_BLOOD = builder
                 .comment("Blood reserve restored by bed recovery, from 1 to 100.")
