@@ -19,9 +19,14 @@ public final class WeaponCatalogTest {
             require(spec.damage() > 0.0, "Damage values must be positive");
             require(spec.range() > 0.0, "Weapon ranges must be positive");
             require(spec.cooldownTicks() > 0, "Cooldowns must be positive");
+            require(spec.spreadDegrees() >= 0.0 && spec.spreadDegrees() <= 15.0,
+                    "Weapon spread must remain in the supported range");
         }
 
         require(ids.size() == WeaponId.values().length, "Every declared weapon ID must have a catalog entry");
+        require(WeaponCatalog.byId(WeaponId.BOLT_SNIPER).spreadDegrees()
+                        < WeaponCatalog.byId(WeaponId.PUMP_SHOTGUN).spreadDegrees(),
+                "The sniper rifle must be more accurate than the pump shotgun");
     }
 
     private static void require(boolean condition, String message) {
