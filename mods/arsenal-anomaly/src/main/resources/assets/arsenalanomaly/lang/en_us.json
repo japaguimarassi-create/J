@@ -28,5 +28,21 @@
   "hud.arsenalanomaly.injury": "Blood: %s%% | Bleeding: %s/s | Shock: %s%% | Trauma: %s | %s",
   "hud.arsenalanomaly.incapacitated": "INCAPACITATED",
   "hud.arsenalanomaly.conscious": "STABLE",
-  "message.arsenalanomaly.safe_extraction": "Emergency extraction completed. You have been moved to a safe recovery point."
+  "message.arsenalanomaly.safe_extraction": "Emergency extraction completed. You have been moved to a safe recovery point.",
+  "item.arsenalanomaly.ammo_type.pistol": "Pistol ammunition",
+  "item.arsenalanomaly.ammo_type.heavy": "Heavy ammunition",
+  "item.arsenalanomaly.ammo_type.shotgun": "Shotgun shells",
+  "item.arsenalanomaly.ammo_type.rifle": "Rifle ammunition",
+  "tooltip.arsenalanomaly.magazine": "Magazine: %s/%s",
+  "tooltip.arsenalanomaly.damage_range": "Damage: %s | Range: %s",
+  "tooltip.arsenalanomaly.ammunition": "Ammunition: %s",
+  "tooltip.arsenalanomaly.spread": "Base spread: %s°",
+  "tooltip.arsenalanomaly.recoil": "Recoil: %s°",
+  "tooltip.arsenalanomaly.pellets": "Pellets per shell: %s",
+  "message.arsenalanomaly.magazine_full": "Magazine already full.",
+  "message.arsenalanomaly.magazine_filled": "Magazine filled.",
+  "message.arsenalanomaly.no_compatible_ammo": "No compatible ammunition.",
+  "message.arsenalanomaly.reloaded": "Loaded %s/%s rounds.",
+  "message.arsenalanomaly.empty_magazine": "Empty magazine. Sneak and use to reload.",
+  "message.arsenalanomaly.bed_recovery": "You recovered enough to regain consciousness. Bleeding has been stabilized."
 }
