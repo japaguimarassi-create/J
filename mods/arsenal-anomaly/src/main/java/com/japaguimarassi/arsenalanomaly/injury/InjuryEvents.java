@@ -3,6 +3,7 @@ package com.japaguimarassi.arsenalanomaly.injury;
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -11,6 +12,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+import java.util.Locale;
 
 public final class InjuryEvents {
     private static final ThreadLocal<WeaponImpact> ACTIVE_IMPACT = new ThreadLocal<>();
@@ -77,6 +80,25 @@ public final class InjuryEvents {
         if (current.blood() <= 0.0 && ArsenalConfig.BLEED_OUT_CAUSES_DEATH.get()) {
             entity.hurt(entity.damageSources().generic(), Math.max(1.0F, entity.getHealth() + 1.0F));
             return;
+        }
+
+        if (entity instanceof Player player
+                && ArsenalConfig.INJURY_ACTIONBAR_ENABLED.get()
+                && entity.tickCount % 40 == 0
+                && (current.blood() < 100.0
+                || current.bleedingPerSecond() > 0.0
+                || current.shock() > 0.0
+                || current.consciousness() == ConsciousnessState.INCAPACITATED)) {
+            String statusKey = current.consciousness() == ConsciousnessState.INCAPACITATED
+                    ? "hud.arsenalanomaly.incapacitated"
+                    : "hud.arsenalanomaly.conscious";
+            player.displayClientMessage(Component.translatable(
+                    "hud.arsenalanomaly.injury",
+                    Math.round(current.blood()),
+                    String.format(Locale.ROOT, "%.2f", current.bleedingPerSecond()),
+                    Math.round(current.shock() * 100.0),
+                    Component.translatable(statusKey)
+            ), true);
         }
 
         if (current.consciousness() == ConsciousnessState.INCAPACITATED) {
