@@ -117,7 +117,7 @@ function drawMetrics(){
 }
 async function readMetrics(file){
  const text=await file.text();let rows=[];
- if(file.name.toLowerCase().endsWith(".json")&&!text.includes("\n{")){const v=JSON.parse(text);if(Array.isArray(v))rows=v;else if(Array.isArray(v.metrics))rows=v.metrics;else if(v.stage==="advanced-5000x25"||v.complete!==undefined){stage2Status=v;setRoundProgress(v);toast("Status de treinamento avançado importado.");return}}
+ if(file.name.toLowerCase().endsWith(".json")){const v=JSON.parse(text);if(Array.isArray(v))rows=v;else if(Array.isArray(v.metrics))rows=v.metrics;else if(v.stage==="advanced-5000x25"||v.complete!==undefined){stage2Status=v;localStorage.setItem("morse256.stage2",JSON.stringify(v));setRoundProgress(v);toast("Status de treinamento avançado importado.");return}}
  else{text.split(/\r?\n/).forEach(line=>{if(!line.trim())return;try{rows.push(JSON.parse(line))}catch(e){}})}
  rows=rows.filter(x=>x&&typeof x==="object"&&(x.step!==undefined||x.validation_loss!==undefined));
  if(!rows.length)throw new Error("Nenhum registro de métrica reconhecido nesse arquivo.");
@@ -163,7 +163,7 @@ function wire(){
  document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
  $("refreshBtn").onclick=refresh;$("runsRefresh").onclick=refresh;$("artifactRefresh").onclick=refresh;
  $("metricsFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(f)try{await readMetrics(f)}catch(x){alert(x.message)}e.target.value=""};
- $("statusFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(typeof d.completed_rounds!=="number")throw Error("Arquivo não parece ser stage2_status.json.");stage2Status=d;setRoundProgress(d);toast("Status importado localmente.")}catch(x){alert(x.message)}e.target.value=""};
+ $("statusFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(typeof d.completed_rounds!=="number")throw Error("Arquivo não parece ser stage2_status.json.");stage2Status=d;localStorage.setItem("morse256.stage2",JSON.stringify(d));setRoundProgress(d);toast("Status importado localmente.")}catch(x){alert(x.message)}e.target.value=""};
  $("clearMetrics").onclick=()=>{metrics=[];localStorage.removeItem("morse256.metrics");drawMetrics();toast("Métricas locais removidas.")};
  $("menuBtn").onclick=()=> $("sidebar").classList.toggle("expanded");
 }
@@ -172,7 +172,8 @@ function init(){
  try{const saved=JSON.parse(localStorage.getItem("morse256.metrics")||"[]");if(Array.isArray(saved))metrics=saved}catch(e){}
  try{const s=JSON.parse(localStorage.getItem("morse256.stage2")||"null");if(s){stage2Status=s;setRoundProgress(s)}}catch(e){}
  drawMetrics();refresh();
- setInterval(()=>{if(Date.now()-lastRefresh>85000)refresh();else if(latest("principal")&&latest("principal").status==="in_progress")renderState()},30000);
+ setInterval(()=>{if(Date.now()-lastRefresh>240000)refresh();else if(latest("principal")&&latest("principal").status==="in_progress")renderState()},30000);
 }
 init();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 })();
