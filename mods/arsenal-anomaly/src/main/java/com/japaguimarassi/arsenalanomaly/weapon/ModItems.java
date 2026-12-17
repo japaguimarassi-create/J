@@ -2,6 +2,7 @@ package com.japaguimarassi.arsenalanomaly.weapon;
 
 import com.japaguimarassi.arsenalanomaly.ArsenalAnomaly;
 import com.japaguimarassi.arsenalanomaly.entity.ModEntities;
+import com.japaguimarassi.arsenalanomaly.injury.MedicalSupplyItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
@@ -22,6 +23,10 @@ public final class ModItems {
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> RIFLE_AMMO = ITEMS.register("rifle_ammo",
             () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BANDAGE = ITEMS.register("bandage",
+            () -> new MedicalSupplyItem(MedicalSupplyItem.Treatment.BANDAGE, new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> FIRST_AID_KIT = ITEMS.register("first_aid_kit",
+            () -> new MedicalSupplyItem(MedicalSupplyItem.Treatment.FIRST_AID_KIT, new Item.Properties().stacksTo(4)));
     public static final RegistryObject<Item> BANDIT_SPAWN_EGG = ITEMS.register("bandit_spawn_egg",
             () -> new SpawnEggItem(ModEntities.BANDIT.get(), 0x33251F, 0xB85C38, new Item.Properties()));
     public static final RegistryObject<Item> POLICE_SPAWN_EGG = ITEMS.register("police_spawn_egg",
@@ -64,6 +69,8 @@ public final class ModItems {
         event.accept(HEAVY_AMMO.get());
         event.accept(SHOTGUN_AMMO.get());
         event.accept(RIFLE_AMMO.get());
+        event.accept(BANDAGE.get());
+        event.accept(FIRST_AID_KIT.get());
         event.accept(BANDIT_SPAWN_EGG.get());
         event.accept(POLICE_SPAWN_EGG.get());
     }
