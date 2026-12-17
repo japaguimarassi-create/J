@@ -98,6 +98,7 @@ class FlyerNetwork(nn.Module):
         self.final_norm = nn.LayerNorm(config.hidden_size)
         self.language_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
         self.action_head = nn.Linear(config.hidden_size, action_count)
+        self.value_head = nn.Linear(config.hidden_size, 1)
 
     def encode_connectome(
         self,
@@ -146,5 +147,6 @@ class FlyerNetwork(nn.Module):
         return {
             "logits": self.language_head(hidden),
             "action_logits": self.action_head(pooled),
+            "state_values": self.value_head(pooled).squeeze(-1),
             "hidden_states": hidden,
         }
