@@ -1,0 +1,43 @@
+package com.japaguimarassi.arsenalanomaly.weapon;
+
+import com.japaguimarassi.arsenalanomaly.ArsenalAnomaly;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModItems {
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, ArsenalAnomaly.MOD_ID);
+
+    public static final RegistryObject<Item> PISTOL_AMMO = ITEMS.register("pistol_ammo",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> HEAVY_AMMO = ITEMS.register("heavy_ammo",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SHOTGUN_AMMO = ITEMS.register("shotgun_shells",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RIFLE_AMMO = ITEMS.register("rifle_ammo",
+            () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> GLOCK = register(WeaponId.GLOCK);
+    public static final RegistryObject<Item> HEAVY_REVOLVER = register(WeaponId.HEAVY_REVOLVER);
+    public static final RegistryObject<Item> MACHINE_PISTOL = register(WeaponId.MACHINE_PISTOL);
+    public static final RegistryObject<Item> PUMP_SHOTGUN = register(WeaponId.PUMP_SHOTGUN);
+    public static final RegistryObject<Item> DOUBLE_BARREL = register(WeaponId.DOUBLE_BARREL);
+    public static final RegistryObject<Item> COMPACT_SMG = register(WeaponId.COMPACT_SMG);
+    public static final RegistryObject<Item> TACTICAL_SMG = register(WeaponId.TACTICAL_SMG);
+    public static final RegistryObject<Item> AK_PATTERN_RIFLE = register(WeaponId.AK_PATTERN_RIFLE);
+    public static final RegistryObject<Item> MODULAR_RIFLE = register(WeaponId.MODULAR_RIFLE);
+    public static final RegistryObject<Item> BATTLE_RIFLE = register(WeaponId.BATTLE_RIFLE);
+    public static final RegistryObject<Item> BOLT_SNIPER = register(WeaponId.BOLT_SNIPER);
+    public static final RegistryObject<Item> LIGHT_MACHINE_GUN = register(WeaponId.LIGHT_MACHINE_GUN);
+
+    private ModItems() {
+    }
+
+    private static RegistryObject<Item> register(WeaponId id) {
+        WeaponSpec spec = WeaponCatalog.byId(id);
+        return ITEMS.register(spec.registryName(),
+                () -> new WeaponItem(spec, new Item.Properties().stacksTo(1)));
+    }
+}
