@@ -36,7 +36,7 @@ public final class InjuryRecoveryEvents {
         clearDownedEffects(player);
         player.setHealth(Math.max(1.0F, player.getHealth()));
         player.setDeltaMovement(0.0, 0.0, 0.0);
-        player.displayClientMessage(Component.literal("You recovered enough to regain consciousness. Bleeding has been stabilized."), true);
+        player.displayClientMessage(Component.translatable("message.arsenalanomaly.bed_recovery"), true);
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
     }
