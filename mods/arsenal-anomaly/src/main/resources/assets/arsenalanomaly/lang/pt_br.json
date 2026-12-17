@@ -27,5 +27,6 @@
   "message.arsenalanomaly.police_aid": "Um policial estabilizou seus ferimentos.",
   "hud.arsenalanomaly.injury": "Sangue: %s%% | Sangramento: %s/s | Choque: %s%% | Trauma: %s | %s",
   "hud.arsenalanomaly.incapacitated": "INCONSCIENTE",
-  "hud.arsenalanomaly.conscious": "ESTÁVEL"
+  "hud.arsenalanomaly.conscious": "ESTÁVEL",
+  "message.arsenalanomaly.safe_extraction": "Resgate de emergência concluído. Você foi levado para um ponto seguro de recuperação."
 }
