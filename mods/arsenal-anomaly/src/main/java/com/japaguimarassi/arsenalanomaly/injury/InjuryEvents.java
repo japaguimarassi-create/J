@@ -1,5 +1,6 @@
 package com.japaguimarassi.arsenalanomaly.injury;
 
+import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,7 +39,12 @@ public final class InjuryEvents {
         InjurySnapshot current = InjuryStorage.read(entity);
         WoundSeverity severity = WoundSeverity.fromDamage(event.getAmount());
         InjurySnapshot updated = InjuryRules.applyWound(
-                current, region, severity, profile.bleedingResistance()
+                current,
+                region,
+                severity,
+                profile.bleedingResistance(),
+                ArsenalConfig.BLEEDING_MULTIPLIER.get(),
+                ArsenalConfig.CRITICAL_BLEED_OUT_SECONDS.get()
         );
         InjuryStorage.write(entity, updated);
     }
@@ -60,7 +66,12 @@ public final class InjuryEvents {
             return;
         }
 
-        InjuryStorage.write(entity, InjuryRules.tick(current, 1.0));
+        InjuryStorage.write(entity, InjuryRules.tick(
+                current,
+                1.0,
+                ArsenalConfig.INCAPACITATION_BLOOD_THRESHOLD.get(),
+                ArsenalConfig.SHOCK_THRESHOLD.get()
+        ));
     }
 
     private record WeaponImpact(LivingEntity target, BodyRegion region) {
