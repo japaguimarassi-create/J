@@ -170,6 +170,20 @@ def build_tasks(seed: int = 256) -> list[Task]:
         return f"Calcule a combinação C({n},{k}).", math.comb(n, k)
     add_family(tasks, "combinatorics", "difícil a extremo", combinatorics_case)
 
+    def stack_case(i):
+        values = [rng.randint(-999, 999) for _ in range(5 + i % 12)]
+        operations = [("push", value) for value in values]
+        operations.extend(("pop", None) for _ in range(len(values) // 2))
+        stack = []
+        popped = []
+        for operation, value in operations:
+            if operation == "push":
+                stack.append(value)
+            else:
+                popped.append(stack.pop())
+        return f"Execute estas operações em uma pilha inicialmente vazia: {operations}. Informe os valores removidos, na ordem.", popped
+    add_family(tasks, "data-structures", "difícil a extremo", stack_case)
+
     return tasks
 
 
