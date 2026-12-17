@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="FORGE — transforme instruções em sites reais, edite o código, visualize e exporte seus projetos.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<title>FORGE — AI Site Builder</title>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="./" aria-label="FORGE início"><span class="brand-mark">F</span><span><b>FORGE</b><small>AI SITE BUILDER</small></span></a>
+  <button class="new-project" id="newProject"><span>＋</span> Novo projeto</button>
+  <div class="side-label">SEUS PROJETOS <span id="projectCount">0</span></div>
+  <div class="project-list" id="projectList"></div>
+  <div class="sidebar-bottom">
+    <div class="storage"><span class="dot"></span><span>Salvamento automático ativo</span></div>
+    <button class="side-action" id="openSettings"><span>⚙</span> Conexões e modelos</button>
+    <button class="side-action" id="helpButton"><span>?</span> Como funciona</button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="top-left">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Abrir projetos">☰</button>
+      <div><div class="eyebrow">WORKSPACE / <span id="crumbName">NOVO PROJETO</span></div><h1 id="projectTitle">Seu próximo site começa aqui.</h1></div>
+    </div>
+    <div class="top-actions">
+      <span class="save-indicator" id="saveIndicator"><i></i> Salvo</span>
+      <button class="button button-quiet" id="exportTop">↓ Exportar ZIP</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <section class="panel chat-panel">
+      <div class="panel-heading">
+        <div><span class="eyebrow">01 / CONSTRUTOR</span><h2>Converse com o FORGE</h2></div>
+        <span class="live-tag"><i></i> PRONTO</span>
+      </div>
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb">✦</div>
+          <h3>O que vamos construir?</h3>
+          <p>Descreva o site como explicaria a um desenvolvedor. O FORGE gera os arquivos completos, abre uma prévia real e permite continuar editando por conversa.</p>
+          <div class="prompt-examples">
+            <button class="example" data-prompt="Crie uma landing page premium para uma marca de roupas, com hero visual forte, catálogo em cards, benefícios, depoimentos e formulário de contato.">Loja e catálogo <span>↗</span></button>
+            <button class="example" data-prompt="Crie um portfólio pessoal moderno com apresentação, projetos, habilidades, experiência e contato. Use animações discretas e design responsivo.">Portfólio <span>↗</span></button>
+            <button class="example" data-prompt="Crie um painel SaaS com sidebar, métricas, gráficos em CSS/SVG, tabela de atividade recente e layout responsivo.">Dashboard <span>↗</span></button>
+          </div>
+        </div>
+      </div>
+      <form class="composer" id="promptForm">
+        <label class="sr-only" for="promptInput">Descreva o que deseja criar ou alterar</label>
+        <textarea id="promptInput" rows="3" placeholder="Descreva seu site ou peça uma alteração. Ex.: adicione uma página de preços e mantenha o estilo atual..." maxlength="12000"></textarea>
+        <div class="composer-bottom">
+          <div class="composer-hints"><span>Enter para enviar</span><span>·</span><span>Shift + Enter para nova linha</span></div>
+          <button class="button button-primary" id="sendButton" type="submit"><span>Gerar site</span><b>↑</b></button>
+        </div>
+      </form>
+      <div class="chat-status" id="chatStatus">Conecte sua chave OpenRouter para começar a gerar.</div>
+    </section>
+
+    <section class="panel build-panel">
+      <div class="build-head">
+        <div><span class="eyebrow">02 / RESULTADO</span><h2>Área de trabalho</h2></div>
+        <div class="view-switch">
+          <button class="view-button active" data-view="preview" id="previewTab">Prévia</button>
+          <button class="view-button" data-view="code" id="codeTab">Código</button>
+        </div>
+      </div>
+      <div class="file-toolbar">
+        <div class="file-select-wrap"><span class="file-symbol">▤</span><select id="fileSelect" aria-label="Arquivo do projeto"></select></div>
+        <div class="file-actions">
+          <button class="icon-button" id="addFile" title="Adicionar arquivo" aria-label="Adicionar arquivo">＋</button>
+          <button class="icon-button" id="deleteFile" title="Excluir arquivo" aria-label="Excluir arquivo">⌫</button>
+          <button class="icon-button" id="downloadFile" title="Baixar arquivo atual" aria-label="Baixar arquivo atual">↓</button>
+        </div>
+      </div>
+      <div class="preview-wrap" id="previewWrap">
+        <div class="preview-placeholder" id="previewPlaceholder">
+          <div class="placeholder-icon">◫</div>
+          <b>A prévia do seu site aparecerá aqui</b>
+          <span>Envie uma descrição ao FORGE para gerar o primeiro projeto.</span>
+        </div>
+        <iframe id="sitePreview" title="Prévia do site criado" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+      </div>
+      <div class="code-wrap hidden" id="codeWrap">
+        <div class="editor-meta"><span id="editorFileName">index.html</span><span id="editorLanguage">HTML</span></div>
+        <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor do código" placeholder="O código do arquivo selecionado aparecerá aqui."></textarea>
+      </div>
+      <div class="build-footer">
+        <div class="build-info"><span id="fileTotal">0 arquivos</span><span>·</span><span id="projectSize">0 KB</span></div>
+        <div class="build-actions">
+          <button class="button button-quiet" id="refreshPreview">Atualizar prévia</button>
+          <button class="button button-primary" id="exportButton">Exportar site <b>↓</b></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer"><span>FORGE · Construtor de sites com IA</span><span>Seus projetos ficam neste dispositivo. A chave de IA não é salva nos projetos.</span></footer>
+</main>
+</div>
+
+<div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal">
+    <div class="modal-head"><div><span class="eyebrow">CONFIGURAÇÃO</span><h2 id="settingsTitle">Conexões e modelos</h2></div><button class="icon-button close-modal" data-close="settingsModal" aria-label="Fechar">×</button></div>
+    <p class="modal-copy">O FORGE usa a API OpenRouter para gerar e modificar os arquivos. A chave é mantida apenas na sessão atual do navegador e nunca é incluída nos ZIPs.</p>
+    <div class="field"><label for="apiKey">Chave de API OpenRouter</label><input id="apiKey" type="password" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false"><small>Não cole sua chave em conversas ou no código do site.</small></div>
+    <div class="field"><label for="modelInput">Modelo</label><div class="model-row"><input id="modelInput" list="modelOptions" value="openrouter/free" placeholder="provedor/modelo"><datalist id="modelOptions"><option value="openrouter/free"></option><option value="openai/gpt-oss-20b:free"></option></datalist><button class="button button-quiet" id="loadModels" type="button">Buscar modelos</button></div><small>Use openrouter/free para deixar o roteador selecionar um modelo gratuito disponível. Modelos e limites dependem do OpenRouter.</small></div>
+    <div class="modal-actions"><button class="button button-quiet" id="testConnection">Testar conexão</button><button class="button button-primary" id="saveSettings">Salvar na sessão</button></div>
+    <div class="modal-status" id="settingsStatus" role="status"></div>
+    <div class="privacy-note"><b>Privacidade</b><span>Conversas e arquivos são salvos no armazenamento local deste navegador. A chave fica em sessionStorage e desaparece ao encerrar a sessão do navegador.</span></div>
+    <a class="external-link" href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">Gerenciar chaves no OpenRouter ↗</a>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal">
+    <div class="modal-head"><div><span class="eyebrow">GUIA RÁPIDO</span><h2 id="helpTitle">Como o FORGE funciona</h2></div><button class="icon-button close-modal" data-close="helpModal" aria-label="Fechar">×</button></div>
+    <div class="guide-list">
+      <div><b>1. Descreva</b><p>Escreva o tipo de site, público, páginas, conteúdo e estilo visual desejados.</p></div>
+      <div><b>2. Gere e refine</b><p>A IA cria os arquivos. Continue a conversa para adicionar páginas, corrigir detalhes e mudar o design.</p></div>
+      <div><b>3. Revise</b><p>Use a prévia para testar a interface. Na aba Código, edite arquivos diretamente.</p></div>
+      <div><b>4. Exporte</b><p>Baixe um ZIP com o site completo e publique no serviço de hospedagem estática que preferir.</p></div>
+    </div>
+    <div class="privacy-note"><b>Hospedagem</b><span>O FORGE é um site estático. A publicação do próprio FORGE no GitHub Pages não exige servidor rodando continuamente. A geração por IA depende da disponibilidade e das cotas da API OpenRouter.</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
