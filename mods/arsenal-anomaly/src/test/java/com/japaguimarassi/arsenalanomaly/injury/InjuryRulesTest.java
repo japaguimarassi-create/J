@@ -9,6 +9,7 @@ public final class InjuryRulesTest {
         criticalWoundsInCriticalRegionsCauseRapidBleeding();
         criticalRegionsBleedOutWithinOneMinute();
         configuredCriticalBleedOutWindowIsRespected();
+        criticalBleedOutWindowAccountsForResistanceAndMultiplier();
         nonHumanoidAnatomyUsesGenericRegion();
         lowBloodCausesIncapacitation();
         bleedingResistanceReducesBloodLoss();
@@ -49,6 +50,17 @@ public final class InjuryRulesTest {
         );
         require(InjuryRules.tick(wounded, 30.0).blood() <= 0.0,
                 "A configured 30-second critical bleed-out window must be respected");
+    }
+
+
+    private static void criticalBleedOutWindowAccountsForResistanceAndMultiplier() {
+        InjurySnapshot wounded = InjuryRules.applyWound(
+                InjurySnapshot.healthy(), BodyRegion.HEAD, WoundSeverity.MINOR, 0.4, 1.5, 30
+        );
+        require(InjuryRules.tick(wounded, 29.9).blood() > 0.0,
+                "The configured critical bleed-out window must not expire early");
+        require(InjuryRules.tick(wounded, 30.0).blood() <= 0.0,
+                "The configured critical bleed-out window must hold under resistance and multipliers");
     }
 
     private static void nonHumanoidAnatomyUsesGenericRegion() {
