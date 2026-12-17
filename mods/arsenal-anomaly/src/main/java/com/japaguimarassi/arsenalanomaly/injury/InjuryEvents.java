@@ -99,8 +99,8 @@ public final class InjuryEvents {
                     Math.round(current.blood()),
                     String.format(Locale.ROOT, "%.2f", current.bleedingPerSecond()),
                     Math.round(current.shock() * 100.0),
-                    Component.translatable(statusKey),
-                    InjuryStorage.totalWounds(player)
+                    InjuryStorage.totalWounds(player),
+                    Component.translatable(statusKey)
             ), true);
         }
 
