@@ -40,13 +40,13 @@ public final class InjuryRules {
                 : 1.0;
 
         double baseBleeding = safeSeverity.bleedingPerSecond();
-        if (safeRegion.isCritical() && resistance < 1.0) {
+        double bleedingScale = regionMultiplier * (1.0 - resistance) * multiplier;
+        if (safeRegion.isCritical() && bleedingScale > 0.0) {
             int safeSeconds = Math.max(1, Math.min(60, criticalBleedOutSeconds));
-            baseBleeding = Math.max(baseBleeding, (100.0 / safeSeconds) / (1.0 - resistance));
+            baseBleeding = Math.max(baseBleeding, (100.0 / safeSeconds) / bleedingScale);
         }
 
-        double bleeding = state.bleedingPerSecond()
-                + baseBleeding * regionMultiplier * (1.0 - resistance) * multiplier;
+        double bleeding = state.bleedingPerSecond() + baseBleeding * bleedingScale;
         double shock = Math.min(1.0, state.shock() + safeSeverity.shockAdded() * regionMultiplier);
         ConsciousnessState consciousness = state.consciousness();
 
