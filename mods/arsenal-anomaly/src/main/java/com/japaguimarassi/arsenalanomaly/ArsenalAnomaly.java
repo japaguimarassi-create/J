@@ -7,6 +7,7 @@ import com.japaguimarassi.arsenalanomaly.entity.ModEntities;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileReloadEvents;
 import com.japaguimarassi.arsenalanomaly.integration.dragonminez.DragonMineZProfileProvider;
+import com.japaguimarassi.arsenalanomaly.integration.jjk.JujutsuCraftProfileProvider;
 import com.japaguimarassi.arsenalanomaly.weapon.ModItems;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -31,6 +32,7 @@ public final class ArsenalAnomaly {
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ArsenalConfig.SPEC);
         ProfileRegistry.registerDefaults();
         ProfileRegistry.registerProvider(new DragonMineZProfileProvider());
+        ProfileRegistry.registerProvider(new JujutsuCraftProfileProvider());
         MinecraftForge.EVENT_BUS.register(new InjuryEvents());
         MinecraftForge.EVENT_BUS.register(new InjuryRecoveryEvents());
         MinecraftForge.EVENT_BUS.register(new ProfileReloadEvents());
