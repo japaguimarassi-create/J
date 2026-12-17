@@ -147,7 +147,7 @@ public final class NpcFirearmGoal extends Goal {
 
         EntityProfile profile = ProfileRegistry.resolve(hitTarget);
         double height = (impact.y - hitTarget.getY()) / Math.max(hitTarget.getBbHeight(), 0.001);
-        Vec3 right = hitTarget.getLookAngle().cross(new Vec3(0.0, 1.0, 0.0));
+        Vec3 right = hitTarget.new Vec3(0.0, 1.0, 0.0).cross(hitTarget.getLookAngle());
         right = right.lengthSqr() < 0.0001 ? new Vec3(1.0, 0.0, 0.0) : right.normalize();
         double lateral = impact.subtract(hitTarget.getBoundingBox().getCenter())
                 .dot(right) / Math.max(hitTarget.getBbWidth() * 0.5, 0.001);
