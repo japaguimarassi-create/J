@@ -1,7 +1,9 @@
 package com.japaguimarassi.arsenalanomaly.weapon;
 
 import com.japaguimarassi.arsenalanomaly.ArsenalAnomaly;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -33,6 +35,29 @@ public final class ModItems {
     public static final RegistryObject<Item> LIGHT_MACHINE_GUN = register(WeaponId.LIGHT_MACHINE_GUN);
 
     private ModItems() {
+    }
+
+    public static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (!event.getTabKey().equals(CreativeModeTabs.COMBAT)) {
+            return;
+        }
+
+        event.accept(GLOCK.get());
+        event.accept(HEAVY_REVOLVER.get());
+        event.accept(MACHINE_PISTOL.get());
+        event.accept(PUMP_SHOTGUN.get());
+        event.accept(DOUBLE_BARREL.get());
+        event.accept(COMPACT_SMG.get());
+        event.accept(TACTICAL_SMG.get());
+        event.accept(AK_PATTERN_RIFLE.get());
+        event.accept(MODULAR_RIFLE.get());
+        event.accept(BATTLE_RIFLE.get());
+        event.accept(BOLT_SNIPER.get());
+        event.accept(LIGHT_MACHINE_GUN.get());
+        event.accept(PISTOL_AMMO.get());
+        event.accept(HEAVY_AMMO.get());
+        event.accept(SHOTGUN_AMMO.get());
+        event.accept(RIFLE_AMMO.get());
     }
 
     private static RegistryObject<Item> register(WeaponId id) {
