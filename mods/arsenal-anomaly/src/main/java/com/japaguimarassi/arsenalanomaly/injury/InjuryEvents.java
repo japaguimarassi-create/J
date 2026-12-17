@@ -3,7 +3,11 @@ package com.japaguimarassi.arsenalanomaly.injury;
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -62,16 +66,31 @@ public final class InjuryEvents {
         }
 
         InjurySnapshot current = InjuryStorage.read(entity);
-        if (current.bleedingPerSecond() <= 0.0) {
-            return;
+        if (current.bleedingPerSecond() > 0.0) {
+            current = InjuryRules.tick(
+                    current,
+                    1.0,
+                    ArsenalConfig.INCAPACITATION_BLOOD_THRESHOLD.get(),
+                    ArsenalConfig.SHOCK_THRESHOLD.get()
+            );
+            InjuryStorage.write(entity, current);
         }
 
-        InjuryStorage.write(entity, InjuryRules.tick(
-                current,
-                1.0,
-                ArsenalConfig.INCAPACITATION_BLOOD_THRESHOLD.get(),
-                ArsenalConfig.SHOCK_THRESHOLD.get()
-        ));
+        if (current.consciousness() == ConsciousnessState.INCAPACITATED) {
+            enforceDownedState(entity);
+        }
+    }
+
+    private static void enforceDownedState(LivingEntity entity) {
+        entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 4, false, false, true));
+        entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 30, 4, false, false, true));
+        if (entity instanceof Player) {
+            entity.setSprinting(false);
+            entity.setDeltaMovement(entity.getDeltaMovement().x * 0.15, entity.getDeltaMovement().y,
+                    entity.getDeltaMovement().z * 0.15);
+        } else if (entity instanceof Mob mob) {
+            mob.getNavigation().stop();
+        }
     }
 
     private record WeaponImpact(LivingEntity target, BodyRegion region) {
