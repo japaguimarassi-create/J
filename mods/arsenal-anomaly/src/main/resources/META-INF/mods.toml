@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="arsenalanomaly"
+version="${file.jarVersion}"
+displayName="Arsenal Anomaly"
+authors="Japa"
+description='''
+A modular combat mod with firearms, body-region injuries, bleeding and broad mod compatibility.
+'''
+
+[[dependencies.arsenalanomaly]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.0,48)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.arsenalanomaly]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
