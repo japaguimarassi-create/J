@@ -9,6 +9,7 @@ public record WeaponSpec(
         int cooldownTicks,
         double spreadDegrees,
         int pellets,
+        boolean automatic,
         AmmoType ammunitionType
 ) {
     public WeaponSpec {
