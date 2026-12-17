@@ -1,0 +1,50 @@
+package com.japaguimarassi.arsenalanomaly.injury;
+
+public final class InjuryRulesTest {
+    private InjuryRulesTest() {
+    }
+
+    public static void run() {
+        bloodNeverExceedsBounds();
+        criticalWoundsInCriticalRegionsCauseRapidBleeding();
+        nonHumanoidAnatomyUsesGenericRegion();
+        lowBloodCausesIncapacitation();
+    }
+
+    private static void bloodNeverExceedsBounds() {
+        InjurySnapshot snapshot = new InjurySnapshot(140.0, -2.0, 2.0, null);
+        require(snapshot.blood() == 100.0, "Blood must clamp to 100");
+        require(snapshot.bleedingPerSecond() == 0.0, "Bleeding cannot be negative");
+        require(snapshot.shock() == 1.0, "Shock must clamp to 1");
+        require(snapshot.consciousness() == ConsciousnessState.CONSCIOUS, "Null state must default safely");
+    }
+
+    private static void criticalWoundsInCriticalRegionsCauseRapidBleeding() {
+        InjurySnapshot wounded = InjuryRules.applyWound(
+                InjurySnapshot.healthy(), BodyRegion.HEAD, WoundSeverity.CRITICAL
+        );
+        InjurySnapshot afterFortySeconds = InjuryRules.tick(wounded, 40.0);
+        require(afterFortySeconds.blood() <= 0.0,
+                "A critical-region critical wound must exhaust the 100-point reserve within 60 seconds");
+    }
+
+    private static void nonHumanoidAnatomyUsesGenericRegion() {
+        require(InjuryRules.resolveRegion(0.95, false) == BodyRegion.GENERIC,
+                "Unknown non-humanoid anatomy must not receive guessed critical zones");
+        require(InjuryRules.resolveRegion(Double.NaN, true) == BodyRegion.GENERIC,
+                "Invalid hit position must fall back to generic damage");
+    }
+
+    private static void lowBloodCausesIncapacitation() {
+        InjurySnapshot wounded = new InjurySnapshot(25.0, 0.0, 0.2, ConsciousnessState.CONSCIOUS);
+        InjurySnapshot updated = InjuryRules.applyWound(wounded, BodyRegion.GENERIC, WoundSeverity.MINOR);
+        require(updated.consciousness() == ConsciousnessState.INCAPACITATED,
+                "Blood at or below 30 must cause incapacitation");
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new AssertionError(message);
+        }
+    }
+}
