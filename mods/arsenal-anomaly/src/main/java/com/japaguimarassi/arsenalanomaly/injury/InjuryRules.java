@@ -90,6 +90,42 @@ public final class InjuryRules {
         return new InjurySnapshot(blood, state.bleedingPerSecond(), shock, consciousness);
     }
 
+    public static InjurySnapshot treat(
+            InjurySnapshot state,
+            double bleedingReduction,
+            double restoredBlood,
+            double shockReduction,
+            double consciousnessBloodThreshold,
+            double consciousnessShockThreshold
+    ) {
+        double bleedFactor = Double.isFinite(bleedingReduction)
+                ? Math.max(0.0, Math.min(1.0, bleedingReduction))
+                : 0.0;
+        double bloodGain = Double.isFinite(restoredBlood)
+                ? Math.max(0.0, Math.min(100.0, restoredBlood))
+                : 0.0;
+        double shockGain = Double.isFinite(shockReduction)
+                ? Math.max(0.0, Math.min(1.0, shockReduction))
+                : 0.0;
+        double bloodThreshold = Double.isFinite(consciousnessBloodThreshold)
+                ? Math.max(0.0, Math.min(100.0, consciousnessBloodThreshold))
+                : 30.0;
+        double shockThreshold = Double.isFinite(consciousnessShockThreshold)
+                ? Math.max(0.0, Math.min(1.0, consciousnessShockThreshold))
+                : 0.75;
+
+        double blood = Math.min(100.0, state.blood() + bloodGain);
+        double bleeding = state.bleedingPerSecond() * (1.0 - bleedFactor);
+        double shock = Math.max(0.0, state.shock() - shockGain);
+        ConsciousnessState consciousness = state.consciousness();
+        if (consciousness == ConsciousnessState.INCAPACITATED
+                && blood > bloodThreshold
+                && shock < shockThreshold) {
+            consciousness = ConsciousnessState.CONSCIOUS;
+        }
+        return new InjurySnapshot(blood, bleeding, shock, consciousness);
+    }
+
     public static InjurySnapshot recover(InjurySnapshot state, double restoredBlood) {
         double restored = Double.isFinite(restoredBlood)
                 ? Math.max(1.0, Math.min(100.0, restoredBlood))
