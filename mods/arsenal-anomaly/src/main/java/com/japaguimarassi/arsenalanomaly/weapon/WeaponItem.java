@@ -61,6 +61,9 @@ public final class WeaponItem extends Item {
                 + " | Range: " + String.format(java.util.Locale.ROOT, "%.0f", spec.range())));
         tooltip.add(Component.literal("Ammunition: " + spec.ammunitionType().name()));
         tooltip.add(Component.literal("Spread: " + String.format(java.util.Locale.ROOT, "%.2f", spec.spreadDegrees()) + "°"));
+        if (spec.pellets() > 1) {
+            tooltip.add(Component.literal("Pellets: " + spec.pellets()));
+        }
     }
 
     private void reload(ItemStack weapon, Player player) {
@@ -131,7 +134,6 @@ public final class WeaponItem extends Item {
         level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
                 SoundSource.PLAYERS, 0.8F, 0.75F + (float) (spec.damage() / 30.0));
 
-        Vec3 start = player.getEyePosition();
         int armTrauma = Math.max(
                 Math.max(InjuryStorage.woundLevel(player, BodyRegion.LEFT_ARM),
                         InjuryStorage.woundLevel(player, BodyRegion.RIGHT_ARM)),
@@ -139,7 +141,22 @@ public final class WeaponItem extends Item {
                         InjuryStorage.woundLevel(player, BodyRegion.RIGHT_HAND))
         );
         double effectiveSpread = Math.min(15.0, spec.spreadDegrees() + armTrauma * 0.35);
-        Vec3 direction = applySpread(player.getLookAngle(), effectiveSpread, player);
+        double pelletDamage = spec.damage() / spec.pellets();
+        Vec3 start = player.getEyePosition();
+
+        for (int pellet = 0; pellet < spec.pellets(); pellet++) {
+            firePellet(player, level, start, effectiveSpread, pelletDamage);
+        }
+    }
+
+    private void firePellet(
+            Player player,
+            Level level,
+            Vec3 start,
+            double spreadDegrees,
+            double damage
+    ) {
+        Vec3 direction = applySpread(player.getLookAngle(), spreadDegrees, player);
         Vec3 end = start.add(direction.scale(spec.range()));
         BlockHitResult blockHit = level.clip(new ClipContext(
                 start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player
@@ -172,23 +189,25 @@ public final class WeaponItem extends Item {
             }
         }
 
-        if (target != null && impactPosition != null) {
-            EntityProfile profile = ProfileRegistry.resolve(target);
-            double normalizedHeight = (impactPosition.y - target.getY()) / Math.max(target.getBbHeight(), 0.001);
-            Vec3 localRight = target.getLookAngle().cross(new Vec3(0.0, 1.0, 0.0));
-            if (localRight.lengthSqr() < 0.0001) {
-                localRight = new Vec3(1.0, 0.0, 0.0);
-            } else {
-                localRight = localRight.normalize();
-            }
-            double normalizedLateral = impactPosition.subtract(target.getBoundingBox().getCenter())
-                    .dot(localRight) / Math.max(target.getBbWidth() * 0.5, 0.001);
-            BodyRegion region = InjuryRules.resolveRegion(
-                    normalizedHeight, normalizedLateral, profile.humanoidAnatomy()
-            );
-            LivingEntity hitTarget = target;
-            InjuryEvents.withWeaponImpact(hitTarget, region,
-                    () -> hitTarget.hurt(player.damageSources().playerAttack(player), (float) spec.damage()));
+        if (target == null || impactPosition == null) {
+            return;
         }
+
+        EntityProfile profile = ProfileRegistry.resolve(target);
+        double normalizedHeight = (impactPosition.y - target.getY()) / Math.max(target.getBbHeight(), 0.001);
+        Vec3 localRight = target.getLookAngle().cross(new Vec3(0.0, 1.0, 0.0));
+        if (localRight.lengthSqr() < 0.0001) {
+            localRight = new Vec3(1.0, 0.0, 0.0);
+        } else {
+            localRight = localRight.normalize();
+        }
+        double normalizedLateral = impactPosition.subtract(target.getBoundingBox().getCenter())
+                .dot(localRight) / Math.max(target.getBbWidth() * 0.5, 0.001);
+        BodyRegion region = InjuryRules.resolveRegion(
+                normalizedHeight, normalizedLateral, profile.humanoidAnatomy()
+        );
+        LivingEntity hitTarget = target;
+        InjuryEvents.withWeaponImpact(hitTarget, region,
+                () -> hitTarget.hurt(player.damageSources().playerAttack(player), (float) damage));
     }
 }
