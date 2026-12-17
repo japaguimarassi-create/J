@@ -42,6 +42,7 @@ public final class ArsenalNpc extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new PoliceAidGoal(this));
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
         goalSelector.addGoal(7, new RandomStrollGoal(this, 0.8));
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
