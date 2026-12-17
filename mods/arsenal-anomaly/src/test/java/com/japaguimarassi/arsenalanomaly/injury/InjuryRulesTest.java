@@ -81,6 +81,10 @@ public final class InjuryRulesTest {
                 "A left lower-leg impact must map to the left leg");
         require(InjuryRules.resolveRegion(0.05, 0.8, true) == BodyRegion.RIGHT_FOOT,
                 "A right low impact must map to the right foot");
+        require(InjuryRules.resolveRegion(0.42, -0.8, true) == BodyRegion.LEFT_HAND,
+                "A low left arm impact must map to the left hand");
+        require(InjuryRules.resolveRegion(0.42, 0.8, true) == BodyRegion.RIGHT_HAND,
+                "A low right arm impact must map to the right hand");
     }
 
     private static void lowBloodCausesIncapacitation() {
