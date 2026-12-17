@@ -18,3 +18,10 @@ Task 4: twelve unique weapon specs, four ammo types, twelve registered items, ma
 
 Ruling: the current hit-region resolver uses vertical hit position only and maps to coarse head/chest/abdomen/pelvis/leg/foot zones — it does not infer heart, neck or individual arm zones from the vanilla bounding box. Cost if wrong: hit-region fidelity is lower until multipart anatomical hitboxes are implemented.
 
+
+
+Follow-up implementation: downed-state restrictions, bed recovery and faction NPCs were added after the initial foundation. Players with an incapacitated injury state receive strong movement slowdown and weakness, cannot attack or use items, and can recover through a bed interaction when server configuration allows it. Bed recovery stops bleeding, clears shock and restores the configured blood reserve. Bandit and Police entity types now have spawn eggs, humanoid renderers, faction-aware target selection and retaliation behavior. Their current visuals use default player skins and their combat is melee-only; custom uniforms, ranged police equipment and arrest/rescue behaviors are not implemented.
+
+Universal compatibility runtime: profile providers can be registered by native adapters, and datapack JSON files under `data/<namespace>/entity_profiles/` can override bundled profiles. The currently implemented profile fields are humanoid anatomy, bleeding support and bleeding resistance. Expanded energy, regeneration, transformation and death-policy fields plus JJK/Dragon Ball native adapters remain outstanding.
+
+Regression fix: injury ticking now evaluates configured blood and shock incapacitation thresholds even when active bleeding is zero. A dedicated assertion covers this case. Current Forge CI run for commit c3cd3ec5c1b315dfd8380a2d156bdbe2bbc24624 is pending/running; the earlier successful Forge build predates these follow-up additions and does not validate them.
