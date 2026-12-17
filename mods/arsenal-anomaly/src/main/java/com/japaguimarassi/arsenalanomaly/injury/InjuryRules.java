@@ -1,6 +1,8 @@
 package com.japaguimarassi.arsenalanomaly.injury;
 
 public final class InjuryRules {
+    private static final double CRITICAL_BLEED_OUT_RATE = 100.0 / 60.0;
+
     private InjuryRules() {
     }
 
@@ -24,8 +26,17 @@ public final class InjuryRules {
         double resistance = Double.isFinite(bleedingResistance)
                 ? Math.max(0.0, Math.min(1.0, bleedingResistance))
                 : 0.0;
+
+        double baseBleeding = safeSeverity.bleedingPerSecond();
+        if (safeRegion.isCritical() && resistance < 1.0) {
+            baseBleeding = Math.max(
+                    baseBleeding,
+                    CRITICAL_BLEED_OUT_RATE / (1.0 - resistance)
+            );
+        }
+
         double bleeding = state.bleedingPerSecond()
-                + safeSeverity.bleedingPerSecond() * regionMultiplier * (1.0 - resistance);
+                + baseBleeding * regionMultiplier * (1.0 - resistance);
         double shock = Math.min(1.0, state.shock() + safeSeverity.shockAdded() * regionMultiplier);
         ConsciousnessState consciousness = state.consciousness();
 
