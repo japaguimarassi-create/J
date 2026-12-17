@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Callable
 
 QUESTION_COUNT = 5000
-VARIANT_COUNT = 25
+VARIANT_COUNT = 250
 
 
 @dataclass(frozen=True)
