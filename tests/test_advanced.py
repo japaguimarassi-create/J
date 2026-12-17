@@ -60,6 +60,12 @@ class AdvancedBenchmarkTests(unittest.TestCase):
         variants = {selected_variant(9981, question_id, epoch) for epoch in range(25)}
         self.assertEqual(variants, set(range(25)))
 
+    def test_question_order_is_randomized_between_passes(self):
+        first = [task.question_id for task in build_epoch_tasks(901, 0, 200)]
+        second = [task.question_id for task in build_epoch_tasks(901, 1, 200)]
+        self.assertNotEqual(first, second)
+        self.assertEqual(set(first), set(second))
+
     def test_variant_changes_underlying_problem(self):
         domain = next(item for item in TOPICS if item[1] == "modular")
         variants = [make_task(742, 3, variant, domain) for variant in range(25)]
