@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -54,6 +55,7 @@ public final class InjuryEvents {
                 ArsenalConfig.CRITICAL_BLEED_OUT_SECONDS.get()
         );
         InjuryStorage.write(entity, updated);
+        InjuryStorage.addWound(entity, region, severity);
     }
 
     @SubscribeEvent
@@ -97,12 +99,28 @@ public final class InjuryEvents {
                     Math.round(current.blood()),
                     String.format(Locale.ROOT, "%.2f", current.bleedingPerSecond()),
                     Math.round(current.shock() * 100.0),
-                    Component.translatable(statusKey)
+                    Component.translatable(statusKey),
+                    InjuryStorage.totalWounds(player)
             ), true);
         }
 
         if (current.consciousness() == ConsciousnessState.INCAPACITATED) {
             enforceDownedState(entity);
+        } else if (Math.max(
+                Math.max(InjuryStorage.woundLevel(entity, BodyRegion.LEFT_LEG),
+                        InjuryStorage.woundLevel(entity, BodyRegion.RIGHT_LEG)),
+                Math.max(InjuryStorage.woundLevel(entity, BodyRegion.LEFT_THIGH),
+                        InjuryStorage.woundLevel(entity, BodyRegion.RIGHT_THIGH))
+        ) >= 3) {
+            int legTrauma = Math.max(
+                    Math.max(InjuryStorage.woundLevel(entity, BodyRegion.LEFT_LEG),
+                            InjuryStorage.woundLevel(entity, BodyRegion.RIGHT_LEG)),
+                    Math.max(InjuryStorage.woundLevel(entity, BodyRegion.LEFT_THIGH),
+                            InjuryStorage.woundLevel(entity, BodyRegion.RIGHT_THIGH))
+            );
+            entity.addEffect(new MobEffectInstance(
+                    MobEffects.MOVEMENT_SLOWDOWN, 30, legTrauma >= 6 ? 1 : 0, false, false, true
+            ));
         }
     }
 
