@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -52,9 +53,13 @@ public final class InjuryRecoveryEvents {
         if (event.getLevel().isClientSide) {
             return;
         }
-        if (InjuryStorage.read(event.getEntity()).consciousness() == ConsciousnessState.INCAPACITATED) {
-            event.setCanceled(true);
-            event.setCancellationResult(InteractionResult.FAIL);
+        Player player = event.getEntity();
+        if (InjuryStorage.read(player).consciousness() == ConsciousnessState.INCAPACITATED) {
+            ItemStack held = player.getItemInHand(event.getHand());
+            if (!(held.getItem() instanceof MedicalSupplyItem)) {
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.FAIL);
+            }
         }
     }
 
