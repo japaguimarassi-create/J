@@ -52,8 +52,8 @@ jobs:
       - name: Download previous checkpoint artifact
         uses: actions/download-artifact@v4
         with:
-          github-token: \${{ secrets.GITHUB_TOKEN }}
-          run-id: \${{ github.event.workflow_run.id || inputs.resume_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id || inputs.resume_run_id }}
           path: incoming
 
       - name: Select stage-one or latest stage-two checkpoint
@@ -89,8 +89,8 @@ jobs:
       - name: Run randomized 5000-question curriculum
         id: train
         env:
-          SEED: \${{ inputs.seed || github.event.workflow_run.id || '256' }}
-          TRAIN_HOURS: \${{ inputs.hours || '5.4' }}
+          SEED: ${{ inputs.seed || github.event.workflow_run.id || '256' }}
+          TRAIN_HOURS: ${{ inputs.hours || '5.4' }}
         run: |
           python -m morse256.advanced_train \
             --hours "$TRAIN_HOURS" \
@@ -104,7 +104,7 @@ jobs:
       - name: Upload checkpoint, metrics, status, and randomized manifest
         uses: actions/upload-artifact@v4
         with:
-          name: morse256-stage2-\${{ github.run_number }}
+          name: morse256-stage2-${{ github.run_number }}
           path: |
             artifacts/morse256-stage2.pt
             artifacts/stage2_metrics.jsonl
@@ -116,9 +116,9 @@ jobs:
       - name: Queue the next resumable session
         if: success() && steps.train.outputs.complete != 'true'
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          SEED: \${{ steps.train.outputs.seed }}
-          TRAIN_HOURS: \${{ inputs.hours || '5.4' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SEED: ${{ steps.train.outputs.seed }}
+          TRAIN_HOURS: ${{ inputs.hours || '5.4' }}
         run: |
           gh workflow run morse256-stage2.yml \
             --repo japaguimarassi-create/J \
