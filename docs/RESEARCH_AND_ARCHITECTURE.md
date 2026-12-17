@@ -162,6 +162,13 @@ Examples for design exploration only:
 
 These are distinct design families, not one generic monster reskin. Each requires original geometry, texture work, animation and a documented ability budget.
 
+
+### 7.3 Current runtime boundary
+
+The Forge foundation now supports explicit datapack mappings from one exact registered living-entity ID to one replacement living-entity ID. The mapping listener reloads `data/<namespace>/vengeance_profiles/*.json`; the server death handler preserves the source custom name, prevents recursive transformations, and searches collision-free positions in already-loaded nearby chunks. `vengeanceEnabled` is a server-side kill switch.
+
+This is the execution mechanism only. The current Jujutsu Craft provider does not yet expose or validate cursed-energy state, techniques, whether the deceased was a sorcerer versus cursed user, or the character-specific canonical vengeance condition. No Naoya or other JJK default mapping is included until the exact entity IDs and eligibility rules are verified. Generated visual/behavior profiles, lineage persistence, ability budgets and canonical template assets remain future work.
+
 ## 8. Base NPC scope
 
 ### Bandit
@@ -385,11 +392,11 @@ Each family gets examples and test targets after the exact mod list is selected.
 - M0 — planning scaffold, repository layout and source/license ledger. **Complete.**
 - M0.5 — universal compatibility contract, profile schema, provider hooks and datapack reload. **Implemented at foundation level.**
 - M1.0 — isolated Forge workspace, 12 firearms, four ammunition types, original item icons, hitscan firing and magazine handling. **Implemented; reload now consumes ammunition per round.**
-- M2 — profile API, coarse hit-region resolution and persistent injury state. **Foundation implemented; detailed model-aligned hitboxes remain.**
-- M3 — bleeding, incapacitation and recovery. **Bleeding/shock/knockdown, configurable fatal blood loss, bandage/first-aid treatment and bed recovery implemented; safe-location teleport remains.**
+- M2 — profile API, coarse left/right hit-region resolution and persistent regional trauma. **Foundation implemented; detailed model-aligned hitboxes remain.**
+- M3 — bleeding, incapacitation and recovery. **Bleeding/shock/knockdown, configurable fatal blood loss, bandage/first-aid treatment, regional trauma penalties and bed recovery implemented; safe-location teleport remains.**
 - M4 — two base NPC archetypes. **Bandit and Police with skins, faction AI and police stabilization implemented; ranged law enforcement and casualty transport remain.**
-- M5 — JJK adapter. **Initial Jujutsu Craft profile provider implemented; cursed-energy mechanics and vengeance outcomes remain.**
-- M6 — generated/canonical vengeance pipeline. **Not implemented.**
+- M5 — JJK adapter. **Initial Jujutsu Craft profile provider implemented; cursed-energy mechanics and canon eligibility remain. Generic exact-ID datapack vengeance mappings are implemented, but no JJK mapping is bundled.**
+- M6 — generated/canonical vengeance pipeline. **A generic datapack source-to-replacement engine is implemented with safe placement and recursion prevention; automatic eligibility, canon templates, generated forms, lineage and abilities remain.**
 - M7 — Dragon Ball adapter. **Initial DragonMineZ reflection bridge and race-profile mapping implemented; Ki/transform mechanics remain.**
 - M8 — compatibility test matrix and in-game multiplayer validation. **Partially outstanding.**
 
