@@ -51,23 +51,40 @@ public final class WeaponItem extends Item {
     }
 
     private void reload(ItemStack weapon, Player player) {
-        int loaded = weapon.getOrCreateTag().getInt(MAGAZINE_TAG);
-        if (loaded >= spec.magazineSize()) {
+        int loaded = Math.max(0, Math.min(spec.magazineSize(), weapon.getOrCreateTag().getInt(MAGAZINE_TAG)));
+        int needed = spec.magazineSize() - loaded;
+        if (needed <= 0) {
             player.sendSystemMessage(Component.literal("Magazine already full."));
             return;
         }
 
+        if (player.getAbilities().instabuild) {
+            weapon.getOrCreateTag().putInt(MAGAZINE_TAG, spec.magazineSize());
+            player.sendSystemMessage(Component.literal("Magazine filled."));
+            return;
+        }
+
         Item ammo = AmmoItems.get(spec.ammunitionType());
+        int added = 0;
         for (ItemStack inventoryStack : player.getInventory().items) {
-            if (inventoryStack.is(ammo)) {
-                inventoryStack.shrink(1);
-                weapon.getOrCreateTag().putInt(MAGAZINE_TAG, spec.magazineSize());
-                player.sendSystemMessage(Component.literal("Reloaded " + spec.registryName() + "."));
-                return;
+            if (!inventoryStack.is(ammo) || inventoryStack.isEmpty()) {
+                continue;
+            }
+            int amount = Math.min(needed - added, inventoryStack.getCount());
+            inventoryStack.shrink(amount);
+            added += amount;
+            if (added >= needed) {
+                break;
             }
         }
 
-        player.sendSystemMessage(Component.literal("No compatible ammunition."));
+        if (added <= 0) {
+            player.sendSystemMessage(Component.literal("No compatible ammunition."));
+            return;
+        }
+
+        weapon.getOrCreateTag().putInt(MAGAZINE_TAG, loaded + added);
+        player.sendSystemMessage(Component.literal("Loaded " + (loaded + added) + "/" + spec.magazineSize() + " rounds."));
     }
 
     private void fire(ItemStack weapon, Player player, Level level) {
