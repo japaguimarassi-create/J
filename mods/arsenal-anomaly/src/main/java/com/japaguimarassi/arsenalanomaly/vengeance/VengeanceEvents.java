@@ -1,6 +1,7 @@
 package com.japaguimarassi.arsenalanomaly.vengeance;
 
 import com.japaguimarassi.arsenalanomaly.ArsenalAnomaly;
+import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -8,6 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -15,10 +17,11 @@ public final class VengeanceEvents {
     private static final String CONSEQUENCE_APPLIED_TAG = "arsenalanomaly_vengeance_applied";
     private static final String GENERATED_ENTITY_TAG = "arsenalanomaly_vengeance_generated";
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onLivingDeath(LivingDeathEvent event) {
         LivingEntity source = event.getEntity();
-        if (source.level().isClientSide
+        if (!ArsenalConfig.VENGEANCE_ENABLED.get()
+                || source.level().isClientSide
                 || !(source.level() instanceof ServerLevel serverLevel)
                 || source.getPersistentData().getBoolean(CONSEQUENCE_APPLIED_TAG)
                 || source.getPersistentData().getBoolean(GENERATED_ENTITY_TAG)) {
