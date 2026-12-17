@@ -471,8 +471,9 @@ def _linguistics(r):
 
 
 def _literature(r):
-    agent, recipient = r.choice(["the archivist","the investigator","the courier","the curator"]), r.choice(["the council","the historian","the laboratory","the publisher"])
-    document = r.choice(["the sealed manuscript","the evidence packet","the recovered map","the coded journal","the original recording"])
+    agent = r.choice(["the archivist","the investigator","the courier","the curator","the analyst","the translator","the conservator","the surveyor"])
+    recipient = r.choice(["the council","the historian","the laboratory","the publisher","the tribunal","the museum","the observatory","the research team"])
+    document = r.choice(["the sealed manuscript","the evidence packet","the recovered map","the coded journal","the original recording","the encrypted ledger","the damaged photograph","the field notebook"])
     events = [
         f"{agent} discovers {document}",
         f"{agent} verifies the origin of {document}",
