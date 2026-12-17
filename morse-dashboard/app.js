@@ -2,202 +2,52 @@
 "use strict";
 const REPO="japaguimarassi-create/J",BRANCH="morse-256-training",API="https://api.github.com/repos/"+REPO;
 const $=id=>document.getElementById(id);
-let runs=[],jobs=[],stage2Jobs=[],artifacts=[],metrics=[],stage2Status=null,refreshing=false,lastRefresh=0;
-const pages={overview:"Visão geral",runs:"Execuções",curriculum:"Currículo avançado",metrics:"Métricas",architecture:"Arquitetura",artifacts:"Checkpoints e arquivos"};
+const pages={overview:"Overview",training:"Training workspace",architecture:"Neural architecture",curriculum:"Curriculum",evaluations:"Evaluations",performance:"Performance",checkpoints:"Checkpoints",history:"Training history",logs:"Logs",chat:"Conversation lab",settings:"Settings"};
 const domains=["Matemática pura","Teoria dos números","Álgebra abstrata","Cálculo","Álgebra linear","Combinatória","Probabilidade","Estatística","Geometria","Pesquisa operacional","Mecânica clássica","Sistemas de energia","Termodinâmica","Engenharia elétrica","Mecânica dos fluidos","Ciência dos materiais","Processamento de sinais","Engenharia de controle","Mecânica quântica","Química analítica","Biologia molecular","Epidemiologia","Teoria dos grafos","Programação dinâmica","Algoritmos de strings","Engenharia de bancos de dados","Python","C++17","Java 21","Depuração de software","Redes de computadores","Sistemas operacionais","Construção de compiladores","Teoria da informação","Lógica formal","Microeconomia","Matemática financeira","Gerenciamento de projetos","Arquitetura de computadores","Engenharia estrutural","Geofísica","Astronomia","Teoria musical","Arte digital","Sistemas distribuídos","Criptografia clássica","Métricas de machine learning","Robótica","Método histórico","Raciocínio jurídico formal","Linguística","Análise literária","Ecologia","Ciência agrícola","Psicometria","Pesquisa em educação","Cibersegurança defensiva","Sistemas de comunicação","Manufatura","Geografia","Raciocínio ético","Bioquímica","Estruturas de dados","Sistemas de transporte"];
-function fmtDate(s){if(!s)return"—";const d=new Date(s);return isNaN(d)?"—":d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
-function fmtDur(seconds){if(!Number.isFinite(seconds)||seconds<0)return"—";const s=Math.floor(seconds),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?String(h)+"h "+String(m).padStart(2,"0")+"m":m?String(m)+"m "+String(r).padStart(2,"0")+"s":r+"s"}
-function fmtBytes(n){if(!Number.isFinite(n))return"—";return n>=1048576?(n/1048576).toFixed(1)+" MB":(n/1024).toFixed(0)+" KB"}
-function stateLabel(s,c){if(s==="in_progress"||s==="queued"||s==="waiting"||s==="pending")return s==="in_progress"?"Em execução":s==="queued"?"Na fila":"Aguardando";if(c==="success")return"Sucesso";if(c==="failure")return"Falhou";if(c==="cancelled")return"Cancelado";if(c==="timed_out")return"Tempo esgotado";if(c==="action_required")return"Ação necessária";return c||s||"Desconhecido"}
-function stateClass(s,c){if(s==="in_progress"||s==="queued"||s==="waiting"||s==="pending")return"running";if(c==="success")return"success";if(c==="failure"||c==="timed_out")return"failure";return""}
-function runType(r){const path=r.path||"";if(path.includes("morse256-training.yml"))return"principal";if(path.includes("morse256-stage2.yml")||/stage.?2/i.test(r.name||""))return"stage2";if(path.includes("morse256-advanced-checks.yml"))return"checks";return"other"}
-async function api(path){const r=await fetch(API+path,{headers:{"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});if(!r.ok){let msg="HTTP "+r.status;try{const d=await r.json();msg=d.message||msg}catch(e){}throw new Error(msg)}return r.json()}
-function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("pageTitle").textContent=pages[name]||"MORSE-256";if(name==="runs")drawRuns();if(name==="artifacts")drawArtifacts();if(name==="metrics")drawMetrics()}
-function setApi(ok,msg){$("apiDot").style.background=ok?"var(--green)":"var(--red)";$("apiText").textContent=msg;$("apiText").parentElement.classList.toggle("ok",ok)}
-function latest(type){
- const matches=runs.filter(r=>runType(r)===type);
- return matches.find(r=>r.status==="in_progress")||matches.find(r=>["queued","waiting","pending"].includes(r.status))||matches[0]||null;
+let runs=[],jobs=[],stage2Jobs=[],artifacts=[],metrics=[],stage2Status=null,refreshing=false,lastRefresh=0,autoRefresh=true,toastTimer=null;
+const $all=(selector)=>Array.from(document.querySelectorAll(selector));
+function fmtDate(s){if(!s)return"—";const d=new Date(s);return isNaN(d)?"—":d.toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}
+function fmtDur(n){if(!Number.isFinite(n)||n<0)return"—";const s=Math.floor(n),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?String(h)+"h "+String(m).padStart(2,"0")+"m":m?String(m)+"m "+String(r)+"s":r+"s"}
+function fmtNum(n){return Number(n).toLocaleString("pt-BR")}
+function setText(id,v){const el=$(id);if(el)el.textContent=v}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400)}
+function stateLabel(s,c){if(s==="in_progress")return"Running";if(s==="queued"||s==="waiting"||s==="pending")return"Queued";if(c==="success")return"Completed";if(c==="failure")return"Failed";if(c==="cancelled")return"Cancelled";if(c==="timed_out")return"Timed out";return c||s||"Unknown"}
+function stateClass(s,c){if(s==="in_progress")return"running";if(s==="queued"||s==="waiting"||s==="pending")return"queued";if(c==="success")return"success";if(c==="failure"||c==="timed_out")return"failure";return""}
+function runType(r){const p=r.path||"";if(p.includes("morse256-training.yml"))return"principal";if(p.includes("morse256-stage2.yml")||/stage.?2/i.test(r.name||""))return"stage2";if(p.includes("morse256-advanced-checks.yml"))return"checks";if(p.includes("morse256-dashboard-checks.yml"))return"dashboard";return"other"}
+async function api(path){const res=await fetch(API+path,{headers:{"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});if(!res.ok){let msg="HTTP "+res.status;try{msg=(await res.json()).message||msg}catch(e){}throw new Error(msg)}return res.json()}
+function latest(type){const list=runs.filter(r=>runType(r)===type);return list.find(r=>r.status==="in_progress")||list.find(r=>["queued","waiting","pending"].includes(r.status))||list[0]||null}
+function elapsed(r){if(!r)return null;const start=r.run_started_at||r.created_at,end=r.status==="completed"?(r.updated_at||new Date().toISOString()):new Date().toISOString();return Math.max(0,(new Date(end)-new Date(start))/1000)}
+function setConnection(ok,msg){$("apiDot").className="connection-dot "+(ok?"ok":"error");setText("apiText",msg);setText("settingsConnection",ok?"CONNECTED":"UNAVAILABLE")}
+function showPage(name){if(!pages[name])return;$all(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));$all(".nav-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));setText("pageTitle",pages[name]);document.body.classList.remove("sidebar-open");$("sidebar").classList.remove("expanded");$("scrim").classList.remove("show");if(name==="history")drawRuns();if(name==="checkpoints")drawArtifacts();if(name==="performance"||name==="evaluations")drawMetrics();if(name==="logs")drawLogs();if(name==="training")drawTrainingEvents();if(name==="settings")updateSettingsSummary();window.scrollTo({top:0,behavior:"smooth"})}
+function drawPipeline(list,target){const root=$(target);if(!root)return;root.textContent="";const steps=(list[0]&&list[0].steps)||[];if(!steps.length){root.innerHTML='<div class="empty-state">Workflow steps are not available yet.</div>';return}steps.forEach(s=>{const row=document.createElement("div"),ic=document.createElement("span"),name=document.createElement("span"),time=document.createElement("span");row.className="pipeline-row";ic.className="step-icon "+(s.status==="in_progress"?"in_progress":stateClass(s.status,s.conclusion));ic.textContent=s.conclusion==="success"?"✓":s.status==="in_progress"?"●":s.conclusion==="failure"?"!":"·";name.className="step-name";name.textContent=s.name;const secs=s.started_at?(new Date(s.completed_at||Date.now())-new Date(s.started_at))/1000:0;time.className="step-time";time.textContent=s.status==="in_progress"?"ACTIVE · "+fmtDur(secs):s.completed_at?fmtDur(secs):stateLabel(s.status,s.conclusion);row.append(ic,name,time);root.append(row)})}
+function renderState(){const main=latest("principal"),advanced=latest("stage2"),isRunning=!!(main&&main.status==="in_progress"||advanced&&advanced.status==="in_progress");$("navLive").classList.toggle("on",isRunning);
+ if(main){const label=stateLabel(main.status,main.conclusion),cl=stateClass(main.status,main.conclusion);setText("globalStatus",label);setText("globalStatusSub","MORSE-256 Training · run #"+main.run_number+" · "+fmtDate(main.created_at));$("globalPulse").className="status-orbit "+cl;$("mainRunLink").href=main.html_url;$("pipelineLink").href=main.html_url;setText("mainRunState",label);setText("runNumber","RUN #"+main.run_number);const active=jobs[0],steps=active&&active.steps||[],cur=steps.find(x=>x.status==="in_progress")||steps[steps.length-1];setText("currentStep",cur?cur.name:"Waiting for job");setText("elapsed",fmtDur(elapsed(main)));drawPipeline(jobs,"pipeline");drawPipeline(jobs,"trainingPipeline");setText("trainingStatus",label);setText("trainingSub",main.name+" · "+(main.status==="in_progress"?"Workflow actively running": "Latest recorded session"));setText("trainingRunId",String(main.id));setText("trainingElapsed",fmtDur(elapsed(main)));$("trainingPulse").className="status-orbit "+cl;$("trainingRunLink").href=main.html_url;setText("trainingPhase",cur?cur.name.toUpperCase():"PHASE UNKNOWN");}
+ else{setText("globalStatus","No training run found");setText("globalStatusSub","No matching workflow run was returned for this branch.");setText("currentStep","—");setText("elapsed","—");$("globalPulse").className="status-orbit";$("pipeline").innerHTML='<div class="empty-state">No main training workflow found.</div>';$("trainingPipeline").innerHTML='<div class="empty-state">No workflow steps.</div>';setText("trainingStatus","No active session");setText("trainingSub","No MORSE-256 training run detected.");}
+ if(advanced){const label=stateLabel(advanced.status,advanced.conclusion);setText("stage2State",label.toUpperCase());$("stage2State").className="state-chip "+stateClass(advanced.status,advanced.conclusion);setText("stage2RunDetail","Run #"+advanced.run_number+" · "+fmtDate(advanced.created_at)+" · "+fmtDur(elapsed(advanced)));$("stage2RunLink").href=advanced.html_url;drawPipeline(stage2Jobs,"stage2Pipeline");}
+ else{setText("stage2State","NOT STARTED");$("stage2State").className="state-chip";setText("stage2RunDetail","No advanced training run found. Benchmark validation is not the same as stage-two model training.");$("stage2RunLink").href="https://github.com/"+REPO+"/actions/workflows/morse256-stage2.yml";$("stage2Pipeline").innerHTML='<div class="empty-state">No advanced run available.</div>'}
+ const done=jobs.reduce((n,j)=>n+(j.steps||[]).filter(s=>s.status==="completed").length,0);setText("runnerLabel",jobs.length?jobs.length+" job(s) · "+done+" completed steps":"GitHub-hosted runner");setText("updatedAt","Synced "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}));$("globalPulse").classList.toggle("running",isRunning);$("trainingPulse").classList.toggle("running",isRunning);
+ if(main){const m=jobs[0]&&jobs[0].steps||[];const active=m.find(s=>s.status==="in_progress");if(active)setText("currentStep",active.name)}
 }
-function elapsedRun(r){if(!r)return null;const start=r.run_started_at||r.created_at;const end=r.status==="completed"?(r.updated_at||new Date().toISOString()):new Date().toISOString();return Math.max(0,(new Date(end)-new Date(start))/1000)}
-function setText(id,value){$(id).textContent=value}
-function renderState(){
- const main=latest("principal"),stage2=latest("stage2");
- if(!main){
-  setText("globalStatus","Sem execução principal");setText("globalStatusSub","Nenhum run encontrado na branch MORSE-256");
-  $("globalPulse").className="pulse";setText("mainRunState","—");setText("mainRunMeta","Nenhum run detectado");
-  setText("currentStep","—");setText("currentStepMeta","Sem jobs");setText("elapsed","—");setText("runNumber","RUN —");
-  $("pipeline").innerHTML='<div class="empty">Nenhuma execução principal encontrada.</div>';
- }else{
-  const label=stateLabel(main.status,main.conclusion),active=main.status==="in_progress"||main.status==="queued";
-  setText("globalStatus",label);setText("globalStatusSub","MORSE-256 Training · #"+main.run_number);
-  $("globalPulse").className="pulse "+(active?"running":main.conclusion==="success"?"success":main.conclusion==="failure"?"failure":"");
-  setText("mainRunState",label);setText("mainRunMeta","#"+main.run_number+" · "+fmtDate(main.created_at));
-  setText("elapsed",fmtDur(elapsedRun(main)));setText("elapsedMeta",main.status==="completed"?"Sessão encerrada":"Tempo desde o início do run");
-  setText("runNumber","RUN #"+main.run_number);$("mainRunLink").href=main.html_url;
-  drawPipeline(jobs,"pipeline");
-  const job=jobs[0],steps=job&&job.steps||[],current=steps.find(x=>x.status==="in_progress")||steps[steps.length-1];
-  setText("currentStep",current?current.name:"Aguardando job");
-  setText("currentStepMeta",current?stateLabel(current.status,current.conclusion)+" · "+fmtDate(current.started_at):"Jobs ainda não iniciados");
- }
- if(stage2){
-  const label=stateLabel(stage2.status,stage2.conclusion),job=stage2Jobs[0],steps=job&&job.steps||[];
-  const current=steps.find(x=>x.status==="in_progress")||steps[steps.length-1];
-  $("stage2State").textContent=label.toUpperCase();
-  $("stage2RunDetail").textContent="Run #"+stage2.run_number+" · "+fmtDate(stage2.created_at)+" · "+fmtDur(elapsedRun(stage2))+(current?" · Etapa: "+current.name:"")+".";
-  $("stage2RunLink").href=stage2.html_url;
-  drawPipeline(stage2Jobs,"stage2Pipeline");
- }else{
-  $("stage2State").textContent="NÃO INICIADO";
-  $("stage2RunDetail").textContent="Nenhuma execução MORSE-256 Stage 2 encontrada na main.";
-  $("stage2RunLink").href="https://github.com/"+REPO+"/actions/workflows/morse256-stage2.yml";
-  $("stage2Pipeline").innerHTML='<div class="empty">A etapa avançada ainda não foi iniciada.</div>';
- }
- const latestSteps=jobs.reduce((n,j)=>n+(j.steps||[]).filter(x=>x.status==="completed").length,0);
- setText("runnerLabel",jobs.length?jobs.length+" job(s) · "+latestSteps+" etapas concluídas":"GitHub-hosted runner");
- setText("artifactCount",String(artifacts.length));setText("artifactMeta",artifacts.length?"Artefatos MORSE encontrados":"Sem artefatos detectados");
- setText("updatedAt","Atualizado "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}));
-}
-function drawPipeline(jobList,targetId){
- const p=$(targetId||"pipeline");p.textContent="";
- const stepList=(jobList[0]&&jobList[0].steps)||[];
- if(!stepList.length){p.innerHTML='<div class="empty">Detalhes de etapa ainda não disponíveis.</div>';return}
- stepList.forEach(step=>{
-  const row=document.createElement("div"),icon=document.createElement("span"),name=document.createElement("span"),dur=document.createElement("span");
-  row.className="pipeline-row";icon.className="step-icon "+(step.status==="in_progress"?"in_progress":step.conclusion==="success"?"success":step.conclusion==="failure"?"failure":"");icon.textContent=step.conclusion==="success"?"✓":step.status==="in_progress"?"●":step.conclusion==="failure"?"!":"·";
-  name.className="step-name";name.textContent=step.name;dur.className="step-time";
-  const seconds=step.started_at?((new Date(step.completed_at||Date.now())-new Date(step.started_at))/1000):0;
-  dur.textContent=step.status==="in_progress"?"ATIVO · "+fmtDur(seconds):step.completed_at?fmtDur(seconds):stateLabel(step.status,step.conclusion);
-  row.append(icon,name,dur);p.append(row);
- });
-}
-function drawRuns(){
- const root=$("runTable");if(!runs.length){root.innerHTML='<div class="empty">Nenhuma execução encontrada.</div>';return}
- root.innerHTML='<div class="run-row header"><span>EXECUÇÃO</span><span>WORKFLOW</span><span>ESTADO</span><span>INÍCIO</span><span>RUN</span></div>';
- runs.filter(r=>runType(r)!=="other").forEach(r=>{
-  const row=document.createElement("div");row.className="run-row";
-  const name=document.createElement("div");name.className="run-name";const a=document.createElement("a");a.href=r.html_url;a.target="_blank";a.rel="noreferrer";a.textContent=r.display_title||r.name;a.style.fontWeight="750";const sub=document.createElement("small");sub.textContent=(r.event||"event")+" · "+String(r.head_sha||"").slice(0,8);name.append(a,sub);
-  const workflow=document.createElement("span");workflow.textContent=r.name;
-  const state=document.createElement("span");state.className="run-state";const dot=document.createElement("i");dot.className="state-dot "+stateClass(r.status,r.conclusion);state.append(dot,document.createTextNode(stateLabel(r.status,r.conclusion)));
-  const started=document.createElement("span");started.textContent=fmtDate(r.run_started_at||r.created_at);
-  const run=document.createElement("span");run.textContent="#"+r.run_number+" · "+fmtDur(elapsedRun(r));
-  row.append(name,workflow,state,started,run);root.append(row);
- });
-}
-function drawRecent(){
- const root=$("recentActivity");root.textContent="";const filtered=runs.filter(r=>runType(r)!=="other").slice(0,5);
- if(!filtered.length){root.innerHTML='<div class="empty">Nenhuma execução ainda.</div>';return}
- filtered.forEach(r=>{const row=document.createElement("div"),left=document.createElement("div"),b=document.createElement("b"),small=document.createElement("small"),badge=document.createElement("span");row.className="activity";left.className="activity-main";b.textContent=r.name+" · #"+r.run_number;small.textContent=fmtDate(r.created_at)+" · "+fmtDur(elapsedRun(r));badge.className="badge "+stateClass(r.status,r.conclusion);badge.textContent=stateLabel(r.status,r.conclusion);left.append(b,small);row.append(left,badge);root.append(row)});
-}
-function setRoundProgress(status){
- const rounds=Number(status.completed_rounds||0),cursor=Number(status.cursor_in_current_epoch||0),per=Number(status.questions_per_epoch||5000),totalRounds=Number(status.total_rounds||250),presentations=Number(status.presentations_completed||rounds*per+cursor),max=totalRounds*per;
- const pct=Math.max(0,Math.min(100,rounds/totalRounds*100));
- setText("roundProgress",rounds.toLocaleString("pt-BR"));$("roundBar").style.width=pct+"%";
- setText("curriculumRounds",rounds.toLocaleString("pt-BR"));$("curriculumBar").style.width=pct+"%";
- setText("presentations",presentations.toLocaleString("pt-BR"));setText("curriculumPresentations",presentations.toLocaleString("pt-BR"));
- $("presentationsBar").style.width=Math.min(100,presentations/max*100)+"%";
- setText("advancedTag",status.complete?"CONCLUÍDO":"STATUS IMPORTADO");
- setText("curriculumDetail","Rodada "+Math.min(rounds+1,totalRounds)+" · cursor "+cursor.toLocaleString("pt-BR")+" / "+per.toLocaleString("pt-BR")+" · "+Number(status.optimizer_steps||0).toLocaleString("pt-BR")+" passos do otimizador.");
- setText("curriculumNote",status.complete?"Relatório stage2_status.json indica 250 rodadas completas.":"Progresso apresentado a partir do arquivo de status importado.");
-}
-function drawDomains(){const root=$("domainGrid");root.textContent="";domains.forEach(d=>{const s=document.createElement("span");s.className="domain";s.textContent=d;root.append(s)})}
-function renderMetricStats(){
- const last=metrics.length?metrics[metrics.length-1]:null;
- const loss=last&&Number.isFinite(Number(last.validation_loss))?Number(last.validation_loss):null;
- const acc=last&&Number.isFinite(Number(last.validation_token_accuracy))?Number(last.validation_token_accuracy):null;
- const reward=last&&Number.isFinite(Number(last.reward))?Number(last.reward):null;
- setText("metricStep",last&&last.step!==undefined?Number(last.step).toLocaleString("pt-BR"):"—");
- setText("metricLoss",loss===null?"—":loss.toFixed(5));setText("metricAccuracy",acc===null?"—":(acc*100).toFixed(2)+"%");
- setText("metricReward",reward===null?"—":reward.toFixed(4));
- setText("overviewLoss",loss===null?"—":loss.toFixed(4));setText("overviewAccuracy",acc===null?"—":(acc*100).toFixed(1)+"%");setText("overviewReward",reward===null?"—":reward.toFixed(3));
- setText("metricsSource",metrics.length?metrics.length+" linhas de métricas carregadas no navegador. Último step: "+(last.step??"—")+".":"Nenhum arquivo importado. Baixe os artefatos do run e selecione metrics.jsonl ou stage2_metrics.jsonl.");
-}
-function svgChart(target,field,colorClass){
- const root=$(target),data=metrics.filter(m=>Number.isFinite(Number(m[field]))).slice(-250);
- if(!data.length){root.innerHTML='<div class="empty">Sem dados para '+field+'. Importe um arquivo de métricas JSONL.</div>';return}
- const vals=data.map(x=>Number(x[field]));let min=Math.min(...vals),max=Math.max(...vals);if(min===max){min-=.05;max+=.05}
- const W=700,H=245,L=48,R=18,T=18,B=33,iw=W-L-R,ih=H-T-B;
- const x=i=>L+(data.length===1?iw/2:i/(data.length-1)*iw),y=v=>T+(max-v)/(max-min)*ih;
- let html='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de '+field+'">';
- for(let i=0;i<4;i++){const yy=T+i*ih/3;const label=(max-(max-min)*i/3).toFixed(3);html+='<line class="chart-grid" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text class="chart-label" x="'+(L-7)+'" y="'+(yy+3)+'" text-anchor="end">'+label+'</text>'}
- const pts=vals.map((v,i)=>x(i)+","+y(v)).join(" ");html+='<polyline class="chart-line '+(colorClass||"")+'" points="'+pts+'"/>';
- [0,Math.floor((data.length-1)/2),data.length-1].filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>{html+='<circle class="chart-dot" cx="'+x(i)+'" cy="'+y(vals[i])+'" r="3.2"/>'});
- const first=data[0].step??data[0].round??0,last=data[data.length-1].step??data[data.length-1].round??data.length;html+='<text class="chart-label" x="'+L+'" y="'+(H-8)+'">Início: '+first+'</text><text class="chart-label" x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end">Último: '+last+'</text></svg>';
- root.innerHTML=html;
-}
-function drawMetrics(){
- renderMetricStats();
- svgChart("lossChart","validation_loss","");
- svgChart("accuracyChart",metrics.some(m=>Number.isFinite(Number(m.validation_token_accuracy)))?"validation_token_accuracy":"reward","alt");
- svgChart("overviewChart",metrics.some(m=>Number.isFinite(Number(m.validation_loss)))?"validation_loss":"reward","");
- const losses=metrics.map(x=>Number(x.validation_loss)).filter(Number.isFinite);
- setText("lossRange",losses.length?Math.min(...losses).toFixed(4)+" → "+Math.max(...losses).toFixed(4):"SEM DADOS");
- setText("accuracyRange",metrics.length?"REGISTROS: "+metrics.length:"SEM DADOS");
-}
-async function readMetrics(file){
- const text=await file.text();let rows=[];
- if(file.name.toLowerCase().endsWith(".json")){const v=JSON.parse(text);if(Array.isArray(v))rows=v;else if(Array.isArray(v.metrics))rows=v.metrics;else if(v.stage==="advanced-5000x25"||v.complete!==undefined){stage2Status=v;localStorage.setItem("morse256.stage2",JSON.stringify(v));setRoundProgress(v);toast("Status de treinamento avançado importado.");return}}
- else{text.split(/\r?\n/).forEach(line=>{if(!line.trim())return;try{rows.push(JSON.parse(line))}catch(e){}})}
- rows=rows.filter(x=>x&&typeof x==="object"&&(x.step!==undefined||x.validation_loss!==undefined));
- if(!rows.length)throw new Error("Nenhum registro de métrica reconhecido nesse arquivo.");
- metrics=rows.slice(-5000);try{localStorage.setItem("morse256.metrics",JSON.stringify(metrics))}catch(e){}
- drawMetrics();toast(metrics.length+" registros de métricas importados.");
-}
-function drawArtifacts(){
- const root=$("artifactList");root.textContent="";setText("artifactTotal",artifacts.length+" arquivo(s)");
- if(!artifacts.length){root.innerHTML='<div class="empty">Nenhum artefato MORSE encontrado nas últimas consultas.</div>';return}
- artifacts.slice(0,30).forEach(a=>{
-  const row=document.createElement("div"),info=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small"),sz=document.createElement("span"),link=document.createElement("a");
-  row.className="artifact";info.append(b,sm);b.textContent=a.name;sm.textContent="Criado "+fmtDate(a.created_at)+" · expira "+fmtDate(a.expires_at);
-  sz.className="artifact-size";sz.textContent=fmtBytes(a.size_in_bytes);
-  link.className="button button-outline";link.href="https://github.com/"+REPO+"/actions/runs/"+(a.workflow_run&&a.workflow_run.id||"")+"#artifacts";link.target="_blank";link.rel="noreferrer";link.textContent="Baixar ↗";
-  row.append(info,sz,link);root.append(row);
- });
-}
-function getProgressFromJob(){
- const job=jobs[0];if(!job)return;
- const match=(job.steps||[]).find(s=>/train and resume/i.test(s.name));
- if(match){if(match.status==="in_progress"){setText("currentStepMeta","Etapa de treino ativa · ainda sem telemetria numérica");}else if(match.conclusion==="success"){setText("currentStepMeta","Treinamento encerrado nesta sessão");}}
-}
-async function refresh(){
- if(refreshing)return;refreshing=true;$("refreshBtn").disabled=true;setApi(false,"Atualizando…");
- try{
-  const data=await api("/actions/runs?per_page=100");
-  runs=(data.workflow_runs||[]).filter(r=>runType(r)!=="other"&&(r.head_branch===BRANCH||r.head_branch==="main")).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  const main=latest("principal"),stage2=latest("stage2");
-  const requests=await Promise.all([
-   main?api("/actions/runs/"+main.id+"/jobs?per_page=50"):Promise.resolve({jobs:[]}),
-   stage2?api("/actions/runs/"+stage2.id+"/jobs?per_page=50"):Promise.resolve({jobs:[]}),
-   api("/actions/artifacts?per_page=100")
-  ]);
-  jobs=requests[0].jobs||[];
-  stage2Jobs=requests[1].jobs||[];
-  const art=requests[2];
-  artifacts=(art.artifacts||[]).filter(a=>/^morse256/i.test(a.name)&&!a.expired).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  setApi(true,"GitHub API conectada");setText("artifactCount",artifacts.length);renderState();drawRuns();drawRecent();drawArtifacts();getProgressFromJob();
-  const advanced=latest("checks"),stage2Run=latest("stage2");
-  if(stage2Run){setText("curriculumNote","Execução stage2 encontrada no GitHub Actions. Importe stage2_status.json para exibir o progresso exato.");}
-  else if(advanced){setText("curriculumNote","Checks do benchmark avançado: "+stateLabel(advanced.status,advanced.conclusion)+". Isso valida o gerador de tarefas, não significa que as 250 rodadas foram treinadas.");}
-  else{setText("curriculumNote","Nenhuma execução stage2 detectada. O benchmark pode existir sem que o treinamento avançado tenha sido iniciado.");}
-  lastRefresh=Date.now();
- }catch(e){setApi(false,"GitHub indisponível: "+e.message);setText("updatedAt","Falha ao atualizar");if(!runs.length){setText("globalStatus","Sem conexão");setText("globalStatusSub",e.message)}}
- finally{$("refreshBtn").disabled=false;refreshing=false}
-}
-function wire(){
- document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
- document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
- $("refreshBtn").onclick=refresh;$("runsRefresh").onclick=refresh;$("artifactRefresh").onclick=refresh;
- $("metricsFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(f)try{await readMetrics(f)}catch(x){alert(x.message)}e.target.value=""};
- $("statusFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(typeof d.completed_rounds!=="number")throw Error("Arquivo não parece ser stage2_status.json.");stage2Status=d;localStorage.setItem("morse256.stage2",JSON.stringify(d));setRoundProgress(d);toast("Status importado localmente.")}catch(x){alert(x.message)}e.target.value=""};
- $("clearMetrics").onclick=()=>{metrics=[];localStorage.removeItem("morse256.metrics");drawMetrics();toast("Métricas locais removidas.")};
- $("menuBtn").onclick=()=> $("sidebar").classList.toggle("expanded");
-}
-function init(){
- wire();drawDomains();
- try{const saved=JSON.parse(localStorage.getItem("morse256.metrics")||"[]");if(Array.isArray(saved))metrics=saved}catch(e){}
- try{const s=JSON.parse(localStorage.getItem("morse256.stage2")||"null");if(s){stage2Status=s;setRoundProgress(s)}}catch(e){}
- drawMetrics();refresh();
- setInterval(()=>{if(Date.now()-lastRefresh>360000)refresh();else if(latest("principal")&&latest("principal").status==="in_progress")renderState()},30000);
-}
+function drawRecent(){const root=$("recentActivity");root.textContent="";const list=runs.filter(r=>runType(r)!=="other").slice(0,5);if(!list.length){root.innerHTML='<div class="empty-state">No recent workflow events.</div>';return}list.forEach(r=>{const row=document.createElement("div"),left=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small"),tag=document.createElement("span");row.className="activity";left.className="activity-main";b.textContent=r.name+" · #"+r.run_number;sm.textContent=fmtDate(r.created_at)+" · "+fmtDur(elapsed(r));tag.className="badge "+stateClass(r.status,r.conclusion);tag.textContent=stateLabel(r.status,r.conclusion);left.append(b,sm);row.append(left,tag);root.append(row)})}
+function updateProgress(s){const rounds=Math.max(0,Math.min(250,Number(s.completed_rounds||0))),cursor=Math.max(0,Number(s.cursor_in_current_epoch||0)),per=Number(s.questions_per_epoch||5000),total=Number(s.total_rounds||250),count=Math.max(0,Math.min(total*per,Number(s.presentations_completed??rounds*per+cursor))),pct=rounds/total*100;setText("roundProgress",fmtNum(rounds));setText("presentations",fmtNum(count));setText("curriculumRounds",fmtNum(rounds));setText("curriculumPresentations",fmtNum(count));setText("curriculumPercent",pct.toFixed(1)+"%");$("roundBar").style.width=pct+"%";$("curriculumBar").style.width=pct+"%";setText("advancedTag",s.complete?"COMPLETED":"STATUS IMPORTED");$("advancedTag").className="state-chip "+(s.complete?"success":"");setText("curriculumDetail","Round "+Math.min(rounds+1,total)+" · cursor "+fmtNum(cursor)+" / "+fmtNum(per)+" · "+fmtNum(Number(s.optimizer_steps||0))+" optimizer steps.");setText("curriculumNote",s.complete?"stage2_status.json confirms completion of all 250 rounds.":"Progress shown from the imported status report.");setText("trainingCompleted",fmtNum(count));setText("trainingPending",fmtNum(Math.max(0,total*per-count)));setText("trainingFailed","Not tracked")}
+function renderTask(){const m=metrics.length?metrics[metrics.length-1]:null;if(!m){["taskDomain","taskQuestion","taskVariant","taskIteration"].forEach(id=>setText(id,"Unavailable"));return}setText("taskDomain",m.training_domain||m.family||"Not in record");setText("taskQuestion",m.training_question_id===undefined?"Not in record":"Q"+String(m.training_question_id).padStart(5,"0"));setText("taskVariant",m.training_variant===undefined?"Not in record":"V"+m.training_variant);setText("taskIteration",m.step===undefined?"Not in record":fmtNum(m.step))}
+function drawTrainingEvents(){const root=$("trainingEvents");if(!root)return;root.textContent="";const list=runs.filter(r=>runType(r)!=="other").slice(0,5);if(!list.length){root.innerHTML='<div class="empty-state">No training events.</div>';return}list.forEach(r=>{const row=document.createElement("div"),a=document.createElement("span"),b=document.createElement("span");row.className="event-row";a.textContent=r.name+" · #"+r.run_number+" · "+stateLabel(r.status,r.conclusion);b.textContent=fmtDate(r.created_at);row.append(a,b);root.append(row)})}
+function chart(target,field,opts){const root=$(target);if(!root)return;const data=metrics.filter(x=>x[field]!==undefined&&x[field]!==null&&Number.isFinite(Number(x[field]))).slice(-250);if(!data.length){root.innerHTML='<div class="empty-state">No '+field.replaceAll("_"," ")+' records. Import a metrics file.</div>';return}const values=data.map(x=>Number(x[field]));let min=Math.min(...values),max=Math.max(...values);if(min===max){min-=.05;max+=.05}const W=720,H=250,L=52,R=16,T=18,B=32,iw=W-L-R,ih=H-T-B,x=i=>L+(data.length===1?iw/2:i/(data.length-1)*iw),y=v=>T+(max-v)/(max-min)*ih;let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+field+' history">';for(let i=0;i<4;i++){const yy=T+i*ih/3;svg+='<line class="chart-grid" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text class="chart-label" x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end">'+(max-(max-min)*i/3).toFixed(3)+'</text>'}const points=values.map((v,i)=>x(i)+","+y(v)).join(" ");svg+='<polyline class="chart-line '+(opts&&opts.alt?"alt":"")+'" points="'+points+'"/>';[0,Math.floor((data.length-1)/2),data.length-1].filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>svg+='<circle class="chart-dot" cx="'+x(i)+'" cy="'+y(values[i])+'" r="3.5"/>');const first=data[0].step??data[0].round??0,last=data[data.length-1].step??data[data.length-1].round??data.length;svg+='<text class="chart-label" x="'+L+'" y="'+(H-7)+'">Start '+first+'</text><text class="chart-label" x="'+(W-R)+'" y="'+(H-7)+'" text-anchor="end">Latest '+last+'</text></svg>';root.innerHTML=svg}
+function drawMetrics(){const m=metrics.length?metrics[metrics.length-1]:null;const loss=m&&Number.isFinite(Number(m.validation_loss))?Number(m.validation_loss):null,acc=m&&Number.isFinite(Number(m.validation_token_accuracy))?Number(m.validation_token_accuracy):null,reward=m&&Number.isFinite(Number(m.reward))?Number(m.reward):null;setText("metricStep",m&&m.step!==undefined?fmtNum(m.step):"—");setText("metricStepsOverview",m&&m.step!==undefined?fmtNum(m.step):"—");setText("stepsMeta",m?"Latest imported metric record":"No training report imported");setText("metricLoss",loss===null?"—":loss.toFixed(5));setText("metricAccuracy",acc===null?"—":(acc*100).toFixed(2)+"%");setText("metricReward",reward===null?"—":reward.toFixed(4));setText("overviewLoss",loss===null?"—":loss.toFixed(4));setText("overviewAccuracy",acc===null?"—":(acc*100).toFixed(1)+"%");setText("overviewReward",reward===null?"—":reward.toFixed(3));setText("evalLoss",loss===null?"—":loss.toFixed(5));setText("evalAccuracy",acc===null?"—":(acc*100).toFixed(2)+"%");setText("evalTasks",m&&m.validation_tasks!==undefined?fmtNum(m.validation_tasks):"—");setText("metricsSource",metrics.length?fmtNum(metrics.length)+" metric rows cached locally. Last step: "+(m.step??"—")+".":"No metrics imported. Download the workflow artifact and select metrics.jsonl or stage2_metrics.jsonl.");const losses=metrics.map(x=>Number(x.validation_loss)).filter(Number.isFinite),accs=metrics.map(x=>Number(x.validation_token_accuracy)).filter(Number.isFinite);setText("lossRange",losses.length?Math.min(...losses).toFixed(4)+" — "+Math.max(...losses).toFixed(4):"NO DATA");setText("accuracyRange",accs.length?accs.length+" POINTS":"NO DATA");chart("lossChart","validation_loss");chart("accuracyChart","validation_token_accuracy",{alt:true});chart("rewardChart","reward",{alt:true});chart("trainingLossChart","validation_loss");chart("trainingAccuracyChart","validation_token_accuracy",{alt:true});chart("evaluationChart","validation_loss")}
+async function readMetrics(file){const raw=await file.text();let rows=[];if(file.name.toLowerCase().endsWith(".json")){const obj=JSON.parse(raw);if(Array.isArray(obj))rows=obj;else if(Array.isArray(obj.metrics))rows=obj.metrics;else if(obj.stage==="advanced-5000x25"||obj.complete!==undefined){if(typeof obj.completed_rounds!=="number")throw Error("Invalid stage2_status.json");stage2Status=obj;localStorage.setItem("morse256.stage2",JSON.stringify(obj));updateProgress(obj);toast("Training status imported");return}}else raw.split(/\r?\n/).forEach(line=>{if(line.trim())try{rows.push(JSON.parse(line))}catch(e){}});rows=rows.filter(x=>x&&typeof x==="object"&&(x.step!==undefined||x.validation_loss!==undefined));if(!rows.length)throw Error("No recognized metric rows in this file.");metrics=rows.slice(-10000);try{localStorage.setItem("morse256.metrics",JSON.stringify(metrics))}catch(e){}drawMetrics();renderTask();updateSettingsSummary();toast(fmtNum(metrics.length)+" metric records imported")}
+function drawDomains(filter){const root=$("domainGrid");root.textContent="";const q=(filter||"").toLocaleLowerCase("pt-BR");const list=domains.filter(d=>d.toLocaleLowerCase("pt-BR").includes(q));if(!list.length){root.innerHTML='<div class="empty-state">No matching subject.</div>';return}list.forEach(d=>{const el=document.createElement("span");el.className="domain";el.textContent=d;root.append(el)})}
+function drawRuns(){const root=$("runTable");if(!root)return;const q=($("historySearch")?.value||"").toLowerCase(),f=$("historyFilter")?.value||"all";const list=runs.filter(r=>runType(r)!=="other"&&(f==="all"?(true):f==="success"?r.conclusion==="success":f==="failure"?["failure","timed_out"].includes(r.conclusion):r.status===f)&&((r.name+" "+r.display_title+" "+r.run_number).toLowerCase().includes(q)));root.textContent="";if(!list.length){root.innerHTML='<div class="empty-state">No workflow runs match this filter.</div>';return}const head=document.createElement("div");head.className="run-row header";["EXECUTION","WORKFLOW","STATUS","STARTED","DURATION"].forEach(t=>{const s=document.createElement("span");s.textContent=t;head.append(s)});root.append(head);list.forEach(r=>{const row=document.createElement("div");row.className="run-row";const name=document.createElement("div"),a=document.createElement("a"),sm=document.createElement("small");name.className="run-name";a.href=r.html_url;a.target="_blank";a.rel="noreferrer";a.textContent=r.display_title||r.name;sm.textContent=(r.event||"event")+" · "+String(r.head_sha||"").slice(0,8);name.append(a,sm);const wf=document.createElement("span");wf.textContent=r.name;const st=document.createElement("span");st.className="run-state";const dot=document.createElement("i");dot.className="state-dot "+stateClass(r.status,r.conclusion);st.append(dot,document.createTextNode(stateLabel(r.status,r.conclusion)));const dt=document.createElement("span");dt.textContent=fmtDate(r.run_started_at||r.created_at);const du=document.createElement("span");du.textContent=fmtDur(elapsed(r));row.append(name,wf,st,dt,du);root.append(row)})}
+function drawLogs(){const root=$("logList");if(!root)return;const q=($("logSearch")?.value||"").toLowerCase(),f=$("logFilter")?.value||"all";root.textContent="";const list=runs.filter(r=>runType(r)!=="other").filter(r=>{const c=stateClass(r.status,r.conclusion);const key=c==="success"?"success":c==="failure"?"failure":c==="running"?"running":r.status==="queued"?"queued":"other";return(f==="all"||f===key)&&((r.name+" "+r.display_title+" "+r.run_number+" "+r.conclusion).toLowerCase().includes(q))});if(!list.length){root.innerHTML='<div class="empty-state">No events match this filter.</div>';return}list.forEach(r=>{const row=document.createElement("div"),time=document.createElement("span"),level=document.createElement("span"),msg=document.createElement("span"),link=document.createElement("a");row.className="log-row";time.className="log-time";time.textContent=fmtDate(r.created_at);level.className="log-level "+stateClass(r.status,r.conclusion);level.textContent=stateLabel(r.status,r.conclusion);msg.className="log-message";msg.textContent=r.name+" · #"+r.run_number+" · "+(r.head_branch||"branch")+" · "+(r.conclusion||r.status);link.href=r.html_url;link.target="_blank";link.rel="noreferrer";link.textContent="Open ↗";row.append(time,level,msg,link);root.append(row)})}
+function drawArtifacts(){const root=$("artifactList");if(!root)return;root.textContent="";setText("artifactTotal",artifacts.length+" artifacts");setText("artifactCount",String(artifacts.length));const latestArt=artifacts[0];setText("latestCheckpoint",latestArt?latestArt.name:"—");setText("checkpointRun",latestArt&&latestArt.workflow_run?"#"+latestArt.workflow_run.id:"—");if(!artifacts.length){root.innerHTML='<div class="empty-state">No non-expired MORSE artifacts were found in the latest API response.</div>';return}artifacts.slice(0,50).forEach(a=>{const row=document.createElement("div"),info=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small"),size=document.createElement("span"),link=document.createElement("a");row.className="artifact-row";b.textContent=a.name;sm.textContent="Created "+fmtDate(a.created_at)+" · expires "+fmtDate(a.expires_at);info.append(b,sm);size.className="artifact-size";size.textContent=a.size_in_bytes>=1048576?(a.size_in_bytes/1048576).toFixed(1)+" MB":Math.round(a.size_in_bytes/1024)+" KB";link.className="button button-secondary";link.href="https://github.com/"+REPO+"/actions/runs/"+(a.workflow_run&&a.workflow_run.id||"")+"#artifacts";link.target="_blank";link.rel="noreferrer";link.textContent="Open artifact ↗";row.append(info,size,link);root.append(row)})}
+function updateSettingsSummary(){setText("cacheSummary",metrics.length?fmtNum(metrics.length)+" metric rows stored in this browser.":"No locally imported metrics.");}
+async function refresh(){if(refreshing)return;refreshing=true;const btn=$("refreshBtn");if(btn)btn.disabled=true;setConnection(false,"Refreshing GitHub");try{const data=await api("/actions/runs?per_page=100");runs=(data.workflow_runs||[]).filter(r=>runType(r)!=="other"&&(r.head_branch===BRANCH||r.head_branch==="main")).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));const main=latest("principal"),advanced=latest("stage2");const requests=await Promise.all([main?api("/actions/runs/"+main.id+"/jobs?per_page=50"):Promise.resolve({jobs:[]}),advanced?api("/actions/runs/"+advanced.id+"/jobs?per_page=50"):Promise.resolve({jobs:[]}),api("/actions/artifacts?per_page=100")]);jobs=requests[0].jobs||[];stage2Jobs=requests[1].jobs||[];artifacts=(requests[2].artifacts||[]).filter(a=>/^morse256/i.test(a.name)&&!a.expired).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));setConnection(true,"GitHub connected");renderState();drawRecent();drawRuns();drawArtifacts();drawLogs();drawTrainingEvents();if(stage2Status)updateProgress(stage2Status);else{setText("roundProgress","—");setText("presentations","0");setText("curriculumRounds","0");setText("curriculumPresentations","0");setText("curriculumPercent","0%");$("roundBar").style.width="0%";$("curriculumBar").style.width="0%";setText("trainingCompleted","—");setText("trainingPending","—");setText("curriculumDetail","No stage2_status.json loaded. Progress is not inferred from elapsed time or a successful workflow run.")}lastRefresh=Date.now()}catch(e){setConnection(false,"GitHub unavailable");setText("updatedAt","Refresh failed · "+e.message);if(!runs.length){setText("globalStatus","Connection unavailable");setText("globalStatusSub",e.message)}}finally{refreshing=false;if(btn)btn.disabled=false}}
+function selectComponent(id){$all("[data-component]").forEach(el=>el.classList.toggle("selected",el.dataset.component===id));const info={embedding:["Input embedding","Maps UTF-8 byte values and control-token IDs into a 256-dimensional vector representation.","261 entries","256 dimensions"],"gru-1":["GRU layer 01","First recurrent layer in the six-layer stacked GRU core. It receives the embedded input sequence.","256 hidden units","Sequence model"],"gru-2":["GRU layer 02","Second recurrent layer. Its output is passed to the next recurrent block.","256 hidden units","Recurrent state"],"gru-3":["GRU layer 03","Third recurrent layer in the stacked sequence-processing core.","256 hidden units","Recurrent state"],"gru-4":["GRU layer 04","Fourth recurrent layer in the stacked sequence-processing core.","256 hidden units","Recurrent state"],"gru-5":["GRU layer 05","Fifth recurrent layer in the stacked sequence-processing core.","256 hidden units","Recurrent state"],"gru-6":["GRU layer 06","Final recurrent layer. Its hidden sequence is normalized before output projection.","256 hidden units","Recurrent state"],output:["Output projection","LayerNorm normalizes the final hidden representation; a linear projection produces four logits per token.","4 output logits","Dot · dash · separator · special"]};const d=info[id]||info.embedding;$("componentDetail").innerHTML="";const k=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),spec=document.createElement("div");k.className="detail-kicker";k.textContent="COMPONENT INSPECTOR";h.textContent=d[0];p.textContent=d[1];spec.className="detail-spec";[d[2],d[3]].forEach((v,i)=>{const l=document.createElement("span"),b=document.createElement("b");l.textContent=i===0?"Primary spec":"Role";b.textContent=v;spec.append(l,b)});$("componentDetail").append(k,h,p,spec)}
+function wire(){document.addEventListener("click",e=>{const nav=e.target.closest("[data-page]");if(nav){showPage(nav.dataset.page);return}const goto=e.target.closest("[data-goto]");if(goto)showPage(goto.dataset.goto)});$("menuBtn").onclick=()=>{$("sidebar").classList.add("expanded");$("scrim").classList.add("show")};$("scrim").onclick=()=>{$("sidebar").classList.remove("expanded");$("scrim").classList.remove("show")};$("collapseBtn").onclick=()=>document.body.classList.toggle("compact");$("workspaceBtn").onclick=()=>toast("MORSE-256 research workspace · "+BRANCH);$("refreshBtn").onclick=refresh;$("connectionRefresh").onclick=refresh;$("runsRefresh").onclick=refresh;$("artifactRefresh").onclick=refresh;
+ ["historySearch","historyFilter"].forEach(id=>$(id).addEventListener(id==="historySearch"?"input":"change",drawRuns));["logSearch","logFilter"].forEach(id=>$(id).addEventListener(id==="logSearch"?"input":"change",drawLogs));$("curriculumSearch").addEventListener("input",e=>drawDomains(e.target.value));
+ ["metricsFile","metricsFileEval"].forEach(id=>$(id).addEventListener("change",async e=>{const file=e.target.files&&e.target.files[0];if(file)try{await readMetrics(file)}catch(err){toast(err.message)}e.target.value=""}));$("statusFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(typeof s.completed_rounds!=="number"||typeof s.total_rounds!=="number")throw Error("This file is not a valid stage2_status.json");stage2Status=s;localStorage.setItem("morse256.stage2",JSON.stringify(s));updateProgress(s);toast("Stage 2 status imported")}catch(err){toast(err.message)}e.target.value=""};$("clearMetrics").onclick=()=>{metrics=[];localStorage.removeItem("morse256.metrics");drawMetrics();renderTask();updateSettingsSummary();toast("Local metrics cleared")};$("clearLocalData").onclick=()=>{metrics=[];stage2Status=null;localStorage.removeItem("morse256.metrics");localStorage.removeItem("morse256.stage2");drawMetrics();renderTask();setText("trainingCompleted","—");setText("trainingPending","—");setText("curriculumRounds","0");setText("curriculumPresentations","0");setText("curriculumPercent","0%");$("curriculumBar").style.width="0%";$("roundBar").style.width="0%";updateSettingsSummary();toast("Local training data cleared")};
+ $all("[data-component]").forEach(el=>el.addEventListener("click",()=>selectComponent(el.dataset.component)));
+ $("compactToggle").onchange=e=>{document.body.classList.toggle("compact",e.target.checked);localStorage.setItem("morse256.compact",String(e.target.checked))};$("motionToggle").onchange=e=>{document.body.classList.toggle("reduce-motion",e.target.checked);localStorage.setItem("morse256.motion",String(e.target.checked))};$("autoRefreshToggle").onchange=e=>{autoRefresh=e.target.checked;localStorage.setItem("morse256.autorefresh",String(autoRefresh));toast(autoRefresh?"Automatic refresh enabled":"Automatic refresh paused")}}
+function init(){wire();drawDomains();try{metrics=JSON.parse(localStorage.getItem("morse256.metrics")||"[]");if(!Array.isArray(metrics))metrics=[]}catch(e){metrics=[]}try{stage2Status=JSON.parse(localStorage.getItem("morse256.stage2")||"null")}catch(e){stage2Status=null}const compact=localStorage.getItem("morse256.compact")==="true",motion=localStorage.getItem("morse256.motion")==="true",auto=localStorage.getItem("morse256.autorefresh");document.body.classList.toggle("compact",compact);document.body.classList.toggle("reduce-motion",motion);$("compactToggle").checked=compact;$("motionToggle").checked=motion;if(auto!==null){autoRefresh=auto==="true";$("autoRefreshToggle").checked=autoRefresh}drawMetrics();renderTask();if(stage2Status)updateProgress(stage2Status);updateSettingsSummary();refresh();setInterval(()=>{if(autoRefresh&&Date.now()-lastRefresh>180000)refresh();else if(latest("principal")&&latest("principal").status==="in_progress")renderState()},30000);selectComponent("embedding")}
 init();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 })();
