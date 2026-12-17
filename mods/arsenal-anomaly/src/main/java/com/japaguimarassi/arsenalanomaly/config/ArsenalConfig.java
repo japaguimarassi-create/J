@@ -10,6 +10,7 @@ public final class ArsenalConfig {
     public static final ForgeConfigSpec.DoubleValue SHOCK_THRESHOLD;
     public static final ForgeConfigSpec.BooleanValue BED_RECOVERY_ENABLED;
     public static final ForgeConfigSpec.BooleanValue BLEED_OUT_CAUSES_DEATH;
+    public static final ForgeConfigSpec.BooleanValue INJURY_ACTIONBAR_ENABLED;
     public static final ForgeConfigSpec.DoubleValue BED_RECOVERY_BLOOD;
 
     static {
@@ -31,6 +32,10 @@ public final class ArsenalConfig {
         SHOCK_THRESHOLD = builder
                 .comment("Shock threshold from 0 to 1 that causes incapacitation.")
                 .defineInRange("shockThreshold", 0.75, 0.0, 1.0);
+
+        INJURY_ACTIONBAR_ENABLED = builder
+                .comment("Show blood, bleeding, shock and consciousness in the action bar while injured.")
+                .define("injuryActionbarEnabled", true);
 
         BLEED_OUT_CAUSES_DEATH = builder
                 .comment("Entities with supported blood profiles die when their blood reserve reaches zero.")
