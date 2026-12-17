@@ -142,8 +142,8 @@ def _kinematics(r):
 
 def _energy(r):
     mass, height, speed = r.randint(2, 1000), r.randint(2, 500), r.randint(2, 200)
-    potential, kinetic = mass * 10 * height, mass * speed * speed // 2
-    return f"Using g=10 m/s^2, calculate gravitational potential energy and kinetic energy for m={mass} kg, h={height} m, v={speed} m/s.", f"potential={potential}; kinetic={kinetic}"
+    potential, kinetic = mass * 10 * height, mass * speed * speed / 2
+    return f"Using g=10 m/s^2, calculate gravitational potential energy and kinetic energy for m={mass} kg, h={height} m, v={speed} m/s.", f"potential={potential}; kinetic={kinetic:.1f}"
 
 
 def _circuits(r):
@@ -534,7 +534,8 @@ def _data_structures(r):
         if target-value in seen:
             pair = (seen[target-value], i)
             break
-        seen[value] = i
+        if value not in seen:
+            seen[value] = i
     return f"Scan array {values} from left to right. Find the first pair of distinct indices whose values sum to {target}, using the earliest second index. Return indices or none.", str(pair)
 
 
