@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="Painel de monitoramento do treinamento da rede neural MORSE-256.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<title>MORSE-256 | Training Control</title>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="./"><span class="brand-icon">M</span><span><b>MORSE-256</b><small>TRAINING CONTROL</small></span></a>
+  <div class="branch-pill"><i></i><span>BRANCH</span><b>morse-256-training</b></div>
+  <nav class="nav">
+    <button class="nav-item active" data-page="overview"><span>◫</span> Visão geral</button>
+    <button class="nav-item" data-page="runs"><span>◷</span> Execuções</button>
+    <button class="nav-item" data-page="curriculum"><span>▦</span> Currículo avançado</button>
+    <button class="nav-item" data-page="metrics"><span>⌁</span> Métricas</button>
+    <button class="nav-item" data-page="architecture"><span>⌘</span> Arquitetura</button>
+    <button class="nav-item" data-page="artifacts"><span>▤</span> Checkpoints e arquivos</button>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="api-state"><i id="apiDot"></i><span id="apiText">Conectando ao GitHub…</span></div>
+    <a href="https://github.com/japaguimarassi-create/J/tree/morse-256-training" target="_blank" rel="noreferrer">Abrir branch no GitHub ↗</a>
+    <a href="https://github.com/japaguimarassi-create/J/actions" target="_blank" rel="noreferrer">GitHub Actions ↗</a>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div class="heading"><button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button><div><div class="eyebrow">NEURAL NETWORK / TRAINING SYSTEM</div><h1 id="pageTitle">Visão geral</h1></div></div>
+  <div class="top-actions"><span class="updated" id="updatedAt">Aguardando dados</span><button class="button button-outline" id="refreshBtn"><span>↻</span> Atualizar</button><a class="button button-primary" href="https://github.com/japaguimarassi-create/J/actions/workflows/morse256-training.yml" target="_blank" rel="noreferrer">Abrir treinamento ↗</a></div>
+</header>
+
+<section class="page active" id="page-overview">
+  <div class="hero">
+    <div><div class="eyebrow bright">MODEL TRAINING MONITOR</div><h2>Estado do treinamento</h2><p>Acompanhamento das execuções reais do GitHub Actions, checkpoints e métricas importadas.</p></div>
+    <div class="hero-status"><span class="pulse" id="globalPulse"></span><div><b id="globalStatus">Consultando GitHub</b><small id="globalStatusSub">Obtendo estado das execuções</small></div></div>
+  </div>
+  <div class="stat-grid">
+    <article class="stat"><span class="stat-label">ETAPA PRINCIPAL</span><b id="mainRunState">—</b><small id="mainRunMeta">Sem dados</small></article>
+    <article class="stat"><span class="stat-label">ÚLTIMA ETAPA REGISTRADA</span><b id="currentStep">—</b><small id="currentStepMeta">Aguardando jobs</small></article>
+    <article class="stat"><span class="stat-label">TEMPO DA SESSÃO</span><b id="elapsed">—</b><small id="elapsedMeta">Tempo de execução</small></article>
+    <article class="stat"><span class="stat-label">ARTEFATOS</span><b id="artifactCount">—</b><small id="artifactMeta">Checkpoints e relatórios</small></article>
+  </div>
+  <div class="two-col">
+    <article class="card">
+      <div class="card-head"><div><span class="eyebrow">PIPELINE</span><h3>Etapas da execução principal</h3></div><span class="tag" id="runNumber">RUN —</span></div>
+      <div class="pipeline" id="pipeline"><div class="empty">Aguardando dados da execução.</div></div>
+      <div class="card-foot"><a id="mainRunLink" href="https://github.com/japaguimarassi-create/J/actions" target="_blank" rel="noreferrer">Ver execução no GitHub ↗</a><span id="runnerLabel">GitHub-hosted runner</span></div>
+    </article>
+    <article class="card">
+      <div class="card-head"><div><span class="eyebrow">CURRÍCULO</span><h3>Treinamento avançado</h3></div><span class="tag tag-cyan">5.000 × 25 × 250</span></div>
+      <div class="curriculum-summary">
+        <div class="big-number" id="roundProgress">—<small> / 250 rodadas</small></div>
+        <div class="progress"><i id="roundBar"></i></div>
+        <div class="mini-stats"><div><b id="presentations">1.250.000</b><span>apresentações previstas</span></div><div><b id="questions">5.000</b><span>questões por rodada</span></div><div><b id="variants">25</b><span>variantes por questão</span></div></div>
+        <p class="muted" id="curriculumNote">A etapa avançada só será marcada como executada quando houver evidência de execução/relatório.</p>
+      </div>
+      <div class="card-foot"><button class="text-button" data-goto="curriculum">Detalhes do currículo →</button><a href="https://github.com/japaguimarassi-create/J/blob/morse-256-training/MORSE-256-ADVANCED-TRAINING.md" target="_blank" rel="noreferrer">Especificação ↗</a></div>
+    </article>
+  </div>
+  <div class="two-col">
+    <article class="card">
+      <div class="card-head"><div><span class="eyebrow">LEARNING SIGNALS</span><h3>Últimas métricas importadas</h3></div><button class="text-button" data-goto="metrics">Abrir métricas →</button></div>
+      <div class="metric-strip"><div><span>Validation loss</span><b id="overviewLoss">—</b></div><div><span>Token accuracy</span><b id="overviewAccuracy">—</b></div><div><span>Reward</span><b id="overviewReward">—</b></div></div>
+      <div class="chart-mini" id="overviewChart"><div class="empty">Importe metrics.jsonl para desenhar a evolução do treino.</div></div>
+    </article>
+    <article class="card">
+      <div class="card-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Atividade recente</h3></div><button class="text-button" data-goto="runs">Histórico →</button></div>
+      <div class="activity-list" id="recentActivity"><div class="empty">Nenhuma execução carregada.</div></div>
+    </article>
+  </div>
+</section>
+
+<section class="page" id="page-runs">
+  <div class="section-intro"><div><div class="eyebrow">GITHUB ACTIONS</div><h2>Histórico de execuções</h2><p>Execuções da branch MORSE-256, com estado, conclusão, duração e commit.</p></div><button class="button button-outline" id="runsRefresh">↻ Atualizar histórico</button></div>
+  <div class="card table-card"><div class="run-table" id="runTable"><div class="empty">Buscando histórico…</div></div></div>
+</section>
+
+<section class="page" id="page-curriculum">
+  <div class="section-intro"><div><div class="eyebrow">ADVANCED CURRICULUM</div><h2>5.000 questões × 25 variantes × 250 rodadas</h2><p>Plano definido no gerador avançado. O painel separa carga planejada de progresso realmente comprovado por relatórios.</p></div><span class="tag tag-cyan">1.250.000 apresentações</span></div>
+  <div class="stat-grid four"><article class="stat"><span class="stat-label">QUESTÕES</span><b>5.000</b><small>IDs distintos por rodada</small></article><article class="stat"><span class="stat-label">VARIANTES</span><b>25</b><small>Por questão</small></article><article class="stat"><span class="stat-label">RODADAS</span><b>250</b><small>Ordem embaralhada</small></article><article class="stat"><span class="stat-label">REPETIÇÕES</span><b>10×</b><small>Cada variante ao longo do ciclo</small></article></div>
+  <div class="two-col">
+    <article class="card"><div class="card-head"><div><span class="eyebrow">PROGRESSO COMPROVADO</span><h3>Rodadas concluídas</h3></div><span class="tag" id="advancedTag">SEM RELATÓRIO</span></div><div class="big-number" id="curriculumRounds">0<small> / 250</small></div><div class="progress large"><i id="curriculumBar"></i></div><p class="muted" id="curriculumDetail">Ainda não foi importado um arquivo stage2_status.json. O valor não é presumido a partir da duração do workflow.</p></article>
+    <article class="card"><div class="card-head"><div><span class="eyebrow">DISTRIBUIÇÃO</span><h3>Apresentações do currículo</h3></div></div><div class="big-number" id="curriculumPresentations">0<small> / 1.250.000</small></div><div class="progress large"><i id="presentationsBar"></i></div><div class="mini-stats"><div><b>64</b><span>áreas nomeadas</span></div><div><b>61</b><span>geradores especializados</span></div><div><b>48</b><span>tarefas de validação (configuração)</span></div></div></article>
+  </div>
+  <article class="card"><div class="card-head"><div><span class="eyebrow">SUBJECT COVERAGE</span><h3>Áreas de conhecimento incluídas</h3></div></div><div class="domain-grid" id="domainGrid"></div></article>
+  <article class="card import-card"><div><div class="eyebrow">RELATÓRIO LOCAL</div><h3>Importar status da etapa avançada</h3><p>Selecione <b>stage2_status.json</b> ou um JSON de status exportado pelo workflow. O arquivo é lido no navegador e não é enviado a um servidor.</p></div><label class="button button-outline file-pick">Selecionar JSON<input id="statusFile" type="file" accept=".json,application/json" hidden></label></article>
+</section>
+
+<section class="page" id="page-metrics">
+  <div class="section-intro"><div><div class="eyebrow">MODEL EVALUATION</div><h2>Métricas de aprendizagem</h2><p>Curvas geradas a partir dos registros JSONL produzidos pelo treinamento. Nenhuma pontuação fictícia é mostrada.</p></div><label class="button button-primary file-pick">Importar metrics.jsonl<input id="metricsFile" type="file" accept=".jsonl,.ndjson,.json,application/json,text/plain" hidden></label></div>
+  <div class="stat-grid four"><article class="stat"><span class="stat-label">TRAINING STEP</span><b id="metricStep">—</b><small>Último registro carregado</small></article><article class="stat"><span class="stat-label">VALIDATION LOSS</span><b id="metricLoss">—</b><small>Quanto menor, melhor (em geral)</small></article><article class="stat"><span class="stat-label">TOKEN ACCURACY</span><b id="metricAccuracy">—</b><small>Quando fornecida pelo relatório</small></article><article class="stat"><span class="stat-label">REWARD</span><b id="metricReward">—</b><small>Similaridade do treino principal</small></article></div>
+  <div class="two-col">
+    <article class="card"><div class="card-head"><div><span class="eyebrow">VALIDATION</span><h3>Validation loss</h3></div><span class="tag" id="lossRange">SEM DADOS</span></div><div class="chart" id="lossChart"><div class="empty">Importe um arquivo de métricas para exibir a curva.</div></div></article>
+    <article class="card"><div class="card-head"><div><span class="eyebrow">ACCURACY / REWARD</span><h3>Precisão e recompensa</h3></div><span class="tag" id="accuracyRange">SEM DADOS</span></div><div class="chart" id="accuracyChart"><div class="empty">Acurácia aparece quando o relatório contém essa coluna.</div></div></article>
+  </div>
+  <article class="card import-card"><div><div class="eyebrow">IMPORTAÇÃO E ORIGEM</div><h3>Sobre os dados</h3><p id="metricsSource">Nenhum arquivo importado. Baixe os artefatos da execução e selecione metrics.jsonl ou stage2_metrics.jsonl.</p><p class="muted">Loss/accuracy são indicadores de avaliação, não prova isolada de domínio ou capacidade geral. Os arquivos são processados localmente.</p></div><button class="button button-outline" id="clearMetrics">Limpar métricas</button></article>
+</section>
+
+<section class="page" id="page-architecture">
+  <div class="section-intro"><div><div class="eyebrow">MODEL SPECIFICATION</div><h2>Arquitetura MORSE-256</h2><p>Configuração da rede presente na implementação desta branch.</p></div><span class="tag tag-cyan">6 LAYERS · HIDDEN 256</span></div>
+  <div class="stat-grid four"><article class="stat"><span class="stat-label">CAMADAS</span><b>6</b><small>GRU recorrentes</small></article><article class="stat"><span class="stat-label">UNIDADES OCULTAS</span><b>256</b><small>Por camada</small></article><article class="stat"><span class="stat-label">CLASSES DE SAÍDA</span><b>4</b><small>Dot · dash · separator · special</small></article><article class="stat"><span class="stat-label">CODIFICAÇÃO</span><b>UTF-8</b><small>Com escape especial</small></article></div>
+  <div class="two-col">
+    <article class="card"><div class="card-head"><div><span class="eyebrow">NETWORK FLOW</span><h3>Fluxo de processamento</h3></div></div><div class="network-flow"><div class="node">Texto / bytes UTF-8</div><span>↓</span><div class="node">Tokenização e codificação</div><span>↓</span><div class="layers"><div class="layer">GRU · 256</div><div class="layer">GRU · 256</div><div class="layer">GRU · 256</div><div class="layer">GRU · 256</div><div class="layer">GRU · 256</div><div class="layer">GRU · 256</div></div><span>↓</span><div class="node output">4 classes de saída Morse</div></div></article>
+    <article class="card"><div class="card-head"><div><span class="eyebrow">TRAINING METHOD</span><h3>Estratégia de treino</h3></div></div><div class="method-list"><div><b>Treino supervisionado</b><p>Cross-entropy sobre sequências alvo.</p></div><div><b>Policy-gradient aproximado</b><p>Recompensa por similaridade de sequência, com baseline móvel.</p></div><div><b>Alternância adversarial</b><p>Prompts limpos e perturbados alternados no treino principal.</p></div><div><b>Checkpoint retomável</b><p>Modelo e estado do otimizador salvos para sessões seguintes.</p></div><div><b>Validação separada</b><p>Loss em tarefas reservadas, sem ser confundida com prova de competência geral.</p></div></div></article>
+  </div>
+  <article class="card warning-card"><b>Limite importante da versão atual</b><p>A rede nesta branch é um protótipo focado em codificação/decodificação Morse. O treino multiárea avançado existe como currículo experimental, mas não transforma automaticamente uma rede pequena em um modelo de linguagem geral. Acurácia textual e loss precisam ser complementadas por testes executáveis independentes.</p></article>
+</section>
+
+<section class="page" id="page-artifacts">
+  <div class="section-intro"><div><div class="eyebrow">CHECKPOINT ARCHIVE</div><h2>Checkpoints e artefatos</h2><p>Arquivos publicados por execuções do GitHub Actions. Os links abrem a página do respectivo run para baixar o ZIP.</p></div><button class="button button-outline" id="artifactRefresh">↻ Atualizar arquivos</button></div>
+  <div class="card"><div class="card-head"><div><span class="eyebrow">LATEST ARTIFACTS</span><h3>Arquivos encontrados</h3></div><span class="tag" id="artifactTotal">—</span></div><div class="artifact-list" id="artifactList"><div class="empty">Buscando artefatos…</div></div></div>
+  <div class="card import-card"><div><div class="eyebrow">COMO LER AS MÉTRICAS</div><h3>Arquivos úteis dentro do ZIP</h3><p><b>metrics.jsonl</b>: loss, reward, step, família e avaliação da etapa principal.</p><p><b>stage2_metrics.jsonl</b>: loss, token accuracy, rodada, cursor e domínio do currículo avançado.</p><p><b>stage2_status.json</b>: número exato de rodadas, apresentações e passos concluídos, quando a etapa avançada terminar ou publicar status.</p><p><b>morse256.pt / morse256-stage2.pt</b>: pesos e estado de treinamento. Não é possível visualizar o conteúdo do checkpoint diretamente no navegador.</p></div></div>
+</section>
+
+<div class="toast" id="toast"></div>
+<footer class="global-footer"><span>MORSE-256 TRAINING CONTROL</span><span>Monitoramento público · leitura do GitHub API · atualização automática</span></footer>
+</main>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
