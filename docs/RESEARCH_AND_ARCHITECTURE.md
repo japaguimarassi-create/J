@@ -115,7 +115,7 @@ NPCs may enter a downed state and be stabilized, rescued or removed according to
 
 ### 5.4 Counterplay and clarity
 
-Provide visual/audio indicators for wound severity, bleeding and consciousness. Include options for reduced blood effects, non-red fluid palettes, screen-shake reduction and disabling relocation. Keep gameplay state readable without requiring graphic effects.
+A configurable action-bar indicator now reports blood reserve, bleeding rate, shock and consciousness while a player is injured; English and Brazilian Portuguese strings are present. Full graphical HUD, wound audio, reduced-effects palettes, screen-shake controls and relocation settings remain planned.
 
 ## 6. Supernatural interaction rules
 
