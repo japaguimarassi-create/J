@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arsenalanomaly:item/tactical_smg"
+  }
+}
