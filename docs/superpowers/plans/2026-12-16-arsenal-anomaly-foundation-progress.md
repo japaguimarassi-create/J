@@ -55,3 +55,11 @@ Optional franchise adapters added: DragonMineZ is identified by mod ID `dragonmi
 - Added firearm item tooltips for current magazine rounds, magazine size, damage, range and ammunition category.
 - Ran a local Java 21 verification harness over the pure injury domain classes: medical stabilization, incomplete-treatment safeguards and critical-region bleed-out assertions passed. This was a focused logic check, not a Forge compilation.
 - Full Forge build remains unverified for commits after 0ac66828fe0be43f9937c33e2bf272b534ac51de; no new GitHub Actions run is attached to the current branch head.
+
+
+## Weapon handling — 2026-12-17
+
+- Extended WeaponSpec with a validated spread angle (0–15 degrees) and assigned differentiated values to all 12 weapons. The bolt-action sniper has the narrowest cone; shotguns and automatic weapons receive wider cones.
+- Hitscan direction now samples a uniform point within a circular angular cone, avoiding square-distribution corner bias. Spread is also displayed in the item tooltip.
+- WeaponCatalogTest now validates every spread value and asserts that the sniper rifle is more accurate than the pump shotgun.
+- A fresh Forge Actions run was observed starting for commit 3f0719e66b73b75acee66de6979ec537d59f378b (run 50041750136). The run was in progress at the time of this ledger update; no success or failure is claimed yet.
