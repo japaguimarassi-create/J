@@ -242,17 +242,27 @@ CODE_TEMPLATES = [
 def _code(r, language=None):
     choices = [item for item in CODE_TEMPLATES if language is None or item[0] == language]
     lang, prompt, code = r.choice(choices)
-    return f"Language: {lang}. {prompt} Return complete code only.", code
+    max_n = r.randint(100_000, 2_000_000)
+    value_bound = r.randint(100_000, 1_000_000_000)
+    profile = r.choice([
+        "duplicate values are common and negative values are valid",
+        "the input may be empty where the function contract permits it",
+        "the input may be strictly increasing, decreasing, or contain long equal runs",
+        "stress tests include repeated extremes and values close to both bounds",
+        "the implementation must preserve correctness on the largest permitted input",
+    ])
+    constraints = f"Constraint profile: n <= {max_n}; integer magnitude <= {value_bound}; {profile}."
+    return f"Language: {lang}. {prompt} {constraints} Return complete code only.", code
 
 
 def _debugging(r):
     cases = [
-        ("def solve(a):\n    return a.sort()", "Return a new sorted list without mutating the input.", "def solve(a):\n    return sorted(a)"),
-        ("def solve(n):\n    total = 0\n    for i in range(n):\n        total += i\n    return total", "Return the sum of all integers from 1 through n, inclusive.", "def solve(n):\n    return n * (n + 1) // 2"),
-        ("def solve(values):\n    return values[len(values)]", "Return the last item and raise ValueError for empty input.", "def solve(values):\n    if not values:\n        raise ValueError('empty input')\n    return values[-1]"),
+        ("def solve(a):\n    return a.sort()", "Return a new sorted list without mutating the input.", "def solve(a):\n    return sorted(a)", [r.randint(-500,500) for _ in range(9)]),
+        ("def solve(n):\n    total = 0\n    for i in range(n):\n        total += i\n    return total", "Return the sum of all integers from 1 through n, inclusive.", "def solve(n):\n    return n * (n + 1) // 2", r.randint(100,100000)),
+        ("def solve(values):\n    return values[len(values)]", "Return the last item and raise ValueError for empty input.", "def solve(values):\n    if not values:\n        raise ValueError('empty input')\n    return values[-1]", [r.randint(-10**6,10**6) for _ in range(7)]),
     ]
-    broken, contract, fixed = r.choice(cases)
-    return f"Debug this Python function and satisfy its exact contract: {contract}\nBuggy code:\n{broken}\nReturn corrected code only.", fixed
+    broken, contract, fixed, sample = r.choice(cases)
+    return f"Debug this Python function and satisfy its exact contract: {contract}\nBuggy code:\n{broken}\nStress-test input: {sample}. Return corrected code only.", fixed
 
 
 def _subnet(r):
@@ -305,9 +315,11 @@ def _entropy(r):
 
 
 def _logic(r):
-    a, b, c, d = (r.choice([True, False]) for _ in range(4))
-    value = ((a and not b) or (c and d)) and (a or not d)
-    return f"Evaluate ((A AND NOT B) OR (C AND D)) AND (A OR NOT D) for A={a}, B={b}, C={c}, D={d}. Return true or false.", str(value).lower()
+    a, b, c, d, e, f, g, h = (r.choice([True, False]) for _ in range(8))
+    value = ((a and not b) or (c ^ d)) and ((e or f) == (g and not h))
+    prompt = (f"Evaluate ((A AND NOT B) OR (C XOR D)) AND ((E OR F) IFF (G AND NOT H)) "
+              f"for A={a}, B={b}, C={c}, D={d}, E={e}, F={f}, G={g}, H={h}. Return true or false.")
+    return prompt, str(value).lower()
 
 
 def _elasticity(r):
@@ -450,7 +462,7 @@ def _law(r):
 
 
 def _linguistics(r):
-    stem = r.choice(["tal", "mep", "sor", "vint", "dak", "lum"])
+    stem = r.choice(["tal","mep","sor","vint","dak","lum","brak","nuv","zel","qor","fim","drav","kesh","torv","plim","garn","vesk","morl","thav","jex"])
     suffix = r.choice(["a","e","i","o","u"])
     plural = r.choice(["-s","-en","-im"])
     word = stem + suffix
@@ -459,11 +471,24 @@ def _linguistics(r):
 
 
 def _literature(r):
-    events = ["the letter is written", "the letter is sealed", "the messenger departs", "the messenger arrives", "the recipient reads the letter"]
-    constraints = ["the letter must be written before it is sealed", "the messenger can depart only after sealing", "arrival follows departure", "reading occurs only after arrival"]
+    agent, recipient = r.choice(["the archivist","the investigator","the courier","the curator"]), r.choice(["the council","the historian","the laboratory","the publisher"])
+    document = r.choice(["the sealed manuscript","the evidence packet","the recovered map","the coded journal","the original recording"])
+    events = [
+        f"{agent} discovers {document}",
+        f"{agent} verifies the origin of {document}",
+        f"{agent} seals {document}",
+        f"the courier transfers {document}",
+        f"{recipient} receives and logs {document}",
+    ]
+    constraints = [
+        "discovery precedes origin verification",
+        "verification must precede sealing",
+        "transfer occurs only after sealing",
+        "receipt and logging happen only after transfer",
+    ]
     order = events[:]
     r.shuffle(order)
-    prompt = f"In a fictional narrative, events are {order}. Constraints: {'; '.join(constraints)}. Give one valid chronological order."
+    prompt = f"In this fictional evidence chain, the events are {order}. Constraints: {'; '.join(constraints)}. Give one valid chronological order."
     return prompt, " -> ".join(events)
 
 
