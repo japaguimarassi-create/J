@@ -13,6 +13,7 @@ public final class InjuryRulesTest {
         lowBloodCausesIncapacitation();
         bleedingResistanceReducesBloodLoss();
         bedRecoveryStopsBleedingAndRestoresConsciousness();
+        configuredBloodThresholdWorksWithoutBleeding();
     }
 
     private static void bloodNeverExceedsBounds() {
@@ -68,6 +69,13 @@ public final class InjuryRulesTest {
         );
         require(Math.abs(wounded.bleedingPerSecond() - 0.325) < 0.000001,
                 "50 percent resistance must halve bleeding intensity");
+    }
+
+    private static void configuredBloodThresholdWorksWithoutBleeding() {
+        InjurySnapshot injured = new InjurySnapshot(40.0, 0.0, 0.0, ConsciousnessState.CONSCIOUS);
+        InjurySnapshot updated = InjuryRules.tick(injured, 1.0, 50.0, 0.75);
+        require(updated.consciousness() == ConsciousnessState.INCAPACITATED,
+                "Configured blood threshold must apply even when bleeding has stopped");
     }
 
     private static void bedRecoveryStopsBleedingAndRestoresConsciousness() {
