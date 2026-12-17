@@ -14,19 +14,21 @@ import net.minecraft.world.level.Level;
 
 public final class MedicalSupplyItem extends Item {
     public enum Treatment {
-        BANDAGE(0.65, 4.0, 0.05, 2.0F),
-        FIRST_AID_KIT(1.0, 30.0, 0.35, 8.0F);
+        BANDAGE(0.65, 4.0, 0.05, 2.0F, 2),
+        FIRST_AID_KIT(1.0, 30.0, 0.35, 8.0F, 5);
 
         private final double bleedingReduction;
         private final double restoredBlood;
         private final double shockReduction;
         private final float restoredHealth;
+        private final int woundCarePoints;
 
-        Treatment(double bleedingReduction, double restoredBlood, double shockReduction, float restoredHealth) {
+        Treatment(double bleedingReduction, double restoredBlood, double shockReduction, float restoredHealth, int woundCarePoints) {
             this.bleedingReduction = bleedingReduction;
             this.restoredBlood = restoredBlood;
             this.shockReduction = shockReduction;
             this.restoredHealth = restoredHealth;
+            this.woundCarePoints = woundCarePoints;
         }
     }
 
@@ -77,7 +79,8 @@ public final class MedicalSupplyItem extends Item {
         boolean noActiveInjury = current.bleedingPerSecond() <= 0.0
                 && current.blood() >= 100.0
                 && current.shock() <= 0.0
-                && current.consciousness() == ConsciousnessState.CONSCIOUS;
+                && current.consciousness() == ConsciousnessState.CONSCIOUS
+                && InjuryStorage.totalWounds(target) == 0;
         boolean needsHealth = target.getHealth() < target.getMaxHealth();
         if (noActiveInjury && !needsHealth) {
             return false;
@@ -92,6 +95,7 @@ public final class MedicalSupplyItem extends Item {
                 0.75
         );
         InjuryStorage.write(target, treated);
+        InjuryStorage.reduceWounds(target, treatment.woundCarePoints);
         target.heal(treatment.restoredHealth);
         if (!user.getAbilities().instabuild) {
             stack.shrink(1);
