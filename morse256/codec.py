@@ -24,10 +24,10 @@ SYMBOL_BASE = 257
 def encode(text: str) -> list[int]:
     result: list[int] = []
     for char in text:
-        code = MORSE.get(char.upper())
+        code = MORSE.get(char)
         if char == " ":
-            result.extend((SEP, SEP))
-        elif code is not None and len(char) == 1 and char.isascii():
+            result.append(SEP)
+        elif code is not None:
             result.extend(DOT if symbol == "." else DASH for symbol in code)
             result.append(SEP)
         else:
