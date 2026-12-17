@@ -35,6 +35,13 @@ public final class WeaponCatalogTest {
                 "The double-barrel shotgun must fire ten pellets per shell");
         require(WeaponCatalog.byId(WeaponId.GLOCK).pellets() == 1,
                 "A pistol round must remain a single projectile ray");
+        require(!WeaponCatalog.byId(WeaponId.GLOCK).automatic(),
+                "The Glock-style pistol must be semi-automatic");
+        require(WeaponCatalog.byId(WeaponId.AK_PATTERN_RIFLE).automatic()
+                        && WeaponCatalog.byId(WeaponId.LIGHT_MACHINE_GUN).automatic(),
+                "Military rifles and the light machine gun must support automatic fire");
+        require(!WeaponCatalog.byId(WeaponId.BOLT_SNIPER).automatic(),
+                "The bolt-action sniper rifle must remain manually fired");
     }
 
     private static void require(boolean condition, String message) {
