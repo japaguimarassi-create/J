@@ -1,5 +1,6 @@
 package com.japaguimarassi.arsenalanomaly.injury;
 
+import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import net.minecraft.network.chat.Component;
@@ -91,8 +92,8 @@ public final class MedicalSupplyItem extends Item {
                 treatment.bleedingReduction,
                 treatment.restoredBlood,
                 treatment.shockReduction,
-                30.0,
-                0.75
+                ArsenalConfig.INCAPACITATION_BLOOD_THRESHOLD.get(),
+                ArsenalConfig.SHOCK_THRESHOLD.get()
         );
         InjuryStorage.write(target, treated);
         InjuryStorage.reduceWounds(target, treatment.woundCarePoints);
