@@ -1,0 +1,38 @@
+package com.japaguimarassi.arsenalanomaly.config;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+
+public final class ArsenalConfig {
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.DoubleValue BLEEDING_MULTIPLIER;
+    public static final ForgeConfigSpec.IntValue CRITICAL_BLEED_OUT_SECONDS;
+    public static final ForgeConfigSpec.DoubleValue INCAPACITATION_BLOOD_THRESHOLD;
+    public static final ForgeConfigSpec.DoubleValue SHOCK_THRESHOLD;
+
+    static {
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        builder.push("injury");
+
+        BLEEDING_MULTIPLIER = builder
+                .comment("Global bleeding intensity multiplier. Set to 0 to disable blood loss.")
+                .defineInRange("bleedingMultiplier", 1.0, 0.0, 5.0);
+
+        CRITICAL_BLEED_OUT_SECONDS = builder
+                .comment("Seconds for a critical body-region wound to drain a full blood reserve.")
+                .defineInRange("criticalBleedOutSeconds", 60, 1, 60);
+
+        INCAPACITATION_BLOOD_THRESHOLD = builder
+                .comment("Blood reserve percentage at or below which an entity becomes incapacitated.")
+                .defineInRange("incapacitationBloodThreshold", 30.0, 0.0, 100.0);
+
+        SHOCK_THRESHOLD = builder
+                .comment("Shock threshold from 0 to 1 that causes incapacitation.")
+                .defineInRange("shockThreshold", 0.75, 0.0, 1.0);
+
+        builder.pop();
+        SPEC = builder.build();
+    }
+
+    private ArsenalConfig() {
+    }
+}
