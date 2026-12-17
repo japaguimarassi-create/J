@@ -1,6 +1,11 @@
 name: Deploy MORSE-256 Dashboard to GitHub Pages
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/morse256-dashboard-pages.yml"
   workflow_run:
     workflows:
       - MORSE-256 Dashboard Checks
