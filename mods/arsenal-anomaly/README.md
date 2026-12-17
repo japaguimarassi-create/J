@@ -28,8 +28,12 @@ The distributable JAR is written to `build/libs/`. The repository workflow runs 
 - Server-side hitscan, block obstruction, weapon-specific damage/range/cooldown and magazine state.
 - Weapon tooltips show current rounds, magazine capacity, damage, range, ammunition class and per-weapon spread.
 - Every firearm has a distinct spread value; the bolt-action sniper is the most accurate, while shotguns and automatic weapons have wider dispersion. Spread is sampled inside a circular cone.
+- Glock, revolver, shotguns and battle/sniper rifles are semi-automatic/manual; the machine pistol, both SMGs, AK-pattern rifle, modular rifle and LMG support hold-to-fire full-auto.
+- Pump shotgun fires eight pellets per shell; double-barrel fires ten. Damage is distributed across the pellet rays.
+- Player accuracy responds to arm/hand trauma, movement, sprinting, airborne state and accumulating recoil. Recoil decays while the weapon is carried.
+- Firing produces muzzle smoke/flame and impact particles; firing mode, recoil and shotgun pellet count are shown in the tooltip.
 - Reload consumes one ammunition item per round, supports partial magazines and reads compatible stacks across the inventory.
-- Sneak-use reloads; ordinary use fires.
+- Sneak-use reloads; ordinary use fires semi-automatic weapons once or keeps automatic weapons firing while held.
 
 ### Injuries and recovery
 
@@ -37,18 +41,21 @@ The distributable JAR is written to `build/libs/`. The repository workflow runs 
 - Separate persistent trauma scores for supported body regions, including left/right arms, hands, thighs, legs and feet.
 - Region-aware wound severity for supported humanoids, including left/right limb mapping from impact position, with conservative generic handling when anatomy is unknown.
 - Severe leg trauma applies movement penalties; arm/hand trauma increases the user's firearm spread until treated.
-- Incapacitation restricts movement and blocks normal attacks and item use.
+- Incapacitation restricts movement and blocks attacks and normal item use; bandages and first-aid kits remain usable for self-treatment.
 - Configurable blood-loss thresholds, shock threshold, critical wound bleed-out window, global bleeding multiplier and fatal exsanguination.
 - Bandages reduce bleeding, repair some regional trauma and slightly reduce shock; first-aid kits stop bleeding, repair more trauma and restore blood/shock.
 - Medical supplies can treat the user or another supported living entity and restore a small amount of Minecraft health.
 - An optional action-bar injury indicator shows blood, bleeding, shock, total regional trauma and consciousness while the player is injured.
 - Bed interaction can recover an incapacitated player when enabled in server config.
+- After a configurable 90-second default incapacitation delay, safe extraction searches the saved respawn point and then world spawn. It checks loaded chunks only, solid dry ground, collision, world border and nearby monsters; if none is safe, it retries later without forcing a teleport.
 - Police NPCs search for nearby incapacitated players and perform emergency stabilization.
 
 ### Human NPCs
 
 - Exactly two initial human faction entities: Bandit and Police.
 - Faction-aware targeting, retaliation, wandering, spawn eggs and separate original pixel-art skins.
+- Police carry a modular rifle and iron armor; bandits carry an AK-pattern rifle and leather armor. Both use ranged hitscan AI with faction-specific magazine/reload timing, muzzle effects and impact feedback.
+- Equipped firearms and armor have dedicated humanoid render layers.
 - Bandits can target non-creative/non-spectator players; police target hostile opposing-faction NPCs and can aid downed players.
 
 ### Vengeance consequence framework
@@ -69,11 +76,11 @@ The distributable JAR is written to `build/libs/`. The repository workflow runs 
 
 ## Controls
 
-- Hold a firearm and use it to fire.
+- Hold a firearm and use it to fire; keep holding automatic weapons for continuous fire.
 - Sneak and use a firearm to reload. Compatible ammunition is consumed per bullet; partial loads are supported.
 - Use a bandage or first-aid kit to treat yourself.
 - Use a medical supply while targeting another supported living entity to treat them.
-- Police NPCs can independently stabilize incapacitated nearby players.
+- Police NPCs can independently stabilize incapacitated nearby players. At range, they engage hostile targets with their equipped rifles.
 - Interact with a bed while incapacitated for configured recovery.
 
 ## Datapack vengeance mapping
@@ -91,15 +98,15 @@ The IDs must be exact registered entity IDs. Mappings are applied after a living
 
 ## Server configuration
 
-The server config is created under `config/arsenalanomaly-server.toml`. The injury section controls bleeding intensity, critical bleed-out time, incapacitation thresholds, bed recovery and whether complete blood loss is fatal.
+The server config is created under `config/arsenalanomaly-server.toml`. The injury section controls bleeding intensity, critical bleed-out time, incapacitation thresholds, bed recovery, safe-extraction delay/recovery, action-bar feedback and whether complete blood loss is fatal. The vengeance section can disable datapack-defined death consequences.
 
 ## Still in development
 
 - Dedicated 3D weapon meshes, custom first-person/third-person poses, reload/fire animations and original soundscape.
-- Projectile simulation, penetration, spread, recoil, bullet drop, armour and advanced ballistics.
-- Detailed anatomical hit volumes and persistent per-limb injury states; current hit-region resolution is a coarse height-based approximation.
-- Full graphical medical HUD, injury feedback/audio, ragdoll/downed animations and a configurable safe-location extraction/transport system.
-- Police firearm equipment, arrest/interrogation, backup dispatch and NPC transport of casualties.
+- Physical projectile simulation, penetration, bullet drop, armor penetration/mitigation and advanced ballistics. Current fire uses server-side hitscan with spread, recoil and shotgun pellet rays.
+- Model-bone anatomical hit volumes and dedicated first/third-person weapon animations; current persistent regional trauma uses height/lateral hit mapping as an approximation.
+- Full graphical medical HUD, custom injury audio, ragdoll/downed animations and NPC casualty transport. Player safe extraction is implemented as a configurable server-side recovery action.
+- Arrest/interrogation, backup dispatch and NPC transport of casualties.
 - Deep native DragonMineZ integration for Ki shielding, stamina, transformations and race-specific damage rules.
 - Deep Jujutsu Craft integration for cursed-energy mechanics and verified death/vengeful-curse eligibility.
 - In-game multiplayer/runtime validation across modpacks. CI compilation and core logic assertions do not replace in-game testing.
