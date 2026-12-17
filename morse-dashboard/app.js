@@ -174,8 +174,8 @@ async function refresh(){
   const art=requests[2];
   artifacts=(art.artifacts||[]).filter(a=>/^morse256/i.test(a.name)&&!a.expired).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   setApi(true,"GitHub API conectada");setText("artifactCount",artifacts.length);renderState();drawRuns();drawRecent();drawArtifacts();getProgressFromJob();
-  const advanced=latest("checks"),stage2=latest("stage2");
-  if(stage2){setText("curriculumNote","Execução stage2 encontrada no GitHub Actions. Importe stage2_status.json para exibir o progresso exato.");}
+  const advanced=latest("checks"),stage2Run=latest("stage2");
+  if(stage2Run){setText("curriculumNote","Execução stage2 encontrada no GitHub Actions. Importe stage2_status.json para exibir o progresso exato.");}
   else if(advanced){setText("curriculumNote","Checks do benchmark avançado: "+stateLabel(advanced.status,advanced.conclusion)+". Isso valida o gerador de tarefas, não significa que as 250 rodadas foram treinadas.");}
   else{setText("curriculumNote","Nenhuma execução stage2 detectada. O benchmark pode existir sem que o treinamento avançado tenha sido iniciado.");}
   lastRefresh=Date.now();
