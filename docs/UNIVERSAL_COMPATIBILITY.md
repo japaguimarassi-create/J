@@ -8,6 +8,15 @@ Arsenal Anomaly is designed to coexist with any Minecraft mod focused on combat,
 
 The runtime now has a neutral entity-profile record, ordered native provider hooks, explicit built-in profiles, datapack JSON overrides, a reload listener and a safe unknown-entity fallback. The current runtime schema covers humanoid anatomy, bleeding support and bleeding resistance. Energy systems, transformations, regeneration policies, final-death rules and native JJK/Dragon Ball adapters are still planned; this guide describes the target architecture, not completed support for every mod.
 
+## Verified first-party integration targets
+
+The active Forge 1.20.1 baseline has two concrete integration targets:
+
+- **Jujutsu Craft (Sorcery Fight)** — Forge 1.20.1; latest verified release in this research is v51 (CurseForge file 9146690). The mod namespace is `jujutsucraft`; its public source is not available, so the adapter must stay registry/event based and must not depend on private fields or guessed internal capability names. The mod's add-ons, including Jujutsu Kaisen Ultimate (Reworked), are separate optional integrations. Jujutsu Craft's license is All Rights Reserved; no Jujutsu Craft assets or code may be bundled without permission.
+- **DragonMine Z** — Forge 1.20.1, Java 17, mod ID `dragonminez`. Its source is public and documents the optional add-on surface: `DMZEvent` Forge events, `StatsCapability`, `StatsData`, character race/form data and Ki/stamina resources. The current Arsenal adapter uses reflection so DragonMine Z remains optional and no DMZ classes are linked into the base mod. It reads the player race, active form and resource snapshot when available; the profile provider currently maps known races to anatomy/bleeding profiles. It does not yet change DMZ damage mitigation, Ki consumption or transformation logic.
+
+Cursed Awakening is not the JJK target for this branch's current baseline: its recent build is Fabric 1.21.1, while Arsenal Anomaly is Forge 1.20.1. Keep it as a separate future loader/version adapter rather than mixing it into the 1.20.1 Forge integration.
+
 ## Compatibility promise
 
 The framework has three tiers:
