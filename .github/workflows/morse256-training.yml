@@ -1,0 +1,53 @@
+name: MORSE-256 Training
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Training duration in hours (job maximum is 5h 45m)"
+        required: true
+        default: "5.5"
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: morse256-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: morse-256-training
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate benchmark
+        run: python -m morse256.benchmark
+      - name: Train
+        env:
+          TRAIN_HOURS: ${{ github.event.inputs.hours || '5.5' }}
+        run: |
+          python -m morse256.train --hours "$TRAIN_HOURS" --output artifacts/morse256.pt --metrics artifacts/metrics.jsonl
+      - name: Upload checkpoint and metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: morse256-training-${{ github.run_number }}
+          path: |
+            artifacts/
+            data/benchmark.jsonl
+          if-no-files-found: error
+          retention-days: 30
