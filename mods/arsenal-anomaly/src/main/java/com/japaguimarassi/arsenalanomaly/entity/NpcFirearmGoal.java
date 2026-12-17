@@ -29,21 +29,22 @@ public final class NpcFirearmGoal extends Goal {
     private static final String MAGAZINE_TAG = "arsenalanomaly_npc_magazine";
     private static final String RELOAD_TAG = "arsenalanomaly_npc_reload";
     private final ArsenalNpc shooter;
-    private final WeaponSpec spec;
     private int cooldown;
 
     public NpcFirearmGoal(ArsenalNpc shooter) {
         this.shooter = shooter;
-        this.spec = WeaponCatalog.byId(
-                shooter.getFaction() == Faction.POLICE
-                        ? WeaponId.MODULAR_RIFLE
-                        : WeaponId.AK_PATTERN_RIFLE
-        );
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+    }
+
+    private WeaponSpec weaponSpec() {
+        return WeaponCatalog.byId(shooter.getFaction() == Faction.POLICE
+                ? WeaponId.MODULAR_RIFLE
+                : WeaponId.AK_PATTERN_RIFLE);
     }
 
     @Override
     public boolean canUse() {
+        WeaponSpec spec = weaponSpec();
         LivingEntity target = shooter.getTarget();
         if (target == null || !target.isAlive() || !shooter.hasLineOfSight(target)) {
             return false;
@@ -54,6 +55,7 @@ public final class NpcFirearmGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        WeaponSpec spec = weaponSpec();
         LivingEntity target = shooter.getTarget();
         return target != null
                 && target.isAlive()
@@ -70,6 +72,7 @@ public final class NpcFirearmGoal extends Goal {
 
     @Override
     public void tick() {
+        WeaponSpec spec = weaponSpec();
         LivingEntity target = shooter.getTarget();
         if (target == null) {
             return;
@@ -86,10 +89,10 @@ public final class NpcFirearmGoal extends Goal {
 
         int loaded = shooter.getPersistentData().contains(MAGAZINE_TAG)
                 ? shooter.getPersistentData().getInt(MAGAZINE_TAG)
-                : 18;
+                : spec.magazineSize();
         if (loaded <= 0) {
             shooter.getPersistentData().putInt(RELOAD_TAG, 50);
-            shooter.getPersistentData().putInt(MAGAZINE_TAG, 18);
+            shooter.getPersistentData().putInt(MAGAZINE_TAG, spec.magazineSize());
             return;
         }
 
@@ -118,6 +121,7 @@ public final class NpcFirearmGoal extends Goal {
     }
 
     private void fireAt(LivingEntity intendedTarget) {
+        WeaponSpec spec = weaponSpec();
         Level level = shooter.level();
         Vec3 start = shooter.getEyePosition();
         Vec3 direction = spread(intendedTarget.getEyePosition().subtract(start).normalize(), 1.8);
