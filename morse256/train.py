@@ -19,8 +19,11 @@ def sequence_for(prompt: str, answer: str, device: torch.device):
     target = encode(answer)
     inputs = source + [BOS] + [SYMBOL_BASE + token for token in target[:-1]]
     labels = [-100] * len(source) + target
-    return (torch.tensor([inputs], dtype=torch.long, device=device),
-            torch.tensor([labels], dtype=torch.long, device=device), target)
+    return (
+        torch.tensor([inputs], dtype=torch.long, device=device),
+        torch.tensor([labels], dtype=torch.long, device=device),
+        target,
+    )
 
 
 def similarity(left: list[int], right: list[int]) -> float:
@@ -36,6 +39,29 @@ def similarity(left: list[int], right: list[int]) -> float:
     return 1.0 - previous[-1] / max(len(left), len(right), 1)
 
 
+@torch.no_grad()
+def evaluate(model: Morse256, tasks, device: torch.device, limit: int = 32) -> float:
+    model.eval()
+    selected = tasks[:limit]
+    losses = []
+    for task in selected:
+        inputs, labels, _ = sequence_for(task.prompt, task.answer, device)
+        active = labels.ne(-100)
+        logits = model(inputs)[active]
+        losses.append(float(F.cross_entropy(logits, labels[active])))
+    return sum(losses) / max(len(losses), 1)
+
+
+def save_checkpoint(path: Path, model, optimizer, step, baseline, args):
+    torch.save({
+        "model": model.state_dict(),
+        "optimizer": optimizer.state_dict(),
+        "step": step,
+        "baseline": baseline,
+        "config": vars(args),
+    }, path)
+
+
 def train(args):
     random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -43,8 +69,21 @@ def train(args):
     model = Morse256().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=0.01)
     tasks = build_tasks(args.seed)
+    train_tasks = [task for task in tasks if task.variant % 5 != 0]
+    validation_tasks = [task for task in tasks if task.variant % 5 == 0]
     baseline = 0.0
     step = 0
+
+    resume_path = Path(args.resume)
+    if resume_path.exists():
+        checkpoint_data = torch.load(resume_path, map_location=device, weights_only=False)
+        model.load_state_dict(checkpoint_data["model"])
+        if "optimizer" in checkpoint_data:
+            optimizer.load_state_dict(checkpoint_data["optimizer"])
+        step = int(checkpoint_data.get("step", 0))
+        baseline = float(checkpoint_data.get("baseline", 0.0))
+        print(json.dumps({"status": "resumed", "step": step}), flush=True)
+
     started = time.monotonic()
     deadline = started + args.hours * 3600 if args.hours > 0 else float("inf")
     checkpoint = Path(args.output)
@@ -54,8 +93,8 @@ def train(args):
     metrics = []
 
     while time.monotonic() < deadline and step < args.max_steps:
-        random.shuffle(tasks)
-        for task in tasks:
+        random.shuffle(train_tasks)
+        for task in train_tasks:
             if time.monotonic() >= deadline or step >= args.max_steps:
                 break
             adversarial = step % 2 == 1
@@ -89,7 +128,8 @@ def train(args):
             optimizer.step()
             step += 1
 
-            if step % args.log_every == 0:
+            if step % args.eval_every == 0:
+                validation_loss = evaluate(model, validation_tasks, device, args.validation_limit)
                 row = {
                     "step": step,
                     "loss": float(loss.detach()),
@@ -97,6 +137,7 @@ def train(args):
                     "policy_loss": float(policy_loss.detach()),
                     "reward": reward,
                     "baseline": baseline,
+                    "validation_loss": validation_loss,
                     "adversarial": adversarial,
                     "family": task.family,
                     "device": str(device),
@@ -104,12 +145,12 @@ def train(args):
                 }
                 metrics.append(row)
                 print(json.dumps(row), flush=True)
-                torch.save({"model": model.state_dict(), "step": step, "config": vars(args)}, checkpoint)
+                save_checkpoint(checkpoint, model, optimizer, step, baseline, args)
                 metrics_path.write_text(
                     "\n".join(json.dumps(item) for item in metrics) + "\n", encoding="utf-8"
                 )
 
-    torch.save({"model": model.state_dict(), "step": step, "config": vars(args)}, checkpoint)
+    save_checkpoint(checkpoint, model, optimizer, step, baseline, args)
     metrics_path.write_text(
         "\n".join(json.dumps(item) for item in metrics) + ("\n" if metrics else ""), encoding="utf-8"
     )
@@ -128,12 +169,14 @@ def main():
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--seed", type=int, default=256)
     parser.add_argument("--output", default="artifacts/morse256.pt")
+    parser.add_argument("--resume", default="artifacts/morse256.pt")
     parser.add_argument("--metrics", default="artifacts/metrics.jsonl")
-    parser.add_argument("--log-every", type=int, default=10)
     parser.add_argument("--policy-every", type=int, default=4)
     parser.add_argument("--policy-weight", type=float, default=0.02)
     parser.add_argument("--temperature", type=float, default=1.0)
     parser.add_argument("--max-sample-tokens", type=int, default=256)
+    parser.add_argument("--eval-every", type=int, default=100)
+    parser.add_argument("--validation-limit", type=int, default=32)
     parser.add_argument("--cpu", action="store_true")
     train(parser.parse_args())
 
