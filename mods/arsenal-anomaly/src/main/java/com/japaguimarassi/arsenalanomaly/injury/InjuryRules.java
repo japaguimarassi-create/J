@@ -90,6 +90,18 @@ public final class InjuryRules {
         return new InjurySnapshot(blood, state.bleedingPerSecond(), shock, consciousness);
     }
 
+    public static InjurySnapshot recover(InjurySnapshot state, double restoredBlood) {
+        double restored = Double.isFinite(restoredBlood)
+                ? Math.max(1.0, Math.min(100.0, restoredBlood))
+                : 65.0;
+        return new InjurySnapshot(
+                Math.max(state.blood(), restored),
+                0.0,
+                0.0,
+                ConsciousnessState.CONSCIOUS
+        );
+    }
+
     public static BodyRegion resolveRegion(double normalizedHeight, boolean hasHumanoidAnatomy) {
         if (!hasHumanoidAnatomy || !Double.isFinite(normalizedHeight)) {
             return BodyRegion.GENERIC;
