@@ -3,6 +3,7 @@ package com.japaguimarassi.arsenalanomaly.vengeance;
 import com.japaguimarassi.arsenalanomaly.ArsenalAnomaly;
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -20,7 +21,8 @@ public final class VengeanceEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onLivingDeath(LivingDeathEvent event) {
         LivingEntity source = event.getEntity();
-        if (!ArsenalConfig.VENGEANCE_ENABLED.get()
+        if (event.isCanceled()
+                || !ArsenalConfig.VENGEANCE_ENABLED.get()
                 || source.level().isClientSide
                 || !(source.level() instanceof ServerLevel serverLevel)
                 || source.getPersistentData().getBoolean(CONSEQUENCE_APPLIED_TAG)
@@ -85,7 +87,11 @@ public final class VengeanceEvents {
 
         for (int[] offset : offsets) {
             BlockPos candidate = origin.offset(offset[0], offset[1], offset[2]);
-            if (!level.hasChunkAt(candidate)) {
+            if (!level.hasChunkAt(candidate)
+                    || !level.getFluidState(candidate).isEmpty()
+                    || !level.getFluidState(candidate.above()).isEmpty()
+                    || !level.getBlockState(candidate.below())
+                    .isFaceSturdy(level, candidate.below(), Direction.UP)) {
                 continue;
             }
 
