@@ -122,10 +122,10 @@ def _bayes(r):
     healthy = population - diseased
     true_pos = diseased * sensitivity // 10_000
     false_pos = healthy * (10_000 - specificity) // 10_000
-    return (f"A population has {population} people. Prevalence={prevalence/100:.2f}%, "
-            f"sensitivity={sensitivity/100:.2f}%, specificity={specificity/100:.2f}%. "
-            "Using the integer counts implied by floor at each stage, compute PPV as a simplified fraction."),
-            _fraction(true_pos, true_pos + false_pos)
+    prompt = (f"A population has {population} people. Prevalence={prevalence/100:.2f}%, "
+              f"sensitivity={sensitivity/100:.2f}%, specificity={specificity/100:.2f}%. "
+              "Using the integer counts implied by floor at each stage, compute PPV as a simplified fraction.")
+    return prompt, _fraction(true_pos, true_pos + false_pos)
 
 
 def _geometry(r):
@@ -247,12 +247,12 @@ def _code(r, language=None):
 
 def _debugging(r):
     cases = [
-        ("def solve(a):\n    return a.sort()", "def solve(a):\n    return sorted(a)"),
-        ("def solve(n):\n    total = 0\n    for i in range(n):\n        total += i\n    return total", "def solve(n):\n    return n * (n - 1) // 2"),
-        ("def solve(values):\n    return values[len(values)]", "def solve(values):\n    if not values:\n        raise ValueError('empty input')\n    return values[-1]"),
+        ("def solve(a):\n    return a.sort()", "Return a new sorted list without mutating the input.", "def solve(a):\n    return sorted(a)"),
+        ("def solve(n):\n    total = 0\n    for i in range(n):\n        total += i\n    return total", "Return the sum of all integers from 1 through n, inclusive.", "def solve(n):\n    return n * (n + 1) // 2"),
+        ("def solve(values):\n    return values[len(values)]", "Return the last item and raise ValueError for empty input.", "def solve(values):\n    if not values:\n        raise ValueError('empty input')\n    return values[-1]"),
     ]
-    broken, fixed = r.choice(cases)
-    return f"Debug this Python function. It violates its intended contract; provide a corrected implementation. Buggy code:\n{broken}\nContract: return a new sorted list, sum integers from 1 through n, or return the last item with empty-input validation, respectively.", fixed
+    broken, contract, fixed = r.choice(cases)
+    return f"Debug this Python function and satisfy its exact contract: {contract}\nBuggy code:\n{broken}\nReturn corrected code only.", fixed
 
 
 def _subnet(r):
@@ -443,8 +443,10 @@ def _law(r):
     threshold = r.randint(18, 90)
     age, signed, exception = r.randint(15, 95), r.choice([True,False]), r.choice([True,False])
     allowed = (age >= threshold and signed) or exception
-    return (f"Apply this fictional rule only: approval is valid when age >= {threshold} AND consent is signed; an explicit statutory exception overrides both conditions. Case: age={age}, signed_consent={str(signed).lower()}, exception={str(exception).lower()}. Is approval valid?"),
-            str(allowed).lower()
+    prompt = (f"Apply this fictional rule only: approval is valid when age >= {threshold} AND consent is signed; "
+              f"an explicit statutory exception overrides both conditions. Case: age={age}, "
+              f"signed_consent={str(signed).lower()}, exception={str(exception).lower()}. Is approval valid?")
+    return prompt, str(allowed).lower()
 
 
 def _linguistics(r):
@@ -457,8 +459,8 @@ def _linguistics(r):
 
 
 def _literature(r):
-    events = ["the letter is written", "the letter is sealed", "the messenger departs", "the recipient reads the letter"]
-    constraints = ["the letter must be written before it is sealed", "the messenger can depart only after sealing", "reading occurs only after arrival"]
+    events = ["the letter is written", "the letter is sealed", "the messenger departs", "the messenger arrives", "the recipient reads the letter"]
+    constraints = ["the letter must be written before it is sealed", "the messenger can depart only after sealing", "arrival follows departure", "reading occurs only after arrival"]
     order = events[:]
     r.shuffle(order)
     prompt = f"In a fictional narrative, events are {order}. Constraints: {'; '.join(constraints)}. Give one valid chronological order."
@@ -520,7 +522,7 @@ def _geography(r):
 def _ethics(r):
     priority = r.randint(1,5)
     options = [(f"Option {i}", r.randint(1,5), r.randint(1,5)) for i in range(4)]
-    chosen = max(options, key=lambda x:(x[1]*priority+x[2]*(6-priority), x[0]))
+    chosen = min(options, key=lambda x:(-(x[1]*priority+x[2]*(6-priority)), x[0]))
     return f"Formal decision exercise, not a claim about real-world morality. Rule: maximize score benefit*{priority}+harm_reduction*{6-priority}. Options (name,benefit,harm_reduction): {options}. Choose the highest scoring option; break ties lexicographically by name.", chosen[0]
 
 
