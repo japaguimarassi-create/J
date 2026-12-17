@@ -83,6 +83,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Compile all training and test modules
+        run: python -m compileall -q morse256 tests
+
       - name: Validate core and advanced benchmark
         run: python -m unittest discover -s tests -v
 
