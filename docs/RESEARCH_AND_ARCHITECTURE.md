@@ -1,6 +1,6 @@
 # Arsenal Anomaly — Research & Architecture Foundation
 
-> Status: executable Forge foundation exists under `mods/arsenal-anomaly`. It includes 12 registered firearm items, original pixel-art icons, ammunition, hitscan use, injury persistence, downed-state restrictions, configurable bed recovery, two faction NPC types (Bandit and Police) with original faction skins, and datapack/native-provider profile hooks. Dedicated uniforms, rescue transport, full anatomical hitboxes, native JJK/Dragon Ball adapters and vengeance entities remain unfinished.
+> Status: executable Forge foundation exists under `mods/arsenal-anomaly`. It includes 12 firearm items, ammunition and hitscan firing; persistent injury, bleeding, shock, incapacitation and fatal exsanguination; bandage/first-aid items; bed recovery; two human faction NPCs with original skins; police emergency stabilization; datapack profiles; and optional DragonMineZ/Jujutsu Craft profile providers. Dedicated 3D weapon presentation, detailed anatomy, transport/rescue extraction, full native power-system integration and vengeance transformation remain unfinished.
 > Target baseline: Minecraft Java 1.20.1 / Forge 47.4.26 / Java 17.
 
 ## 1. Product definition
@@ -35,12 +35,12 @@ The original design directories remain scaffolded with `.gitkeep`; executable co
 ### 3.1 Modules
 
 1. **arsenal-core** — implemented foundation: 12 registered item archetypes, four ammo categories, magazine state, manual reload, hitscan firing and cooldown. Advanced recoil, animations, durability and networking refinements remain.
-2. **injury-core** — implemented foundation: wound state, blood reserve, bleeding, shock, coarse humanoid hit regions, downed movement restrictions and player bed recovery. Full region hitboxes, stabilization and NPC rescue remain.
+2. **injury-core** — implemented foundation: wound state, blood reserve, bleeding, shock, coarse humanoid hit regions, downed restrictions, configurable fatal blood loss, bandage/first-aid treatment and player bed recovery. Full region hitboxes, synchronized HUD and safe-location extraction remain.
 3. **entity-profile-api** — implemented foundation: neutral profile records, provider hooks, built-in profiles, safe unknown fallback and datapack JSON overrides. Expanded energy, regeneration, taxonomy and death-policy fields remain.
-4. **faction-npcs** — two registered human-model NPC archetypes (Bandit and Police) with faction-aware melee targeting and spawn eggs. Dedicated skins, uniforms, ranged equipment, arrest behavior and patrol systems remain.
+4. **faction-npcs** — two registered human archetypes (Bandit and Police) with original faction skins, spawn eggs and faction-aware melee targeting. Police can locate incapacitated players and stabilize them. Ranged equipment, arrest, dispatch and casualty transport remain.
 5. **vengeance-core** — death-event listener, eligibility rules, template matching, generated visual profiles, spawn placement and lifecycle.
-6. **integration-jjk** — JJK-specific profiles, cursed-energy compatibility, sorcerer/cursed-user classification and vengeance outcomes.
-7. **integration-dragon-ball** — DB-specific profiles and Ki interactions. Saiyans, Namekians, androids, Majins and other species retain their own biology and rules.
+6. **integration-jjk** — a guarded Jujutsu Craft profile provider recognizes configured player/entity patterns. Cursed-energy APIs, reliable sorcerer-vs-cursed-user classification and vengeance outcomes remain.
+7. **integration-dragon-ball** — the optional DragonMineZ bridge reads the exposed race/form/Ki/stamina snapshot and currently uses race for profile mapping only. Ki-based mitigation, stamina costs and transformations remain unimplemented. Saiyans and other species retain their own taxonomy.
 8. **integration-bridge** — optional adapters for third-party mods. A missing adapter must never crash or rewrite the target entity.
 
 ### 3.2 Entity profile contract
@@ -109,7 +109,7 @@ Bleeding should be a continuous server-side simulation with configurable curves,
 
 ### 5.3 Incapacitation and recovery
 
-At severe blood loss or shock, transition to an incapacitated state. For the player, offer a configurable recovery flow: safe-bed relocation when a valid bed exists, otherwise a protected recovery point away from hostile mobs. Never silently teleport a player into unloaded or dangerous terrain. Preserve inventory and expose a configurable penalty policy.
+At severe blood loss or shock, transition to an incapacitated state. Implemented recovery options are medical supplies, police stabilization and configurable bed interaction. Blood reaching zero can cause death when enabled. Safe-bed relocation, protected extraction points and inventory penalty policies remain planned; no automatic teleport is currently performed.
 
 NPCs may enter a downed state and be stabilized, rescued or removed according to faction and world rules.
 
@@ -169,8 +169,8 @@ These are distinct design families, not one generic monster reskin. Each require
 
 ### Police
 - Human profile; ordinary injury and bleeding.
-- Law-enforcement faction; patrol, investigate, warn, pursue, call backup and arrest/engage states.
-- Responds to witnessed aggression and faction reputation.
+- Law-enforcement faction; currently targets hostile opposing-faction NPCs and can search for and stabilize incapacitated nearby players.
+- Patrol investigation, warning, pursuit dispatch, backup calls, arrest and reputation systems remain planned.
 - No police stations, vehicles, buildings or world structures in the initial scope.
 
 Both NPCs need original models, skins, animations, sounds, spawn rules and server-authoritative AI. Their behavior must not depend on a generated city or biome.
@@ -377,18 +377,18 @@ The compatibility catalogue is open-ended and organized by mechanics rather than
 
 Each family gets examples and test targets after the exact mod list is selected. The architecture itself is franchise-neutral.
 
+
 ## 14. Revised project milestones
 
 - M0 — planning scaffold, repository layout and source/license ledger. **Complete.**
-- M0.5 — universal compatibility contract, profile schema and adapter lifecycle. **Design documented; adapter runtime remains unimplemented.**
-- M1.0 — isolated Forge workspace, 12 registered firearm items, pixel-art icons, ammunition, hitscan firing and initial injury/profile foundation. **Implemented; Forge CI verification in progress.**
-- M1 — weapon and NPC visual prototypes.
-- M2 — profile API and hit-region prototype on test entities.
-- M3 — bleeding, downed state and safe recovery.
-- M4 — two base NPC archetypes.
-- M5 — first JJK adapter and one canonical vengeance outcome.
-- M6 — generated vengeance profile pipeline.
-- M7 — first non-JJK adapter (Dragon Ball) and cross-mod regression tests.
-- M8 — compatibility test matrix and adapter authoring guide.
+- M0.5 — universal compatibility contract, profile schema, provider hooks and datapack reload. **Implemented at foundation level.**
+- M1.0 — isolated Forge workspace, 12 firearms, four ammunition types, original item icons, hitscan firing and magazine handling. **Implemented; reload now consumes ammunition per round.**
+- M2 — profile API, coarse hit-region resolution and persistent injury state. **Foundation implemented; detailed model-aligned hitboxes remain.**
+- M3 — bleeding, incapacitation and recovery. **Bleeding/shock/knockdown, configurable fatal blood loss, bandage/first-aid treatment and bed recovery implemented; safe-location teleport remains.**
+- M4 — two base NPC archetypes. **Bandit and Police with skins, faction AI and police stabilization implemented; ranged law enforcement and casualty transport remain.**
+- M5 — JJK adapter. **Initial Jujutsu Craft profile provider implemented; cursed-energy mechanics and vengeance outcomes remain.**
+- M6 — generated/canonical vengeance pipeline. **Not implemented.**
+- M7 — Dragon Ball adapter. **Initial DragonMineZ reflection bridge and race-profile mapping implemented; Ki/transform mechanics remain.**
+- M8 — compatibility test matrix and in-game multiplayer validation. **Partially outstanding.**
 
-The current foundation contains Java gameplay code and 2D item icons. Full 3D weapon models, animated entities, NPCs, safe recovery and external-mod adapters remain unimplemented.
+The latest verified Forge CI build (0ac66828fe0be43f9937c33e2bf272b534ac51de, Actions run 49954598534) passed before the current medical/rescue/exsanguination changes. These newer changes have not yet received a CI result. The project remains unmerged and isolated on mod/arsenal-anomaly-foundation.
