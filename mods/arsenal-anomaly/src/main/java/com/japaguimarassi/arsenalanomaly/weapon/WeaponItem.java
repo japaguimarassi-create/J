@@ -110,9 +110,11 @@ public final class WeaponItem extends Item {
                 : new Vec3(0.0, 1.0, 0.0);
         Vec3 right = forward.cross(reference).normalize();
         Vec3 up = right.cross(forward).normalize();
-        double radius = Math.tan(Math.toRadians(spreadDegrees));
-        double horizontal = (player.getRandom().nextDouble() * 2.0 - 1.0) * radius;
-        double vertical = (player.getRandom().nextDouble() * 2.0 - 1.0) * radius;
+        double radius = Math.tan(Math.toRadians(spreadDegrees))
+                * Math.sqrt(player.getRandom().nextDouble());
+        double angle = player.getRandom().nextDouble() * Math.PI * 2.0;
+        double horizontal = Math.cos(angle) * radius;
+        double vertical = Math.sin(angle) * radius;
         return forward.add(right.scale(horizontal)).add(up.scale(vertical)).normalize();
     }
 
