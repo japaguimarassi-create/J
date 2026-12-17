@@ -74,6 +74,11 @@ public final class InjuryEvents {
         );
         InjuryStorage.write(entity, current);
 
+        if (current.blood() <= 0.0 && ArsenalConfig.BLEED_OUT_CAUSES_DEATH.get()) {
+            entity.hurt(entity.damageSources().generic(), Math.max(1.0F, entity.getHealth() + 1.0F));
+            return;
+        }
+
         if (current.consciousness() == ConsciousnessState.INCAPACITATED) {
             enforceDownedState(entity);
         }
