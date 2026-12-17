@@ -11,6 +11,7 @@ public final class InjuryRulesTest {
         configuredCriticalBleedOutWindowIsRespected();
         criticalBleedOutWindowAccountsForResistanceAndMultiplier();
         nonHumanoidAnatomyUsesGenericRegion();
+        lateralHitMappingResolvesLeftAndRightLimbs();
         lowBloodCausesIncapacitation();
         bleedingResistanceReducesBloodLoss();
         bedRecoveryStopsBleedingAndRestoresConsciousness();
@@ -68,6 +69,18 @@ public final class InjuryRulesTest {
                 "Unknown non-humanoid anatomy must not receive guessed critical zones");
         require(InjuryRules.resolveRegion(Double.NaN, true) == BodyRegion.GENERIC,
                 "Invalid hit position must fall back to generic damage");
+    }
+
+
+    private static void lateralHitMappingResolvesLeftAndRightLimbs() {
+        require(InjuryRules.resolveRegion(0.75, -0.85, true) == BodyRegion.LEFT_ARM,
+                "An outer left upper-body impact must map to the left arm");
+        require(InjuryRules.resolveRegion(0.75, 0.85, true) == BodyRegion.RIGHT_ARM,
+                "An outer right upper-body impact must map to the right arm");
+        require(InjuryRules.resolveRegion(0.18, -0.8, true) == BodyRegion.LEFT_LEG,
+                "A left lower-leg impact must map to the left leg");
+        require(InjuryRules.resolveRegion(0.05, 0.8, true) == BodyRegion.RIGHT_FOOT,
+                "A right low impact must map to the right foot");
     }
 
     private static void lowBloodCausesIncapacitation() {
