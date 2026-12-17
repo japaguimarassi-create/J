@@ -43,3 +43,25 @@ def test_model_forward_and_backward():
     assert torch.isfinite(result["loss"])
     result["loss"].backward()
     assert model.high_head.weight.grad is not None
+
+
+def test_generation_returns_unicode_codepoints():
+    config = ModelConfig(
+        d_model=64,
+        n_layers=2,
+        n_heads=4,
+        ffn_multiplier=2,
+        max_seq_len=32,
+        dropout=0.0,
+        gradient_checkpointing=False,
+    )
+    model = CharacterTransformer(config)
+    prompt = torch.tensor([[BOS_ID, ord("x")]], dtype=torch.long)
+    result = model.generate(prompt, max_new_tokens=4, temperature=0.0, top_k=0)
+    assert result.shape[0] == 1
+    assert result.shape[1] >= 2
+    for value in result[0, 2:].tolist():
+        if value == EOS_ID:
+            break
+        assert 0 <= value <= 0x10FFFF
+        assert not 0xD800 <= value <= 0xDFFF
