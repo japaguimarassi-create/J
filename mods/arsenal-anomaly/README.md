@@ -26,6 +26,7 @@ The distributable JAR is written to `build/libs/`. The repository workflow runs 
 - Twelve registered firearms, from the Glock-style pistol to the AK-pattern rifle, plus revolver, machine pistols, shotguns, SMGs, modular/battle rifles, sniper rifle and light machine gun.
 - Four ammunition classes with dedicated items and crafting recipes.
 - Server-side hitscan, block obstruction, weapon-specific damage/range/cooldown and magazine state.
+- Weapon tooltips show current rounds, magazine capacity, damage, range and ammunition class.
 - Reload consumes one ammunition item per round, supports partial magazines and reads compatible stacks across the inventory.
 - Sneak-use reloads; ordinary use fires.
 
@@ -36,7 +37,8 @@ The distributable JAR is written to `build/libs/`. The repository workflow runs 
 - Incapacitation restricts movement and blocks normal attacks and item use.
 - Configurable blood-loss thresholds, shock threshold, critical wound bleed-out window, global bleeding multiplier and fatal exsanguination.
 - Bandages reduce bleeding and slightly reduce shock; first-aid kits stop bleeding and restore blood/shock.
-- Medical supplies can treat the user or another supported living entity.
+- Medical supplies can treat the user or another supported living entity and restore a small amount of Minecraft health.
+- An optional action-bar injury indicator shows blood, bleeding, shock and consciousness while the player is injured.
 - Bed interaction can recover an incapacitated player when enabled in server config.
 - Police NPCs search for nearby incapacitated players and perform emergency stabilization.
 
@@ -73,7 +75,7 @@ The server config is created under `config/arsenalanomaly-server.toml`. The inju
 - Dedicated 3D weapon meshes, custom first-person/third-person poses, reload/fire animations and original soundscape.
 - Projectile simulation, penetration, spread, recoil, bullet drop, armour and advanced ballistics.
 - Detailed anatomical hit volumes and persistent per-limb injury states; current hit-region resolution is a coarse height-based approximation.
-- Full medical HUD, injury feedback/audio, ragdoll/downed animations and a configurable safe-location extraction/transport system.
+- Full graphical medical HUD, injury feedback/audio, ragdoll/downed animations and a configurable safe-location extraction/transport system.
 - Police firearm equipment, arrest/interrogation, backup dispatch and NPC transport of casualties.
 - Deep native DragonMineZ integration for Ki shielding, stamina, transformations and race-specific damage rules.
 - Deep Jujutsu Craft integration for cursed-energy mechanics and verified death/vengeful-curse eligibility.
