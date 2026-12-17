@@ -74,7 +74,7 @@ public final class PoliceAidGoal extends Goal {
         InjurySnapshot treated = InjuryRules.treat(current, 0.9, 24.0, 0.3, 30.0, 0.75);
         InjuryStorage.write(patient, treated);
         patient.getPersistentData().putLong(AID_COOLDOWN_TAG, officer.level().getGameTime() + 200L);
-        patient.displayClientMessage(Component.literal("A police officer has stabilized your injuries."), true);
+        patient.displayClientMessage(Component.translatable("message.arsenalanomaly.police_aid"), true);
         officer.getNavigation().stop();
         patient = null;
         nextSearchTick = officer.tickCount + 100;
