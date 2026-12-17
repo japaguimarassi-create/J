@@ -35,7 +35,7 @@ The original design directories remain scaffolded with `.gitkeep`; executable co
 ### 3.1 Modules
 
 1. **arsenal-core** — implemented foundation: 12 registered item archetypes, four ammo categories, magazine state, manual reload, hitscan firing and cooldown. Advanced recoil, animations, durability and networking refinements remain.
-2. **injury-core** — implemented foundation: wound state, blood reserve, bleeding, shock, coarse humanoid hit regions, downed restrictions, configurable fatal blood loss, bandage/first-aid treatment and player bed recovery. Full region hitboxes, synchronized HUD and safe-location extraction remain.
+2. **injury-core** — implemented foundation: wound state, blood reserve, bleeding, shock, coarse humanoid hit regions, persistent per-region trauma, left/right limb mapping, downed restrictions, configurable fatal blood loss, bandage/first-aid treatment and player bed recovery. Model-bone hitboxes, synchronized graphical HUD and safe-location extraction remain.
 3. **entity-profile-api** — implemented foundation: neutral profile records, provider hooks, built-in profiles, safe unknown fallback and datapack JSON overrides. Expanded energy, regeneration, taxonomy and death-policy fields remain.
 4. **faction-npcs** — two registered human archetypes (Bandit and Police) with original faction skins, spawn eggs and faction-aware melee targeting. Police can locate incapacitated players and stabilize them. Ranged equipment, arrest, dispatch and casualty transport remain.
 5. **vengeance-core** — death-event listener, eligibility rules, template matching, generated visual profiles, spawn placement and lifecycle.
@@ -99,11 +99,13 @@ The hit resolver should use model-aligned sub-hitboxes where available. A fallba
 
 Track per entity:
 - current blood reserve (normalized 0–100 for the HUD);
-- active wounds by region;
+- accumulated trauma scores by body region, including distinct left/right arms, hands, thighs, legs and feet;
 - bleeding intensity and wound severity;
 - shock / consciousness state;
 - stabilization status;
 - species-specific fluid and regeneration behavior.
+
+The current implementation persists regional trauma scores independently in entity NBT. Severe leg trauma applies movement slowdown; arm/hand trauma increases firearm spread. Bandages and first-aid kits reduce accumulated trauma, while full bed recovery clears the regional wound ledger. Hit-region assignment is still a geometric approximation from impact height and lateral position, not a model-bone hitbox.
 
 Bleeding should be a continuous server-side simulation with configurable curves, not a hard-coded instant kill. Region risk, weapon archetype, armor, species profile and regeneration all contribute. Critical regions may cause rapid incapacitation in the fictional ruleset, with clear server config controls.
 
