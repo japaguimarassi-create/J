@@ -25,3 +25,8 @@ Follow-up implementation: downed-state restrictions, bed recovery and faction NP
 Universal compatibility runtime: profile providers can be registered by native adapters, and datapack JSON files under `data/<namespace>/entity_profiles/` can override bundled profiles. The currently implemented profile fields are humanoid anatomy, bleeding support and bleeding resistance. Expanded energy, regeneration, transformation and death-policy fields plus JJK/Dragon Ball native adapters remain outstanding.
 
 Regression fix: injury ticking now evaluates configured blood and shock incapacitation thresholds even when active bleeding is zero. A dedicated assertion covers this case. Current Forge CI run for commit c3cd3ec5c1b315dfd8380a2d156bdbe2bbc24624 is pending/running; the earlier successful Forge build predates these follow-up additions and does not validate them.
+
+
+NPC presentation update: two original 64x64 Minecraft player-skin textures were created and committed at `assets/arsenalanomaly/textures/entity/bandit.png` and `police.png`. The client renderer now selects the faction-specific skin instead of the generic default skin.
+
+CI correction: the first full compile of the extended code found four Java type errors: spawn eggs were passed RegistryObject wrappers instead of resolved EntityTypes, and target predicates were inferred as LivingEntity. Both call sites were corrected using `.get()` and safe `instanceof` narrowing. The corrected head is being built now; do not treat the previous failed compile as a final result.
