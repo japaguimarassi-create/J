@@ -1,5 +1,6 @@
 package com.japaguimarassi.arsenalanomaly;
 
+import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import com.japaguimarassi.arsenalanomaly.weapon.ModItems;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -16,6 +17,7 @@ public final class ArsenalAnomaly {
     public ArsenalAnomaly() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModItems.ITEMS.register(modBus);
+        ProfileRegistry.registerDefaults();
         MinecraftForge.EVENT_BUS.register(new com.japaguimarassi.arsenalanomaly.injury.InjuryEvents());
         LOGGER.info("Arsenal Anomaly initialized");
     }
