@@ -3,7 +3,6 @@ package com.japaguimarassi.arsenalanomaly.vengeance;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 public final class VengeanceRegistry {
     private static volatile Map<ResourceLocation, VengeanceRule> datapackRules = Map.of();
