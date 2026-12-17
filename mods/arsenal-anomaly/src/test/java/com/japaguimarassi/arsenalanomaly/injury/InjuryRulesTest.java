@@ -14,6 +14,8 @@ public final class InjuryRulesTest {
         bleedingResistanceReducesBloodLoss();
         bedRecoveryStopsBleedingAndRestoresConsciousness();
         configuredBloodThresholdWorksWithoutBleeding();
+        medicalTreatmentReducesBleedingAndCanRestoreConsciousness();
+        incompleteTreatmentDoesNotForceConsciousness();
     }
 
     private static void bloodNeverExceedsBounds() {
@@ -86,6 +88,26 @@ public final class InjuryRulesTest {
         require(recovered.shock() == 0.0, "Bed recovery must clear shock");
         require(recovered.consciousness() == ConsciousnessState.CONSCIOUS,
                 "Bed recovery must restore consciousness");
+    }
+
+
+    private static void medicalTreatmentReducesBleedingAndCanRestoreConsciousness() {
+        InjurySnapshot wounded = new InjurySnapshot(18.0, 4.0, 0.9, ConsciousnessState.INCAPACITATED);
+        InjurySnapshot treated = InjuryRules.treat(wounded, 1.0, 30.0, 0.35, 30.0, 0.75);
+        require(treated.bleedingPerSecond() == 0.0, "A first-aid kit must stop active bleeding");
+        require(treated.blood() == 48.0, "A first-aid kit must restore its configured blood amount");
+        require(treated.shock() < 0.75, "A first-aid kit must reduce shock");
+        require(treated.consciousness() == ConsciousnessState.CONSCIOUS,
+                "A patient above both recovery thresholds must regain consciousness");
+    }
+
+    private static void incompleteTreatmentDoesNotForceConsciousness() {
+        InjurySnapshot wounded = new InjurySnapshot(8.0, 3.0, 1.0, ConsciousnessState.INCAPACITATED);
+        InjurySnapshot treated = InjuryRules.treat(wounded, 0.65, 4.0, 0.05, 30.0, 0.75);
+        require(treated.consciousness() == ConsciousnessState.INCAPACITATED,
+                "Minor treatment must not wake a patient below recovery thresholds");
+        require(treated.bleedingPerSecond() > 0.0,
+                "A bandage must reduce but not necessarily eliminate severe bleeding");
     }
 
     private static void require(boolean condition, String message) {
