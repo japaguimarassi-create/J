@@ -9,12 +9,13 @@ from torch import Tensor, nn
 
 @dataclass
 class FlyerConfig:
-    vocab_size: int = 8192
+    vocab_size: int = 259
     hidden_size: int = 256
     layers: int = 4
     heads: int = 8
     max_sequence_length: int = 1024
     graph_message_layers: int = 2
+    graph_feature_size: int = 16
     dropout: float = 0.1
 
 
@@ -66,10 +67,10 @@ class SparseConnectomeLayer(nn.Module):
 
 
 class FlyerNetwork(nn.Module):
-    """Language/action model with an optional connectome-derived context vector.
+    """Language/action transformer conditioned by a sparse connectome encoder.
 
-    Graph context is supplied by a separately validated graph encoder. The
-    model does not fabricate connectome nodes, edges, or biological parameters.
+    The graph is supplied as validated node features and edge records. This
+    class does not fabricate biological neurons, synapses, or physiology.
     """
 
     def __init__(self, config: FlyerConfig = FlyerConfig(), action_count: int = 512) -> None:
@@ -79,7 +80,7 @@ class FlyerNetwork(nn.Module):
         self.config = config
         self.token_embedding = nn.Embedding(config.vocab_size, config.hidden_size)
         self.position_embedding = nn.Embedding(config.max_sequence_length, config.hidden_size)
-        layer = nn.TransformerEncoderLayer(
+        encoder_layer = nn.TransformerEncoderLayer(
             d_model=config.hidden_size,
             nhead=config.heads,
             dim_feedforward=config.hidden_size * 4,
@@ -88,11 +89,30 @@ class FlyerNetwork(nn.Module):
             norm_first=True,
             activation="gelu",
         )
-        self.sequence_encoder = nn.TransformerEncoder(layer, num_layers=config.layers)
+        self.sequence_encoder = nn.TransformerEncoder(encoder_layer, num_layers=config.layers)
+        self.connectome_input = nn.Linear(config.graph_feature_size, config.hidden_size)
+        self.connectome_layers = nn.ModuleList(
+            SparseConnectomeLayer(config.hidden_size) for _ in range(config.graph_message_layers)
+        )
         self.graph_projection = nn.Sequential(nn.Linear(config.hidden_size, config.hidden_size), nn.Tanh())
         self.final_norm = nn.LayerNorm(config.hidden_size)
         self.language_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
         self.action_head = nn.Linear(config.hidden_size, action_count)
+
+    def encode_connectome(
+        self,
+        node_features: Tensor,
+        edge_index: Tensor,
+        edge_weight: Optional[Tensor] = None,
+    ) -> Tensor:
+        if node_features.ndim != 2 or node_features.shape[1] != self.config.graph_feature_size:
+            raise ValueError("node_features must match graph_feature_size")
+        if node_features.shape[0] == 0:
+            raise ValueError("connectome must contain at least one neuron")
+        hidden = self.connectome_input(node_features)
+        for layer in self.connectome_layers:
+            hidden = layer(hidden, edge_index, edge_weight)
+        return hidden.mean(dim=0)
 
     def forward(
         self,
