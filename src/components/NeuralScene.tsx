@@ -42,11 +42,13 @@ function createSceneContent(scene: THREE.Scene, graph: NeuralGraph | null) {
 
   const nodes = graph.nodes.slice(0, 100000);
   const nodeIndex = new Map<string, number>();
-  const xValues = nodes.map((node) => node.x);
-  const yValues = nodes.map((node) => node.y);
-  const zValues = nodes.map((node) => node.z);
-  const min = [Math.min(...xValues), Math.min(...yValues), Math.min(...zValues)];
-  const max = [Math.max(...xValues), Math.max(...yValues), Math.max(...zValues)];
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (const node of nodes) {
+    min[0] = Math.min(min[0], node.x); max[0] = Math.max(max[0], node.x);
+    min[1] = Math.min(min[1], node.y); max[1] = Math.max(max[1], node.y);
+    min[2] = Math.min(min[2], node.z); max[2] = Math.max(max[2], node.z);
+  }
   const center = min.map((value, index) => (value + max[index]) / 2);
   const scale = 4.8 / Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2], 1e-6);
   const positions = new Float32Array(nodes.length * 3);
