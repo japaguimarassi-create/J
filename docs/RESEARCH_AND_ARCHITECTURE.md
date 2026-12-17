@@ -1,6 +1,6 @@
 # Arsenal Anomaly — Research & Architecture Foundation
 
-> Status: executable Forge foundation exists under `mods/arsenal-anomaly`. It includes 12 registered firearm items, original pixel-art icons, ammunition, hitscan use, injury persistence, downed-state restrictions, configurable bed recovery, two faction NPC types (Bandit and Police), and datapack/native-provider profile hooks. Dedicated uniforms, rescue transport, full anatomical hitboxes, native JJK/Dragon Ball adapters and vengeance entities remain unfinished.
+> Status: executable Forge foundation exists under `mods/arsenal-anomaly`. It includes 12 registered firearm items, original pixel-art icons, ammunition, hitscan use, injury persistence, downed-state restrictions, configurable bed recovery, two faction NPC types (Bandit and Police) with original faction skins, and datapack/native-provider profile hooks. Dedicated uniforms, rescue transport, full anatomical hitboxes, native JJK/Dragon Ball adapters and vengeance entities remain unfinished.
 > Target baseline: Minecraft Java 1.20.1 / Forge 47.4.26 / Java 17.
 
 ## 1. Product definition
