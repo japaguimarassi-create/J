@@ -11,6 +11,7 @@ public final class ArsenalConfig {
     public static final ForgeConfigSpec.BooleanValue BED_RECOVERY_ENABLED;
     public static final ForgeConfigSpec.BooleanValue BLEED_OUT_CAUSES_DEATH;
     public static final ForgeConfigSpec.BooleanValue INJURY_ACTIONBAR_ENABLED;
+    public static final ForgeConfigSpec.BooleanValue VENGEANCE_ENABLED;
     public static final ForgeConfigSpec.DoubleValue BED_RECOVERY_BLOOD;
 
     static {
@@ -32,6 +33,10 @@ public final class ArsenalConfig {
         SHOCK_THRESHOLD = builder
                 .comment("Shock threshold from 0 to 1 that causes incapacitation.")
                 .defineInRange("shockThreshold", 0.75, 0.0, 1.0);
+
+        VENGEANCE_ENABLED = builder
+                .comment("Allow datapack-defined living-entity replacement outcomes after confirmed deaths.")
+                .define("vengeanceEnabled", true);
 
         INJURY_ACTIONBAR_ENABLED = builder
                 .comment("Show blood, bleeding, shock and consciousness in the action bar while injured.")
