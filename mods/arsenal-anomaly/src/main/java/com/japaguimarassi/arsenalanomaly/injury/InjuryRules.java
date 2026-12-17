@@ -1,8 +1,6 @@
 package com.japaguimarassi.arsenalanomaly.injury;
 
 public final class InjuryRules {
-    private static final double CRITICAL_BLEED_OUT_RATE = 100.0 / 60.0;
-
     private InjuryRules() {
     }
 
@@ -20,23 +18,35 @@ public final class InjuryRules {
             WoundSeverity severity,
             double bleedingResistance
     ) {
+        return applyWound(state, region, severity, bleedingResistance, 1.0, 60);
+    }
+
+    public static InjurySnapshot applyWound(
+            InjurySnapshot state,
+            BodyRegion region,
+            WoundSeverity severity,
+            double bleedingResistance,
+            double bleedingMultiplier,
+            int criticalBleedOutSeconds
+    ) {
         BodyRegion safeRegion = region == null ? BodyRegion.GENERIC : region;
         WoundSeverity safeSeverity = severity == null ? WoundSeverity.MINOR : severity;
         double regionMultiplier = safeRegion.isCritical() ? 1.25 : 1.0;
         double resistance = Double.isFinite(bleedingResistance)
                 ? Math.max(0.0, Math.min(1.0, bleedingResistance))
                 : 0.0;
+        double multiplier = Double.isFinite(bleedingMultiplier)
+                ? Math.max(0.0, Math.min(5.0, bleedingMultiplier))
+                : 1.0;
 
         double baseBleeding = safeSeverity.bleedingPerSecond();
         if (safeRegion.isCritical() && resistance < 1.0) {
-            baseBleeding = Math.max(
-                    baseBleeding,
-                    CRITICAL_BLEED_OUT_RATE / (1.0 - resistance)
-            );
+            int safeSeconds = Math.max(1, Math.min(60, criticalBleedOutSeconds));
+            baseBleeding = Math.max(baseBleeding, (100.0 / safeSeconds) / (1.0 - resistance));
         }
 
         double bleeding = state.bleedingPerSecond()
-                + baseBleeding * regionMultiplier * (1.0 - resistance);
+                + baseBleeding * regionMultiplier * (1.0 - resistance) * multiplier;
         double shock = Math.min(1.0, state.shock() + safeSeverity.shockAdded() * regionMultiplier);
         ConsciousnessState consciousness = state.consciousness();
 
@@ -48,6 +58,15 @@ public final class InjuryRules {
     }
 
     public static InjurySnapshot tick(InjurySnapshot state, double seconds) {
+        return tick(state, seconds, 30.0, 0.75);
+    }
+
+    public static InjurySnapshot tick(
+            InjurySnapshot state,
+            double seconds,
+            double bloodThreshold,
+            double shockThreshold
+    ) {
         if (!Double.isFinite(seconds) || seconds <= 0.0 || state.bleedingPerSecond() <= 0.0) {
             return state;
         }
@@ -56,9 +75,15 @@ public final class InjuryRules {
         double bloodLost = Math.min(state.blood(), state.bleedingPerSecond() * elapsed);
         double blood = Math.max(0.0, state.blood() - bloodLost);
         double shock = Math.min(1.0, state.shock() + (bloodLost / 100.0) * 0.9);
+        double safeBloodThreshold = Double.isFinite(bloodThreshold)
+                ? Math.max(0.0, Math.min(100.0, bloodThreshold))
+                : 30.0;
+        double safeShockThreshold = Double.isFinite(shockThreshold)
+                ? Math.max(0.0, Math.min(1.0, shockThreshold))
+                : 0.75;
         ConsciousnessState consciousness = state.consciousness();
 
-        if (blood <= 30.0 || shock >= 0.75) {
+        if (blood <= safeBloodThreshold || shock >= safeShockThreshold) {
             consciousness = ConsciousnessState.INCAPACITATED;
         }
 
