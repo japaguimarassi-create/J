@@ -6,7 +6,7 @@
 
 **Architecture:** The Forge project lives in `mods/arsenal-anomaly`, separate from the repository's existing root project. Pure Java domain classes hold injury and profile rules; Forge event handlers provide server-side integration and persistent entity storage. Weapon and adapter registries use stable namespaced IDs.
 
-**Tech Stack:** Java 17, Minecraft 1.20.1, MinecraftForge 47.4.x, ForgeGradle 6.x, Gradle 8.x, JUnit 5, GitHub Actions.
+**Tech Stack:** Java 17, Minecraft 1.20.1, MinecraftForge 47.4.x, ForgeGradle 6.x, Gradle 8.8, dependency-free Java assertion tests, GitHub Actions.
 
 **Spec:** `docs/superpowers/specs/2026-12-16-arsenal-anomaly-first-implementation-design.md`
 
@@ -48,7 +48,7 @@
 
 - [ ] Create the Gradle workspace pinned to Minecraft 1.20.1, Forge 47.4.x, Java 17 and official mappings.
 - [ ] Create Forge metadata with the exact mod ID and matching dependency ranges.
-- [ ] Create the main mod class and register a common config plus lifecycle logging.
+- [ ] Create the main mod class and register the mod items, explicit entity profiles and lifecycle logging.
 - [ ] Add CI that runs the isolated project's Gradle build on pushes and pull requests.
 - [ ] Verify build using `gradle build` or CI; record the actual result.
 
@@ -101,7 +101,7 @@
 - Test: `src/test/java/com/japaguimarassi/arsenalanomaly/weapon/WeaponCatalogTest.java`
 
 **Interfaces:**
-- `WeaponSpec(WeaponId id, String registryName, int magazineSize, double damage, double range, int cooldownTicks, String ammunitionType)`
+- `WeaponSpec(WeaponId id, String registryName, int magazineSize, double damage, double range, int cooldownTicks, AmmoType ammunitionType)`
 - `WeaponCatalog.all()`
 - `WeaponCatalog.byId(WeaponId id)`
 
@@ -128,4 +128,4 @@ Run from `mods/arsenal-anomaly`:
 - `gradle test`
 - `gradle build`
 
-The CI workflow must run the same commands and upload the resulting JAR as a workflow artifact. A build is only marked verified after the command or workflow result is observed.
+The CI workflow runs `gradle clean test build` and uploads the resulting JAR as a workflow artifact. Core assertions are executed by the dependency-free `CoreVerification` runner from the Gradle test lifecycle. A build is only marked verified after the workflow result is observed.
