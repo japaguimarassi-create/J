@@ -26,7 +26,8 @@ The distributable JAR is written to `build/libs/`. The repository workflow runs 
 - Twelve registered firearms, from the Glock-style pistol to the AK-pattern rifle, plus revolver, machine pistols, shotguns, SMGs, modular/battle rifles, sniper rifle and light machine gun.
 - Four ammunition classes with dedicated items and crafting recipes.
 - Server-side hitscan, block obstruction, weapon-specific damage/range/cooldown and magazine state.
-- Weapon tooltips show current rounds, magazine capacity, damage, range and ammunition class.
+- Weapon tooltips show current rounds, magazine capacity, damage, range, ammunition class and per-weapon spread.
+- Every firearm has a distinct spread value; the bolt-action sniper is the most accurate, while shotguns and automatic weapons have wider dispersion. Spread is sampled inside a circular cone.
 - Reload consumes one ammunition item per round, supports partial magazines and reads compatible stacks across the inventory.
 - Sneak-use reloads; ordinary use fires.
 
