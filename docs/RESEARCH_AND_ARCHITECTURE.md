@@ -1,6 +1,6 @@
 # Arsenal Anomaly — Research & Architecture Foundation
 
-> Status: first executable Forge foundation is now under `mods/arsenal-anomaly`. It includes 12 registered firearm items, original pixel-art icons, ammunition, basic hitscan use, injury state/persistence and explicit vanilla entity profiles. NPCs, full recovery and franchise adapters remain planned.
+> Status: executable Forge foundation exists under `mods/arsenal-anomaly`. It includes 12 registered firearm items, original pixel-art icons, ammunition, hitscan use, injury persistence, downed-state restrictions, configurable bed recovery, two faction NPC types (Bandit and Police), and datapack/native-provider profile hooks. Dedicated uniforms, rescue transport, full anatomical hitboxes, native JJK/Dragon Ball adapters and vengeance entities remain unfinished.
 > Target baseline: Minecraft Java 1.20.1 / Forge 47.4.26 / Java 17.
 
 ## 1. Product definition
@@ -28,16 +28,16 @@ A modular combat-and-consequence framework. The base module adds a compact moder
 - `design/ui/` — HUD, injury indicators, settings and accessibility.
 - `research/technical/` — loader, hitbox, animation and compatibility research.
 
-Directories are scaffolded with `.gitkeep`; implementation is deliberately deferred.
+The original design directories remain scaffolded with `.gitkeep`; executable code and resources are isolated under `mods/arsenal-anomaly`.
 
 ## 3. Core architecture
 
 ### 3.1 Modules
 
-1. **arsenal-core** — item definitions, firing modes, ammunition abstraction, reload state, recoil presentation, weapon durability and networking.
-2. **injury-core** — hit-region resolution, wound state, bleeding severity, pain/shock, incapacitation, stabilization and recovery.
-3. **entity-profile-api** — neutral interface through which an entity or another mod declares anatomy, damage response, regeneration, energy defenses and special death rules.
-4. **faction-npcs** — exactly two initial human NPC archetypes: Bandit and Police. Their AI, equipment and faction reactions remain separate from franchise integrations.
+1. **arsenal-core** — implemented foundation: 12 registered item archetypes, four ammo categories, magazine state, manual reload, hitscan firing and cooldown. Advanced recoil, animations, durability and networking refinements remain.
+2. **injury-core** — implemented foundation: wound state, blood reserve, bleeding, shock, coarse humanoid hit regions, downed movement restrictions and player bed recovery. Full region hitboxes, stabilization and NPC rescue remain.
+3. **entity-profile-api** — implemented foundation: neutral profile records, provider hooks, built-in profiles, safe unknown fallback and datapack JSON overrides. Expanded energy, regeneration, taxonomy and death-policy fields remain.
+4. **faction-npcs** — two registered human-model NPC archetypes (Bandit and Police) with faction-aware melee targeting and spawn eggs. Dedicated skins, uniforms, ranged equipment, arrest behavior and patrol systems remain.
 5. **vengeance-core** — death-event listener, eligibility rules, template matching, generated visual profiles, spawn placement and lifecycle.
 6. **integration-jjk** — JJK-specific profiles, cursed-energy compatibility, sorcerer/cursed-user classification and vengeance outcomes.
 7. **integration-dragon-ball** — DB-specific profiles and Ki interactions. Saiyans, Namekians, androids, Majins and other species retain their own biology and rules.
@@ -58,7 +58,7 @@ Every supported entity resolves to a profile with explicit fields:
 - death eligibility and post-death transformation policy;
 - source mod ID, profile version and confidence.
 
-**Important:** do not classify an entity as human, curse, Saiyan or other species from its texture/name alone. Prefer explicit integration metadata. Unknown entities use conservative generic damage handling and never become a franchise-specific vengeance creature automatically.
+**Implementation note:** the runtime now supports ordered native `EntityProfileProvider` hooks and datapack profile overrides. The current profile schema covers humanoid anatomy, bleeding support and bleeding resistance; the broader taxonomy, energy, regeneration and death-policy fields remain part of the target contract. Do not classify an entity as human, curse, Saiyan or other species from its texture/name alone. Unknown entities use conservative generic damage handling and never become a franchise-specific vengeance creature automatically.
 
 ### 3.3 Compatibility and resource ownership
 
