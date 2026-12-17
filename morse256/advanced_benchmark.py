@@ -9,7 +9,8 @@ from pathlib import Path
 from typing import Callable
 
 QUESTION_COUNT = 5000
-VARIANT_COUNT = 250
+VARIANT_COUNT = 25
+ROUND_COUNT = 250
 
 
 @dataclass(frozen=True)
@@ -652,8 +653,8 @@ def make_task(seed: int, question_id: int, variant: int, domain: tuple[str, str]
 
 
 def build_epoch_tasks(seed: int = 256, epoch: int = 0, question_count: int = QUESTION_COUNT) -> list[Task]:
-    if not 0 <= epoch < VARIANT_COUNT:
-        raise ValueError(f"epoch must be in [0, {VARIANT_COUNT-1}]")
+    if not 0 <= epoch < ROUND_COUNT:
+        raise ValueError(f"round must be in [0, {ROUND_COUNT-1}]")
     if question_count < 1:
         raise ValueError("question_count must be positive")
     schedule = _domain_schedule(seed, question_count)
