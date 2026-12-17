@@ -8,10 +8,12 @@ import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import com.japaguimarassi.arsenalanomaly.weapon.WeaponCatalog;
 import com.japaguimarassi.arsenalanomaly.weapon.WeaponId;
 import com.japaguimarassi.arsenalanomaly.weapon.WeaponSpec;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -104,6 +106,13 @@ public final class NpcFirearmGoal extends Goal {
         shooter.getPersistentData().putInt(MAGAZINE_TAG, loaded - 1);
         shooter.level().playSound(null, shooter.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
                 SoundSource.HOSTILE, 0.85F, 0.9F + (float) (shooter.getRandom().nextDouble() * 0.2));
+        if (shooter.level() instanceof ServerLevel serverLevel) {
+            Vec3 muzzle = shooter.getEyePosition().add(shooter.getLookAngle().scale(0.45));
+            serverLevel.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z,
+                    2, 0.025, 0.025, 0.025, 0.005);
+            serverLevel.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y, muzzle.z,
+                    1, 0.015, 0.015, 0.015, 0.002);
+        }
         fireAt(target);
         cooldown = Math.max(8, spec.cooldownTicks() * 4);
     }
@@ -155,6 +164,10 @@ public final class NpcFirearmGoal extends Goal {
         LivingEntity finalTarget = hitTarget;
         InjuryEvents.withWeaponImpact(finalTarget, region,
                 () -> finalTarget.hurt(shooter.damageSources().mobAttack(shooter), (float) spec.damage()));
+        if (level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.CRIT, impact.x, impact.y, impact.z,
+                    3, 0.06, 0.06, 0.06, 0.02);
+        }
     }
 
     private Vec3 spread(Vec3 direction, double spreadDegrees) {
