@@ -9,15 +9,30 @@ public final class InjuryRules {
             BodyRegion region,
             WoundSeverity severity
     ) {
+        return applyWound(state, region, severity, 0.0);
+    }
+
+    public static InjurySnapshot applyWound(
+            InjurySnapshot state,
+            BodyRegion region,
+            WoundSeverity severity,
+            double bleedingResistance
+    ) {
         BodyRegion safeRegion = region == null ? BodyRegion.GENERIC : region;
         WoundSeverity safeSeverity = severity == null ? WoundSeverity.MINOR : severity;
-        double multiplier = safeRegion.isCritical() ? 1.25 : 1.0;
-        double bleeding = state.bleedingPerSecond() + safeSeverity.bleedingPerSecond() * multiplier;
-        double shock = Math.min(1.0, state.shock() + safeSeverity.shockAdded() * multiplier);
+        double regionMultiplier = safeRegion.isCritical() ? 1.25 : 1.0;
+        double resistance = Double.isFinite(bleedingResistance)
+                ? Math.max(0.0, Math.min(1.0, bleedingResistance))
+                : 0.0;
+        double bleeding = state.bleedingPerSecond()
+                + safeSeverity.bleedingPerSecond() * regionMultiplier * (1.0 - resistance);
+        double shock = Math.min(1.0, state.shock() + safeSeverity.shockAdded() * regionMultiplier);
         ConsciousnessState consciousness = state.consciousness();
+
         if (state.blood() <= 30.0 || shock >= 0.75) {
             consciousness = ConsciousnessState.INCAPACITATED;
         }
+
         return new InjurySnapshot(state.blood(), bleeding, shock, consciousness);
     }
 
