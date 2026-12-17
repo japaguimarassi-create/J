@@ -43,7 +43,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: artifacts/morse256.pt
-          key: morse256-checkpoint-\${{ github.run_id }}
+          key: morse256-checkpoint-${{ github.run_id }}
           restore-keys: |
             morse256-checkpoint-
       - name: Install dependencies
@@ -56,13 +56,13 @@ jobs:
         run: python -m morse256.benchmark
       - name: Train and resume from cached checkpoint
         env:
-          TRAIN_HOURS: \${{ github.event.inputs.hours || '5.5' }}
+          TRAIN_HOURS: ${{ github.event.inputs.hours || '5.5' }}
         run: |
           python -m morse256.train --hours "$TRAIN_HOURS" --resume artifacts/morse256.pt --output artifacts/morse256.pt --metrics artifacts/metrics.jsonl
       - name: Upload checkpoint and metrics
         uses: actions/upload-artifact@v4
         with:
-          name: morse256-training-\${{ github.run_number }}
+          name: morse256-training-${{ github.run_number }}
           path: |
             artifacts/
             data/benchmark.jsonl
