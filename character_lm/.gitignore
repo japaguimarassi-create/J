@@ -1,0 +1,8 @@
+data/*.bin
+data/*.json
+data/*.jsonl
+checkpoints/
+*.pt
+*.tmp
+__pycache__/
+.pytest_cache/

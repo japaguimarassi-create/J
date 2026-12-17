@@ -1,0 +1,35 @@
+name: Character LM checks
+
+on:
+  push:
+    branches:
+      - character-language-2kx6
+    paths:
+      - "character_lm/**"
+      - ".github/workflows/character-lm-check.yml"
+  pull_request:
+    paths:
+      - "character_lm/**"
+      - ".github/workflows/character-lm-check.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy pytest
+          python -m pip install -e ./character_lm --no-deps
+      - name: Run tests
+        env:
+          PYTHONPATH: character_lm/src
+        run: python -m pytest character_lm/tests -q
+      - name: Check model parameter count
+        run: python character_lm/scripts/count_params.py
