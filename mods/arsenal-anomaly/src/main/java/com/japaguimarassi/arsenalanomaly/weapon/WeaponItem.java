@@ -1,0 +1,115 @@
+package com.japaguimarassi.arsenalanomaly.weapon;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+import java.util.Optional;
+
+public final class WeaponItem extends Item {
+    private static final String MAGAZINE_TAG = "ArsenalAnomalyMagazine";
+    private final WeaponSpec spec;
+
+    public WeaponItem(WeaponSpec spec, Properties properties) {
+        super(properties);
+        this.spec = spec;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (level.isClientSide) {
+            return InteractionResultHolder.sidedSuccess(stack, true);
+        }
+
+        if (player.isShiftKeyDown()) {
+            reload(stack, player);
+            return InteractionResultHolder.sidedSuccess(stack, false);
+        }
+
+        fire(stack, player, level);
+        return InteractionResultHolder.sidedSuccess(stack, false);
+    }
+
+    private void reload(ItemStack weapon, Player player) {
+        int loaded = weapon.getOrCreateTag().getInt(MAGAZINE_TAG);
+        if (loaded >= spec.magazineSize()) {
+            player.sendSystemMessage(Component.literal("Magazine already full."));
+            return;
+        }
+
+        Item ammo = AmmoItems.get(spec.ammunitionType());
+        for (ItemStack inventoryStack : player.getInventory().items) {
+            if (inventoryStack.is(ammo)) {
+                inventoryStack.shrink(1);
+                weapon.getOrCreateTag().putInt(MAGAZINE_TAG, spec.magazineSize());
+                player.sendSystemMessage(Component.literal("Reloaded " + spec.registryName() + "."));
+                return;
+            }
+        }
+
+        player.sendSystemMessage(Component.literal("No compatible ammunition."));
+    }
+
+    private void fire(ItemStack weapon, Player player, Level level) {
+        int loaded = weapon.getOrCreateTag().getInt(MAGAZINE_TAG);
+        if (loaded <= 0) {
+            player.sendSystemMessage(Component.literal("Empty magazine. Sneak and use to reload."));
+            return;
+        }
+
+        weapon.getOrCreateTag().putInt(MAGAZINE_TAG, loaded - 1);
+        player.getCooldowns().addCooldown(this, spec.cooldownTicks());
+        level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
+                SoundSource.PLAYERS, 0.8F, 0.75F + (float) (spec.damage() / 30.0));
+
+        Vec3 start = player.getEyePosition();
+        Vec3 end = start.add(player.getLookAngle().scale(spec.range()));
+        BlockHitResult blockHit = level.clip(new ClipContext(
+                start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player
+        ));
+        if (blockHit.getType() != HitResult.Type.MISS) {
+            end = blockHit.getLocation();
+        }
+
+        AABB searchBox = player.getBoundingBox()
+                .expandTowards(end.subtract(start))
+                .inflate(1.0);
+        List<Entity> candidates = level.getEntities(player, searchBox,
+                entity -> entity instanceof LivingEntity && entity.isPickable() && !entity.isSpectator());
+
+        LivingEntity target = null;
+        double nearestDistance = start.distanceToSqr(end);
+
+        for (Entity candidate : candidates) {
+            Optional<Vec3> hit = candidate.getBoundingBox().inflate(0.25).clip(start, end);
+            if (hit.isEmpty()) {
+                continue;
+            }
+
+            double distance = start.distanceToSqr(hit.get());
+            if (distance < nearestDistance) {
+                nearestDistance = distance;
+                target = (LivingEntity) candidate;
+            }
+        }
+
+        if (target != null) {
+            target.hurt(player.damageSources().playerAttack(player), (float) spec.damage());
+        }
+    }
+}
