@@ -23,9 +23,9 @@ public final class ModItems {
     public static final RegistryObject<Item> RIFLE_AMMO = ITEMS.register("rifle_ammo",
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> BANDIT_SPAWN_EGG = ITEMS.register("bandit_spawn_egg",
-            () -> new SpawnEggItem(ModEntities.BANDIT, 0x33251F, 0xB85C38, new Item.Properties()));
+            () -> new SpawnEggItem(ModEntities.BANDIT.get(), 0x33251F, 0xB85C38, new Item.Properties()));
     public static final RegistryObject<Item> POLICE_SPAWN_EGG = ITEMS.register("police_spawn_egg",
-            () -> new SpawnEggItem(ModEntities.POLICE, 0x1D3557, 0xE8E8E8, new Item.Properties()));
+            () -> new SpawnEggItem(ModEntities.POLICE.get(), 0x1D3557, 0xE8E8E8, new Item.Properties()));
 
     public static final RegistryObject<Item> GLOCK = register(WeaponId.GLOCK);
     public static final RegistryObject<Item> HEAVY_REVOLVER = register(WeaponId.HEAVY_REVOLVER);
