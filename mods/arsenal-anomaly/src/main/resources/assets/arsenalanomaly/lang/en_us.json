@@ -14,5 +14,9 @@
   "item.arsenalanomaly.pistol_ammo": "Pistol Ammunition",
   "item.arsenalanomaly.heavy_ammo": "Heavy Ammunition",
   "item.arsenalanomaly.shotgun_shells": "Shotgun Shells",
-  "item.arsenalanomaly.rifle_ammo": "Rifle Ammunition"
+  "item.arsenalanomaly.rifle_ammo": "Rifle Ammunition",
+  "item.arsenalanomaly.bandit_spawn_egg": "Bandit Spawn Egg",
+  "item.arsenalanomaly.police_spawn_egg": "Police Spawn Egg",
+  "entity.arsenalanomaly.bandit": "Bandit",
+  "entity.arsenalanomaly.police": "Police Officer"
 }
