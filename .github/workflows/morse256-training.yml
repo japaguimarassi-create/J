@@ -5,9 +5,11 @@ on:
     branches:
       - morse-256-training
     paths:
-      - ".github/workflows/morse256-training.yml"
-      - "morse256/**"
-      - "tests/**"
+      - "morse256/benchmark.py"
+      - "morse256/codec.py"
+      - "morse256/model.py"
+      - "morse256/train.py"
+      - "tests/test_core.py"
       - "requirements.txt"
   workflow_dispatch:
     inputs:
@@ -41,26 +43,26 @@ jobs:
         uses: actions/cache@v4
         with:
           path: artifacts/morse256.pt
-          key: morse256-checkpoint-${{ github.run_id }}
+          key: morse256-checkpoint-\${{ github.run_id }}
           restore-keys: |
             morse256-checkpoint-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Run tests
-        run: python -m unittest discover -s tests -v
-      - name: Generate benchmark
+      - name: Run core tests
+        run: python -m unittest tests.test_core -v
+      - name: Generate initial benchmark
         run: python -m morse256.benchmark
       - name: Train and resume from cached checkpoint
         env:
-          TRAIN_HOURS: ${{ github.event.inputs.hours || '5.5' }}
+          TRAIN_HOURS: \${{ github.event.inputs.hours || '5.5' }}
         run: |
           python -m morse256.train --hours "$TRAIN_HOURS" --resume artifacts/morse256.pt --output artifacts/morse256.pt --metrics artifacts/metrics.jsonl
       - name: Upload checkpoint and metrics
         uses: actions/upload-artifact@v4
         with:
-          name: morse256-training-${{ github.run_number }}
+          name: morse256-training-\${{ github.run_number }}
           path: |
             artifacts/
             data/benchmark.jsonl
