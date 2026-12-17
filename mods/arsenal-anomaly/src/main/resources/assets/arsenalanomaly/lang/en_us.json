@@ -24,5 +24,8 @@
   "message.arsenalanomaly.bandage_used": "Wound dressed. Bleeding reduced.",
   "message.arsenalanomaly.first_aid_used": "First aid applied. Bleeding stabilized and blood reserve restored.",
   "message.arsenalanomaly.received_aid": "You received emergency medical treatment.",
-  "message.arsenalanomaly.police_aid": "A police officer has stabilized your injuries."
+  "message.arsenalanomaly.police_aid": "A police officer has stabilized your injuries.",
+  "hud.arsenalanomaly.injury": "Blood: %s%% | Bleeding: %s/s | Shock: %s%% | %s",
+  "hud.arsenalanomaly.incapacitated": "INCAPACITATED",
+  "hud.arsenalanomaly.conscious": "STABLE"
 }
