@@ -33,6 +33,8 @@ jobs:
     defaults:
       run:
         working-directory: server
+    env:
+      PYTHONPATH: ${{ github.workspace }}/server
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
