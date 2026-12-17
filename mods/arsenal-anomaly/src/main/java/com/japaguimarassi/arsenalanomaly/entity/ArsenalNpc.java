@@ -54,7 +54,7 @@ public final class ArsenalNpc extends PathfinderMob {
                 10,
                 true,
                 false,
-                target -> target.getFaction() != faction
+                target -> target instanceof ArsenalNpc npc && npc.getFaction() != faction
         ));
 
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
@@ -63,7 +63,7 @@ public final class ArsenalNpc extends PathfinderMob {
                 10,
                 true,
                 false,
-                player -> faction == Faction.BANDIT && !player.isCreative() && !player.isSpectator()
+                target -> target instanceof Player player && faction == Faction.BANDIT && !player.isCreative() && !player.isSpectator()
         ));
     }
 
