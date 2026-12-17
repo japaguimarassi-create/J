@@ -8,6 +8,9 @@ import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import com.japaguimarassi.arsenalanomaly.weapon.WeaponCatalog;
 import com.japaguimarassi.arsenalanomaly.weapon.WeaponId;
 import com.japaguimarassi.arsenalanomaly.weapon.WeaponSpec;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.ClipContext;
@@ -99,6 +102,8 @@ public final class NpcFirearmGoal extends Goal {
         }
 
         shooter.getPersistentData().putInt(MAGAZINE_TAG, loaded - 1);
+        shooter.level().playSound(null, shooter.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
+                SoundSource.HOSTILE, 0.85F, 0.9F + (float) (shooter.getRandom().nextDouble() * 0.2));
         fireAt(target);
         cooldown = Math.max(8, spec.cooldownTicks() * 4);
     }
@@ -117,26 +122,39 @@ public final class NpcFirearmGoal extends Goal {
         }
 
         AABB searchBox = shooter.getBoundingBox().expandTowards(end.subtract(start)).inflate(0.8);
-        Optional<Vec3> hit = intendedTarget.getBoundingBox().inflate(0.2).clip(start, end);
-        if (hit.isEmpty() || start.distanceToSqr(hit.get()) > start.distanceToSqr(end)) {
+        java.util.List<Entity> candidates = level.getEntities(shooter, searchBox,
+                entity -> entity instanceof LivingEntity && entity.isPickable() && !entity.isSpectator());
+        LivingEntity hitTarget = null;
+        Vec3 impact = null;
+        double nearestDistance = start.distanceToSqr(end);
+
+        for (Entity candidate : candidates) {
+            Optional<Vec3> hit = candidate.getBoundingBox().inflate(0.2).clip(start, end);
+            if (hit.isEmpty()) {
+                continue;
+            }
+            double distance = start.distanceToSqr(hit.get());
+            if (distance < nearestDistance) {
+                nearestDistance = distance;
+                hitTarget = (LivingEntity) candidate;
+                impact = hit.get();
+            }
+        }
+
+        if (hitTarget == null || impact == null) {
             return;
         }
 
-        if (!searchBox.intersects(intendedTarget.getBoundingBox())) {
-            return;
-        }
-
-        Vec3 impact = hit.get();
-        EntityProfile profile = ProfileRegistry.resolve(intendedTarget);
-        double height = (impact.y - intendedTarget.getY())
-                / Math.max(intendedTarget.getBbHeight(), 0.001);
-        Vec3 right = intendedTarget.getLookAngle().cross(new Vec3(0.0, 1.0, 0.0));
+        EntityProfile profile = ProfileRegistry.resolve(hitTarget);
+        double height = (impact.y - hitTarget.getY()) / Math.max(hitTarget.getBbHeight(), 0.001);
+        Vec3 right = hitTarget.getLookAngle().cross(new Vec3(0.0, 1.0, 0.0));
         right = right.lengthSqr() < 0.0001 ? new Vec3(1.0, 0.0, 0.0) : right.normalize();
-        double lateral = impact.subtract(intendedTarget.getBoundingBox().getCenter())
-                .dot(right) / Math.max(intendedTarget.getBbWidth() * 0.5, 0.001);
+        double lateral = impact.subtract(hitTarget.getBoundingBox().getCenter())
+                .dot(right) / Math.max(hitTarget.getBbWidth() * 0.5, 0.001);
         BodyRegion region = InjuryRules.resolveRegion(height, lateral, profile.humanoidAnatomy());
-        InjuryEvents.withWeaponImpact(intendedTarget, region,
-                () -> intendedTarget.hurt(shooter.damageSources().mobAttack(shooter), (float) spec.damage()));
+        LivingEntity finalTarget = hitTarget;
+        InjuryEvents.withWeaponImpact(finalTarget, region,
+                () -> finalTarget.hurt(shooter.damageSources().mobAttack(shooter), (float) spec.damage()));
     }
 
     private Vec3 spread(Vec3 direction, double spreadDegrees) {
