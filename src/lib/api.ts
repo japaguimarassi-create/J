@@ -1,8 +1,17 @@
+import type { NeuralGraph } from "../components/NeuralScene";
+
 export type ApiReply = {
   ready: boolean;
   message: string;
   state?: string;
   [key: string]: unknown;
+};
+
+export type NeuralGraphReply = {
+  ready: boolean;
+  state: string;
+  message: string;
+  graph: NeuralGraph | null;
 };
 
 const apiBase = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
@@ -19,6 +28,19 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
 
 export async function getHealth(): Promise<Record<string, unknown>> {
   return request("/api/v1/health");
+}
+
+export async function getConnectomeGraph(): Promise<NeuralGraphReply> {
+  try {
+    return await request<NeuralGraphReply>("/api/v1/connectome/graph?node_limit=30000&edge_limit=60000");
+  } catch {
+    return {
+      ready: false,
+      state: "api_unavailable",
+      message: "Conectoma indisponível: o servidor não está conectado.",
+      graph: null
+    };
+  }
 }
 
 export async function sendChat(message: string): Promise<ApiReply> {
