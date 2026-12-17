@@ -7,6 +7,7 @@ public final class InjuryRulesTest {
     public static void run() {
         bloodNeverExceedsBounds();
         criticalWoundsInCriticalRegionsCauseRapidBleeding();
+        criticalRegionsBleedOutWithinOneMinute();
         nonHumanoidAnatomyUsesGenericRegion();
         lowBloodCausesIncapacitation();
         bleedingResistanceReducesBloodLoss();
@@ -27,6 +28,14 @@ public final class InjuryRulesTest {
         InjurySnapshot afterFortySeconds = InjuryRules.tick(wounded, 40.0);
         require(afterFortySeconds.blood() <= 0.0,
                 "A critical-region critical wound must exhaust the 100-point reserve within 60 seconds");
+    }
+
+    private static void criticalRegionsBleedOutWithinOneMinute() {
+        InjurySnapshot wounded = InjuryRules.applyWound(
+                InjurySnapshot.healthy(), BodyRegion.NECK, WoundSeverity.MODERATE
+        );
+        require(InjuryRules.tick(wounded, 60.0).blood() <= 0.0,
+                "A critical body-region wound must exhaust the 100-point reserve within one minute");
     }
 
     private static void nonHumanoidAnatomyUsesGenericRegion() {
