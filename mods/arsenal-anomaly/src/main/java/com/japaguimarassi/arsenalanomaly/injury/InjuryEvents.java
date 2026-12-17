@@ -66,15 +66,13 @@ public final class InjuryEvents {
         }
 
         InjurySnapshot current = InjuryStorage.read(entity);
-        if (current.bleedingPerSecond() > 0.0) {
-            current = InjuryRules.tick(
-                    current,
-                    1.0,
-                    ArsenalConfig.INCAPACITATION_BLOOD_THRESHOLD.get(),
-                    ArsenalConfig.SHOCK_THRESHOLD.get()
-            );
-            InjuryStorage.write(entity, current);
-        }
+        current = InjuryRules.tick(
+                current,
+                1.0,
+                ArsenalConfig.INCAPACITATION_BLOOD_THRESHOLD.get(),
+                ArsenalConfig.SHOCK_THRESHOLD.get()
+        );
+        InjuryStorage.write(entity, current);
 
         if (current.consciousness() == ConsciousnessState.INCAPACITATED) {
             enforceDownedState(entity);
