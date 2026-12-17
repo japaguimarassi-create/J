@@ -27,6 +27,8 @@ The distributable JAR is written to `build/libs/`. GitHub Actions runs the same 
 - Four ammunition categories, available in the Combat creative tab and craftable through four recipes.
 - Magazine state, manual reload and server-side hitscan damage.
 - Injury state model with blood reserve, bleeding, shock and consciousness.
+- Downed-state movement restrictions and combat/item-use lockout while incapacitated.
+- Configurable bed recovery that stabilizes bleeding, clears shock and restores consciousness.
 - Server-side injury persistence on living entities.
 - Explicit blood-bearing profiles for selected vanilla humanoids.
 - Safe generic fallback for unknown entities and entities without blood support.
@@ -39,7 +41,7 @@ The distributable JAR is written to `build/libs/`. GitHub Actions runs the same 
 
 - Original 3D weapon models, first-person arms, reload animations and dedicated sound assets.
 - Full anatomical hitboxes for each body region.
-- Full player immobilization, stabilization, rescue and safe-bed recovery.
+- NPC rescue and transport to safe recovery points; current bed recovery is player-initiated.
 - Bandit and Police entities and their AI.
 - JJK and Dragon Ball native adapters.
 - Canonical or generated vengeance entities.
