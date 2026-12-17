@@ -73,6 +73,12 @@ class AdvancedBenchmarkTests(unittest.TestCase):
         self.assertGreater(len({task.prompt for task in variants}), 20)
         self.assertGreater(len({task.answer for task in variants}), 20)
 
+    def test_code_and_reasoning_families_receive_distinct_variants(self):
+        for generator_name in ("python_code", "cpp_code", "java_code", "debugging", "logic", "linguistics", "literature"):
+            domain = next(item for item in TOPICS if item[1] == generator_name)
+            variants = [make_task(2035, 29, variant, domain) for variant in range(25)]
+            self.assertGreater(len({task.prompt for task in variants}), 20, msg=generator_name)
+
 
 if __name__ == "__main__":
     unittest.main()
