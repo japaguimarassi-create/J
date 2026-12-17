@@ -1,4 +1,4 @@
-name: MORSE-256 Advanced 5000x250
+name: MORSE-256 Advanced 5000 questions, 25 variants, 250 rounds
 
 on:
   workflow_run:
@@ -89,7 +89,7 @@ jobs:
       - name: Validate core and advanced benchmark
         run: python -m unittest discover -s tests -v
 
-      - name: Run randomized 5000-question curriculum
+      - name: Run randomized 5,000-question curriculum for 250 rounds
         id: train
         env:
           SEED: ${{ inputs.seed || github.event.workflow_run.id || '256' }}
