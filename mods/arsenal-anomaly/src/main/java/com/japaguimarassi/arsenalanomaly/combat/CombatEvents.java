@@ -2,6 +2,7 @@ package com.japaguimarassi.arsenalanomaly.combat;
 
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -51,7 +52,7 @@ public final class CombatEvents {
             player.displayClientMessage(Component.translatable("message.arsenalanomaly.cursed_imbued", energy(player)), true);
         }
         target.hurt(player.damageSources().playerAttack(player), damage);
-        player.swing(event.getHand(), true);
+        player.swing(InteractionHand.MAIN_HAND, true);
     }
 
     @SubscribeEvent
