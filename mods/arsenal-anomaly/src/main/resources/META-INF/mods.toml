@@ -8,7 +8,7 @@ version="${file.jarVersion}"
 displayName="Arsenal Anomaly"
 authors="Japa"
 description='''
-A modular combat mod with firearms, body-region injuries, bleeding and broad mod compatibility.
+Standalone combat, firearms, anatomy and injury simulation. Optional Jujutsu Craft compatibility enables cursed-energy imbuement; JJK is not required.
 '''
 
 [[dependencies.arsenalanomaly]]

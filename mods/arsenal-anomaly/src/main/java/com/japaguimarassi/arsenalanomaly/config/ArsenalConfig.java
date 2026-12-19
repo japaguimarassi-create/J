@@ -16,6 +16,10 @@ public final class ArsenalConfig {
     public static final ForgeConfigSpec.BooleanValue SAFE_EXTRACTION_ENABLED;
     public static final ForgeConfigSpec.IntValue SAFE_EXTRACTION_DELAY_SECONDS;
     public static final ForgeConfigSpec.DoubleValue SAFE_EXTRACTION_BLOOD;
+    public static final ForgeConfigSpec.BooleanValue JJK_IMBUEMENT_ENABLED;
+    public static final ForgeConfigSpec.IntValue CURSED_ENERGY_CAPACITY;
+    public static final ForgeConfigSpec.IntValue CURSED_ENERGY_COST;
+    public static final ForgeConfigSpec.DoubleValue CURSED_DAMAGE_MULTIPLIER;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -69,6 +73,17 @@ public final class ArsenalConfig {
                 .comment("Blood reserve restored by bed recovery, from 1 to 100.")
                 .defineInRange("bedRecoveryBlood", 65.0, 1.0, 100.0);
 
+        builder.pop();
+
+        builder.push("jujutsuCraftCompatibility");
+        JJK_IMBUEMENT_ENABLED = builder.comment("Enable optional cursed-energy imbuement when Jujutsu Craft is detected.")
+                .define("imbuementEnabled", true);
+        CURSED_ENERGY_CAPACITY = builder.comment("Arsenal-owned fallback cursed-energy capacity; not a read of Jujutsu Craft private data.")
+                .defineInRange("fallbackEnergyCapacity", 100, 1, 10000);
+        CURSED_ENERGY_COST = builder.comment("Fallback energy spent by each imbued punch or firearm shot.")
+                .defineInRange("energyCostPerHit", 5, 1, 1000);
+        CURSED_DAMAGE_MULTIPLIER = builder.comment("Damage multiplier for a successful cursed-energy imbued hit.")
+                .defineInRange("imbuedDamageMultiplier", 1.75, 1.0, 10.0);
         builder.pop();
         SPEC = builder.build();
     }
