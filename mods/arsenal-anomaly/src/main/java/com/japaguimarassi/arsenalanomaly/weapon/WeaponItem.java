@@ -1,5 +1,7 @@
 package com.japaguimarassi.arsenalanomaly.weapon;
 
+import com.japaguimarassi.arsenalanomaly.combat.CombatEvents;
+import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import com.japaguimarassi.arsenalanomaly.injury.BodyRegion;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryEvents;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryRules;
@@ -212,7 +214,12 @@ public final class WeaponItem extends Item {
         );
         weapon.getOrCreateTag().putDouble(RECOIL_TAG,
                 Math.min(5.0, recoil + 0.25 + spec.spreadDegrees() * 0.04));
-        double pelletDamage = spec.damage() / spec.pellets();
+        double shotMultiplier = 1.0;
+        if (CombatEvents.imbuementAvailable() && CombatEvents.spendEnergy(player)) {
+            shotMultiplier = ArsenalConfig.CURSED_DAMAGE_MULTIPLIER.get();
+            player.displayClientMessage(Component.translatable("message.arsenalanomaly.cursed_imbued", CombatEvents.energy(player)), true);
+        }
+        double pelletDamage = (spec.damage() * shotMultiplier) / spec.pellets();
         Vec3 start = player.getEyePosition();
 
         for (int pellet = 0; pellet < spec.pellets(); pellet++) {
