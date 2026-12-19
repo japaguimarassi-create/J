@@ -5,6 +5,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -16,7 +18,7 @@ public final class ProfileRegistry {
     private static final Map<ResourceLocation, EntityProfile> DATAPACK_PROFILES = new ConcurrentHashMap<>();
     private static final List<EntityProfileProvider> PROVIDERS = new CopyOnWriteArrayList<>();
     private static final EntityProfile VANILLA_HUMANOID =
-            new EntityProfile("arsenalanomaly:vanilla_humanoid", true, true, 0.0);
+            new EntityProfile("arsenalanomaly:vanilla_humanoid", true, true, 0.0, false);
 
     private ProfileRegistry() {
     }
@@ -30,7 +32,7 @@ public final class ProfileRegistry {
         registerVanillaHumanoid("vindicator");
         registerVanillaHumanoid("evoker");
         registerVanillaHumanoid("illusioner");
-        EntityProfile arsenalHuman = new EntityProfile("arsenalanomaly:human_faction_npc", true, true, 0.0);
+        EntityProfile arsenalHuman = new EntityProfile("arsenalanomaly:human_faction_npc", true, true, 0.0, false);
         register(new ResourceLocation("arsenalanomaly", "bandit"), arsenalHuman);
         register(new ResourceLocation("arsenalanomaly", "police"), arsenalHuman);
     }
@@ -40,7 +42,9 @@ public final class ProfileRegistry {
     }
 
     public static void register(ResourceLocation entityTypeId, EntityProfile profile) {
-        PROFILES.put(entityTypeId, profile);
+        if (entityTypeId != null && profile != null) {
+            PROFILES.put(entityTypeId, profile);
+        }
     }
 
     public static void replaceDatapackProfiles(Map<ResourceLocation, EntityProfile> profiles) {
@@ -71,13 +75,37 @@ public final class ProfileRegistry {
         }
 
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
-        if (id == null) {
+        return id == null ? EntityProfile.unknown() : resolve(id);
+    }
+
+    public static EntityProfile resolve(ResourceLocation entityTypeId) {
+        if (entityTypeId == null) {
             return EntityProfile.unknown();
         }
-        EntityProfile datapackProfile = DATAPACK_PROFILES.get(id);
+        EntityProfile datapackProfile = DATAPACK_PROFILES.get(entityTypeId);
         if (datapackProfile != null) {
             return datapackProfile;
         }
-        return PROFILES.getOrDefault(id, EntityProfile.unknown());
+        return PROFILES.getOrDefault(entityTypeId, EntityProfile.unknown());
+    }
+
+    public static boolean isSorcerer(ResourceLocation entityTypeId) {
+        return entityTypeId != null && resolve(entityTypeId).sorcerer();
+    }
+
+    public static List<ResourceLocation> discoverSorcererEntityTypes() {
+        List<ResourceLocation> discovered = new ArrayList<>();
+        PROFILES.forEach((id, profile) -> {
+            if (profile.sorcerer()) {
+                discovered.add(id);
+            }
+        });
+        DATAPACK_PROFILES.forEach((id, profile) -> {
+            if (profile.sorcerer() && !discovered.contains(id)) {
+                discovered.add(id);
+            }
+        });
+        discovered.sort(Comparator.comparing(ResourceLocation::toString));
+        return List.copyOf(discovered);
     }
 }

@@ -2,6 +2,7 @@ package com.japaguimarassi.arsenalanomaly.vengeance;
 
 import com.japaguimarassi.arsenalanomaly.ArsenalAnomaly;
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
+import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -31,6 +32,10 @@ public final class VengeanceEvents {
         }
 
         ResourceLocation sourceId = ForgeRegistries.ENTITY_TYPES.getKey(source.getType());
+        if (sourceId == null || !ProfileRegistry.isSorcerer(sourceId)) {
+            return;
+        }
+
         VengeanceRule rule = VengeanceRegistry.get(sourceId);
         if (rule == null) {
             return;

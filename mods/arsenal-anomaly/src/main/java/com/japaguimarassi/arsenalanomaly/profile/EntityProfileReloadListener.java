@@ -41,8 +41,9 @@ public final class EntityProfileReloadListener extends SimpleJsonResourceReloadL
                         boolean humanoid = GsonHelper.getAsBoolean(json, "humanoidAnatomy", false);
                         boolean bleeding = GsonHelper.getAsBoolean(json, "supportsBleeding", false);
                         double resistance = GsonHelper.getAsDouble(json, "bleedingResistance", 0.0);
+                        boolean sorcerer = GsonHelper.getAsBoolean(json, "sorcerer", false);
 
-                        EntityProfile profile = new EntityProfile(profileId, humanoid, bleeding, resistance);
+                        EntityProfile profile = new EntityProfile(profileId, humanoid, bleeding, resistance, sorcerer);
                         if (loaded.put(entityId, profile) != null) {
                             ArsenalAnomaly.LOGGER.warn("Multiple datapack profiles target {}; the lexically later profile wins", entityId);
                         }
@@ -52,6 +53,10 @@ public final class EntityProfileReloadListener extends SimpleJsonResourceReloadL
                 });
 
         ProfileRegistry.replaceDatapackProfiles(loaded);
-        ArsenalAnomaly.LOGGER.info("Loaded {} Arsenal Anomaly entity profiles", loaded.size());
+        ArsenalAnomaly.LOGGER.info(
+                "Loaded {} Arsenal Anomaly entity profiles; discovered {} sorcerer entity types",
+                loaded.size(),
+                ProfileRegistry.discoverSorcererEntityTypes().size()
+        );
     }
 }

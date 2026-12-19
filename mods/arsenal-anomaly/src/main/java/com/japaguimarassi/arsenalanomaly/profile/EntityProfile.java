@@ -4,7 +4,8 @@ public record EntityProfile(
         String id,
         boolean humanoidAnatomy,
         boolean supportsBleeding,
-        double bleedingResistance
+        double bleedingResistance,
+        boolean sorcerer
 ) {
     public EntityProfile {
         if (id == null || id.isBlank()) {
@@ -17,6 +18,6 @@ public record EntityProfile(
     }
 
     public static EntityProfile unknown() {
-        return new EntityProfile("arsenalanomaly:unknown", false, false, 0.0);
+        return new EntityProfile("arsenalanomaly:unknown", false, false, 0.0, false);
     }
 }
