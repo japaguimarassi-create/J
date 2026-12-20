@@ -8,7 +8,6 @@ import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileReloadEvents;
 import com.japaguimarassi.arsenalanomaly.combat.CombatEvents;
 import com.japaguimarassi.arsenalanomaly.integration.jjk.JujutsuCraftProfileProvider;
-import com.japaguimarassi.arsenalanomaly.integration.jjk.JujutsuCraftProfileProvider;
 import com.japaguimarassi.arsenalanomaly.weapon.ModItems;
 import com.japaguimarassi.arsenalanomaly.vengeance.VengeanceEvents;
 import net.minecraftforge.common.MinecraftForge;
