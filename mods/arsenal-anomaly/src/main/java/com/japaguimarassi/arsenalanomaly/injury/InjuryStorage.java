@@ -24,12 +24,10 @@ public final class InjuryStorage {
             consciousness = ConsciousnessState.CONSCIOUS;
         }
 
-        return new InjurySnapshot(
-                data.getDouble("blood"),
-                data.getDouble("bleeding"),
-                data.getDouble("shock"),
-                consciousness
-        );
+        double blood = data.contains("blood", CompoundTag.TAG_DOUBLE) ? data.getDouble("blood") : 100.0;
+        double bleeding = data.contains("bleeding", CompoundTag.TAG_DOUBLE) ? data.getDouble("bleeding") : 0.0;
+        double shock = data.contains("shock", CompoundTag.TAG_DOUBLE) ? data.getDouble("shock") : 0.0;
+        return new InjurySnapshot(blood, bleeding, shock, consciousness);
     }
 
     public static void write(LivingEntity entity, InjurySnapshot snapshot) {

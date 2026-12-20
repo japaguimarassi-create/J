@@ -18,7 +18,7 @@ public final class InjuryRules {
             WoundSeverity severity,
             double bleedingResistance
     ) {
-        return applyWound(state, region, severity, bleedingResistance, 1.0, 60);
+        return applyWound(state, region, severity, bleedingResistance, 1.0, 60, 30.0, 0.75);
     }
 
     public static InjurySnapshot applyWound(
@@ -28,6 +28,22 @@ public final class InjuryRules {
             double bleedingResistance,
             double bleedingMultiplier,
             int criticalBleedOutSeconds
+    ) {
+        return applyWound(
+                state, region, severity, bleedingResistance, bleedingMultiplier,
+                criticalBleedOutSeconds, 30.0, 0.75
+        );
+    }
+
+    public static InjurySnapshot applyWound(
+            InjurySnapshot state,
+            BodyRegion region,
+            WoundSeverity severity,
+            double bleedingResistance,
+            double bleedingMultiplier,
+            int criticalBleedOutSeconds,
+            double bloodThreshold,
+            double shockThreshold
     ) {
         BodyRegion safeRegion = region == null ? BodyRegion.GENERIC : region;
         WoundSeverity safeSeverity = severity == null ? WoundSeverity.MINOR : severity;
@@ -48,9 +64,16 @@ public final class InjuryRules {
 
         double bleeding = state.bleedingPerSecond() + baseBleeding * bleedingScale;
         double shock = Math.min(1.0, state.shock() + safeSeverity.shockAdded() * regionMultiplier);
+        double safeBloodThreshold = Double.isFinite(bloodThreshold)
+                ? Math.max(0.0, Math.min(100.0, bloodThreshold))
+                : 30.0;
+        double safeShockThreshold = Double.isFinite(shockThreshold)
+                ? Math.max(0.0, Math.min(1.0, shockThreshold))
+                : 0.75;
         ConsciousnessState consciousness = state.consciousness();
 
-        if (state.blood() <= 30.0 || shock >= 0.75) {
+        if (state.blood() <= safeBloodThreshold
+                || (safeShockThreshold > 0.0 && shock >= safeShockThreshold)) {
             consciousness = ConsciousnessState.INCAPACITATED;
         }
 
@@ -83,7 +106,8 @@ public final class InjuryRules {
                 : 0.75;
         ConsciousnessState consciousness = state.consciousness();
 
-        if (blood <= safeBloodThreshold || shock >= safeShockThreshold) {
+        if (blood <= safeBloodThreshold
+                || (safeShockThreshold > 0.0 && shock >= safeShockThreshold)) {
             consciousness = ConsciousnessState.INCAPACITATED;
         }
 
@@ -118,9 +142,11 @@ public final class InjuryRules {
         double bleeding = state.bleedingPerSecond() * (1.0 - bleedFactor);
         double shock = Math.max(0.0, state.shock() - shockGain);
         ConsciousnessState consciousness = state.consciousness();
+        boolean bloodRecovered = blood >= bloodThreshold;
+        boolean shockRecovered = shockThreshold <= 0.0 || shock < shockThreshold;
         if (consciousness == ConsciousnessState.INCAPACITATED
-                && blood > bloodThreshold
-                && shock < shockThreshold) {
+                && bloodRecovered
+                && shockRecovered) {
             consciousness = ConsciousnessState.CONSCIOUS;
         }
         return new InjurySnapshot(blood, bleeding, shock, consciousness);
@@ -139,7 +165,7 @@ public final class InjuryRules {
     }
 
     public static BodyRegion resolveRegion(double normalizedHeight, boolean hasHumanoidAnatomy) {
-        return resolveRegion(normalizedHeight, -1.0, hasHumanoidAnatomy);
+        return resolveRegion(normalizedHeight, 0.0, hasHumanoidAnatomy);
     }
 
     public static BodyRegion resolveRegion(
@@ -174,8 +200,15 @@ public final class InjuryRules {
             return left ? BodyRegion.LEFT_HAND : BodyRegion.RIGHT_HAND;
         }
         if (height >= 0.34) return BodyRegion.PELVIS;
-        if (height >= 0.23) return left ? BodyRegion.LEFT_THIGH : BodyRegion.RIGHT_THIGH;
-        if (height >= 0.12) return left ? BodyRegion.LEFT_LEG : BodyRegion.RIGHT_LEG;
+        if (height >= 0.23) {
+            if (Math.abs(lateral) < 0.35) return BodyRegion.PELVIS;
+            return left ? BodyRegion.LEFT_THIGH : BodyRegion.RIGHT_THIGH;
+        }
+        if (height >= 0.12) {
+            if (Math.abs(lateral) < 0.35) return BodyRegion.GENERIC;
+            return left ? BodyRegion.LEFT_LEG : BodyRegion.RIGHT_LEG;
+        }
+        if (Math.abs(lateral) < 0.35) return BodyRegion.GENERIC;
         return left ? BodyRegion.LEFT_FOOT : BodyRegion.RIGHT_FOOT;
     }
 }

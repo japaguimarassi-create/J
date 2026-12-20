@@ -19,7 +19,10 @@ public record WeaponSpec(
         if (registryName == null || !registryName.matches("[a-z0-9_]+")) {
             throw new IllegalArgumentException("Invalid weapon registry name");
         }
-        if (magazineSize < 1 || damage <= 0.0 || range <= 0.0 || cooldownTicks < 1
+        if (magazineSize < 1 || magazineSize > 256
+                || !Double.isFinite(damage) || damage <= 0.0 || damage > 1000.0
+                || !Double.isFinite(range) || range <= 0.0 || range > 512.0
+                || cooldownTicks < 1 || cooldownTicks > 72000
                 || !Double.isFinite(spreadDegrees) || spreadDegrees < 0.0 || spreadDegrees > 15.0
                 || pellets < 1 || pellets > 16) {
             throw new IllegalArgumentException("Weapon values, spread and pellet count are outside supported bounds");

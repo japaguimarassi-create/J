@@ -29,18 +29,25 @@ public final class InjuryEvents {
     private static final String EXTRACTION_RETRY_TAG = "arsenalanomaly_extraction_retry";
 
     public static void withWeaponImpact(LivingEntity target, BodyRegion region, Runnable action) {
+        WeaponImpact previous = ACTIVE_IMPACT.get();
         ACTIVE_IMPACT.set(new WeaponImpact(target, region));
         try {
             action.run();
         } finally {
-            ACTIVE_IMPACT.remove();
+            if (previous == null) {
+                ACTIVE_IMPACT.remove();
+            } else {
+                ACTIVE_IMPACT.set(previous);
+            }
         }
     }
 
     @SubscribeEvent
     public void onLivingHurt(LivingHurtEvent event) {
         LivingEntity entity = event.getEntity();
-        if (entity.level().isClientSide || event.getAmount() <= 0.0F) {
+        if (entity.level().isClientSide
+                || !Float.isFinite(event.getAmount())
+                || event.getAmount() <= 0.0F) {
             return;
         }
 
@@ -61,7 +68,9 @@ public final class InjuryEvents {
                 severity,
                 profile.bleedingResistance(),
                 ArsenalConfig.BLEEDING_MULTIPLIER.get(),
-                ArsenalConfig.CRITICAL_BLEED_OUT_SECONDS.get()
+                ArsenalConfig.CRITICAL_BLEED_OUT_SECONDS.get(),
+                ArsenalConfig.INCAPACITATION_BLOOD_THRESHOLD.get(),
+                ArsenalConfig.SHOCK_THRESHOLD.get()
         );
         InjuryStorage.write(entity, updated);
         InjuryStorage.addWound(entity, region, severity);
