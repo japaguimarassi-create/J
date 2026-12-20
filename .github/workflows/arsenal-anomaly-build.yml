@@ -3,7 +3,7 @@ name: Arsenal Anomaly Build
 on:
   push:
     branches:
-      - mod/arsenal-anomaly-foundation
+      - 'mod/arsenal-anomaly-*'
     paths:
       - 'mods/arsenal-anomaly/**'
       - '.github/workflows/arsenal-anomaly-build.yml'
