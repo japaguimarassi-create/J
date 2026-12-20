@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="long2injector"
-version="${file.jarVersion}"
+version="${mod_version}"
 displayName="Long² Injector"
 authors="Japa"
 description='''128-bit numeric compatibility layer with bounded startup discovery and explicit runtime adapters.'''
