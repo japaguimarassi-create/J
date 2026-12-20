@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="long2injector"
+version="${file.jarVersion}"
+displayName="Long² Injector"
+authors="Japa"
+description='''128-bit numeric compatibility layer with bounded startup discovery and explicit runtime adapters.'''
+
+[[dependencies.long2injector]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.long2injector]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
