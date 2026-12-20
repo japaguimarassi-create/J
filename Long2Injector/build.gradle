@@ -1,0 +1,45 @@
+plugins {
+    id "eclipse"
+    id "idea"
+    id "net.minecraftforge.gradle" version "[6.0,6.2)"
+}
+group = "com.japa.long2"
+version = "1.1.1"
+base { archivesName = "long2injector" }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: "official", version: "1.20.1"
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file("run")
+            property "forge.logging.console.level", "info"
+            mods { long2injector { source sourceSets.main } }
+        }
+        client {}
+        server { args "--nogui" }
+    }
+}
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.minecraftforge.net/" }
+}
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.2.0"
+    compileOnly "org.ow2.asm:asm:9.5"
+    compileOnly "org.ow2.asm:asm-tree:9.5"
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 17
+}
+test { useJUnitPlatform() }
+processResources {
+    def props = [mod_id: "long2injector", mod_name: "Long² Injector",
+                 mod_version: version, mod_authors: "Japa",
+                 mod_description: "128-bit numeric compatibility layer and discovery scanner."]
+    inputs.properties props
+    filesMatching(["META-INF/mods.toml", "pack.mcmeta"]) { expand props }
+}
