@@ -1,13 +1,13 @@
 package com.japaguimarassi.arsenalanomaly.entity;
 
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
+import com.japaguimarassi.arsenalanomaly.effect.ModEffects;
 import com.japaguimarassi.arsenalanomaly.injury.ConsciousnessState;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryRules;
 import com.japaguimarassi.arsenalanomaly.injury.InjurySnapshot;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryStorage;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 
@@ -81,8 +81,8 @@ public final class PoliceAidGoal extends Goal {
         patient.heal(4.0F);
         if (treated.consciousness() == ConsciousnessState.CONSCIOUS
                 && current.consciousness() == ConsciousnessState.INCAPACITATED) {
-            patient.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-            patient.removeEffect(MobEffects.WEAKNESS);
+            patient.removeEffect(ModEffects.INCAPACITATED.get());
+            patient.removeEffect(ModEffects.LEG_INJURY.get());
         }
         patient.getPersistentData().putLong(AID_COOLDOWN_TAG, officer.level().getGameTime() + 200L);
         patient.displayClientMessage(Component.translatable("message.arsenalanomaly.police_aid"), true);

@@ -1,13 +1,13 @@
 package com.japaguimarassi.arsenalanomaly.injury;
 
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
+import com.japaguimarassi.arsenalanomaly.effect.ModEffects;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Monster;
@@ -161,7 +161,7 @@ public final class InjuryEvents {
                             InjuryStorage.woundLevel(entity, BodyRegion.RIGHT_THIGH))
             );
             entity.addEffect(new MobEffectInstance(
-                    MobEffects.MOVEMENT_SLOWDOWN, 30, legTrauma >= 6 ? 1 : 0, false, false, true
+                    ModEffects.LEG_INJURY.get(), 30, legTrauma >= 6 ? 1 : 0, false, false, true
             ));
         }
     }
@@ -205,8 +205,8 @@ public final class InjuryEvents {
 
         InjuryStorage.write(player, InjuryRules.recover(current, ArsenalConfig.SAFE_EXTRACTION_BLOOD.get()));
         InjuryStorage.clearWounds(player);
-        player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-        player.removeEffect(MobEffects.WEAKNESS);
+        player.removeEffect(ModEffects.INCAPACITATED.get());
+        player.removeEffect(ModEffects.LEG_INJURY.get());
         player.setHealth(Math.max(player.getHealth(), player.getMaxHealth() * 0.25F));
         player.setDeltaMovement(Vec3.ZERO);
         player.fallDistance = 0.0F;
@@ -261,8 +261,7 @@ public final class InjuryEvents {
     }
 
     private static void enforceDownedState(LivingEntity entity) {
-        entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 4, false, false, true));
-        entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 30, 4, false, false, true));
+        entity.addEffect(new MobEffectInstance(ModEffects.INCAPACITATED.get(), 30, 0, false, false, false));
         if (entity instanceof Player) {
             entity.setSprinting(false);
             entity.setDeltaMovement(entity.getDeltaMovement().x * 0.15, entity.getDeltaMovement().y,

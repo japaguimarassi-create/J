@@ -1,6 +1,7 @@
 package com.japaguimarassi.arsenalanomaly.injury;
 
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
+import com.japaguimarassi.arsenalanomaly.effect.ModEffects;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import net.minecraft.network.chat.Component;
@@ -111,8 +112,8 @@ public final class MedicalSupplyItem extends Item {
         }
         if (treated.consciousness() == ConsciousnessState.CONSCIOUS
                 && current.consciousness() == ConsciousnessState.INCAPACITATED) {
-            target.removeEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
-            target.removeEffect(net.minecraft.world.effect.MobEffects.WEAKNESS);
+            target.removeEffect(ModEffects.INCAPACITATED.get());
+            target.removeEffect(ModEffects.LEG_INJURY.get());
         }
         return true;
     }

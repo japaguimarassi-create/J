@@ -47,5 +47,7 @@
   "message.arsenalanomaly.bed_recovery": "You recovered enough to regain consciousness. Bleeding has been stabilized.",
   "tooltip.arsenalanomaly.fire_mode_auto": "Fire mode: FULL-AUTO (hold to fire)",
   "tooltip.arsenalanomaly.fire_mode_semi": "Fire mode: SEMI-AUTO",
-  "message.arsenalanomaly.cursed_imbued": "Cursed energy imbued. Remaining energy: %s"
+  "message.arsenalanomaly.cursed_imbued": "Cursed energy imbued. Remaining energy: %s",
+  "effect.arsenalanomaly.incapacitated": "Incapacitated",
+  "effect.arsenalanomaly.leg_injury": "Leg injury"
 }

@@ -1,12 +1,12 @@
 package com.japaguimarassi.arsenalanomaly.injury;
 
 import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
+import com.japaguimarassi.arsenalanomaly.effect.ModEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -64,7 +64,7 @@ public final class InjuryRecoveryEvents {
     }
 
     private static void clearDownedEffects(Player player) {
-        player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-        player.removeEffect(MobEffects.WEAKNESS);
+        player.removeEffect(ModEffects.INCAPACITATED.get());
+        player.removeEffect(ModEffects.LEG_INJURY.get());
     }
 }

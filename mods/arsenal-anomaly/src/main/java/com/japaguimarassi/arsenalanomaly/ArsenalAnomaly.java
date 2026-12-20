@@ -4,6 +4,7 @@ import com.japaguimarassi.arsenalanomaly.config.ArsenalConfig;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryEvents;
 import com.japaguimarassi.arsenalanomaly.injury.InjuryRecoveryEvents;
 import com.japaguimarassi.arsenalanomaly.entity.ModEntities;
+import com.japaguimarassi.arsenalanomaly.effect.ModEffects;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import com.japaguimarassi.arsenalanomaly.profile.ProfileReloadEvents;
 import com.japaguimarassi.arsenalanomaly.combat.CombatEvents;
@@ -28,6 +29,7 @@ public final class ArsenalAnomaly {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModItems.ITEMS.register(modBus);
         ModEntities.ENTITY_TYPES.register(modBus);
+        ModEffects.EFFECTS.register(modBus);
         modBus.addListener(ModEntities::registerAttributes);
         modBus.addListener(ModItems::addToCreativeTab);
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ArsenalConfig.SPEC);

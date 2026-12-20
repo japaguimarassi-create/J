@@ -47,5 +47,7 @@
   "message.arsenalanomaly.bed_recovery": "Você recuperou a consciência. O sangramento foi estabilizado.",
   "tooltip.arsenalanomaly.fire_mode_auto": "Modo de disparo: AUTOMÁTICO (segure para disparar)",
   "tooltip.arsenalanomaly.fire_mode_semi": "Modo de disparo: SEMIAUTOMÁTICO",
-  "message.arsenalanomaly.cursed_imbued": "Energia amaldiçoada imbuída. Energia restante: %s"
+  "message.arsenalanomaly.cursed_imbued": "Energia amaldiçoada imbuída. Energia restante: %s",
+  "effect.arsenalanomaly.incapacitated": "Incapacitado",
+  "effect.arsenalanomaly.leg_injury": "Lesão na perna"
 }
