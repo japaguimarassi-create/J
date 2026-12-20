@@ -9,6 +9,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Comparator;
 import java.util.HashMap;
@@ -35,6 +36,9 @@ public final class EntityProfileReloadListener extends SimpleJsonResourceReloadL
                         ResourceLocation entityId = ResourceLocation.tryParse(GsonHelper.getAsString(json, "entity"));
                         if (entityId == null) {
                             throw new IllegalArgumentException("Invalid entity resource location");
+                        }
+                        if (ForgeRegistries.ENTITY_TYPES.getValue(entityId) == null) {
+                            throw new IllegalArgumentException("Entity type is not registered: " + entityId);
                         }
 
                         String profileId = GsonHelper.getAsString(json, "profile", entry.getKey().toString());

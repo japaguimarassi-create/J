@@ -78,7 +78,7 @@ public final class WeaponItem extends Item {
                 || !spec.automatic() || player.getCooldowns().isOnCooldown(this)) {
             return;
         }
-        if (stack.getOrCreateTag().getInt(MAGAZINE_TAG) <= 0) {
+        if (loadedRounds(stack) <= 0) {
             player.sendSystemMessage(Component.translatable("message.arsenalanomaly.empty_magazine"));
             player.stopUsingItem();
             return;
@@ -89,7 +89,7 @@ public final class WeaponItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        int loaded = Math.max(0, Math.min(spec.magazineSize(), stack.getOrCreateTag().getInt(MAGAZINE_TAG)));
+        int loaded = loadedRounds(stack);
         tooltip.add(Component.translatable("tooltip.arsenalanomaly.magazine", loaded, spec.magazineSize()));
         tooltip.add(Component.translatable(spec.automatic()
                 ? "tooltip.arsenalanomaly.fire_mode_auto"
@@ -109,8 +109,27 @@ public final class WeaponItem extends Item {
         }
     }
 
+    private int loadedRounds(ItemStack weapon) {
+        if (!weapon.hasTag()) {
+            return 0;
+        }
+        int stored = weapon.getTag().getInt(MAGAZINE_TAG);
+        int safe = Math.max(0, Math.min(spec.magazineSize(), stored));
+        if (stored != safe) {
+            weapon.getTag().putInt(MAGAZINE_TAG, safe);
+        }
+        return safe;
+    }
+
+    private void setLoadedRounds(ItemStack weapon, int rounds) {
+        weapon.getOrCreateTag().putInt(
+                MAGAZINE_TAG,
+                Math.max(0, Math.min(spec.magazineSize(), rounds))
+        );
+    }
+
     private void reload(ItemStack weapon, Player player) {
-        int loaded = Math.max(0, Math.min(spec.magazineSize(), weapon.getOrCreateTag().getInt(MAGAZINE_TAG)));
+        int loaded = loadedRounds(weapon);
         int needed = spec.magazineSize() - loaded;
         if (needed <= 0) {
             player.sendSystemMessage(Component.translatable("message.arsenalanomaly.magazine_full"));
@@ -118,7 +137,7 @@ public final class WeaponItem extends Item {
         }
 
         if (player.getAbilities().instabuild) {
-            weapon.getOrCreateTag().putInt(MAGAZINE_TAG, spec.magazineSize());
+            setLoadedRounds(weapon, spec.magazineSize());
             player.sendSystemMessage(Component.translatable("message.arsenalanomaly.magazine_filled"));
             return;
         }
@@ -142,7 +161,7 @@ public final class WeaponItem extends Item {
             return;
         }
 
-        weapon.getOrCreateTag().putInt(MAGAZINE_TAG, loaded + added);
+        setLoadedRounds(weapon, loaded + added);
         player.sendSystemMessage(Component.translatable("message.arsenalanomaly.reloaded", loaded + added, spec.magazineSize()));
     }
 
@@ -180,13 +199,13 @@ public final class WeaponItem extends Item {
     }
 
     private void fire(ItemStack weapon, Player player, Level level) {
-        int loaded = weapon.getOrCreateTag().getInt(MAGAZINE_TAG);
+        int loaded = loadedRounds(weapon);
         if (loaded <= 0) {
             player.sendSystemMessage(Component.translatable("message.arsenalanomaly.empty_magazine"));
             return;
         }
 
-        weapon.getOrCreateTag().putInt(MAGAZINE_TAG, loaded - 1);
+        setLoadedRounds(weapon, loaded - 1);
         player.getCooldowns().addCooldown(this, spec.cooldownTicks());
         level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
                 SoundSource.PLAYERS, 0.8F, 0.75F + (float) (spec.damage() / 30.0));
@@ -273,7 +292,7 @@ public final class WeaponItem extends Item {
 
         EntityProfile profile = ProfileRegistry.resolve(target);
         double normalizedHeight = (impactPosition.y - target.getY()) / Math.max(target.getBbHeight(), 0.001);
-        Vec3 localRight = new Vec3(0.0, 1.0, 0.0).cross(target.getLookAngle());
+        Vec3 localRight = target.getLookAngle().cross(new Vec3(0.0, 1.0, 0.0));
         if (localRight.lengthSqr() < 0.0001) {
             localRight = new Vec3(1.0, 0.0, 0.0);
         } else {
