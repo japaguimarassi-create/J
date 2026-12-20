@@ -1,6 +1,7 @@
 package com.japaguimarassi.arsenalanomaly.effect;
 
 import com.japaguimarassi.arsenalanomaly.ArsenalAnomaly;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -9,10 +10,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class ModEffects {
-    public static final DeferredRegister<ArsenalStatusEffect> EFFECTS =
+    public static final DeferredRegister<MobEffect> EFFECTS =
             DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, ArsenalAnomaly.MOD_ID);
 
-    public static final RegistryObject<ArsenalStatusEffect> INCAPACITATED = EFFECTS.register(
+    public static final RegistryObject<MobEffect> INCAPACITATED = EFFECTS.register(
             "incapacitated",
             () -> new ArsenalStatusEffect(MobEffectCategory.HARMFUL, 0x6B2525)
                     .addAttributeModifier(
@@ -29,7 +30,7 @@ public final class ModEffects {
                     )
     );
 
-    public static final RegistryObject<ArsenalStatusEffect> LEG_INJURY = EFFECTS.register(
+    public static final RegistryObject<MobEffect> LEG_INJURY = EFFECTS.register(
             "leg_injury",
             () -> new ArsenalStatusEffect(MobEffectCategory.HARMFUL, 0x8A6B45)
                     .addAttributeModifier(
