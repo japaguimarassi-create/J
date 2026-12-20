@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="arsenalanomaly"
+version="${file.jarVersion}"
+displayName="Arsenal Anomaly"
+authors="Japa"
+description='''
+Standalone combat, firearms, anatomy and injury simulation. Optional Jujutsu Craft compatibility enables cursed-energy imbuement; JJK is not required.
+'''
+
+[[dependencies.arsenalanomaly]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.0,48)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.arsenalanomaly]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

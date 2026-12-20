@@ -1,0 +1,7 @@
+{
+  "entity": "minecraft:zombie",
+  "profile": "arsenalanomaly:undead_humanoid",
+  "humanoidAnatomy": true,
+  "supportsBleeding": false,
+  "bleedingResistance": 1.0
+}
