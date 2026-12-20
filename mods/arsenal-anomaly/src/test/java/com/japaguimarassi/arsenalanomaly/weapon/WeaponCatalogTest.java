@@ -42,6 +42,23 @@ public final class WeaponCatalogTest {
                 "Military rifles and the light machine gun must support automatic fire");
         require(!WeaponCatalog.byId(WeaponId.BOLT_SNIPER).automatic(),
                 "The bolt-action sniper rifle must remain manually fired");
+        rejectsInvalidSpec(Double.NaN, 10.0);
+        rejectsInvalidSpec(Double.POSITIVE_INFINITY, 10.0);
+        rejectsInvalidSpec(10.0, Double.POSITIVE_INFINITY);
+    }
+
+
+    private static void rejectsInvalidSpec(double damage, double range) {
+        boolean rejected = false;
+        try {
+            new WeaponSpec(
+                    WeaponId.GLOCK, "test_weapon", 12, damage, range,
+                    4, 1.0, 1, false, AmmoType.PISTOL
+            );
+        } catch (IllegalArgumentException expected) {
+            rejected = true;
+        }
+        require(rejected, "Weapon specs must reject NaN and infinite damage/range values");
     }
 
     private static void require(boolean condition, String message) {

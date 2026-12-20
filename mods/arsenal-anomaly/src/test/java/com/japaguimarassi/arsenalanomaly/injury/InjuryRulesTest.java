@@ -18,6 +18,10 @@ public final class InjuryRulesTest {
         configuredBloodThresholdWorksWithoutBleeding();
         medicalTreatmentReducesBleedingAndCanRestoreConsciousness();
         incompleteTreatmentDoesNotForceConsciousness();
+        configuredImpactThresholdsAreRespected();
+        zeroShockThresholdDisablesShockIncapacitation();
+        verticalOnlyMappingDoesNotInventAHitSide();
+        centeredLowerBodyHitsDoNotDefaultToTheRight();
     }
 
     private static void bloodNeverExceedsBounds() {
@@ -137,6 +141,38 @@ public final class InjuryRulesTest {
                 "Minor treatment must not wake a patient below recovery thresholds");
         require(treated.bleedingPerSecond() > 0.0,
                 "A bandage must reduce but not necessarily eliminate severe bleeding");
+    }
+
+
+    private static void configuredImpactThresholdsAreRespected() {
+        InjurySnapshot injured = new InjurySnapshot(45.0, 0.0, 0.0, ConsciousnessState.CONSCIOUS);
+        InjurySnapshot updated = InjuryRules.applyWound(
+                injured, BodyRegion.GENERIC, WoundSeverity.MINOR,
+                0.0, 1.0, 60, 50.0, 1.0
+        );
+        require(updated.consciousness() == ConsciousnessState.INCAPACITATED,
+                "Impact-time incapacitation must use the configured blood threshold");
+    }
+
+    private static void zeroShockThresholdDisablesShockIncapacitation() {
+        InjurySnapshot healthy = new InjurySnapshot(100.0, 0.0, 0.0, ConsciousnessState.CONSCIOUS);
+        InjurySnapshot updated = InjuryRules.tick(healthy, 1.0, 30.0, 0.0);
+        require(updated.consciousness() == ConsciousnessState.CONSCIOUS,
+                "A zero shock threshold must disable shock-based incapacitation");
+    }
+
+    private static void verticalOnlyMappingDoesNotInventAHitSide() {
+        require(InjuryRules.resolveRegion(0.75, true) == BodyRegion.CHEST,
+                "A vertical-only upper-body impact must not be labeled as a left-arm hit");
+        require(InjuryRules.resolveRegion(0.18, true) == BodyRegion.GENERIC,
+                "A vertical-only lower-leg impact must not invent a side");
+    }
+
+    private static void centeredLowerBodyHitsDoNotDefaultToTheRight() {
+        require(InjuryRules.resolveRegion(0.18, 0.0, true) == BodyRegion.GENERIC,
+                "A centered lower-leg impact must remain generic instead of becoming a right-leg wound");
+        require(InjuryRules.resolveRegion(0.28, 0.0, true) == BodyRegion.PELVIS,
+                "A centered thigh-height impact must map to the pelvis, not an arbitrary thigh");
     }
 
     private static void require(boolean condition, String message) {
