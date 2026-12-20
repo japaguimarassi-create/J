@@ -42,10 +42,11 @@ public final class Long2Client {
             if (event.getScreen() instanceof PauseScreen screen) {
                 int x = screen.width / 2 - 100;
                 int y = screen.height - 30;
-                screen.addRenderableWidget(Button.builder(
+                Button button = Button.builder(
                         net.minecraft.network.chat.Component.literal("Long² Injector"),
-                        button -> Minecraft.getInstance().setScreen(new Long2ConfigScreen()))
-                        .bounds(x, y, 200, 20).build());
+                        ignored -> Minecraft.getInstance().setScreen(new Long2ConfigScreen()))
+                        .bounds(x, y, 200, 20).build();
+                event.addListener(button);
             }
         }
     }
