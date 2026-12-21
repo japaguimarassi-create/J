@@ -193,7 +193,7 @@ public final class VowHudScreen extends Screen {
 
         renderSavedVows(graphics, left, top, profile);
         graphics.drawString(font, ClientHudState.status(), left + 18, top + 356, 0xFFFFFFFF);
-        graphics.drawString(font, "V opens/closes this panel  •  ESC closes", left + 18, top + 374, MUTED);
+        graphics.drawString(font, "G opens the central HUD  •  ESC closes this panel", left + 18, top + 374, MUTED);
 
         super.render(graphics, mouseX, mouseY, partialTick);
     }
