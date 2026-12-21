@@ -1,4 +1,14 @@
 {
   "key.categories.calamity": "Cursed Legacy",
-  "key.calamity.open_hud": "Abrir HUD central"
+  "key.calamity.open_hud": "Abrir HUD central",
+  "itemGroup.calamity": "Arsenal Cursed Legacy",
+  "item.calamity.katana": "Katana",
+  "item.calamity.tanto": "Tanto",
+  "item.calamity.scepter": "Cetro Amaldiçoado",
+  "item.calamity.glaive_staff": "Bastão Glaive",
+  "item.calamity.glock": "Glock",
+  "item.calamity.bow": "Arco",
+  "item.calamity.inverted_spear_of_heaven": "Lança Invertida do Céu",
+  "item.calamity.dual_pistols": "Pistolas Duplas",
+  "item.calamity.mei_meis_axe": "Machado da Mei Mei"
 }
