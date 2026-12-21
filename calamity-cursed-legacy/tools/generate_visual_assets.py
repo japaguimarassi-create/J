@@ -234,66 +234,301 @@ def make_icon(index):
     d = ImageDraw.Draw(image)
     group = min(7, index // 8)
     accent = ACCENTS[group]
-    deep = blend(accent, (8, 13, 25), 0.72)
-    d.ellipse((2, 2, 29, 29), fill=rgba((13, 21, 35)), outline=rgba(blend(accent, (48, 66, 91), 0.35)), width=1)
-    d.ellipse((5, 5, 26, 26), outline=rgba(accent, 150), width=1)
-    kind = index % 12
+    pale = (235, 244, 255)
+    dark = blend(accent, (8, 13, 25), 0.72)
+    d.ellipse((1, 1, 30, 30), fill=(9, 16, 28, 245),
+              outline=rgba(blend(accent, (48, 66, 91), 0.35)), width=1)
+    d.ellipse((4, 4, 27, 27), outline=rgba(accent, 135), width=1)
 
-    if kind == 0:  # diamond
-        d.polygon([(16, 7), (24, 16), (16, 25), (8, 16)], fill=rgba(accent), outline=rgba((224, 239, 255)))
-        d.line((16, 9, 16, 23), fill=rgba((255, 255, 255), 175), width=1)
-    elif kind == 1:  # flame
-        d.polygon([(16, 5), (21, 13), (25, 17), (22, 25), (16, 28), (9, 24), (7, 18),
-                   (12, 14), (13, 9), (16, 14)], fill=rgba(accent))
-        d.polygon([(16, 15), (20, 20), (16, 25), (12, 21)], fill=rgba((244, 229, 174)))
-    elif kind == 2:  # shield
-        d.polygon([(8, 8), (16, 5), (24, 8), (23, 19), (16, 27), (9, 19)],
-                  fill=rgba(accent), outline=rgba((230, 241, 255)))
-        d.line((16, 9, 16, 23), fill=rgba(deep), width=2)
-    elif kind == 3:  # eye
-        d.polygon([(5, 16), (10, 10), (16, 8), (22, 10), (27, 16),
-                   (22, 22), (16, 24), (10, 22)], fill=rgba(accent))
-        d.ellipse((12, 12, 20, 20), fill=rgba((12, 22, 35)))
-        d.ellipse((14, 14, 18, 18), fill=rgba((236, 245, 255)))
-    elif kind == 4:  # starburst
-        points = []
-        for n in range(16):
-            radius = 11 if n % 2 == 0 else 5
-            angle = -math.pi / 2 + n * math.pi / 8
-            points.append((16 + math.cos(angle) * radius, 16 + math.sin(angle) * radius))
-        d.polygon(points, fill=rgba(accent), outline=rgba((236, 242, 255)))
-    elif kind == 5:  # blade
-        d.polygon([(17, 5), (22, 11), (14, 22), (11, 27), (10, 20)],
-                  fill=rgba((221, 233, 246)), outline=rgba(accent))
-        d.line((8, 21, 17, 15), fill=rgba(accent), width=2)
-    elif kind == 6:  # skull mark
-        d.ellipse((9, 7, 23, 22), fill=rgba(accent))
-        d.rectangle((12, 18, 20, 25), fill=rgba(accent))
-        d.ellipse((11, 13, 14, 16), fill=rgba((14, 21, 34)))
-        d.ellipse((18, 13, 21, 16), fill=rgba((14, 21, 34)))
-        d.line((14, 22, 14, 25), fill=rgba((14, 21, 34)), width=1)
-        d.line((18, 22, 18, 25), fill=rgba((14, 21, 34)), width=1)
-    elif kind == 7:  # lightning
-        d.polygon([(18, 4), (8, 18), (15, 18), (12, 28), (25, 12), (18, 12)],
-                  fill=rgba(accent), outline=rgba((245, 248, 255)))
-    elif kind == 8:  # heart / core
-        d.polygon([(16, 26), (6, 16), (7, 10), (12, 8), (16, 12),
-                   (20, 8), (25, 10), (26, 16)], fill=rgba(accent))
-        d.line((11, 11, 16, 16, 21, 11), fill=rgba((255, 238, 244), 180), width=1)
-    elif kind == 9:  # orbit / domain
-        d.ellipse((7, 7, 25, 25), outline=rgba(accent), width=3)
-        d.ellipse((12, 12, 20, 20), fill=rgba((236, 245, 255)))
-        d.line((5, 25, 27, 7), fill=rgba(accent), width=1)
-    elif kind == 10:  # claw
-        for x in (8, 14, 20):
-            d.line((x, 25, x + 3, 11, x + 6, 7), fill=rgba(accent), width=3)
-        d.line((8, 25, 23, 27), fill=rgba((222, 236, 250)), width=2)
-    else:  # wave / barrier
-        d.arc((6, 7, 26, 25), 190, 350, fill=rgba(accent), width=3)
-        d.arc((9, 11, 23, 29), 190, 350, fill=rgba((222, 238, 250)), width=2)
-        d.line((6, 18, 26, 18), fill=rgba(accent), width=1)
+    # 0-9: Clan emblems, each with a distinct silhouette.
+    if index == 0:  # No Lineage — unbroken empty ring.
+        d.ellipse((8, 8, 24, 24), outline=rgba(pale), width=3)
+        d.ellipse((14, 14, 18, 18), fill=rgba(accent))
+    elif index == 1:  # Fujiwara — three ancestral figures.
+        for x, y in ((7, 8), (13, 5), (19, 8)):
+            d.ellipse((x, y, x + 6, y + 6), fill=rgba(accent))
+            d.rounded_rectangle((x - 1, y + 7, x + 7, y + 21), radius=2, fill=rgba(pale))
+    elif index == 2:  # Sugawara — four-leaf crest.
+        for x, y in ((13, 5), (5, 13), (19, 13), (13, 20)):
+            d.ellipse((x, y, x + 8, y + 8), fill=rgba(accent))
+        d.line((16, 17, 16, 27), fill=rgba(pale), width=2)
+    elif index == 3:  # Okkotsu — crowned ring.
+        d.ellipse((8, 13, 24, 28), outline=rgba(pale), width=2)
+        d.polygon([(6, 14), (8, 6), (13, 12), (16, 5), (20, 12), (25, 6), (27, 15)],
+                  fill=rgba(accent), outline=rgba(pale))
+    elif index == 4:  # Itadori — clenched fist.
+        d.rounded_rectangle((7, 14, 25, 25), radius=4, fill=rgba(accent))
+        for x in (7, 12, 17, 22):
+            d.rounded_rectangle((x, 7, x + 5, 17), radius=2, fill=rgba(pale))
+        d.polygon([(7, 18), (3, 16), (3, 22), (10, 25)], fill=rgba(accent))
+    elif index == 5:  # Kugisaki — hammer and nail.
+        d.line((9, 25, 21, 10), fill=rgba(pale), width=3)
+        d.polygon([(17, 5), (26, 8), (23, 15), (15, 12)], fill=rgba(accent))
+        d.line((6, 8, 12, 14), fill=rgba(pale), width=2)
+    elif index == 6:  # Fushiguro — wolf mask.
+        d.polygon([(16, 4), (8, 10), (5, 21), (13, 28), (19, 28), (27, 20), (24, 10)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.polygon([(8, 10), (5, 3), (15, 9)], fill=rgba(pale))
+        d.polygon([(24, 10), (27, 3), (17, 9)], fill=rgba(pale))
+        d.ellipse((10, 16, 14, 20), fill=rgba(dark))
+        d.ellipse((18, 16, 22, 20), fill=rgba(dark))
+        d.polygon([(13, 22), (19, 22), (16, 26)], fill=rgba(pale))
+    elif index == 7:  # Gojo — infinity.
+        d.ellipse((3, 10, 19, 23), outline=rgba(pale), width=3)
+        d.ellipse((13, 10, 29, 23), outline=rgba(accent), width=3)
+        d.line((13, 15, 19, 18), fill=rgba(pale), width=1)
+    elif index == 8:  # Zenin — fox mask.
+        d.polygon([(16, 4), (8, 10), (6, 21), (16, 28), (26, 21), (24, 10)],
+                  fill=rgba(pale), outline=rgba(accent))
+        d.polygon([(8, 10), (5, 3), (14, 9)], fill=rgba(accent))
+        d.polygon([(24, 10), (27, 3), (18, 9)], fill=rgba(accent))
+        d.ellipse((10, 16, 14, 20), fill=rgba(dark))
+        d.ellipse((18, 16, 22, 20), fill=rgba(dark))
+        d.line((16, 19, 16, 25), fill=rgba(accent), width=2)
+    elif index == 9:  # Kamo — blood drop.
+        d.polygon([(16, 4), (8, 16), (9, 23), (16, 28), (23, 23), (24, 16)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.ellipse((12, 17, 16, 22), fill=rgba(pale, 160))
 
-    d.point((8, 8), fill=rgba((255, 255, 255), 150))
+    # 10-13: Starting paths.
+    elif index == 10:  # Sorcerer — raised hand.
+        d.rounded_rectangle((12, 17, 21, 28), radius=2, fill=rgba(accent))
+        for x, top in ((7, 8), (12, 4), (17, 6), (22, 10)):
+            d.rounded_rectangle((x, top, x + 4, 20), radius=2, fill=rgba(pale))
+        d.arc((5, 15, 27, 30), 180, 350, fill=rgba(accent), width=2)
+    elif index == 11:  # Barely any CE — dagger and two sparks.
+        d.polygon([(17, 4), (22, 16), (15, 24), (12, 16)], fill=rgba(pale))
+        d.line((13, 18, 8, 27), fill=rgba(accent), width=2)
+        d.ellipse((4, 7, 8, 11), fill=rgba(accent))
+        d.ellipse((24, 21, 28, 25), fill=rgba(pale))
+    elif index == 12:  # Overwhelming CE — radiant core.
+        d.ellipse((10, 10, 22, 22), fill=rgba(accent), outline=rgba(pale), width=2)
+        for x1, y1, x2, y2 in ((16, 3, 16, 8), (16, 24, 16, 29), (3, 16, 8, 16),
+                              (24, 16, 29, 16), (6, 6, 10, 10), (22, 22, 26, 26)):
+            d.line((x1, y1, x2, y2), fill=rgba(pale), width=2)
+    elif index == 13:  # No CE — fractured blade.
+        d.line((8, 25, 23, 8), fill=rgba(pale), width=3)
+        d.line((13, 19, 18, 24), fill=rgba(accent), width=3)
+        d.line((20, 10, 25, 5), fill=rgba(pale), width=2)
+
+    # 14-21: Individually named flaws.
+    elif index == 14:  # Ravenous — teeth and jaws.
+        d.arc((5, 5, 27, 27), 10, 170, fill=rgba(pale), width=3)
+        d.arc((5, 5, 27, 27), 190, 350, fill=rgba(accent), width=3)
+        for x in (9, 15, 21):
+            d.polygon([(x, 12), (x + 3, 12), (x + 2, 18)], fill=rgba(pale))
+    elif index == 15:  # Slow Learner — open book.
+        d.polygon([(5, 8), (15, 10), (15, 26), (5, 23)], fill=rgba(accent), outline=rgba(pale))
+        d.polygon([(17, 10), (27, 8), (27, 23), (17, 26)], fill=rgba(accent), outline=rgba(pale))
+        d.line((16, 10, 16, 27), fill=rgba(pale), width=2)
+        d.line((7, 14, 13, 15), fill=rgba(pale), width=1)
+        d.line((19, 15, 25, 14), fill=rgba(pale), width=1)
+    elif index == 16:  # Short Winded — hourglass.
+        d.polygon([(7, 5), (25, 5), (17, 15), (25, 27), (7, 27), (15, 15)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((8, 7, 24, 7), fill=rgba(pale), width=2)
+        d.line((8, 25, 24, 25), fill=rgba(pale), width=2)
+    elif index == 17:  # Frail — cracked heart.
+        d.polygon([(16, 27), (5, 16), (7, 9), (13, 8), (16, 12),
+                   (20, 8), (26, 10), (27, 17)], fill=rgba(accent))
+        d.line((18, 10, 14, 17, 19, 20, 14, 26), fill=rgba(pale), width=2)
+    elif index == 18:  # Sluggish — snail.
+        d.ellipse((8, 12, 24, 27), outline=rgba(pale), width=2)
+        d.ellipse((12, 16, 21, 25), outline=rgba(accent), width=2)
+        d.line((5, 26, 26, 26), fill=rgba(pale), width=2)
+        d.line((21, 17, 24, 9), fill=rgba(accent), width=2)
+        d.ellipse((22, 7, 26, 11), fill=rgba(pale))
+    elif index == 19:  # Shallow Well — dry well.
+        d.ellipse((7, 8, 25, 16), outline=rgba(pale), width=2)
+        d.line((7, 12, 7, 26), fill=rgba(pale), width=2)
+        d.line((25, 12, 25, 26), fill=rgba(pale), width=2)
+        d.line((7, 26, 25, 26), fill=rgba(accent), width=3)
+        d.line((12, 21, 21, 21), fill=rgba(accent), width=2)
+    elif index == 20:  # Glass Jaw — fractured jaw.
+        d.polygon([(6, 8), (26, 8), (24, 19), (19, 27), (10, 23)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((16, 15, 20, 19, 15, 24), fill=rgba(pale), width=2)
+        d.line((10, 21, 24, 21), fill=rgba(pale), width=1)
+    elif index == 21:  # Sparkless — extinguished spark.
+        d.polygon([(16, 4), (19, 13), (26, 8), (22, 18), (28, 19),
+                   (18, 26), (14, 19), (7, 23), (11, 14)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((7, 7, 25, 26), fill=rgba(dark), width=3)
+
+    # 22-29: Traits and perks.
+    elif index == 22:  # Six Eyes.
+        d.ellipse((4, 10, 28, 23), outline=rgba(pale), width=2)
+        for x in (8, 15, 22):
+            d.ellipse((x, 13, x + 5, 20), fill=rgba(accent))
+            d.point((x + 2, 16), fill=rgba(pale))
+        d.arc((8, 4, 24, 28), 200, 340, fill=rgba(accent), width=1)
+    elif index == 23:  # Sukuna's Vessel — marked face.
+        d.polygon([(8, 7), (24, 7), (27, 16), (23, 26), (16, 29), (9, 24), (5, 15)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((9, 14, 14, 16), fill=rgba(dark), width=2)
+        d.line((18, 16, 24, 14), fill=rgba(dark), width=2)
+        d.line((12, 22, 20, 22), fill=rgba(pale), width=2)
+        d.line((16, 18, 16, 25), fill=rgba(dark), width=1)
+    elif index == 24:  # Chosen by the Sparks.
+        d.polygon([(16, 4), (19, 12), (27, 8), (23, 16), (28, 23),
+                   (18, 22), (15, 29), (12, 21), (4, 19), (12, 14), (9, 7)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.ellipse((14, 13, 19, 18), fill=rgba(pale))
+    elif index == 25:  # Unmatched Prodigy — crowned star.
+        d.polygon([(16, 7), (19, 14), (27, 14), (21, 19), (23, 27),
+                   (16, 22), (9, 27), (11, 19), (5, 14), (13, 14)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((8, 8, 12, 13, 16, 6, 21, 13, 25, 8), fill=rgba(pale), width=2)
+    elif index == 26:  # Soul Perception — eye within an orbit.
+        d.polygon([(4, 16), (10, 9), (22, 9), (28, 16), (22, 23), (10, 23)],
+                  outline=rgba(pale), fill=rgba(accent))
+        d.ellipse((12, 11, 21, 21), fill=rgba(dark), outline=rgba(pale))
+        d.ellipse((15, 14, 18, 18), fill=rgba(pale))
+    elif index == 27:  # Iron Body — torso armor.
+        d.polygon([(8, 7), (14, 10), (18, 8), (24, 11), (27, 17),
+                   (22, 25), (16, 29), (10, 25), (5, 17)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((16, 11, 16, 25), fill=rgba(pale), width=2)
+        d.line((9, 17, 23, 17), fill=rgba(dark), width=2)
+    elif index == 28:  # Tireless — endless loop with motion marks.
+        d.ellipse((4, 10, 18, 23), outline=rgba(pale), width=3)
+        d.ellipse((14, 10, 28, 23), outline=rgba(accent), width=3)
+        d.line((16, 3, 24, 3), fill=rgba(pale), width=2)
+        d.polygon([(24, 1), (28, 3), (24, 5)], fill=rgba(accent))
+    elif index == 29:  # Last Stand — damaged shield.
+        d.polygon([(16, 5), (26, 9), (25, 20), (16, 28), (7, 20), (6, 9)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((16, 8, 12, 15, 19, 18, 14, 24), fill=rgba(pale), width=2)
+
+    # 30-37: Keystones.
+    elif index == 30:  # Black Flash Adept.
+        d.polygon([(20, 3), (7, 17), (14, 17), (10, 28), (26, 12), (19, 12)],
+                  fill=rgba((235, 222, 255)), outline=rgba(accent))
+        d.ellipse((4, 4, 28, 28), outline=rgba(accent), width=1)
+    elif index == 31:  # Haemorrhage.
+        d.polygon([(16, 4), (8, 17), (9, 23), (16, 29), (23, 23), (24, 17)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((16, 13, 16, 25), fill=rgba(pale), width=2)
+    elif index == 32:  # Sky Juggler — wings.
+        d.polygon([(16, 15), (4, 7), (7, 18), (3, 26), (16, 21),
+                   (29, 26), (25, 18), (28, 7)], fill=rgba(accent), outline=rgba(pale))
+        d.line((16, 12, 16, 28), fill=rgba(pale), width=2)
+    elif index == 33:  # Glass Cannon — crystal over a fracture.
+        d.polygon([(16, 4), (24, 13), (21, 25), (11, 25), (8, 13)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((16, 7, 14, 16, 19, 20, 14, 25), fill=rgba(pale), width=2)
+    elif index == 34:  # Riposte — crossed blades.
+        d.line((6, 25, 25, 6), fill=rgba(pale), width=3)
+        d.line((7, 7, 25, 25), fill=rgba(accent), width=3)
+        d.line((3, 21, 10, 28), fill=rgba(pale), width=2)
+        d.line((21, 3, 28, 10), fill=rgba(accent), width=2)
+    elif index == 35:  # Afterimage — overlapping silhouettes.
+        d.ellipse((5, 6, 18, 19), outline=rgba(pale), width=2)
+        d.ellipse((15, 13, 28, 26), outline=rgba(accent), width=2)
+        d.arc((2, 15, 22, 30), 185, 345, fill=rgba(pale), width=2)
+        d.arc((12, 22, 30, 31), 185, 345, fill=rgba(accent), width=2)
+    elif index == 36:  # Pack Leader — wolf paw and pack.
+        d.ellipse((10, 15, 23, 27), fill=rgba(accent), outline=rgba(pale))
+        for x, y in ((6, 8), (12, 4), (19, 6), (24, 11)):
+            d.ellipse((x, y, x + 6, y + 7), fill=rgba(pale))
+        d.line((6, 27, 26, 27), fill=rgba(accent), width=2)
+    elif index == 37:  # Gravity Well — orbital rings.
+        d.ellipse((4, 8, 28, 23), outline=rgba(accent), width=2)
+        d.ellipse((8, 4, 24, 28), outline=rgba(pale), width=1)
+        d.ellipse((13, 13, 19, 19), fill=rgba(accent))
+        d.point((16, 16), fill=rgba(pale))
+
+    # 38-58: Skill-tree nodes.
+    elif index == 38:  # Start node.
+        d.ellipse((7, 7, 25, 25), outline=rgba(pale), width=2)
+        d.ellipse((12, 12, 20, 20), fill=rgba(accent))
+        d.line((16, 2, 16, 6), fill=rgba(pale), width=2)
+    elif index == 39:  # Predator's Stride.
+        d.ellipse((8, 5, 15, 16), fill=rgba(accent))
+        d.ellipse((18, 16, 25, 27), fill=rgba(pale))
+        d.line((8, 21, 13, 26), fill=rgba(accent), width=2)
+    elif index == 40:  # Tool Master.
+        d.line((6, 25, 21, 8), fill=rgba(pale), width=3)
+        d.polygon([(18, 5), (26, 7), (24, 15), (16, 13)], fill=rgba(accent))
+        d.line((6, 9, 13, 16), fill=rgba(accent), width=3)
+    elif index == 41:  # Nothing to Read — eye crossed out.
+        d.ellipse((5, 10, 27, 23), outline=rgba(pale), width=2)
+        d.ellipse((13, 13, 20, 20), fill=rgba(accent))
+        d.line((6, 26, 26, 5), fill=rgba(accent), width=3)
+    elif index == 42:  # Thick Hide.
+        d.polygon([(16, 4), (25, 8), (24, 20), (16, 28), (8, 20), (7, 8)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((9, 14, 23, 14), fill=rgba(pale), width=2)
+        d.line((16, 8, 16, 24), fill=rgba(dark), width=2)
+    elif index == 43:  # Flesh Mends.
+        d.polygon([(16, 26), (5, 16), (7, 9), (12, 8), (16, 12),
+                   (20, 8), (25, 10), (27, 17)], fill=rgba(accent))
+        d.rectangle((14, 12, 18, 23), fill=rgba(pale))
+        d.rectangle((10, 16, 22, 20), fill=rgba(pale))
+    elif index == 44:  # Barrier Breaker.
+        d.arc((5, 5, 27, 27), 30, 300, fill=rgba(pale), width=3)
+        d.line((17, 4, 13, 14, 19, 17, 12, 28), fill=rgba(accent), width=3)
+    elif index == 45:  # Sorcerer Killer.
+        d.line((5, 25, 24, 6), fill=rgba(pale), width=3)
+        d.line((7, 7, 25, 25), fill=rgba(accent), width=3)
+        d.ellipse((12, 12, 19, 19), outline=rgba(pale), width=1)
+    elif index == 46:  # Walk Out — open doorway.
+        d.rectangle((7, 5, 23, 28), outline=rgba(pale), width=2)
+        d.line((18, 5, 26, 10, 26, 26), fill=rgba(accent), width=2)
+        d.ellipse((17, 16, 19, 18), fill=rgba(pale))
+    elif index == 47:  # Barrier Crash.
+        d.ellipse((5, 5, 27, 27), outline=rgba(pale), width=2)
+        d.line((16, 3, 12, 13, 18, 17, 10, 28), fill=rgba(accent), width=3)
+    elif index == 48:  # Null Body.
+        d.ellipse((10, 5, 22, 17), outline=rgba(pale), width=2)
+        d.arc((6, 14, 26, 30), 180, 360, fill=rgba(accent), width=2)
+        d.line((6, 22, 26, 22), fill=rgba(pale), width=1)
+    elif index == 49:  # Rush.
+        for y in (8, 15, 22):
+            d.line((4, y, 19, y), fill=rgba(pale), width=2)
+            d.polygon([(27, y), (18, y - 4), (18, y + 4)], fill=rgba(accent))
+    elif index == 50:  # Hook Shot.
+        d.line((9, 5, 9, 20), fill=rgba(pale), width=3)
+        d.arc((9, 12, 28, 30), 5, 190, fill=rgba(accent), width=3)
+        d.polygon([(23, 21), (29, 22), (26, 28)], fill=rgba(pale))
+    elif index == 51:  # Upkick.
+        d.polygon([(16, 4), (26, 16), (20, 16), (20, 27), (12, 27), (12, 16), (6, 16)],
+                  fill=rgba(accent), outline=rgba(pale))
+        d.line((16, 20, 16, 29), fill=rgba(pale), width=2)
+    elif index == 52:  # Triple Kick.
+        for x in (8, 15, 22):
+            d.line((x, 26, x, 9), fill=rgba(accent), width=2)
+            d.polygon([(x, 4), (x - 4, 11), (x + 4, 11)], fill=rgba(pale))
+    elif index == 53:  # Axe Kick.
+        d.line((12, 27, 19, 10), fill=rgba(pale), width=3)
+        d.polygon([(15, 8), (20, 3), (28, 8), (23, 16)], fill=rgba(accent), outline=rgba(pale))
+    elif index == 54:  # Bullet Barrage.
+        for y in (8, 15, 22):
+            d.line((4, y, 22, y), fill=rgba(pale), width=2)
+            d.polygon([(28, y), (21, y - 4), (21, y + 4)], fill=rgba(accent))
+    elif index == 55:  # Divergent Fist.
+        d.rounded_rectangle((9, 14, 24, 27), radius=4, fill=rgba(accent), outline=rgba(pale))
+        for x in (8, 13, 18):
+            d.rounded_rectangle((x, 6, x + 5, 17), radius=2, fill=rgba(pale))
+        d.line((4, 20, 7, 16), fill=rgba(accent), width=2)
+    elif index == 56:  # Flurry.
+        for offset in (0, 6, 12):
+            d.arc((3 + offset, 4, 24 + offset, 25), 200, 345, fill=rgba(pale if offset == 6 else accent), width=2)
+        d.line((4, 26, 27, 26), fill=rgba(accent), width=1)
+    elif index == 57:  # Drop Kick.
+        d.ellipse((7, 5, 13, 11), fill=rgba(pale))
+        d.line((12, 11, 19, 19, 27, 22), fill=rgba(accent), width=3)
+        d.line((18, 18, 10, 26), fill=rgba(pale), width=3)
+        d.line((23, 22, 28, 17), fill=rgba(accent), width=2)
+    else:  # Clean Read — precise crosshair.
+        d.ellipse((7, 7, 25, 25), outline=rgba(pale), width=2)
+        d.ellipse((13, 13, 19, 19), outline=rgba(accent), width=2)
+        d.line((16, 2, 16, 9), fill=rgba(accent), width=2)
+        d.line((16, 23, 16, 30), fill=rgba(accent), width=2)
+        d.line((2, 16, 9, 16), fill=rgba(accent), width=2)
+        d.line((23, 16, 30, 16), fill=rgba(accent), width=2)
+
+    d.point((6, 6), fill=rgba((255, 255, 255), 170))
     return image
 
 
