@@ -1,4 +1,14 @@
 {
   "key.categories.calamity": "Cursed Legacy",
-  "key.calamity.open_hud": "Open central HUD"
+  "key.calamity.open_hud": "Open central HUD",
+  "itemGroup.calamity": "Cursed Legacy Arsenal",
+  "item.calamity.katana": "Katana",
+  "item.calamity.tanto": "Tanto",
+  "item.calamity.scepter": "Cursed Scepter",
+  "item.calamity.glaive_staff": "Glaive Staff",
+  "item.calamity.glock": "Glock",
+  "item.calamity.bow": "Bow",
+  "item.calamity.inverted_spear_of_heaven": "Inverted Spear of Heaven",
+  "item.calamity.dual_pistols": "Dual Pistols",
+  "item.calamity.mei_meis_axe": "Mei Mei's Axe"
 }
