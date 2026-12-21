@@ -3,6 +3,9 @@ package br.com.japa.calamity.client;
 import br.com.japa.calamity.network.VowNetwork;
 import br.com.japa.calamity.vow.VowCatalog;
 import br.com.japa.calamity.vow.VowOption;
+import br.com.japa.calamity.vow.VowService;
+
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -134,9 +137,23 @@ public final class BindingVowScreen extends Screen {
                 ? VowCatalog.CONDITIONS.get(conditionIndex) : "none";
         String move = scope.equals("move") ? moveInput.getValue().trim() : "none";
 
-        VowNetwork.createVow(nameInput.getValue().trim(), sacrifice, reward,
-                activation, duration, scope, condition, move);
-        ClientHudState.setStatus("Enviando voto ao servidor para validação...");
+        if (nameInput.getValue().isBlank()) {
+            ClientHudState.setStatus("ERRO: informe um nome para o voto.");
+            return;
+        }
+        if (scope.equals("move") && !move.matches("[a-z0-9_.:-]{1,64}")) {
+            ClientHudState.setStatus("ERRO: informe um ID de golpe valido.");
+            return;
+        }
+        try {
+            VowService.resultingLinks(ClientHudState.getLong("links"),
+                    List.of(sacrifice), List.of(reward));
+            VowNetwork.createVow(nameInput.getValue().trim(), sacrifice, reward,
+                    activation, duration, scope, condition, move);
+            ClientHudState.setStatus("Enviando voto ao servidor para validação...");
+        } catch (IllegalArgumentException exception) {
+            ClientHudState.setStatus("ERRO: " + exception.getMessage());
+        }
     }
 
     @Override
