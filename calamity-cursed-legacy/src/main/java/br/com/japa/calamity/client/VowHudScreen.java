@@ -18,7 +18,7 @@ import java.util.Map;
 
 public final class VowHudScreen extends Screen {
     private static final int PANEL_WIDTH = 440;
-    private static final int PANEL_HEIGHT = 350;
+    private static final int PANEL_HEIGHT = 390;
     private static final int CYAN = 0xFF55DDEE;
     private static final int MUTED = 0xFF9BAFBD;
     private static final int PANEL = 0xF0121B28;
@@ -90,9 +90,9 @@ public final class VowHudScreen extends Screen {
                 .bounds(left + 354, top + 240, 68, 22).build());
 
         addRenderableWidget(Button.builder(Component.literal("FORGE VOW"), button -> submitVow())
-                .bounds(left + 18, top + 280, 198, 28).build());
+                .bounds(left + 18, top + 320, 198, 28).build());
         addRenderableWidget(Button.builder(Component.literal("REFRESH PROFILE"), button -> VowNetwork.requestProfile())
-                .bounds(left + 222, top + 280, 200, 28).build());
+                .bounds(left + 222, top + 320, 200, 28).build());
     }
 
     private void cycleSacrifice(int direction) {
@@ -161,7 +161,8 @@ public final class VowHudScreen extends Screen {
         graphics.fill(left + 12, top + 106, left + PANEL_WIDTH - 12, top + 145, PANEL_INNER);
         graphics.fill(left + 12, top + 154, left + PANEL_WIDTH - 12, top + 193, PANEL_INNER);
         graphics.fill(left + 12, top + 200, left + PANEL_WIDTH - 12, top + 270, PANEL_INNER);
-        graphics.fill(left + 12, top + 274, left + PANEL_WIDTH - 12, top + 314, 0xFF101B27);
+        graphics.fill(left + 12, top + 274, left + PANEL_WIDTH - 12, top + 310, 0xFF101B27);
+        graphics.fill(left + 12, top + 314, left + PANEL_WIDTH - 12, top + 352, 0xFF101B27);
 
         graphics.drawCenteredString(font, "CURSED LEGACY  /  BINDING VOWS", width / 2, top + 17, CYAN);
         graphics.drawString(font, "NAME", left + 18, top + 57, MUTED);
@@ -191,8 +192,8 @@ public final class VowHudScreen extends Screen {
                 left + 300, top + 260, MUTED);
 
         renderSavedVows(graphics, left, top, profile);
-        graphics.drawString(font, ClientHudState.status(), left + 18, top + 321, 0xFFFFFFFF);
-        graphics.drawString(font, "V opens/closes this panel  •  ESC closes", left + 18, top + 336, MUTED);
+        graphics.drawString(font, ClientHudState.status(), left + 18, top + 356, 0xFFFFFFFF);
+        graphics.drawString(font, "V opens/closes this panel  •  ESC closes", left + 18, top + 374, MUTED);
 
         super.render(graphics, mouseX, mouseY, partialTick);
     }
