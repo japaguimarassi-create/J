@@ -48,6 +48,7 @@ def calamityVisualResources = layout.buildDirectory.dir('generated/resources/cal
 sourceSets.main.resources.srcDir(calamityVisualResources)
 
 tasks.register('generateCalamityVisuals') {
+    inputs.file(layout.projectDirectory.file('visual-source/curated_visual_sources.zip'))
     outputs.dir(calamityVisualResources)
     doLast {
         System.setProperty('java.awt.headless', 'true')
@@ -527,7 +528,6 @@ tasks.register('generateCalamityVisuals') {
         if (!curatedSourceArchive.isFile()) {
             throw new GradleException("Missing reviewed visual source archive: " + curatedSourceArchive)
         }
-        inputs.file(curatedSourceArchive)
         ZipFile curatedZip = new ZipFile(curatedSourceArchive)
         try {
             def readCuratedImage = { String entryName ->
@@ -620,7 +620,7 @@ tasks.register('generateCalamityVisuals') {
                 screens: ['central_hud', 'vow_builder', 'main_menu', 'character_creator',
                           'side_select', 'clan_select', 'path_select', 'technique_select',
                           'skill_tree', 'inventory', 'black_market', 'world_map', 'shrine_menu',
-                          'combat_hud', 'journal', 'phone', 'mission_board', 'boss_roster'],
+                          'combat_hud', 'journal', 'phone', 'mission_board', 'boss_roster', 'settings', 'credits', 'loading'],
                 icon_atlas: [path: 'assets/calamity/textures/gui/reference_icons.png', width: 256, height: 256, columns: 8, rows: 8, cell: 32, populated: 59],
                 boss_portraits: [path: 'assets/calamity/textures/gui/boss_portraits.png', width: 256, height: 192, columns: 4, rows: 3, cell: 64],
                 panel_screens: ['main_menu', 'central_hud', 'vow_builder', 'character_creator', 'side_select',
