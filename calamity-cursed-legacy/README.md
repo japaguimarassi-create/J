@@ -155,4 +155,4 @@ Output: `build/libs/calamity-0.1.0-alpha.jar`
 
 ## Visual reconstruction assets
 
-The visual layer is generated during the Gradle build and packed into the mod JAR. It currently adds nine visual weapon items to the Cursed Legacy Arsenal tab, twelve technique sigils, eleven HUD status icons, seven effect sprites, two screen panels, and item model resources. See [VISUAL_RECONSTRUCTION.md](VISUAL_RECONSTRUCTION.md) for the full inventory and limitations. These weapons are visual inventory items only; full combat behavior remains separate work.
+The visual layer is generated during the Gradle build and packed into the mod JAR. It currently adds sixteen visual weapon/tool items, twelve technique sigils, eleven HUD status icons, seven effect sprites, a forty-icon source-inspired atlas, and fourteen screen panels. See [VISUAL_RECONSTRUCTION.md](VISUAL_RECONSTRUCTION.md) and [VISUAL_SOURCE_CATALOG.md](VISUAL_SOURCE_CATALOG.md) for references and limitations. Weapon/tool items remain visual-only until their complete combat movesets are implemented.
