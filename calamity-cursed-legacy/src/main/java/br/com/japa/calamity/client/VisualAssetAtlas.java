@@ -57,7 +57,16 @@ public final class VisualAssetAtlas {
             Map.entry("world/black_market", 3), Map.entry("world/jujutsu_tech", 15),
             Map.entry("world/cursed_ground", 30), Map.entry("world/veil", 22),
             Map.entry("world/boss", 23), Map.entry("world/raid", 1),
-            Map.entry("world/cold_camp", 29), Map.entry("world/shrine_travel", 39)
+            Map.entry("world/cold_camp", 29), Map.entry("world/shrine_travel", 39),
+            Map.entry("bosses/hanami", 40), Map.entry("bosses/jogo", 41),
+            Map.entry("bosses/naoya_zenin", 42), Map.entry("bosses/ogi_zenin", 43),
+            Map.entry("bosses/choso", 44), Map.entry("bosses/toji_fushiguro", 45),
+            Map.entry("bosses/mammoth_curse", 46), Map.entry("bosses/reaper_mantis", 47),
+            Map.entry("bosses/spider_mother", 48), Map.entry("bosses/frost_sovereign", 49),
+            Map.entry("bosses/giant_centipede", 50), Map.entry("bosses/ditch_crawler", 51),
+            Map.entry("domains/malevolent_shrine", 52), Map.entry("domains/unlimited_void", 53),
+            Map.entry("domains/mutual_authentic_love", 54), Map.entry("domains/time_cell_palace", 55),
+            Map.entry("domains/disaster_flames_domain", 56), Map.entry("domains/ten_shadows_domain", 57)
     );
 
     private VisualAssetAtlas() {
@@ -75,7 +84,7 @@ public final class VisualAssetAtlas {
         }
         int u = (index % 8) * 16;
         int v = (index / 8) * 16;
-        graphics.blit(ICONS, x, y, u, v, size, size, 128, 80);
+        graphics.blit(ICONS, x, y, u, v, size, size, 128, 128);
     }
 
     public static ResourceLocation panel(String panelId) {
