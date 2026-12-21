@@ -73,9 +73,9 @@ public final class VisualAssetAtlas {
         if (index == null) {
             return;
         }
-        int u = (index % 8) * 48;
-        int v = (index / 8) * 48;
-        graphics.blit(ICONS, x, y, u, v, size, size, 384, 240);
+        int u = (index % 8) * 16;
+        int v = (index / 8) * 16;
+        graphics.blit(ICONS, x, y, u, v, size, size, 128, 80);
     }
 
     public static ResourceLocation panel(String panelId) {
