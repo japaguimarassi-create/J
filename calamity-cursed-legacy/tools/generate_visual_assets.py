@@ -586,10 +586,14 @@ def make_weapon(index, weapon_id):
         d.line((32, 28, 32, 51), fill=rgba(highlight), width=2)
         d.ellipse((27, 49, 37, 59), fill=rgba(wood), outline=rgba(metal))
     elif weapon_id == "glaive_staff":
-        grip([(23, 58), (39, 7)], 7)
-        blade([(34, 4), (57, 8), (53, 27), (43, 34), (32, 22)], metal)
-        d.line((39, 11, 50, 15), fill=rgba(highlight), width=2)
-        d.ellipse((19, 52, 28, 61), fill=rgba(accent), outline=rgba(highlight))
+        # Long pole with a forward-curving blade at its head.
+        edge([(28, 61), (34, 13)], 8, shadow)
+        edge([(29, 59), (35, 14)], 4, rgba(wood))
+        d.line((30, 54, 34, 20), fill=rgba(accent), width=2)
+        blade([(33, 21), (31, 11), (38, 5), (52, 3), (61, 10),
+               (57, 20), (49, 16), (43, 10), (39, 25)], metal)
+        d.arc((34, 5, 61, 28), 190, 340, fill=rgba(highlight), width=2)
+        d.ellipse((25, 54, 34, 63), fill=rgba(accent), outline=rgba(highlight))
     elif weapon_id == "glock":
         d.polygon([(4, 16), (56, 16), (61, 22), (54, 29), (39, 29),
                    (37, 55), (22, 55), (22, 31), (6, 28)],
@@ -681,8 +685,6 @@ def make_weapon(index, weapon_id):
         d.arc((9, 20, 25, 58), 105, 250, fill=rgba(accent), width=3)
         d.arc((39, 4, 57, 42), 40, 205, fill=rgba(accent), width=3)
 
-    # Shared edge gleam, no background disc or opaque square.
-    d.point((6, 6), fill=rgba(highlight, 180))
     return image
 
 def make_panel(index):
