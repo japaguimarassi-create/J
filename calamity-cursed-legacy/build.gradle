@@ -49,9 +49,7 @@ sourceSets.main.resources.srcDir(calamityVisualResources)
 tasks.register('generateCalamityVisuals') {
     inputs.files(
             layout.projectDirectory.file('visual-source/atlases/reference_icons.png'),
-            layout.projectDirectory.file('visual-source/atlases/weapon_icons.png'),
-            layout.projectDirectory.file('visual-source/atlases/ui_panels.png'),
-            layout.projectDirectory.file('visual-source/atlases/boss_portraits.png')
+            layout.projectDirectory.file('visual-source/atlases/weapon_icons.png')
     )
     outputs.dir(calamityVisualResources)
     doLast {
@@ -70,6 +68,343 @@ tasks.register('generateCalamityVisuals') {
             g.dispose()
             ImageIO.write(image, 'png', target)
         }
+
+        def drawCursedPanel = { graphics, String panelId, int width, int height ->
+            def g = graphics.create()
+            int canvasWidth = panelId == 'phone' ? 480 : 960
+            int canvasHeight = panelId == 'phone' ? 854 : (panelId == 'combat_hud' ? 256 : 540)
+            double scale = Math.min(width / (double)canvasWidth, height / (double)canvasHeight)
+            g.translate((width - canvasWidth * scale) / 2.0, (height - canvasHeight * scale) / 2.0)
+            g.scale(scale, scale)
+
+            def accents = [
+                    main_menu: new Color(176, 109, 255), central_hud: new Color(61, 194, 240),
+                    vow_builder: new Color(175, 111, 255), character_creator: new Color(87, 190, 231),
+                    side_select: new Color(183, 122, 255), clan_select: new Color(105, 190, 239),
+                    path_select: new Color(116, 211, 205), technique_select: new Color(151, 116, 255),
+                    skill_tree: new Color(89, 190, 255), inventory: new Color(111, 166, 225),
+                    black_market: new Color(210, 164, 91), world_map: new Color(75, 191, 190),
+                    shrine_menu: new Color(180, 112, 255), journal: new Color(218, 190, 132),
+                    mission_board: new Color(103, 190, 244), boss_roster: new Color(184, 106, 235),
+                    settings: new Color(125, 169, 211), credits: new Color(190, 155, 235),
+                    loading: new Color(88, 191, 233), phone: new Color(95, 183, 235),
+                    combat_hud: new Color(80, 192, 231)
+            ]
+            Color accent = accents[panelId] ?: new Color(80, 190, 228)
+            Color bg = new Color(5, 9, 19)
+            Color surface = new Color(12, 19, 34)
+            Color surface2 = new Color(17, 28, 48)
+            Color border = new Color(52, 73, 103)
+            Color quiet = new Color(38, 55, 78)
+
+            def card = { int x, int y, int w, int h ->
+                g.setColor(surface)
+                g.fillRoundRect(x, y, w, h, 8, 8)
+                g.setColor(border)
+                g.setStroke(new BasicStroke(2f))
+                g.drawRoundRect(x, y, w, h, 8, 8)
+                g.setColor(accent)
+                g.fillRect(x + 5, y + 5, Math.max(8, w - 10), 3)
+            }
+            def slot = { int x, int y, int size, boolean active ->
+                g.setColor(active ? new Color(31, 39, 68) : new Color(9, 15, 27))
+                g.fillRoundRect(x, y, size, size, 4, 4)
+                g.setColor(active ? accent : quiet)
+                g.setStroke(new BasicStroke(1.4f))
+                g.drawRoundRect(x, y, size, size, 4, 4)
+            }
+            def bar = { int x, int y, int w, int h, Color fill, double ratio ->
+                g.setColor(new Color(5, 10, 20))
+                g.fillRoundRect(x, y, w, h, h, h)
+                g.setColor(quiet)
+                g.drawRoundRect(x, y, w, h, h, h)
+                int amount = Math.max(0, Math.min(w - 4, (int)((w - 4) * ratio)))
+                g.setColor(fill)
+                g.fillRoundRect(x + 2, y + 2, amount, h - 4, h - 4, h - 4)
+            }
+            def node = { int x, int y, int radius, boolean enabled ->
+                g.setColor(enabled ? new Color(48, 72, 111) : new Color(16, 25, 43))
+                g.fillOval(x - radius, y - radius, radius * 2, radius * 2)
+                g.setColor(enabled ? accent : border)
+                g.setStroke(new BasicStroke(2f))
+                g.drawOval(x - radius, y - radius, radius * 2, radius * 2)
+                if (enabled) {
+                    g.fillOval(x - 3, y - 3, 6, 6)
+                }
+            }
+            def divider = { int x1, int y1, int x2, int y2 ->
+                g.setColor(quiet)
+                g.setStroke(new BasicStroke(2f))
+                g.drawLine(x1, y1, x2, y2)
+            }
+
+            g.setColor(bg)
+            g.fillRect(0, 0, canvasWidth, canvasHeight)
+            g.setColor(new Color(8, 15, 29))
+            g.fillRect(7, 7, canvasWidth - 14, canvasHeight - 14)
+            g.setColor(border)
+            g.setStroke(new BasicStroke(2f))
+            g.drawRect(7, 7, canvasWidth - 14, canvasHeight - 14)
+            g.setColor(accent)
+            g.fillRect(10, 10, canvasWidth - 20, 3)
+            g.fillRect(10, 10, 3, canvasHeight - 20)
+            g.fillRect(canvasWidth - 13, 10, 3, canvasHeight - 20)
+            g.setColor(new Color(14, 23, 39))
+            g.fillRoundRect(18, 17, canvasWidth - 36, 37, 7, 7)
+            g.setColor(border)
+            g.drawRoundRect(18, 17, canvasWidth - 36, 37, 7, 7)
+            g.setColor(accent)
+            g.fillRect(24, 21, 5, 29)
+
+            if (panelId == 'main_menu') {
+                g.setColor(new Color(11, 17, 34))
+                g.fillRect(20, 64, 920, 455)
+                g.setColor(new Color(20, 32, 57))
+                g.fillRect(20, 340, 920, 179)
+                g.setColor(new Color(40, 65, 98))
+                g.setStroke(new BasicStroke(5f))
+                g.drawLine(50, 520, 330, 270)
+                g.drawLine(910, 520, 635, 270)
+                g.drawLine(150, 520, 370, 300)
+                g.drawLine(810, 520, 590, 300)
+                g.setColor(new Color(86, 50, 145))
+                g.setStroke(new BasicStroke(10f))
+                g.drawArc(330, 85, 300, 310, 190, 160)
+                g.setColor(accent)
+                g.setStroke(new BasicStroke(3f))
+                g.drawArc(350, 105, 260, 270, 190, 160)
+                card.call(660, 105, 220, 310)
+                for (int i = 0; i < 4; i++) {
+                    g.setColor(surface2)
+                    g.fillRoundRect(682, 135 + i * 63, 176, 43, 6, 6)
+                    g.setColor(accent)
+                    g.drawRoundRect(682, 135 + i * 63, 176, 43, 6, 6)
+                }
+                g.setColor(new Color(8, 12, 24, 220))
+                g.fillRoundRect(65, 420, 490, 74, 8, 8)
+            } else if (panelId == 'central_hud') {
+                card.call(26, 68, 168, 142)
+                g.setColor(new Color(29, 42, 65)); g.fillOval(76, 90, 66, 66)
+                card.call(210, 68, 335, 66)
+                card.call(564, 68, 370, 66)
+                bar.call(232, 100, 285, 15, new Color(239, 85, 113), 0.82)
+                bar.call(586, 100, 320, 15, new Color(70, 190, 237), 0.68)
+                card.call(210, 148, 724, 76)
+                bar.call(232, 180, 680, 14, accent, 0.73)
+                for (int i = 0; i < 9; i++) slot.call(70 + i * 91, 250, 68, i == 0)
+                card.call(26, 236, 900, 88)
+            } else if (panelId == 'vow_builder') {
+                card.call(28, 72, 190, 370)
+                g.setColor(new Color(33, 24, 57)); g.fillOval(86, 145, 75, 75)
+                g.setColor(accent); g.setStroke(new BasicStroke(4f))
+                g.drawOval(95, 154, 58, 58); g.drawOval(107, 154, 58, 58)
+                card.call(235, 72, 410, 370)
+                for (int i = 0; i < 7; i++) {
+                    g.setColor(surface2); g.fillRoundRect(252, 104 + i * 43, 375, 30, 4, 4)
+                    g.setColor(border); g.drawRoundRect(252, 104 + i * 43, 375, 30, 4, 4)
+                }
+                card.call(660, 72, 270, 300)
+                for (int i = 0; i < 4; i++) bar.call(681, 140 + i * 48, 226, 12, accent, 0.55 + i * 0.1)
+                g.setColor(accent); g.fillRoundRect(685, 392, 220, 38, 6, 6)
+            } else if (panelId == 'character_creator') {
+                card.call(24, 70, 235, 408)
+                card.call(273, 70, 405, 408)
+                card.call(692, 70, 244, 408)
+                for (int i = 0; i < 9; i++) {
+                    int x = 28 + i * 101
+                    g.setColor(i == 0 ? accent : surface2)
+                    g.fillRoundRect(x, 25, 89, 26, 5, 5)
+                    g.setColor(border); g.drawRoundRect(x, 25, 89, 26, 5, 5)
+                }
+                for (int i = 0; i < 7; i++) {
+                    g.setColor(surface2); g.fillRoundRect(42, 101 + i * 48, 198, 36, 5, 5)
+                    g.setColor(border); g.drawRoundRect(42, 101 + i * 48, 198, 36, 5, 5)
+                }
+                g.setColor(new Color(24, 38, 61)); g.fillRoundRect(365, 132, 220, 294, 12, 12)
+                g.setColor(accent); g.drawOval(433, 105, 84, 84)
+                g.setColor(new Color(21, 32, 54)); g.fillOval(437, 109, 76, 76)
+                for (int i = 0; i < 5; i++) bar.call(715, 125 + i * 62, 195, 13, accent, 0.35 + i * 0.12)
+            } else if (panelId == 'side_select') {
+                card.call(48, 85, 416, 360)
+                card.call(496, 85, 416, 360)
+                g.setColor(new Color(26, 37, 64)); g.fillOval(177, 135, 150, 150)
+                g.setColor(new Color(31, 25, 48)); g.fillOval(626, 135, 150, 150)
+                g.setColor(accent); g.setStroke(new BasicStroke(3f))
+                g.drawOval(187, 145, 130, 130); g.drawOval(636, 145, 130, 130)
+                g.fillRoundRect(128, 336, 256, 48, 8, 8)
+                g.fillRoundRect(576, 336, 256, 48, 8, 8)
+            } else if (panelId == 'clan_select') {
+                card.call(25, 70, 655, 420); card.call(695, 70, 240, 420)
+                for (int row = 0; row < 2; row++) {
+                    for (int col = 0; col < 5; col++) {
+                        int x = 42 + col * 126, y = 98 + row * 174
+                        slot.call(x, y, 105, row == 0 && col == 0)
+                        g.setColor(surface2); g.fillOval(x + 30, y + 20, 45, 45)
+                        for (int k = 0; k < 3; k++) divider.call(x + 18, y + 76 + k * 8, x + 88, y + 76 + k * 8)
+                    }
+                }
+                g.setColor(accent); g.drawOval(766, 120, 96, 96)
+                for (int i = 0; i < 4; i++) bar.call(724, 270 + i * 35, 180, 11, accent, 0.42 + i * 0.1)
+            } else if (panelId == 'path_select') {
+                card.call(28, 72, 645, 420); card.call(690, 72, 246, 420)
+                for (int i = 0; i < 4; i++) {
+                    int x = 54 + (i % 2) * 310, y = 116 + i.intdiv(2) * 174
+                    slot.call(x, y, 270, i == 0)
+                    g.setColor(surface2); g.fillOval(x + 100, y + 20, 70, 70)
+                    for (int k = 0; k < 3; k++) divider.call(x + 36, y + 116 + k * 17, x + 233, y + 116 + k * 17)
+                }
+                g.setColor(accent); g.drawOval(764, 120, 96, 96)
+                for (int i = 0; i < 4; i++) bar.call(720, 285 + i * 36, 185, 11, accent, 0.5)
+            } else if (panelId == 'technique_select') {
+                card.call(23, 68, 678, 420); card.call(715, 68, 220, 420)
+                for (int i = 0; i < 12; i++) {
+                    int x = 43 + (i % 4) * 161, y = 94 + i.intdiv(4) * 125
+                    slot.call(x, y, 135, i == 0)
+                    g.setColor(surface2); g.fillOval(x + 36, y + 16, 62, 62)
+                    g.setColor(accent); g.drawOval(x + 44, y + 24, 46, 46)
+                    divider.call(x + 18, y + 91, x + 117, y + 91)
+                    divider.call(x + 18, y + 101, x + 98, y + 101)
+                }
+                g.setColor(accent); g.drawOval(776, 116, 94, 94)
+                for (int i = 0; i < 5; i++) bar.call(739, 254 + i * 38, 171, 10, accent, 0.4 + i * 0.08)
+            } else if (panelId == 'skill_tree') {
+                card.call(18, 68, 712, 405); card.call(745, 68, 190, 405)
+                for (int i = 0; i < 4; i++) {
+                    g.setColor(surface2); g.fillRoundRect(26 + i * 230, 22, 220, 32, 5, 5)
+                    g.setColor(border); g.drawRoundRect(26 + i * 230, 22, 220, 32, 5, 5)
+                }
+                int cx = 370, cy = 275
+                for (int arm = 0; arm < 3; arm++) {
+                    double angle = arm * Math.PI * 2 / 3 - Math.PI / 2
+                    int px = cx, py = cy
+                    for (int n = 1; n <= 4; n++) {
+                        int nx = cx + (int)(n * 73 * Math.cos(angle))
+                        int ny = cy + (int)(n * 65 * Math.sin(angle))
+                        divider.call(px, py, nx, ny)
+                        node.call(nx, ny, n == 4 ? 22 : 16, n == 1 || n == 4)
+                        px = nx; py = ny
+                    }
+                }
+                node.call(cx, cy, 28, true)
+                for (int i = 0; i < 5; i++) bar.call(766, 166 + i * 48, 145, 11, accent, 0.5)
+            } else if (panelId == 'inventory') {
+                card.call(18, 70, 210, 410); card.call(240, 70, 485, 410); card.call(738, 70, 198, 410)
+                for (int i = 0; i < 6; i++) slot.call(39 + (i % 2) * 90, 112 + i.intdiv(2) * 115, 66, i == 0)
+                for (int row = 0; row < 4; row++) for (int col = 0; col < 9; col++)
+                    slot.call(258 + col * 50, 121 + row * 78, 42, row == 0 && col == 0)
+                for (int i = 0; i < 4; i++) bar.call(758, 286 + i * 38, 155, 10, accent, 0.42 + i * 0.1)
+            } else if (panelId == 'black_market') {
+                card.call(22, 70, 350, 410); card.call(390, 70, 546, 410)
+                for (int i = 0; i < 6; i++) {
+                    g.setColor(surface2); g.fillRoundRect(38, 92 + i * 60, 316, 48, 5, 5)
+                    g.setColor(border); g.drawRoundRect(38, 92 + i * 60, 316, 48, 5, 5)
+                    g.setColor(accent); g.fillRect(47, 102 + i * 60, 30, 28)
+                }
+                slot.call(425, 98, 154, true)
+                for (int i = 0; i < 4; i++) bar.call(608, 139 + i * 48, 286, 12, accent, 0.45 + i * 0.08)
+                g.setColor(accent); g.fillRoundRect(429, 398, 230, 42, 7, 7)
+                g.setColor(surface2); g.fillRoundRect(671, 398, 236, 42, 7, 7)
+            } else if (panelId == 'world_map') {
+                card.call(18, 68, 924, 420)
+                g.setColor(new Color(12, 27, 43)); g.fillRect(29, 82, 902, 390)
+                g.setColor(new Color(27, 54, 75))
+                for (int i = 0; i < 16; i++) {
+                    int x = 55 + (i * 67) % 810, y = 103 + (i * 83) % 315
+                    int w = 40 + (i % 4) * 15, h = 25 + (i % 3) * 11
+                    g.fillOval(x, y, w, h)
+                }
+                g.setColor(accent); g.setStroke(new BasicStroke(3f))
+                g.drawLine(126, 359, 350, 242); g.drawLine(350, 242, 544, 312)
+                g.drawLine(544, 312, 751, 164); g.drawLine(751, 164, 863, 274)
+                for (int i = 0; i < 10; i++) {
+                    int x = 80 + (i * 83) % 800, y = 100 + (i * 57) % 340
+                    node.call(x, y, 9, i % 3 == 0)
+                }
+            } else if (panelId == 'shrine_menu') {
+                card.call(23, 68, 914, 422)
+                for (int i = 0; i < 6; i++) {
+                    int x = 46 + (i % 3) * 292, y = 96 + i.intdiv(3) * 184
+                    slot.call(x, y, 265, i == 0)
+                    g.setColor(surface2); g.fillOval(x + 82, y + 20, 100, 100)
+                    g.setColor(accent); g.drawOval(x + 92, y + 30, 80, 80)
+                    for (int k = 0; k < 2; k++) divider.call(x + 35, y + 139 + k * 15, x + 230, y + 139 + k * 15)
+                }
+            } else if (panelId == 'journal') {
+                card.call(20, 68, 286, 420); card.call(322, 68, 618, 420)
+                for (int i = 0; i < 7; i++) {
+                    g.setColor(surface2); g.fillRoundRect(37, 96 + i * 52, 250, 40, 5, 5)
+                    g.setColor(border); g.drawRoundRect(37, 96 + i * 52, 250, 40, 5, 5)
+                }
+                for (int i = 0; i < 12; i++) divider.call(354, 123 + i * 25, 900 - (i % 3) * 45, 123 + i * 25)
+                card.call(354, 426, 553, 42)
+            } else if (panelId == 'mission_board') {
+                card.call(20, 68, 323, 420); card.call(358, 68, 582, 420)
+                for (int i = 0; i < 6; i++) {
+                    g.setColor(surface2); g.fillRoundRect(37, 94 + i * 60, 288, 47, 5, 5)
+                    g.setColor(border); g.drawRoundRect(37, 94 + i * 60, 288, 47, 5, 5)
+                    g.setColor(accent); g.fillRect(44, 103 + i * 60, 25, 25)
+                }
+                slot.call(390, 100, 140, true)
+                for (int i = 0; i < 4; i++) bar.call(553, 136 + i * 45, 350, 11, accent, 0.38 + i * 0.13)
+                card.call(389, 396, 245, 58); card.call(646, 396, 270, 58)
+            } else if (panelId == 'boss_roster') {
+                card.call(20, 68, 920, 420)
+                for (int i = 0; i < 12; i++) {
+                    int x = 37 + (i % 4) * 226, y = 91 + i.intdiv(4) * 124
+                    slot.call(x, y, 207, i == 0)
+                    g.setColor(surface2); g.fillRect(x + 12, y + 15, 72, 82)
+                    for (int k = 0; k < 3; k++) divider.call(x + 97, y + 35 + k * 20, x + 188, y + 35 + k * 20)
+                }
+            } else if (panelId == 'settings') {
+                card.call(20, 68, 220, 420); card.call(252, 68, 688, 420)
+                for (int i = 0; i < 6; i++) {
+                    g.setColor(surface2); g.fillRoundRect(38, 93 + i * 59, 180, 43, 5, 5)
+                    g.setColor(border); g.drawRoundRect(38, 93 + i * 59, 180, 43, 5, 5)
+                }
+                for (int i = 0; i < 6; i++) {
+                    divider.call(283, 124 + i * 55, 904, 124 + i * 55)
+                    bar.call(300, 145 + i * 55, 320, 11, accent, 0.4 + i * 0.1)
+                    g.setColor(accent); g.fillRoundRect(817, 137 + i * 55, 68, 22, 11, 11)
+                }
+            } else if (panelId == 'credits') {
+                card.call(55, 80, 850, 410)
+                g.setColor(new Color(28, 40, 66)); g.fillOval(380, 126, 200, 200)
+                g.setColor(accent); g.setStroke(new BasicStroke(5f))
+                g.drawOval(396, 142, 168, 168); g.drawOval(422, 168, 116, 116)
+                for (int i = 0; i < 4; i++) {
+                    card.call(113 + i * 190, 360, 160, 78)
+                }
+            } else if (panelId == 'loading') {
+                g.setColor(new Color(7, 12, 24)); g.fillRect(0, 0, canvasWidth, canvasHeight)
+                g.setColor(new Color(22, 36, 62)); g.fillOval(374, 91, 212, 212)
+                g.setColor(accent); g.setStroke(new BasicStroke(8f))
+                g.drawArc(395, 112, 170, 170, 35, 290)
+                g.drawArc(414, 131, 132, 132, 210, 230)
+                card.call(280, 352, 400, 54)
+                bar.call(300, 371, 360, 15, accent, 0.62)
+            } else if (panelId == 'phone') {
+                g.setColor(new Color(4, 7, 14)); g.fillRoundRect(12, 10, 456, 834, 38, 38)
+                g.setColor(border); g.drawRoundRect(12, 10, 456, 834, 38, 38)
+                g.setColor(new Color(16, 26, 46)); g.fillRoundRect(26, 53, 428, 70, 10, 10)
+                for (int i = 0; i < 8; i++) {
+                    int x = 34 + (i % 2) * 207, y = 145 + i.intdiv(2) * 163
+                    slot.call(x, y, 190, i == 0)
+                    g.setColor(surface2); g.fillOval(x + 61, y + 19, 67, 67)
+                    divider.call(x + 27, y + 112, x + 164, y + 112)
+                }
+                card.call(30, 808, 420, 24)
+            } else if (panelId == 'combat_hud') {
+                card.call(16, 10, 928, 105)
+                bar.call(42, 46, 560, 18, new Color(236, 80, 105), 0.82)
+                bar.call(42, 75, 560, 14, new Color(68, 182, 245), 0.68)
+                bar.call(622, 46, 282, 18, accent, 0.54)
+                card.call(18, 148, 190, 86)
+                card.call(752, 148, 190, 86)
+                for (int i = 0; i < 10; i++) slot.call(228 + i * 50, 169, 42, i == 0)
+            }
+            g.dispose()
+        }
+
         def weaponIds = ['katana', 'tanto', 'scepter', 'glaive_staff', 'glock', 'bow',
                          'inverted_spear_of_heaven', 'dual_pistols', 'mei_meis_axe',
                          'rapier', 'kamutoke', 'cataclysmic_chain', 'playful_cloud',
@@ -347,161 +682,17 @@ tasks.register('generateCalamityVisuals') {
 
 
         def extendedPanelSpecs = [
-                main_menu: [960, 540], character_creator: [960, 540],
-                side_select: [960, 540], clan_select: [960, 540], path_select: [960, 540],
-                technique_select: [960, 540], skill_tree: [960, 540],
-                inventory: [960, 540], black_market: [960, 540],
+                main_menu: [960, 540], character_creator: [960, 540], side_select: [960, 540],
+                clan_select: [960, 540], path_select: [960, 540], technique_select: [960, 540],
+                skill_tree: [960, 540], inventory: [960, 540], black_market: [960, 540],
                 world_map: [960, 540], shrine_menu: [960, 540], combat_hud: [960, 256],
                 journal: [960, 540], phone: [480, 854], mission_board: [960, 540],
-                boss_roster: [960, 540]
+                boss_roster: [960, 540], settings: [960, 540], credits: [960, 540], loading: [960, 540]
         ]
         extendedPanelSpecs.each { id, dimensions ->
             int w = dimensions[0], h = dimensions[1]
             png("assets/calamity/textures/gui/panels/" + id + ".png", w, h) { g ->
-                g.setColor(new Color(5, 8, 16, 250)); g.fillRect(0, 0, w, h)
-                g.setColor(new Color(13, 21, 37)); g.fillRect(10, 10, w - 20, h - 20)
-                g.setColor(new Color(59, 77, 112)); g.setStroke(new BasicStroke(1f)); g.drawRect(10, 10, w - 20, h - 20)
-                g.setColor(new Color(54, 183, 222)); g.fillRect(12, 12, w - 24, 3)
-                g.setColor(new Color(28, 44, 68))
-                for (int y = 20; y < h - 20; y += 20) g.drawLine(12, y, w - 12, y)
-                g.setColor(new Color(180, 203, 226))
-                if (id == 'main_menu') {
-                    g.setColor(new Color(8, 12, 28)); g.fillRect(12, 15, w - 24, h - 30)
-                    g.setColor(new Color(20, 37, 68)); g.fillRect(12, 320, w - 24, 190)
-                    g.setColor(new Color(80, 105, 145)); g.setStroke(new BasicStroke(4f))
-                    g.drawLine(120, 510, 420, 280); g.drawLine(840, 510, 540, 280)
-                    g.drawLine(220, 510, 450, 280); g.drawLine(740, 510, 510, 280)
-                    g.setColor(new Color(145, 70, 198)); g.setStroke(new BasicStroke(8f))
-                    g.drawArc(300, 55, 360, 300, 185, 170)
-                    g.setColor(new Color(88, 186, 238)); g.setStroke(new BasicStroke(3f))
-                    g.drawArc(330, 90, 300, 250, 185, 170)
-                    g.setColor(new Color(10, 15, 27, 220)); g.fillRoundRect(350, 360, 260, 120, 8, 8)
-                    g.setColor(new Color(77, 190, 226)); g.drawRoundRect(350, 360, 260, 120, 8, 8)
-                    for (int i = 0; i < 4; i++) g.drawRoundRect(372, 374 + i * 24, 216, 18, 4, 4)
-                } else if (id == 'character_creator') {
-                    g.drawRect(24, 26, 912, 58)
-                    for (int i = 0; i < 9; i++) {
-                        int x = 30 + i * 100
-                        g.drawRoundRect(x, 42, 92, 24, 5, 5)
-                    }
-                    g.drawRect(24, 100, 270, 395)
-                    g.drawRect(305, 100, 350, 395)
-                    g.drawRect(666, 100, 270, 395)
-                    g.drawRoundRect(35, 458, 245, 24, 4, 4)
-                    g.drawRoundRect(315, 458, 330, 24, 4, 4)
-                    g.drawRoundRect(680, 458, 240, 24, 4, 4)
-                    g.setColor(new Color(31, 43, 65)); g.fillRect(420, 145, 120, 290)
-                    g.setColor(new Color(85, 121, 160)); g.drawOval(450, 120, 60, 60)
-                    for (int i = 0; i < 7; i++) g.drawRoundRect(38, 120 + i * 43, 235, 33, 4, 4)
-                    for (int i = 0; i < 5; i++) g.drawRoundRect(680, 130 + i * 58, 230, 42, 4, 4)
-                } else if (id == 'side_select') {
-                    g.drawRect(24, 26, 912, 64)
-                    g.drawRoundRect(65, 135, 390, 290, 12, 12)
-                    g.drawRoundRect(505, 135, 390, 290, 12, 12)
-                    g.drawOval(185, 175, 150, 150); g.drawOval(625, 175, 150, 150)
-                    g.drawRect(120, 365, 280, 36); g.drawRect(560, 365, 280, 36)
-                    g.drawRoundRect(385, 455, 190, 42, 8, 8)
-                } else if (id == 'clan_select' || id == 'path_select' || id == 'technique_select') {
-                    g.drawRect(22, 24, 916, 54)
-                    g.drawRect(22, 90, 620, 405); g.drawRect(654, 90, 284, 405)
-                    int columns = id == 'clan_select' ? 3 : (id == 'path_select' ? 2 : 2)
-                    int rows = id == 'clan_select' ? 4 : (id == 'path_select' ? 2 : 6)
-                    int cellW = id == 'clan_select' ? 190 : 285
-                    int cellH = id == 'clan_select' ? 82 : (id == 'path_select' ? 174 : 58)
-                    for (int row = 0; row < rows; row++) {
-                        for (int col = 0; col < columns; col++) {
-                            int x = 38 + col * (cellW + 10)
-                            int y = 106 + row * (cellH + 8)
-                            if (x + cellW < 640 && y + cellH < 490) g.drawRoundRect(x, y, cellW, cellH, 6, 6)
-                        }
-                    }
-                    g.drawOval(725, 125, 140, 140)
-                    for (int i = 0; i < 5; i++) g.drawLine(680, 300 + i * 28, 910, 300 + i * 28)
-                    g.drawRoundRect(700, 440, 190, 35, 6, 6)
-                } else if (id == 'skill_tree') {
-                    g.drawRect(16, 14, 928, 38)
-                    for (int i = 0; i < 4; i++) g.drawRoundRect(26 + i * 226, 19, 214, 26, 4, 4)
-                    g.drawRect(744, 62, 200, 424)
-                    g.drawRect(18, 498, 926, 28)
-                    int cx = 370, cy = 270
-                    g.setStroke(new BasicStroke(2f)); g.drawOval(cx - 30, cy - 30, 60, 60)
-                    for (int branch = 0; branch < 3; branch++) {
-                        double a = branch * Math.PI * 2 / 3 - Math.PI / 2
-                        int px = cx, py = cy
-                        for (int node = 1; node <= 5; node++) {
-                            int nx = cx + (int)(node * 62 * Math.cos(a))
-                            int ny = cy + (int)(node * 62 * Math.sin(a))
-                            g.drawLine(px, py, nx, ny); g.drawOval(nx - 12, ny - 12, 24, 24)
-                            px = nx; py = ny
-                        }
-                    }
-                } else if (id == 'inventory') {
-                    g.drawRect(18, 70, 220, 420); g.drawRect(250, 70, 470, 420); g.drawRect(730, 70, 210, 420)
-                    g.drawRect(28, 22, 200, 36); g.drawRect(262, 80, 448, 30)
-                    for (int row = 0; row < 4; row++) {
-                        for (int col = 0; col < 10; col++) g.drawRect(266 + col * 44, 125 + row * 75, 38, 64)
-                    }
-                    g.drawRect(744, 360, 180, 92); g.drawRect(744, 458, 180, 24)
-                    for (int i = 0; i < 5; i++) g.drawOval(45 + (i % 2) * 95, 120 + i.intdiv(2) * 105, 46, 46)
-                } else if (id == 'black_market') {
-                    g.drawRect(20, 70, 370, 415); g.drawRect(405, 70, 535, 415)
-                    for (int i = 0; i < 7; i++) g.drawRoundRect(36, 84 + i * 55, 337, 45, 5, 5)
-                    g.drawRect(425, 90, 495, 230); g.drawRect(425, 340, 235, 55); g.drawRect(675, 340, 245, 55)
-                    g.drawRoundRect(425, 415, 495, 42, 5, 5)
-                } else if (id == 'world_map') {
-                    g.drawRect(20, 20, 920, 490)
-                    g.setColor(new Color(23, 38, 59)); g.fillRect(25, 25, 910, 480)
-                    g.setColor(new Color(61, 86, 115)); g.setStroke(new BasicStroke(2f))
-                    for (int i = 0; i < 14; i++) {
-                        int x = 45 + (i * 67) % 790, y = 42 + (i * 97) % 385
-                        g.drawOval(x, y, 55 + (i % 3) * 25, 34 + (i % 4) * 18)
-                    }
-                    g.setColor(new Color(74, 181, 229))
-                    for (int i = 0; i < 16; i++) {
-                        int x = 70 + (i * 53) % 800, y = 50 + (i * 71) % 400
-                        g.drawOval(x, y, 10, 10); g.drawLine(x + 5, y + 5, x + 5, y + 22)
-                    }
-                    g.setColor(new Color(211, 181, 115)); g.drawLine(120, 120, 440, 290); g.drawLine(440, 290, 780, 160)
-                } else if (id == 'shrine_menu') {
-                    g.drawRect(18, 20, 924, 48)
-                    for (int i = 0; i < 4; i++) g.drawRoundRect(30 + i * 226, 29, 214, 29, 4, 4)
-                    g.drawRect(24, 82, 912, 405)
-                    for (int i = 0; i < 4; i++) g.drawRoundRect(42 + i * 222, 102, 202, 355, 8, 8)
-                    g.setColor(new Color(74, 190, 230)); g.drawRect(45, 105, 196, 350)
-                } else if (id == 'journal') {
-                    g.drawRect(20, 20, 920, 42)
-                    g.drawRect(24, 78, 300, 410); g.drawRect(340, 78, 596, 410)
-                    for (int i = 0; i < 8; i++) g.drawRoundRect(38, 92 + i * 48, 270, 38, 4, 4)
-                    g.drawRect(360, 98, 556, 244); g.drawRect(360, 360, 270, 92)
-                    g.drawRoundRect(650, 360, 260, 44, 5, 5)
-                } else if (id == 'phone') {
-                    g.setColor(new Color(5, 7, 13)); g.fillRoundRect(15, 15, 450, 824, 34, 34)
-                    g.setColor(new Color(70, 82, 107)); g.drawRoundRect(15, 15, 450, 824, 34, 34)
-                    g.drawRoundRect(175, 25, 130, 14, 7, 7)
-                    g.drawRect(32, 58, 416, 60)
-                    for (int i = 0; i < 8; i++) {
-                        int col = i % 2, row = i.intdiv(2)
-                        g.drawRoundRect(36 + col * 202, 140 + row * 146, 190, 130, 12, 12)
-                    }
-                    g.drawRect(32, 744, 416, 70)
-                } else if (id == 'mission_board') {
-                    g.drawRect(20, 20, 920, 54); g.drawRect(20, 86, 330, 412); g.drawRect(365, 86, 575, 412)
-                    for (int i = 0; i < 7; i++) g.drawRoundRect(35, 100 + i * 55, 300, 44, 5, 5)
-                    g.drawRect(385, 110, 535, 220); g.drawRect(385, 350, 245, 55)
-                    g.drawRect(645, 350, 275, 55); g.drawRoundRect(385, 430, 535, 45, 5, 5)
-                } else if (id == 'boss_roster') {
-                    g.drawRect(20, 20, 920, 48); g.drawRect(20, 80, 330, 415); g.drawRect(365, 80, 575, 415)
-                    for (int i = 0; i < 8; i++) g.drawRoundRect(35, 95 + i * 48, 300, 38, 5, 5)
-                    g.drawOval(555, 100, 180, 180); g.drawRoundRect(760, 100, 150, 180, 7, 7)
-                    for (int i = 0; i < 4; i++) g.drawLine(390, 315 + i * 28, 915, 315 + i * 28)
-                    g.drawRoundRect(390, 442, 240, 36, 5, 5); g.drawRoundRect(650, 442, 260, 36, 5, 5)
-                } else if (id == 'combat_hud') {
-                    g.drawRoundRect(210, 12, 540, 20, 5, 5); g.drawRoundRect(210, 38, 540, 18, 5, 5)
-                    g.drawRoundRect(210, 62, 540, 14, 5, 5)
-                    for (int i = 0; i < 12; i++) g.drawRect(238 + i * 40, 175, 34, 34)
-                    g.drawRoundRect(16, 170, 190, 58, 6, 6); g.drawRoundRect(754, 170, 190, 58, 6, 6)
-                    g.drawRoundRect(20, 12, 180, 75, 6, 6)
-                }
+                drawCursedPanel.call(g, id, w, h)
             }
         }
 
@@ -510,15 +701,9 @@ tasks.register('generateCalamityVisuals') {
                 vow_builder: [600, 342, new Color(9, 16, 32, 246), new Color(67, 200, 232)]
         ]
         panels.each { id, spec ->
-            int width = spec[0], height = spec[1]; Color base = spec[2], accent = spec[3]
-            png("assets/calamity/textures/gui/panels/${id}.png", width, height) { g ->
-                g.setColor(base); g.fillRoundRect(1, 1, width - 2, height - 2, 8, 8)
-                g.setColor(new Color(79, 105, 140)); g.setStroke(new BasicStroke(1f)); g.drawRoundRect(1, 1, width - 3, height - 3, 8, 8)
-                g.setColor(accent); g.fillRect(5, 4, width - 10, 2)
-                g.fillRect(5, 5, 2, height - 10); g.fillRect(width - 7, 5, 2, height - 10)
-                g.setColor(new Color(27, 42, 65)); g.drawLine(18, 48, width - 18, 48)
-                g.setColor(accent); g.drawLine(5, 5, 28, 5); g.drawLine(5, 5, 5, 25)
-                g.drawLine(width - 5, height - 5, width - 28, height - 5); g.drawLine(width - 5, height - 5, width - 5, height - 25)
+            int width = spec[0], height = spec[1]
+            png("assets/calamity/textures/gui/panels/" + id + ".png", width, height) { g ->
+                drawCursedPanel.call(g, id, width, height)
             }
         }
 
@@ -531,13 +716,14 @@ tasks.register('generateCalamityVisuals') {
 
         def loadSourceImage = { String relativePath, int requiredWidth, int requiredHeight ->
             File source = new File(projectDir, relativePath)
-            if (!source.isFile()) {
-                throw new GradleException("Missing visual source image: " + source)
+            if (!source.isFile()) throw new GradleException("Missing visual source image: " + source)
+            BufferedImage sourceImage
+            try {
+                sourceImage = ImageIO.read(source)
+            } catch (Exception exception) {
+                throw new GradleException("Failed to decode " + relativePath + " (" + source.length() + " bytes)", exception)
             }
-            BufferedImage sourceImage = ImageIO.read(source)
-            if (sourceImage == null) {
-                throw new GradleException("Invalid PNG source image: " + source)
-            }
+            if (sourceImage == null) throw new GradleException("Invalid PNG source image: " + relativePath)
             if (sourceImage.width != requiredWidth || sourceImage.height != requiredHeight) {
                 throw new GradleException(relativePath + " must be " + requiredWidth + "x" + requiredHeight +
                         "; found " + sourceImage.width + "x" + sourceImage.height)
@@ -547,30 +733,135 @@ tasks.register('generateCalamityVisuals') {
         def writeGeneratedImage = { String relativePath, BufferedImage image ->
             File target = new File(outputRoot, relativePath)
             target.parentFile.mkdirs()
-            if (!ImageIO.write(image, 'png', target)) {
-                throw new GradleException("Could not write generated PNG: " + target)
-            }
+            if (!ImageIO.write(image, 'png', target)) throw new GradleException("Could not write PNG: " + target)
         }
 
-        BufferedImage iconAtlas = loadSourceImage(
-                'visual-source/atlases/reference_icons.png', 256, 256)
+        BufferedImage iconAtlas = loadSourceImage('visual-source/atlases/reference_icons.png', 256, 256)
         writeGeneratedImage('assets/calamity/textures/gui/reference_icons.png', iconAtlas)
 
-        BufferedImage weaponAtlas = loadSourceImage(
-                'visual-source/atlases/weapon_icons.png', 512, 128)
+        BufferedImage weaponAtlas = loadSourceImage('visual-source/atlases/weapon_icons.png', 512, 128)
         weaponIds.eachWithIndex { id, index ->
             int sourceX = (index % 8) * 64
             int sourceY = index.intdiv(8) * 64
-            BufferedImage tile = weaponAtlas.getSubimage(sourceX, sourceY, 64, 64)
-            writeGeneratedImage("assets/calamity/textures/item/" + id + ".png", tile)
+            writeGeneratedImage("assets/calamity/textures/item/" + id + ".png",
+                    weaponAtlas.getSubimage(sourceX, sourceY, 64, 64))
         }
 
-        BufferedImage bossAtlas = loadSourceImage(
-                'visual-source/atlases/boss_portraits.png', 256, 192)
+        def drawBossPortrait = { Graphics2D g, int index ->
+            Color[] accents = [
+                    new Color(97, 186, 92), new Color(255, 104, 55), new Color(176, 204, 255),
+                    new Color(180, 140, 96), new Color(208, 68, 93), new Color(85, 170, 141),
+                    new Color(171, 139, 104), new Color(164, 233, 70), new Color(152, 86, 195),
+                    new Color(123, 204, 246), new Color(168, 92, 224), new Color(119, 195, 88)
+            ] as Color[]
+            Color accent = accents[index]
+            int x = (index % 4) * 64
+            int y = index.intdiv(4) * 64
+            g.translate(x, y)
+            g.setColor(new Color(6, 10, 22)); g.fillRect(0, 0, 64, 64)
+            g.setColor(new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 42))
+            g.fillOval(5, 4, 54, 54)
+            g.setColor(new Color(27, 34, 52)); g.fillOval(9, 5, 46, 46)
+            g.setColor(accent); g.setStroke(new BasicStroke(2f)); g.drawOval(8, 4, 48, 48)
+            g.setColor(new Color(19, 24, 37))
+            g.fillPolygon(new Polygon([5, 18, 46, 59, 52, 12] as int[], [63, 39, 39, 63, 68, 68] as int[], 6))
+            g.setColor(new Color(44, 52, 70))
+            g.fillPolygon(new Polygon([16, 24, 40, 49, 45, 19] as int[], [42, 33, 33, 42, 64, 64] as int[], 6))
+
+            if (index == 0) {
+                g.setColor(new Color(48, 91, 53)); g.fillOval(13, 14, 38, 31)
+                g.setColor(accent); g.fillPolygon(new Polygon([31, 16, 19, 7, 24] as int[], [17, 3, 20, 9, 26] as int[], 5))
+                g.fillPolygon(new Polygon([34, 47, 46, 58, 37] as int[], [18, 3, 19, 10, 27] as int[], 5))
+                g.setColor(new Color(211, 220, 194)); g.fillPolygon(new Polygon([31, 26, 36, 32] as int[], [20, 34, 34, 45] as int[], 4))
+                g.setColor(new Color(10, 17, 25)); g.fillOval(22, 26, 6, 5); g.fillOval(36, 26, 6, 5)
+                g.setColor(accent); g.drawLine(12, 42, 5, 52); g.drawLine(51, 42, 59, 54)
+            } else if (index == 1) {
+                g.setColor(new Color(40, 24, 25)); g.fillOval(13, 12, 38, 40)
+                g.setColor(accent); g.fillOval(19, 9, 26, 32)
+                g.setColor(new Color(255, 187, 89)); g.fillOval(24, 13, 16, 19)
+                g.setColor(new Color(20, 16, 25)); g.fillOval(22, 28, 8, 5); g.fillOval(35, 28, 8, 5)
+                g.setColor(accent)
+                for (int k = 0; k < 5; k++) g.fillPolygon(new Polygon([18 + k * 6, 21 + k * 6, 24 + k * 6] as int[], [17, 2 - (k % 2) * 4, 18] as int[], 3))
+            } else if (index == 2) {
+                g.setColor(new Color(218, 225, 245)); g.fillOval(12, 7, 40, 45)
+                g.setColor(new Color(232, 240, 255))
+                for (int k = 0; k < 7; k++) g.fillPolygon(new Polygon([17 + k * 5, 18 + k * 5, 25 + k * 5] as int[], [20, 4 + (k % 3) * 4, 24] as int[], 3))
+                g.setColor(new Color(14, 17, 31)); g.fillRoundRect(12, 23, 40, 8, 3, 3)
+                g.setColor(accent); g.drawLine(14, 34, 49, 34)
+            } else if (index == 3) {
+                g.setColor(new Color(29, 26, 31)); g.fillOval(13, 7, 39, 47)
+                g.setColor(new Color(190, 174, 149)); g.fillOval(20, 11, 25, 28)
+                g.setColor(new Color(20, 20, 25)); g.fillOval(18, 8, 28, 12)
+                g.setColor(new Color(142, 105, 70)); g.fillRoundRect(11, 38, 42, 18, 3, 3)
+                g.setColor(accent)
+                for (int k = 0; k < 3; k++) g.drawRect(15 + k * 13, 41, 8, 11)
+            } else if (index == 4) {
+                g.setColor(new Color(25, 19, 29)); g.fillOval(11, 7, 42, 48)
+                g.setColor(new Color(42, 30, 42))
+                for (int k = 0; k < 5; k++) g.fillPolygon(new Polygon([17 + k * 6, 18 + k * 6, 26 + k * 6] as int[], [20, 2 + (k % 2) * 5, 24] as int[], 3))
+                g.setColor(new Color(229, 213, 204)); g.fillOval(19, 18, 26, 25)
+                g.setColor(new Color(183, 42, 67)); g.drawLine(18, 27, 28, 31); g.drawLine(36, 31, 46, 27)
+                g.setColor(new Color(122, 22, 42)); g.drawLine(24, 38, 41, 38)
+            } else if (index == 5) {
+                g.setColor(new Color(14, 19, 27)); g.fillOval(11, 8, 42, 48)
+                g.setColor(new Color(19, 22, 31))
+                g.fillPolygon(new Polygon([12, 21, 31, 44, 53, 46, 34, 19] as int[], [23, 2, 11, 3, 25, 42, 51, 39] as int[], 8))
+                g.setColor(new Color(220, 194, 174)); g.fillOval(19, 17, 26, 28)
+                g.setColor(new Color(28, 22, 25)); g.fillRect(18, 27, 28, 5)
+                g.setColor(accent); g.drawLine(20, 21, 25, 24); g.drawLine(40, 21, 35, 24)
+            } else if (index == 6) {
+                g.setColor(new Color(90, 73, 56)); g.fillOval(8, 9, 48, 47)
+                g.setColor(new Color(128, 111, 89))
+                for (int k = 0; k < 6; k++) g.fillOval(10 + (k % 3) * 14, 16 + k.intdiv(3) * 18, 17, 17)
+                g.setColor(new Color(231, 218, 180))
+                g.fillPolygon(new Polygon([15, 7, 20] as int[], [28, 47, 43] as int[], 3))
+                g.fillPolygon(new Polygon([48, 57, 43] as int[], [28, 47, 43] as int[], 3))
+                g.setColor(new Color(10, 14, 20)); g.fillOval(19, 28, 7, 7); g.fillOval(38, 28, 7, 7)
+            } else if (index == 7) {
+                g.setColor(new Color(24, 33, 24)); g.fillOval(14, 12, 36, 42)
+                g.setColor(accent); g.fillPolygon(new Polygon([20, 6, 24] as int[], [25, 3, 31] as int[], 3))
+                g.fillPolygon(new Polygon([43, 58, 39] as int[], [25, 3, 31] as int[], 3))
+                g.setColor(new Color(10, 20, 18)); g.fillOval(21, 26, 7, 6); g.fillOval(36, 26, 7, 6)
+                g.setColor(accent); g.setStroke(new BasicStroke(5f))
+                g.drawArc(5, 30, 23, 25, 205, 110); g.drawArc(36, 30, 23, 25, 225, 110)
+            } else if (index == 8) {
+                g.setColor(new Color(28, 23, 37)); g.fillOval(8, 5, 48, 53)
+                g.setColor(new Color(73, 58, 87)); g.fillOval(16, 12, 32, 39)
+                g.setColor(accent)
+                for (int k = 0; k < 4; k++) g.fillOval(18 + k * 8, 20, 5, 5)
+                g.setColor(new Color(18, 15, 27)); g.fillPolygon(new Polygon([20, 32, 44] as int[], [37, 48, 37] as int[], 3))
+                g.drawLine(11, 12, 3, 3); g.drawLine(52, 12, 61, 3)
+            } else if (index == 9) {
+                g.setColor(new Color(139, 189, 221)); g.fillOval(12, 10, 40, 43)
+                g.setColor(new Color(219, 245, 255))
+                for (int k = 0; k < 5; k++) g.fillPolygon(new Polygon([15 + k * 8, 20 + k * 8, 23 + k * 8] as int[], [17, 1 + (k % 2) * 5, 19] as int[], 3))
+                g.setColor(new Color(10, 22, 39)); g.fillOval(20, 28, 7, 7); g.fillOval(37, 28, 7, 7)
+                g.setColor(accent); g.drawLine(14, 46, 50, 46)
+            } else if (index == 10) {
+                g.setColor(new Color(40, 26, 54))
+                for (int k = 0; k < 7; k++) g.fillRoundRect(10 + k * 6, 12 + (k % 2) * 7, 13, 34, 6, 6)
+                g.setColor(accent)
+                for (int k = 0; k < 6; k++) g.drawRoundRect(10 + k * 6, 12 + (k % 2) * 7, 13, 34, 6, 6)
+                g.setColor(new Color(230, 130, 60)); g.fillOval(43, 28, 7, 7); g.fillOval(52, 28, 7, 7)
+            } else {
+                g.setColor(new Color(23, 35, 38)); g.fillOval(9, 7, 46, 49)
+                g.setColor(new Color(57, 83, 69)); g.fillOval(17, 13, 31, 33)
+                g.setColor(accent); g.fillOval(21, 24, 7, 8); g.fillOval(38, 24, 7, 8)
+                g.setColor(new Color(8, 22, 20)); g.fillOval(23, 26, 4, 5); g.fillOval(40, 26, 4, 5)
+                g.setColor(accent); g.drawArc(16, 36, 32, 16, 190, 160)
+            }
+            g.setColor(new Color(5, 8, 15)); g.setStroke(new BasicStroke(2f))
+            g.drawRect(1, 1, 61, 61)
+            g.translate(-x, -y)
+        }
+
+        BufferedImage bossAtlas = new BufferedImage(256, 192, BufferedImage.TYPE_INT_ARGB)
+        def bossGraphics = bossAtlas.createGraphics()
+        bossGraphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF)
+        for (int i = 0; i < 12; i++) drawBossPortrait.call(bossGraphics, i)
+        bossGraphics.dispose()
         writeGeneratedImage('assets/calamity/textures/gui/boss_portraits.png', bossAtlas)
 
-        BufferedImage panelAtlas = loadSourceImage(
-                'visual-source/atlases/ui_panels.png', 960, 432)
         def panelTargets = [
                 main_menu: [960, 540], central_hud: [420, 250], vow_builder: [600, 342],
                 character_creator: [960, 540], side_select: [960, 540], clan_select: [960, 540],
@@ -579,35 +870,40 @@ tasks.register('generateCalamityVisuals') {
                 shrine_menu: [960, 540], journal: [960, 540], mission_board: [960, 540],
                 boss_roster: [960, 540], settings: [960, 540], credits: [960, 540], loading: [960, 540]
         ]
-        panelTargets.eachWithIndex { entry, index ->
+        panelTargets.each { entry ->
             String panelId = entry.key
-            int targetWidth = entry.value[0]
-            int targetHeight = entry.value[1]
-            int sourceX = (index % 5) * 192
-            int sourceY = index.intdiv(5) * 108
-            BufferedImage tile = panelAtlas.getSubimage(sourceX, sourceY, 192, 108)
-            BufferedImage scaled = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_ARGB)
-            def g = scaled.createGraphics()
-            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR)
-            g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_SPEED)
-            g.drawImage(tile, 0, 0, targetWidth, targetHeight, null)
-            g.dispose()
-            writeGeneratedImage("assets/calamity/textures/gui/panels/" + panelId + ".png", scaled)
+            int width = entry.value[0]
+            int height = entry.value[1]
+            png("assets/calamity/textures/gui/panels/" + panelId + ".png", width, height) { g ->
+                drawCursedPanel.call(g, panelId, width, height)
+            }
         }
+        writeGeneratedImage('assets/calamity/textures/gui/panels/phone.png',
+                new BufferedImage(480, 854, BufferedImage.TYPE_INT_ARGB).with { image ->
+                    def phoneGraphics = image.createGraphics()
+                    drawCursedPanel.call(phoneGraphics, 'phone', 480, 854)
+                    phoneGraphics.dispose()
+                    image
+                })
+        writeGeneratedImage('assets/calamity/textures/gui/panels/combat_hud.png',
+                new BufferedImage(960, 256, BufferedImage.TYPE_INT_ARGB).with { image ->
+                    def combatGraphics = image.createGraphics()
+                    drawCursedPanel.call(combatGraphics, 'combat_hud', 960, 256)
+                    combatGraphics.dispose()
+                    image
+                })
 
         File validationMarker = new File(outputRoot, 'assets/calamity/visual_source_validation.json')
         validationMarker.parentFile.mkdirs()
         validationMarker.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
                 source_images: [
                         'visual-source/atlases/reference_icons.png',
-                        'visual-source/atlases/weapon_icons.png',
-                        'visual-source/atlases/ui_panels.png',
-                        'visual-source/atlases/boss_portraits.png'
+                        'visual-source/atlases/weapon_icons.png'
                 ],
                 icon_atlas: [width: 256, height: 256, columns: 8, rows: 8, cell: 32, populated: 59],
                 weapon_atlas: [width: 512, height: 128, columns: 8, rows: 2, cell: 64, extracted_items: weaponIds.size()],
-                boss_portraits: [width: 256, height: 192, columns: 4, rows: 3, cell: 64, count: 12],
-                panel_atlas: [width: 960, height: 432, columns: 5, rows: 4, cell: [192, 108], panels: panelTargets.keySet().toList()]
+                generated_boss_portraits: [width: 256, height: 192, columns: 4, rows: 3, cell: 64, count: 12],
+                generated_panels: [count: 21, layout: 'generated in Gradle from panel-specific pixel-art components']
         ]))
 
         File manifest = new File(outputRoot, 'assets/calamity/visual_manifest.json')
@@ -620,8 +916,8 @@ tasks.register('generateCalamityVisuals') {
                           'side_select', 'clan_select', 'path_select', 'technique_select',
                           'skill_tree', 'inventory', 'black_market', 'world_map', 'shrine_menu',
                           'combat_hud', 'journal', 'phone', 'mission_board', 'boss_roster', 'settings', 'credits', 'loading'],
-                source_atlases: ['visual-source/atlases/reference_icons.png', 'visual-source/atlases/weapon_icons.png',
-                                  'visual-source/atlases/ui_panels.png', 'visual-source/atlases/boss_portraits.png'],
+                source_atlases: ['visual-source/atlases/reference_icons.png', 'visual-source/atlases/weapon_icons.png'],
+                generated_visuals: ['boss_portraits', '21_screen_panels'],
                 icon_atlas: [path: 'assets/calamity/textures/gui/reference_icons.png', width: 256, height: 256, columns: 8, rows: 8, cell: 32, populated: 59],
                 boss_portraits: [path: 'assets/calamity/textures/gui/boss_portraits.png', width: 256, height: 192, columns: 4, rows: 3, cell: 64],
                 panel_screens: ['main_menu', 'central_hud', 'vow_builder', 'character_creator', 'side_select',
