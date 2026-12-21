@@ -190,7 +190,60 @@ public final class AdminCommands {
                 .then(Commands.argument("targets", EntityArgument.entities())
                         .executes(context -> clearVows(
                                 context.getSource(), EntityArgument.getEntities(context, "targets")))));
+        vow.then(Commands.literal("forge")
+                .then(Commands.argument("targets", EntityArgument.entities())
+                        .then(Commands.argument("name", StringArgumentType.string())
+                                .then(Commands.argument("sacrifice", StringArgumentType.word())
+                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                VowCatalog.sacrifices().keySet(), builder))
+                                        .then(Commands.argument("reward", StringArgumentType.word())
+                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                        VowCatalog.rewards().keySet(), builder))
+                                                .then(Commands.argument("activation", StringArgumentType.word())
+                                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                                VowCatalog.ACTIVATIONS, builder))
+                                                        .then(Commands.argument("duration", StringArgumentType.word())
+                                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                                        VowCatalog.DURATIONS, builder))
+                                                                .then(Commands.argument("scope", StringArgumentType.word())
+                                                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                                                VowCatalog.TARGETS, builder))
+                                                                        .then(Commands.argument("condition", StringArgumentType.word())
+                                                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                                                        java.util.stream.Stream.concat(
+                                                                                                java.util.stream.Stream.of("none"),
+                                                                                                VowCatalog.CONDITIONS.stream()).toArray(String[]::new), builder))
+                                                                                .then(Commands.argument("move", StringArgumentType.word())
+                                                                                        .executes(context -> forgeVow(
+                                                                                                context.getSource(),
+                                                                                                EntityArgument.getEntities(context, "targets"),
+                                                                                                StringArgumentType.getString(context, "name"),
+                                                                                                StringArgumentType.getString(context, "sacrifice"),
+                                                                                                StringArgumentType.getString(context, "reward"),
+                                                                                                StringArgumentType.getString(context, "activation"),
+                                                                                                StringArgumentType.getString(context, "duration"),
+                                                                                                StringArgumentType.getString(context, "scope"),
+                                                                                                StringArgumentType.getString(context, "condition"),
+                                                                                                StringArgumentType.getString(context, "move")))))))))))));
         return vow;
+    }
+
+    private static int forgeVow(CommandSourceStack source, Collection<? extends Entity> targets,
+                                String name, String sacrifice, String reward, String activation,
+                                String duration, String scope, String condition, String move) {
+        int created = 0;
+        for (Entity entity : targets) {
+            try {
+                VowEngine.create(entity, name, sacrifice, reward, activation, duration, scope, condition, move);
+                created++;
+            } catch (IllegalArgumentException exception) {
+                source.sendFailure(Component.literal(entity.getName().getString() + ": " + exception.getMessage()));
+            }
+        }
+        int total = created;
+        source.sendSuccess(() -> Component.literal(
+                "Calamity: forged " + total + " custom vow(s)."), true);
+        return created;
     }
 
     private static int grantVow(CommandSourceStack source, Collection<? extends Entity> targets, String id) {

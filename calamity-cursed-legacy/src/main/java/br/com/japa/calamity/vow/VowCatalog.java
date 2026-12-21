@@ -21,6 +21,18 @@ public final class VowCatalog {
     public static final List<String> TARGETS = List.of("body", "move");
 
     static {
+        addSacrifice(new VowOption("health_tenth", "Give up 10% maximum health", 1,
+                "Detailed community guide value: 1 Link.", true));
+        addSacrifice(new VowOption("health_bleed", "Lose 1% health every second", 2,
+                "Detailed community guide value: 2 Links.", true));
+        addSacrifice(new VowOption("left_arm", "Break the left arm", 4,
+                "Detailed community guide value: 4 Links; distinct from the both-arms option below.", true));
+        addSacrifice(new VowOption("right_arm", "Break the right arm", 4,
+                "Cursed Legacy counterpart balance value; single-arm option.", false));
+        addSacrifice(new VowOption("left_leg", "Break the left leg", 5,
+                "Detailed community guide value: 5 Links; distinct from the both-legs option below.", true));
+        addSacrifice(new VowOption("right_leg", "Break the right leg", 5,
+                "Cursed Legacy counterpart balance value; single-leg option.", false));
         addSacrifice(new VowOption("broken_arms", "Give up both arms", 12,
                 "Severe restriction of arm-based actions. The 12-link value is documented by community testing.", true));
         addSacrifice(new VowOption("broken_legs", "Give up both legs", 10,
