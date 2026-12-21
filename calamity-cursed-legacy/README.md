@@ -66,16 +66,31 @@ Bounds: maximum CE 1,000,000,000; output 0-200%; curse level 0-10; links 0-12. C
 /calamity admin identity path set <targets> <id>
 ```
 
-### Vow options
+### Vow options and custom vow forging
 
 ```text
 /calamity vows
 /calamity admin vow grant <targets> <option_id>
 /calamity admin vow remove <targets> <option_id>
 /calamity admin vow clear <targets>
+/calamity admin vow forge <targets> <name> <sacrifice> <reward> <activation> <duration> <scope> <condition> <move>
 ```
 
-Options are stored as profile entries. The alpha catalog defines the sacrifice/reward economy and metadata; the full player-facing Shrine creator, live vow effect hooks, pact flow, and Vow Breaker enforcement are planned follow-up systems, not claimed as complete in this alpha.
+Example — forge a body vow that trades a left-arm restriction for technique damage:
+
+```text
+/calamity admin vow forge @s "Focused Output" left_arm technique_damage_25 always permanent body none none
+```
+
+Example — forge a conditional move vow:
+
+```text
+/calamity admin vow forge @p "Last Stand" health_tenth guard_break conditional ten_seconds move health_below_50 black_flash
+```
+
+For body vows, use `body none none`. For move vows, give the bound move ID. For non-conditional activations, the condition must be `none`. A conditional vow must use one of the listed conditions. The command validates Link balance and stores the custom vow in the entity's persistent profile.
+
+The catalog defines the sacrifice/reward economy and the custom vow metadata. Actual live gameplay effects, the player-facing Shrine builder, pact flow, and Vow Breaker enforcement are still planned systems; storing a vow does not yet apply its buff or penalty.
 
 ### Profile and reset
 
