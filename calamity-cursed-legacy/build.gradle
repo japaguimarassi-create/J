@@ -345,7 +345,9 @@ tasks.register('generateCalamityVisuals') {
                 side_select: [960, 540], clan_select: [960, 540], path_select: [960, 540],
                 technique_select: [960, 540], skill_tree: [960, 540],
                 inventory: [960, 540], black_market: [960, 540],
-                world_map: [960, 540], shrine_menu: [960, 540], combat_hud: [960, 256]
+                world_map: [960, 540], shrine_menu: [960, 540], combat_hud: [960, 256],
+                journal: [960, 540], phone: [480, 854], mission_board: [960, 540],
+                boss_roster: [960, 540]
         ]
         extendedPanelSpecs.each { id, dimensions ->
             int w = dimensions[0], h = dimensions[1]
@@ -460,6 +462,33 @@ tasks.register('generateCalamityVisuals') {
                     g.drawRect(24, 82, 912, 405)
                     for (int i = 0; i < 4; i++) g.drawRoundRect(42 + i * 222, 102, 202, 355, 8, 8)
                     g.setColor(new Color(74, 190, 230)); g.drawRect(45, 105, 196, 350)
+                } else if (id == 'journal') {
+                    g.drawRect(20, 20, 920, 42)
+                    g.drawRect(24, 78, 300, 410); g.drawRect(340, 78, 596, 410)
+                    for (int i = 0; i < 8; i++) g.drawRoundRect(38, 92 + i * 48, 270, 38, 4, 4)
+                    g.drawRect(360, 98, 556, 244); g.drawRect(360, 360, 270, 92)
+                    g.drawRoundRect(650, 360, 260, 44, 5, 5)
+                } else if (id == 'phone') {
+                    g.setColor(new Color(5, 7, 13)); g.fillRoundRect(15, 15, 450, 824, 34, 34)
+                    g.setColor(new Color(70, 82, 107)); g.drawRoundRect(15, 15, 450, 824, 34, 34)
+                    g.drawRoundRect(175, 25, 130, 14, 7, 7)
+                    g.drawRect(32, 58, 416, 60)
+                    for (int i = 0; i < 8; i++) {
+                        int col = i % 2, row = i.intdiv(2)
+                        g.drawRoundRect(36 + col * 202, 140 + row * 146, 190, 130, 12, 12)
+                    }
+                    g.drawRect(32, 744, 416, 70)
+                } else if (id == 'mission_board') {
+                    g.drawRect(20, 20, 920, 54); g.drawRect(20, 86, 330, 412); g.drawRect(365, 86, 575, 412)
+                    for (int i = 0; i < 7; i++) g.drawRoundRect(35, 100 + i * 55, 300, 44, 5, 5)
+                    g.drawRect(385, 110, 535, 220); g.drawRect(385, 350, 245, 55)
+                    g.drawRect(645, 350, 275, 55); g.drawRoundRect(385, 430, 535, 45, 5, 5)
+                } else if (id == 'boss_roster') {
+                    g.drawRect(20, 20, 920, 48); g.drawRect(20, 80, 330, 415); g.drawRect(365, 80, 575, 415)
+                    for (int i = 0; i < 8; i++) g.drawRoundRect(35, 95 + i * 48, 300, 38, 5, 5)
+                    g.drawOval(555, 100, 180, 180); g.drawRoundRect(760, 100, 150, 180, 7, 7)
+                    for (int i = 0; i < 4; i++) g.drawLine(390, 315 + i * 28, 915, 315 + i * 28)
+                    g.drawRoundRect(390, 442, 240, 36, 5, 5); g.drawRoundRect(650, 442, 260, 36, 5, 5)
                 } else if (id == 'combat_hud') {
                     g.drawRoundRect(210, 12, 540, 20, 5, 5); g.drawRoundRect(210, 38, 540, 18, 5, 5)
                     g.drawRoundRect(210, 62, 540, 14, 5, 5)
@@ -500,8 +529,14 @@ tasks.register('generateCalamityVisuals') {
                 particle_sprites: particleSpecs.keySet().toList(),
                 screens: ['central_hud', 'vow_builder', 'main_menu', 'character_creator',
                           'side_select', 'clan_select', 'path_select', 'technique_select',
-                          'skill_tree', 'inventory', 'black_market', 'world_map', 'shrine_menu', 'combat_hud'],
-                icon_atlas: [path: 'assets/calamity/textures/gui/reference_icons.png', width: 384, height: 240, columns: 8, rows: 5]
+                          'skill_tree', 'inventory', 'black_market', 'world_map', 'shrine_menu',
+                          'combat_hud', 'journal', 'phone', 'mission_board', 'boss_roster'],
+                icon_atlas: [path: 'assets/calamity/textures/gui/reference_icons.png', width: 128, height: 128, columns: 8, rows: 8],
+                boss_icons: ['hanami', 'jogo', 'naoya_zenin', 'ogi_zenin', 'choso', 'toji_fushiguro',
+                             'mammoth_curse', 'reaper_mantis', 'spider_mother', 'frost_sovereign',
+                             'giant_centipede', 'ditch_crawler'],
+                domain_icons: ['malevolent_shrine', 'unlimited_void', 'mutual_authentic_love',
+                               'time_cell_palace', 'disaster_flames_domain', 'ten_shadows_domain']
         ]))
     }
 }
