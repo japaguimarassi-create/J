@@ -50,6 +50,7 @@ sourceSets.main.resources.srcDir(calamityVisualResources)
 tasks.register('generateCalamityVisuals') {
     inputs.files(fileTree('visual-source/atlases') {
         include 'reference_icons.png'
+        include 'weapon_icons.png'
         include 'boss_portraits.png'
     })
     outputs.dir(calamityVisualResources)
@@ -739,6 +740,17 @@ tasks.register('generateCalamityVisuals') {
         BufferedImage iconAtlas = loadSourceImage('visual-source/atlases/reference_icons.png', 256, 256)
         writeGeneratedImage('assets/calamity/textures/gui/reference_icons.png', iconAtlas)
 
+        File curatedWeaponAtlas = new File(projectDir, 'visual-source/atlases/weapon_icons.png')
+        if (curatedWeaponAtlas.isFile()) {
+            BufferedImage weaponAtlas = loadSourceImage('visual-source/atlases/weapon_icons.png', 512, 128)
+            weaponIds.eachWithIndex { id, index ->
+                int sourceX = (index % 8) * 64
+                int sourceY = index.intdiv(8) * 64
+                writeGeneratedImage("assets/calamity/textures/item/" + id + ".png",
+                        weaponAtlas.getSubimage(sourceX, sourceY, 64, 64))
+            }
+        }
+
         def drawBossPortrait = { Graphics2D g, int index ->
             Color[] accents = [
                     new Color(97, 186, 92), new Color(255, 104, 55), new Color(176, 204, 255),
@@ -899,7 +911,14 @@ tasks.register('generateCalamityVisuals') {
                 ],
                 icon_atlas: [width: 256, height: 256, columns: 8, rows: 8, cell: 32, populated: 59],
                 weapon_sprites: [generated_by_gradle: true, count: weaponIds.size(), resolution: [64, 64]],
-                generated_boss_portraits: [width: 256, height: 192, columns: 4, rows: 3, cell: 64, count: 12],
+                weapon_sprites: [
+                        source: new File(projectDir, 'visual-source/atlases/weapon_icons.png').isFile() ? 'tools/generate_visual_assets.py' : 'gradle_fallback',
+                        count: weaponIds.size(), resolution: [64, 64]
+                ],
+                generated_boss_portraits: [
+                        source: new File(projectDir, 'visual-source/atlases/boss_portraits.png').isFile() ? 'tools/generate_visual_assets.py' : 'gradle_fallback',
+                        width: 256, height: 192, columns: 4, rows: 3, cell: 64, count: 12
+                ],
                 generated_panels: [count: 21, layout: 'generated in Gradle from panel-specific pixel-art components']
         ]))
 
