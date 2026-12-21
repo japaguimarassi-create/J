@@ -1,62 +1,68 @@
-# Source-led visual reconstruction — Cursed Legacy
+# Source-led visual reference catalog — Cursed Legacy
 
 ## Reference policy
 
-The original game is CALAMITY [EARLY ACCESS] by Sushi Deluxe Studios. The project uses publicly visible screenshots, official public listings and public gameplay footage as references, then creates original Minecraft-native artwork. It does not extract textures, meshes, animations or data from the Roblox client, and does not repackage the original images.
+The original game is CALAMITY [EARLY ACCESS] by Sushi Deluxe Studios. Public screenshots, public guide images and gameplay footage are used as visual references. Minecraft assets in this repository are newly drawn or generated interpretations; original Roblox client files are not extracted, redistributed or fetched at runtime.
 
-## Public source screenshots and what they establish
+## Public screenshot references
 
-| Source image | Reference | Reconstructed Minecraft target |
+| Original visual | Public reference | Minecraft reconstruction |
 |---|---|---|
-| Character creator, nine-step Technique selection screen | https://robloxcalamity.org/img/shots/technique-list.webp | Character creator frame, progress strip, choice cards, avatar preview and summary pane |
-| Side selection screen | https://calamity-wiki.wiki/images/articles/calamity-character-creation-side-screen.png | Jujutsu Sorcerer and Curse User choice cards |
-| Shrine skill-tree screen | https://bloxwaypoint.com/assets/games/calamity/gameplay-skill-tree.webp | Top tabs, branching node canvas, selected-node detail pane and respec footer |
-| Inventory screenshot | https://bloxwaypoint.com/assets/games/calamity/gameplay-inventory.webp | Equipment/body area, center storage grid, category tabs, Rika storage and selected-item pane |
-| Black Market hideout | https://bloxwaypoint.com/assets/games/calamity/gameplay-black-market.webp | Market stock list, seller detail area, safe-zone treatment and phone-contract context |
-| Combat against a curse in The Deep Drain | https://bloxwaypoint.com/assets/games/calamity/gameplay-combat.webp | HP, Stamina, CE, Output and Zone bars, objectives, hotbar and curse combat backdrop |
-| CALAMITY official visual icon | https://bloxwaypoint.com/assets/games/calamity/official-icon.webp | Color and lighting mood reference only; original image is not bundled |
-| Technique showcase montage | https://robloxcalamity.org/img/video/cx4V93ivv4c.webp | Color/shape studies for Projection, Rika, Ten Shadows and related effects |
+| Nine-step character creator and Technique selection | https://robloxcalamity.org/img/shots/technique-list.webp | Nine-stage progress strip, selection cards, preview panel and build summary |
+| Side selection | https://calamity-wiki.wiki/images/articles/calamity-character-creation-side-screen.png | Sorcerer and Curse User faction cards |
+| Skill Tree | https://bloxwaypoint.com/assets/games/calamity/gameplay-skill-tree.webp | Top tabs, branching node canvas, details pane and footer controls |
+| Inventory | https://bloxwaypoint.com/assets/games/calamity/gameplay-inventory.webp | Equipment, storage grid, category tabs, Rika storage and item details |
+| Black Market | https://bloxwaypoint.com/assets/games/calamity/gameplay-black-market.webp | Stock list, seller details and phone-contract context |
+| Combat / The Deep Drain | https://bloxwaypoint.com/assets/games/calamity/gameplay-combat.webp | HP, Stamina, CE, Output, Zone, objectives and hotbar composition |
+| Official visual icon | https://bloxwaypoint.com/assets/games/calamity/official-icon.webp | Color and lighting reference only |
+| Technique showcase montage | https://robloxcalamity.org/img/video/cx4V93ivv4c.webp | Shape and color studies for Projection, Rika and Ten Shadows |
 
-## Original individual icon references
+## Original icon reference families
 
-The following small monochrome clan/path/flaw images are publicly visible in the guide. The atlas uses new pixel-art interpretations, not those original bitmaps.
+The public guide exposes small monochrome icons for clans, paths and some flaws. The Minecraft atlas reinterprets those visual concepts with new pixel art rather than embedding the source bitmaps.
 
-- Clans: https://bloxwaypoint.com/assets/games/calamity/icons/clan-no-lineage.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/clan-fujiwara.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/clan-sugawara.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/clan-okkotsu.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/clan-itadori.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/clan-kugisaki.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/clan-fushiguro.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/clan-gojo.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/clan-zenin.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/clan-kamo.webp
-- Paths: https://bloxwaypoint.com/assets/games/calamity/icons/path-sorcerer.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/path-barely-any-cursed-energy.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/path-overwhelming-cursed-energy.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/path-no-cursed-energy.webp
-- Named flaws: https://bloxwaypoint.com/assets/games/calamity/icons/flaw-ravenous.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/flaw-slow-learner.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/flaw-short-winded.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/flaw-frail.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/flaw-sluggish.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/flaw-shallow-well.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/flaw-glass-jaw.webp ; https://bloxwaypoint.com/assets/games/calamity/icons/flaw-sparkless.webp
+- **10 clans:** No Lineage, Fujiwara, Sugawara, Okkotsu, Itadori, Kugisaki, Fushiguro, Gojo, Zenin and Kamo.
+- **4 paths:** Sorcerer, Barely Any Cursed Energy, Overwhelming Cursed Energy and No Cursed Energy.
+- **8 individually named flaws:** Ravenous, Slow Learner, Short Winded, Frail, Sluggish, Shallow Well, Glass Jaw and Sparkless.
+- **5 innate traits:** Six Eyes, Sukuna's Vessel, Chosen by the Sparks, Unmatched Prodigy and Soul Perception.
+- **3 documented perks:** Iron Body, Tireless and Last Stand.
+- **8 keystones:** Black Flash Adept, Haemorrhage, Sky Juggler, Glass Cannon, Riposte, Afterimage, Pack Leader and Gravity Well.
+- **21 node symbols:** Start, Predator's Stride, Tool Master, Nothing to Read, Thick Hide, Flesh Mends, Barrier Breaker, Sorcerer Killer, Walk Out, Barrier Crash, Null Body, Rush, Hook Shot, Upkick, Triple Kick, Axe Kick, Bullet Barrage, Divergent Fist, Flurry, Drop Kick and Clean Read.
 
-## Original icon atlas included in this mod
+The current guide states that the creator has fourteen total flaws, but only eight are individually named and illustrated in the inspected public source. The six unidentified flaws are deliberately omitted instead of guessed.
 
-File: src/main/resources/assets/calamity/textures/gui/reference_icons.png
-Dimensions: 128x80 pixels; layout: 8 columns by 5 rows; each icon region: 16x16 pixels.
+## Weapon and tool references
 
-The forty new original glyphs map as follows:
-- Clan icons: 10.
-- Path icons: 4.
-- Named flaw icons visible in the source guide: 8.
-- Innate trait icons: Six Eyes, Sukuna's Vessel, Chosen by the Sparks, Unmatched Prodigy and Soul Perception.
-- Perks named in accessible public material: Iron Body, Tireless and Last Stand.
-- Curse Level 30 keystones: Black Flash Adept, Haemorrhage, Sky Juggler, Glass Cannon, Riposte, Afterimage, Pack Leader and Gravity Well.
-- Skill-node, life-mode, side, inventory and world-location glyph mappings reuse the closest original atlas symbol rather than inventing unsupported official icon labels.
+The main weapon reference lists Katana, Tanto, Scepter, Glaive Staff, Glock, Bow, Inverted Spear of Heaven, Dual Pistols and Mei Mei's Axe. The broader public reference list also names Rapier, Kamutoke, Cataclysmic Chain, Playful Cloud, Chain of a Thousand Miles, Soul Split Katana and Inventory Curse. Reference: https://robloxcalamity.com/weapons/
 
-## Weapon references
+All sixteen have separate Minecraft inventory textures and item models in this mod. Their visual designs are new pixel-art interpretations; the items do not yet implement full combat behavior.
 
-The current public guide names nine weapons: Katana, Tanto, Scepter, Glaive Staff, Glock, Bow, Inverted Spear of Heaven, Dual Pistols and Mei Mei's Axe. The broader reference list also names Rapier, Kamutoke, Cataclysmic Chain, Playful Cloud, Chain of a Thousand Miles, Soul Split Katana and Inventory Curse. The mod registers all sixteen as visual-only items; each newly added tool has its own generated Minecraft inventory texture and model. Reference: https://robloxcalamity.com/weapons/
+## Curated source archive in GitHub
 
-## Panels generated by Gradle
+Path: visual-source/curated_visual_sources.zip
 
-The build creates original panel backgrounds for Main Menu, Character Creator, Side Select, Clan Select, Path Select, Technique Select, Skill Tree, Inventory, Black Market, World Map, Shrine Menu and Combat HUD. Existing Central HUD and Binding Vow panels remain in place.
+The archive contains the four source atlases used by Gradle:
 
-Visual references for the world map are incomplete; the generated map panel is a schematic, original Minecraft layout rather than a trace. The combat, inventory and market panels reconstruct visible layout patterns, not the exact pixel bitmap.
+| Atlas | Dimensions | Layout | Purpose |
+|---|---:|---:|---|
+| reference_icons.png | 256x256 | 8x8, 32px cells | 59 mapped clan/path/flaw/trait/perk/keystone/skill icons |
+| weapon_icons.png | 512x128 | 8x2, 64px cells | 16 individual weapon/tool textures |
+| ui_panels.png | 960x432 | 5x4, 192x108 cells | 19 redesigned UI panel backgrounds |
+| boss_portraits.png | 256x192 | 4x3, 64px cells | 12 separate boss portrait cells |
+
+The Boss Portrait order is: Hanami, Jogo, Naoya Zenin, Ogi Zenin, Choso, Toji Fushiguro, Mammoth Curse, Reaper Mantis, Spider Mother, Frost Sovereign, Giant Centipede and Ditch Crawler.
+
+## Panel and screen reconstruction
+
+The 19 panel backgrounds are new pixel-art compositions. The Character Creator follows the public nine-step structure; the Side Select has two faction panels; Clan Select contains ten cards; Path Select has four cards; Technique Select has twelve cards; Skill Tree contains branching nodes and a details pane; Inventory uses equipment, item-grid and detail areas; Black Market, Journal and Mission Board use list/detail layouts; World Map is schematic because no complete public map image was found; Boss Roster has twelve portrait slots; Main Menu, Shrine, Settings, Credits and Loading have their own framing. Central HUD and Binding Vow builder use dedicated panels. Phone and Combat HUD retain their separately generated backgrounds.
 
 ## Known source gaps
 
-- The public guide describes fourteen total flaws, but only eight are individually named and visually referenced. The remaining six are not invented or mislabeled.
-- The complete original map has not been publicly released as a standalone image.
-- Full model sheets for the characters, NPCs, curses, bosses, shikigami, clothing catalog and animation frames are not available in the public references used here.
-- Public technique showcases provide only selected frames, not complete texture or animation atlases.
-- The exact weapon list and tool names may change during Early Access; the guide notes that some weapon information is incomplete.
+- The complete original world map has not been made available as a standalone public image.
+- The inspected references do not provide complete 3D character, NPC, shikigami, boss, clothing or animation model sheets.
+- Public technique showcases provide selected frames, not complete texture or animation atlases.
+- The original source game's weapon and content lists may change during Early Access; some public guides contain incomplete or conflicting entries.
 
-## Technical integration
+## Build process
 
-The generator runs inside the Forge Gradle build and writes resources to build/generated/resources/calamityVisuals. No runtime image downloads are performed. The Java class VisualAssetAtlas exposes named icon lookups and panel resource locations to future screens.
+Gradle reads visual-source/curated_visual_sources.zip, validates the image dimensions, extracts the weapon icons, scales the UI panels using nearest-neighbor interpolation and writes the boss/icon atlases into generated resources. The generated visual_source_validation.json records atlas dimensions and item counts. The source archive is not loaded by Minecraft at runtime.
