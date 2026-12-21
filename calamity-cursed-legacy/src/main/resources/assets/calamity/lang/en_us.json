@@ -1,5 +1,4 @@
 {
-  "modmenu.descriptionTranslation.calamity": "A Calamity-inspired Jujutsu RPG systems mod.",
   "key.categories.calamity": "Cursed Legacy",
-  "itemGroup.calamity": "Cursed Legacy"
+  "key.calamity.open_hud": "Open central HUD"
 }

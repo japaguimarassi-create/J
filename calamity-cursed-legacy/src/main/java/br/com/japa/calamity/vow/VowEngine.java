@@ -12,6 +12,7 @@ import java.util.UUID;
 
 public final class VowEngine {
     private static final String CUSTOM_VOWS_KEY = "custom_vows";
+    private static final int MAX_CUSTOM_VOWS = 32;
 
     private VowEngine() {
     }
@@ -19,6 +20,10 @@ public final class VowEngine {
     public static String create(Entity entity, String name, String sacrifice, String reward,
                                 String activation, String duration, String scope,
                                 String condition, String move) {
+        if (name == null || name.isBlank() || name.length() > 40) {
+            throw new IllegalArgumentException("Vow name must contain 1-40 characters.");
+        }
+
         VowOption sacrificeOption = VowCatalog.sacrifice(sacrifice)
                 .orElseThrow(() -> new IllegalArgumentException("Unknown sacrifice: " + sacrifice));
         VowOption rewardOption = VowCatalog.reward(reward)
@@ -37,8 +42,14 @@ public final class VowEngine {
         if (scope.equals("body") && !move.equals("none")) {
             throw new IllegalArgumentException("Body vows must use move 'none'.");
         }
-        if (scope.equals("move") && move.equals("none")) {
-            throw new IllegalArgumentException("Move vows must specify a move ID.");
+        if (scope.equals("move") && (move.equals("none") || !move.matches("[a-z0-9_.:-]{1,64}"))) {
+            throw new IllegalArgumentException("Move vows require a valid move ID.");
+        }
+
+        CompoundTag profile = getOrCreateProfile(entity);
+        ListTag currentVows = profile.getList(CUSTOM_VOWS_KEY, Tag.TAG_COMPOUND);
+        if (currentVows.size() >= MAX_CUSTOM_VOWS) {
+            throw new IllegalArgumentException("A character can store at most " + MAX_CUSTOM_VOWS + " custom vows.");
         }
 
         int newBalance = VowService.resultingLinks(
@@ -49,7 +60,7 @@ public final class VowEngine {
         CompoundTag vow = new CompoundTag();
         String id = UUID.randomUUID().toString();
         vow.putString("id", id);
-        vow.putString("name", name);
+        vow.putString("name", name.trim());
         vow.putString("sacrifice", sacrificeOption.id());
         vow.putString("reward", rewardOption.id());
         vow.putString("activation", activation);
@@ -61,26 +72,35 @@ public final class VowEngine {
         vow.putInt("links_spent", rewardOption.links());
         vow.putBoolean("active", activation.equals("always"));
 
-        CompoundTag persistent = entity.getPersistentData();
-        if (!persistent.contains(CalamityMod.MOD_ID, Tag.TAG_COMPOUND)) {
-            persistent.put(CalamityMod.MOD_ID, new CompoundTag());
-        }
-        CompoundTag profile = persistent.getCompound(CalamityMod.MOD_ID);
-        ListTag vows = profile.getList(CUSTOM_VOWS_KEY, Tag.TAG_COMPOUND);
-        vows.add(vow);
-        profile.put(CUSTOM_VOWS_KEY, vows);
+        currentVows.add(vow);
+        profile.put(CUSTOM_VOWS_KEY, currentVows);
         CalamityData.setStat(entity, "links", newBalance);
         return id;
     }
 
     public static List<CompoundTag> getCustomVows(Entity entity) {
-        CompoundTag persistent = entity.getPersistentData();
-        if (!persistent.contains(CalamityMod.MOD_ID, Tag.TAG_COMPOUND)) {
+        CompoundTag profile = getExistingProfile(entity);
+        if (profile == null) {
             return List.of();
         }
-        ListTag vows = persistent.getCompound(CalamityMod.MOD_ID)
-                .getList(CUSTOM_VOWS_KEY, Tag.TAG_COMPOUND);
-        return vows.stream().map(tag -> (CompoundTag) tag).toList();
+        ListTag vows = profile.getList(CUSTOM_VOWS_KEY, Tag.TAG_COMPOUND);
+        return vows.stream().map(tag -> ((CompoundTag) tag).copy()).toList();
+    }
+
+    private static CompoundTag getOrCreateProfile(Entity entity) {
+        CompoundTag persistent = entity.getPersistentData();
+        if (!persistent.contains(CalamityMod.MOD_ID, Tag.TAG_COMPOUND)) {
+            persistent.put(CalamityMod.MOD_ID, new CompoundTag());
+        }
+        return persistent.getCompound(CalamityMod.MOD_ID);
+    }
+
+    private static CompoundTag getExistingProfile(Entity entity) {
+        CompoundTag persistent = entity.getPersistentData();
+        if (!persistent.contains(CalamityMod.MOD_ID, Tag.TAG_COMPOUND)) {
+            return null;
+        }
+        return persistent.getCompound(CalamityMod.MOD_ID);
     }
 
     private static void requireChoice(List<String> allowed, String choice, String label) {
