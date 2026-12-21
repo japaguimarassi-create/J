@@ -37,18 +37,21 @@ The main weapon reference lists Katana, Tanto, Scepter, Glaive Staff, Glock, Bow
 
 All sixteen have separate Minecraft inventory textures and item models in this mod. Their visual designs are new pixel-art interpretations; the items do not yet implement full combat behavior.
 
-## Curated source atlases stored in GitHub
+## Stored source atlas and generated visual families
 
-Directory: visual-source/atlases/
+The only standalone PNG atlas kept as a GitHub build input is:
 
-The four standalone PNG files used directly by Gradle are:
-
-| Atlas | Dimensions | Layout | Purpose |
+| File | Dimensions | Layout | Purpose |
 |---|---:|---:|---|
-| reference_icons.png | 256x256 | 8x8, 32px cells | 59 mapped clan/path/flaw/trait/perk/keystone/skill icons |
-| weapon_icons.png | 512x128 | 8x2, 64px cells | 16 individual weapon/tool textures |
-| ui_panels.png | 960x432 | 5x4, 192x108 cells | 19 redesigned UI panel backgrounds |
-| boss_portraits.png | 256x192 | 4x3, 64px cells | 12 separate boss portrait cells |
+| visual-source/atlases/reference_icons.png | 256x256 | 8x8, 32px cells | 59 mapped clan/path/flaw/trait/perk/keystone/skill glyphs |
+
+All other visual families are generated deterministically during the Gradle build:
+
+| Generated family | Dimensions | Layout | Count |
+|---|---:|---:|---:|
+| Weapon/tool sprites | 64x64 each | Separate transparent item sprites | 16 |
+| Boss portraits | 256x192 | 4x3, 64px cells | 12 |
+| UI panels | Mixed full-screen resolutions | One purpose-built layout per screen | 21 |
 
 The Boss Portrait order is: Hanami, Jogo, Naoya Zenin, Ogi Zenin, Choso, Toji Fushiguro, Mammoth Curse, Reaper Mantis, Spider Mother, Frost Sovereign, Giant Centipede and Ditch Crawler.
 
@@ -65,4 +68,4 @@ The 19 panel backgrounds are new pixel-art compositions. The Character Creator f
 
 ## Build process
 
-Gradle reads the four standalone PNGs in visual-source/atlases/, validates their image dimensions and decodability, extracts the weapon icons, scales the UI panels using nearest-neighbor interpolation and writes the boss/icon atlases into generated resources. The generated visual_source_validation.json records atlas dimensions and item counts. These source PNGs are build inputs and are not loaded by Minecraft at runtime.
+Gradle reads visual-source/atlases/reference_icons.png, validates its dimensions and decoding, and draws weapon/tool sprites, boss portrait cells and the 21 screen panels directly into generated resources. The generated visual_source_validation.json records atlas dimensions and output counts. The source icon atlas is a build input and is not loaded by Minecraft at runtime.
