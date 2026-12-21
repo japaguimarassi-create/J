@@ -434,7 +434,7 @@ tasks.register('generateCalamityVisuals') {
                         for (int col = 0; col < 10; col++) g.drawRect(266 + col * 44, 125 + row * 75, 38, 64)
                     }
                     g.drawRect(744, 360, 180, 92); g.drawRect(744, 458, 180, 24)
-                    for (int i = 0; i < 5; i++) g.drawOval(45 + (i % 2) * 95, 120 + (i / 2) * 105, 46, 46)
+                    for (int i = 0; i < 5; i++) g.drawOval(45 + (i % 2) * 95, 120 + i.intdiv(2) * 105, 46, 46)
                 } else if (id == 'black_market') {
                     g.drawRect(20, 70, 370, 415); g.drawRect(405, 70, 535, 415)
                     for (int i = 0; i < 7; i++) g.drawRoundRect(36, 84 + i * 55, 337, 45, 5, 5)
