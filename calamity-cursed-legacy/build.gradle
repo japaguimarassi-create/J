@@ -7,6 +7,7 @@ import java.awt.geom.Ellipse2D
 import java.awt.geom.Path2D
 import java.awt.image.BufferedImage
 import javax.imageio.ImageIO
+import java.util.zip.ZipFile
 
 plugins {
     id 'eclipse'
@@ -521,6 +522,95 @@ tasks.register('generateCalamityVisuals') {
             model.parentFile.mkdirs()
             model.text = "{\n  \"parent\": \"minecraft:item/handheld\",\n  \"textures\": { \"layer0\": \"calamity:item/${id}\" }\n}\n"
         }
+
+        File curatedSourceArchive = new File(projectDir, 'visual-source/curated_visual_sources.zip')
+        if (!curatedSourceArchive.isFile()) {
+            throw new GradleException("Missing reviewed visual source archive: " + curatedSourceArchive)
+        }
+        inputs.file(curatedSourceArchive)
+        ZipFile curatedZip = new ZipFile(curatedSourceArchive)
+        try {
+            def readCuratedImage = { String entryName ->
+                def entry = curatedZip.getEntry(entryName)
+                if (entry == null) throw new GradleException("Missing visual source entry: " + entryName)
+                curatedZip.getInputStream(entry).withCloseable { stream ->
+                    BufferedImage sourceImage = ImageIO.read(stream)
+                    if (sourceImage == null) throw new GradleException("Invalid image: " + entryName)
+                    return sourceImage
+                }
+            }
+            def writeGeneratedImage = { String relativePath, BufferedImage image ->
+                File target = new File(outputRoot, relativePath)
+                target.parentFile.mkdirs()
+                if (!ImageIO.write(image, 'png', target)) {
+                    throw new GradleException("Could not write generated PNG: " + target)
+                }
+            }
+
+            BufferedImage iconAtlas = readCuratedImage('reference_icons.png')
+            if (iconAtlas.width != 256 || iconAtlas.height != 256) {
+                throw new GradleException("Icon atlas must be 256x256; found " + iconAtlas.width + "x" + iconAtlas.height)
+            }
+            writeGeneratedImage('assets/calamity/textures/gui/reference_icons.png', iconAtlas)
+
+            BufferedImage weaponAtlas = readCuratedImage('weapon_icons.png')
+            if (weaponAtlas.width != 512 || weaponAtlas.height != 128) {
+                throw new GradleException("Weapon atlas must be 512x128; found " + weaponAtlas.width + "x" + weaponAtlas.height)
+            }
+            weaponIds.eachWithIndex { id, index ->
+                int sourceX = (index % 8) * 64
+                int sourceY = index.intdiv(8) * 64
+                writeGeneratedImage("assets/calamity/textures/item/\${id}.png",
+                        weaponAtlas.getSubimage(sourceX, sourceY, 64, 64))
+            }
+
+            BufferedImage bossAtlas = readCuratedImage('boss_portraits.png')
+            if (bossAtlas.width != 256 || bossAtlas.height != 192) {
+                throw new GradleException("Boss atlas must be 256x192; found " + bossAtlas.width + "x" + bossAtlas.height)
+            }
+            writeGeneratedImage('assets/calamity/textures/gui/boss_portraits.png', bossAtlas)
+
+            BufferedImage panelAtlas = readCuratedImage('ui_panels.png')
+            if (panelAtlas.width != 960 || panelAtlas.height != 432) {
+                throw new GradleException("UI panel atlas must be 960x432; found " + panelAtlas.width + "x" + panelAtlas.height)
+            }
+            def panelTargets = [
+                    main_menu: [960, 540], central_hud: [420, 250], vow_builder: [600, 342],
+                    character_creator: [960, 540], side_select: [960, 540], clan_select: [960, 540],
+                    path_select: [960, 540], technique_select: [960, 540], skill_tree: [960, 540],
+                    inventory: [960, 540], black_market: [960, 540], world_map: [960, 540],
+                    shrine_menu: [960, 540], journal: [960, 540], mission_board: [960, 540],
+                    boss_roster: [960, 540], settings: [960, 540], credits: [960, 540], loading: [960, 540]
+            ]
+            panelTargets.eachWithIndex { entry, index ->
+                String panelId = entry.key
+                int targetWidth = entry.value[0]
+                int targetHeight = entry.value[1]
+                int sourceX = (index % 5) * 192
+                int sourceY = index.intdiv(5) * 108
+                BufferedImage tile = panelAtlas.getSubimage(sourceX, sourceY, 192, 108)
+                BufferedImage scaled = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_ARGB)
+                def g = scaled.createGraphics()
+                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR)
+                g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_SPEED)
+                g.drawImage(tile, 0, 0, targetWidth, targetHeight, null)
+                g.dispose()
+                writeGeneratedImage("assets/calamity/textures/gui/panels/\${panelId}.png", scaled)
+            }
+
+            File validationMarker = new File(outputRoot, 'assets/calamity/visual_source_validation.json')
+            validationMarker.parentFile.mkdirs()
+            validationMarker.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                    source_archive: 'visual-source/curated_visual_sources.zip',
+                    icon_atlas: [width: 256, height: 256, columns: 8, rows: 8, cell: 32, populated: 59],
+                    weapon_atlas: [width: 512, height: 128, columns: 8, rows: 2, cell: 64, extracted_items: weaponIds.size()],
+                    boss_portraits: [width: 256, height: 192, columns: 4, rows: 3, cell: 64, count: 12],
+                    panel_atlas: [width: 960, height: 432, columns: 5, rows: 4, cell: [192, 108], panels: panelTargets.keySet().toList()]
+            ]))
+        } finally {
+            curatedZip.close()
+        }
+
         File manifest = new File(outputRoot, 'assets/calamity/visual_manifest.json')
         manifest.parentFile.mkdirs()
         manifest.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
@@ -531,12 +621,13 @@ tasks.register('generateCalamityVisuals') {
                           'side_select', 'clan_select', 'path_select', 'technique_select',
                           'skill_tree', 'inventory', 'black_market', 'world_map', 'shrine_menu',
                           'combat_hud', 'journal', 'phone', 'mission_board', 'boss_roster'],
-                icon_atlas: [path: 'assets/calamity/textures/gui/reference_icons.png', width: 128, height: 128, columns: 8, rows: 8],
-                boss_icons: ['hanami', 'jogo', 'naoya_zenin', 'ogi_zenin', 'choso', 'toji_fushiguro',
-                             'mammoth_curse', 'reaper_mantis', 'spider_mother', 'frost_sovereign',
-                             'giant_centipede', 'ditch_crawler'],
-                domain_icons: ['malevolent_shrine', 'unlimited_void', 'mutual_authentic_love',
-                               'time_cell_palace', 'disaster_flames_domain', 'ten_shadows_domain']
+                icon_atlas: [path: 'assets/calamity/textures/gui/reference_icons.png', width: 256, height: 256, columns: 8, rows: 8, cell: 32, populated: 59],
+                boss_portraits: [path: 'assets/calamity/textures/gui/boss_portraits.png', width: 256, height: 192, columns: 4, rows: 3, cell: 64],
+                panel_screens: ['main_menu', 'central_hud', 'vow_builder', 'character_creator', 'side_select',
+                                'clan_select', 'path_select', 'technique_select', 'skill_tree', 'inventory',
+                                'black_market', 'world_map', 'shrine_menu', 'journal', 'mission_board',
+                                'boss_roster', 'settings', 'credits', 'loading'],
+                weapon_visuals: weaponIds
         ]))
     }
 }
