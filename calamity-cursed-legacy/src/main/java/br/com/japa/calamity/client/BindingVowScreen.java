@@ -11,12 +11,15 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
 public final class BindingVowScreen extends Screen {
+    private static final ResourceLocation PANEL = new ResourceLocation(
+            "calamity", "textures/gui/panels/vow_builder.png");
     private final Screen parent;
     private int panelLeft;
     private int panelTop;
@@ -158,8 +161,7 @@ public final class BindingVowScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
-        graphics.fill(panelLeft, panelTop, panelLeft + 600, panelTop + 342, 0xF20A1221);
-        graphics.fill(panelLeft, panelTop, panelLeft + 600, panelTop + 3, 0xFF43C8E8);
+        graphics.blit(PANEL, panelLeft, panelTop, 0, 0, 600, 342, 600, 342);
         graphics.drawString(font, "BINDING VOWS", panelLeft + 22, panelTop + 15, 0xFFEAF7FF, false);
         graphics.drawString(font, "FORJA DE VOTOS · SACRIFÍCIO → LINKS → RECOMPENSA",
                 panelLeft + 22, panelTop + 31, 0xFF88A5C1, false);
@@ -190,7 +192,9 @@ public final class BindingVowScreen extends Screen {
         int after = (int) Math.max(Integer.MIN_VALUE,
                 Math.min(Integer.MAX_VALUE, balance + (sacrifice == null ? 0 : sacrifice.links())
                         - (reward == null ? 0 : reward.links())));
-        graphics.drawString(font, "SALDO ESTIMADO: " + after + " / 12", right + 12,
+        graphics.blit(new ResourceLocation("calamity", "textures/gui/status/vow_links.png"),
+                right + 12, panelTop + 174, 0, 0, 16, 16, 32, 32);
+        graphics.drawString(font, "SALDO ESTIMADO: " + after + " / 12", right + 34,
                 panelTop + 178, after < 0 || after > 12 ? 0xFFFF6B72 : 0xFF70DAB5, false);
         graphics.drawString(font, "VOTOS SALVOS", right + 12, panelTop + 202, 0xFF8199B2, false);
 
