@@ -35,15 +35,19 @@ public final class CursedHudScreen extends Screen {
         panelTop = (this.height - 250) / 2;
         VowNetwork.requestProfile();
 
-        addRenderableWidget(Button.builder(Component.literal("VOTOS VINCULANTES"), button ->
+        addRenderableWidget(Button.builder(Component.translatable("screen.calamity.open_vows"), button ->
                 Minecraft.getInstance().setScreen(new BindingVowScreen(this)))
-                .bounds(panelLeft + 60, panelTop + 166, 300, 28).build());
+                .bounds(panelLeft + 60, panelTop + 166, 145, 28).build());
 
-        addRenderableWidget(Button.builder(Component.literal("ATUALIZAR PERFIL"), button ->
+        addRenderableWidget(Button.builder(Component.translatable("screen.calamity.open_bosses"), button ->
+                Minecraft.getInstance().setScreen(new BossRosterScreen()))
+                .bounds(panelLeft + 215, panelTop + 166, 145, 28).build());
+
+        addRenderableWidget(Button.builder(Component.translatable("screen.calamity.refresh_profile"), button ->
                 VowNetwork.requestProfile())
                 .bounds(panelLeft + 60, panelTop + 198, 145, 20).build());
 
-        addRenderableWidget(Button.builder(Component.literal("FECHAR"), button ->
+        addRenderableWidget(Button.builder(Component.translatable("gui.close"), button ->
                 Minecraft.getInstance().setScreen(null))
                 .bounds(panelLeft + 215, panelTop + 198, 145, 20).build());
     }
