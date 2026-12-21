@@ -28,7 +28,7 @@ The following small monochrome clan/path/flaw images are publicly visible in the
 ## Original icon atlas included in this mod
 
 File: src/main/resources/assets/calamity/textures/gui/reference_icons.png
-Dimensions: 384x240 pixels; layout: 8 columns by 5 rows; each icon region: 48x48 pixels.
+Dimensions: 128x80 pixels; layout: 8 columns by 5 rows; each icon region: 16x16 pixels.
 
 The forty new original glyphs map as follows:
 - Clan icons: 10.
