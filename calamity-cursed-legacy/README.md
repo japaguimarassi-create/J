@@ -1,0 +1,122 @@
+# Cursed Legacy — Calamity-inspired Jujutsu RPG
+
+Minecraft Forge 1.20.1 · Java 17 · Forge 47.4.32
+
+A native Minecraft RPG adaptation inspired by the systems and progression of **Calamity (Roblox)**. This is not the Terraria mod. No Roblox assets, proprietary game code, or external Roblox services are bundled.
+
+## Current alpha foundation
+
+- Per-entity persistent profile storage through Minecraft persistent NBT.
+- Yen economy with selector-aware administrator commands.
+- Cursed Energy, maximum CE, output, curse level, and vow-link administration.
+- Technique, clan, and path identity assignment.
+- A Binding Vow option catalog with sacrifices, rewards, activation modes, durations, and target scopes.
+- Administrator commands to grant, remove, and clear vow options.
+- GitHub Actions build workflow and initial unit tests.
+
+## Administrator commands
+
+All administrative commands require permission level 2 (operator).
+
+### Yen
+
+```text
+/yen set <targets> <amount>
+/yen add <targets> <amount>
+/yen take <targets> <amount>
+/yen get <targets>
+```
+
+Examples:
+
+```text
+/yen set @s 25000
+/yen add @a 500
+/yen set @e[type=minecraft:zombie] 0
+/yen get @p
+```
+
+Entity selectors are accepted. Yen is stored on each selected entity, so `@e` is supported; for a normal economy, use players or a filtered selector.
+
+### Character stats
+
+```text
+/calamity admin stats set <ce|maxce|output|curselevel|links> <targets> <value>
+/calamity admin stats add <ce|maxce|output|curselevel|links> <targets> <value>
+/calamity admin stats take <ce|maxce|output|curselevel|links> <targets> <value>
+```
+
+Examples:
+
+```text
+/calamity admin stats set ce @s 1200
+/calamity admin stats set maxce @a 2000
+/calamity admin stats set output @p 150
+/calamity admin stats set curselevel @s 10
+/calamity admin stats set links @s 12
+```
+
+Bounds: maximum CE 1,000,000,000; output 0-200%; curse level 0-10; links 0-12. Current CE is clamped to maximum CE.
+
+### Technique, clan, and path
+
+```text
+/calamity admin identity technique set <targets> <id>
+/calamity admin identity clan set <targets> <id>
+/calamity admin identity path set <targets> <id>
+```
+
+### Vow options
+
+```text
+/calamity vows
+/calamity admin vow grant <targets> <option_id>
+/calamity admin vow remove <targets> <option_id>
+/calamity admin vow clear <targets>
+```
+
+Options are stored as profile entries. The alpha catalog defines the sacrifice/reward economy and metadata; the full player-facing Shrine creator, live vow effect hooks, pact flow, and Vow Breaker enforcement are planned follow-up systems, not claimed as complete in this alpha.
+
+### Profile and reset
+
+```text
+/calamity profile
+/calamity admin reset <targets>
+```
+
+Reset removes only this mod's profile compound from the selected entities.
+
+## Binding Vow design
+
+The Calamity reference model is preserved:
+
+- Sacrifice something to earn Links.
+- Spend Links on an effect.
+- Bind the vow to the body or one move.
+- Choose an activation: always, in-fight toggle, hold, or conditional.
+- Choose duration: ten seconds, until death/logout, or permanent.
+- Conditional triggers include low health, knockdown, grab, and guard break.
+
+The catalog includes sacrifices (arms, legs, life, chant, health, cursed energy, reversal resource, moves, behavioral oaths) and rewards (damage, reduction, CE capacity/regeneration, RCT speed, Black Flash rate, one-time effects, and move modifiers). Poison and lifesteal are marked as original Cursed Legacy additions.
+
+Community-observed values are represented explicitly: arms 12 Links, legs 10, one life 12, and chants 2-6 (default 4). Other costs are balancing defaults created for this mod because a reliable public cost table was not available. The reported 12-Link ceiling and damage caps are configurable design defaults, not official constants.
+
+## Build
+
+Requires JDK 17. GitHub Actions uses Gradle 8.8 and builds against Forge 1.20.1-47.4.32.
+
+```bash
+gradle --no-daemon clean build
+```
+
+Output: `build/libs/calamity-0.1.0-alpha.jar`
+
+## Planned systems
+
+1. Shrine menu and interactive vow creator with validation, preview, and save.
+2. Real sacrifice application, oath tracking, conditional triggers, and Vow Breaker penalties.
+3. Combat state, stamina, dodge, perfect dodge, parry, clash, aerial strings, and weapon movesets.
+4. CE output controls, techniques, mastery, skill trees, paths, and clan passives.
+5. Domains, RCT, Black Flash, summons, bosses, quests, crafting, shops, and trading.
+6. Client HUD, keybinds, server-authoritative packets, animations, and effects.
+7. Data-driven configs/datapacks and dedicated-server integration tests.
