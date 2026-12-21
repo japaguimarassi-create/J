@@ -30,7 +30,7 @@ public final class AdminCommands {
             (context, builder) -> SharedSuggestionProvider.suggest(
                     java.util.stream.Stream.concat(
                             VowCatalog.sacrifices().keySet().stream(),
-                            VowCatalog.rewards().keySet().stream()), builder);
+                            VowCatalog.rewards().keySet().stream()).toArray(String[]::new), builder);
 
     private AdminCommands() {
     }

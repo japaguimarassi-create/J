@@ -13,5 +13,6 @@ public final class ModEvents {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         AdminCommands.register(event.getDispatcher());
+        StatAliasCommands.register(event.getDispatcher());
     }
 }
