@@ -1,24 +1,26 @@
 # Visual reconstruction — Cursed Legacy
 
-This pass creates original, Minecraft-native pixel-art interpretations of public CALAMITY [EARLY ACCESS] references. It does not extract or redistribute Roblox textures, meshes, or proprietary game files.
+This is an original Minecraft-native visual asset layer based on public screenshots and gameplay references for CALAMITY [EARLY ACCESS]. It is not a dump or direct copy of Roblox files.
 
-## Included visual layer
+## Included
 
-- **9 weapon items:** Katana, Tanto, Scepter, Glaive Staff, Glock, Bow, Inverted Spear of Heaven, Dual Pistols, and Mei Mei's Axe.
-- **12 technique sigils:** Inverse, Cursed Energy Discharge, Boogie Woogie, Disaster Flames, Blood Manipulation, Projection Sorcery, Technique Extinguishment, Cursed Spirit Manipulation, Copy/Rika, Ten Shadows, Limitless, and Shrine.
-- **11 status icons:** health, cursed energy, output, Yen, vow Links, curse level, stamina, RCT, Black Flash, ZONE, and grade.
-- **7 effect sprites:** cyan/red/purple energy orbs, cursed slash, shockwave, disaster flame, and Black Flash.
-- **2 screen plates:** central HUD and Binding Vow builder.
-- **9 item model JSON files**, English and Brazilian Portuguese item names, and a visual manifest.
+- 9 primary weapon items and their item models.
+- 12 technique sigils, 11 status icons and 7 particle sprites.
+- 40-icon atlas: 10 clans, 4 paths, 8 publicly named flaws, 5 named innate traits, 3 documented perks and 8 named keystones, plus reusable skill, side, life, inventory and world glyph mappings.
+- 12 generated panel backgrounds: Main Menu, Character Creator, Side Select, Clan Select, Path Select, Technique Select, Skill Tree, Inventory, Black Market, World Map, Shrine Menu and Combat HUD.
+- Existing Central HUD and Binding Vow panel textures.
+- A documented reference catalog with original public source links and known gaps.
 
-## Build integration
+## Source capture and fidelity limits
 
-The Gradle task `generateCalamityVisuals` creates the PNG textures and item model resources under `build/generated/resources/calamityVisuals`. The generated directory is registered as a main resource source and is processed into the mod JAR by `processResources`. No runtime network download is required.
+See VISUAL_SOURCE_CATALOG.md. Original screenshots are reference-only. The generated atlas is newly drawn pixel art inspired by visible symbols, the public menus and the game's color language. The 12 panel backgrounds are Minecraft-ready layouts, not pixel copies of the source screenshots.
 
-The central HUD uses the generated panel, four status icons, and a technique-specific sigil when the profile ID matches a known technique. The Binding Vow screen uses its generated panel and the vow-Link icon.
+The public guide names 14 flaws but only eight names and icons are exposed in the accessible source table. Only those eight are included. No official complete world map image, complete boss/curse model sheets or full clothing/animation atlases were publicly available in the sources inspected.
 
-## Functionality boundary
+## Gradle integration
 
-The nine weapons are currently registered visual inventory items and appear in the **Cursed Legacy Arsenal** creative tab. They do **not** yet implement their full attack chains, charged attacks, hit detection, projectiles, animation events, or balance. Technique sigils and particle textures are resources; their combat renderers, technique trees, NPC/boss models, character creation visuals, maps, and complete animations are not part of this pass.
+The Gradle task generateCalamityVisuals creates the PNG resources under build/generated/resources/calamityVisuals. The generated directory is registered as a main resource source and is packed by processResources. The 40-icon PNG atlas is stored in the normal resource tree and is included in the JAR.
 
-The 12-technique inventory and nine-weapon list are based on public community references. Where exact source-game art was not publicly available, all pixel art uses original silhouettes, symbols, and colors.
+## Current functionality boundary
+
+Weapon registry items remain visual inventory items; they do not yet implement full movesets, damage, hit detection, projectiles or animations. The new panels and atlas are resources, not completed screens. VisualAssetAtlas provides named icon and panel lookup helpers for the next GUI implementation pass.
