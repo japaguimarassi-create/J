@@ -41,7 +41,12 @@ ACCENTS = [
 
 
 def rgba(color, alpha=255):
-    return (*color, alpha)
+    channels = tuple(color)
+    if len(channels) == 4:
+        return (*channels[:3], round(channels[3] * alpha / 255))
+    if len(channels) == 3:
+        return (*channels, alpha)
+    raise ValueError("Expected an RGB or RGBA color tuple")
 
 
 def blend(a, b, t):
