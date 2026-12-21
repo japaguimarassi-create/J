@@ -5,7 +5,6 @@ import br.com.japa.calamity.vow.VowCatalog;
 import br.com.japa.calamity.vow.VowOption;
 import br.com.japa.calamity.vow.VowService;
 
-import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
