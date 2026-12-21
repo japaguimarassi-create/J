@@ -706,32 +706,6 @@ tasks.register('generateCalamityVisuals') {
         }
 
 
-        def extendedPanelSpecs = [
-                main_menu: [960, 540], character_creator: [960, 540], side_select: [960, 540],
-                clan_select: [960, 540], path_select: [960, 540], technique_select: [960, 540],
-                skill_tree: [960, 540], inventory: [960, 540], black_market: [960, 540],
-                world_map: [960, 540], shrine_menu: [960, 540],
-                journal: [960, 540], mission_board: [960, 540],
-                boss_roster: [960, 540], settings: [960, 540], credits: [960, 540], loading: [960, 540]
-        ]
-        extendedPanelSpecs.each { id, dimensions ->
-            int w = dimensions[0], h = dimensions[1]
-            png("assets/calamity/textures/gui/panels/" + id + ".png", w, h) { g ->
-                drawCursedPanel.call(g, id, w, h)
-            }
-        }
-
-        def panels = [
-                central_hud: [420, 250, new Color(7, 13, 27, 245), new Color(66, 197, 232)],
-                vow_builder: [600, 342, new Color(9, 16, 32, 246), new Color(67, 200, 232)]
-        ]
-        panels.each { id, spec ->
-            int width = spec[0], height = spec[1]
-            png("assets/calamity/textures/gui/panels/" + id + ".png", width, height) { g ->
-                drawCursedPanel.call(g, id, width, height)
-            }
-        }
-
         weaponIds.each { id ->
             File model = new File(outputRoot, "assets/calamity/models/item/${id}.json")
             model.parentFile.mkdirs()
