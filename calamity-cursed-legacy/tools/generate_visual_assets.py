@@ -535,109 +535,140 @@ def make_icon(index):
 def make_weapon(index, weapon_id):
     image = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     d = ImageDraw.Draw(image)
-    palettes = [
-        ((173, 218, 237), (66, 185, 222)), ((220, 231, 242), (204, 91, 111)),
-        ((123, 204, 241), (186, 138, 255)), ((199, 226, 247), (84, 201, 235)),
-        ((116, 139, 164), (70, 196, 226)), ((191, 151, 93), (112, 194, 221)),
-        ((223, 211, 160), (102, 202, 230)), ((145, 153, 185), (173, 113, 239)),
-        ((208, 220, 232), (233, 174, 90)), ((224, 235, 247), (104, 203, 242)),
-        ((236, 197, 103), (255, 230, 117)), ((174, 192, 211), (231, 83, 104)),
-        ((177, 126, 82), (242, 203, 134)), ((180, 202, 224), (89, 181, 224)),
-        ((220, 230, 242), (235, 78, 105)), ((148, 118, 205), (223, 83, 185)),
-    ]
     metal, accent = palettes[index]
+    dark = (15, 20, 31, 255)
+    shadow = (5, 9, 16, 255)
+    highlight = (245, 249, 255, 255)
+    wood = (129, 83, 53, 255)
 
-    if weapon_id == "glock":
-        d.polygon([(8, 17), (52, 17), (57, 23), (42, 27), (40, 50),
-                   (27, 50), (27, 30), (12, 27)], fill=rgba(metal), outline=rgba(accent))
-        d.rectangle((29, 29, 36, 48), fill=(35, 44, 58, 255))
-        d.line((13, 19, 50, 19), fill=rgba((246, 249, 255)), width=2)
-        d.rectangle((48, 20, 55, 24), fill=rgba(accent))
-    elif weapon_id == "dual_pistols":
-        # Two clearly separated pistols, mirrored diagonally rather than overlapping.
-        d.polygon([(4, 12), (28, 12), (32, 17), (23, 21), (22, 34),
-                   (14, 34), (14, 22), (5, 19)], fill=rgba(metal), outline=rgba(accent))
-        d.rectangle((15, 21, 20, 32), fill=(35, 44, 58, 255))
-        d.line((6, 14, 27, 14), fill=rgba((246, 249, 255)), width=2)
-        d.polygon([(35, 30), (59, 30), (62, 35), (52, 39), (50, 53),
-                   (42, 53), (42, 40), (36, 37)], fill=rgba(metal), outline=rgba(accent))
-        d.rectangle((43, 40, 48, 51), fill=(35, 44, 58, 255))
-        d.line((37, 32, 58, 32), fill=rgba((246, 249, 255)), width=2)
+    def edge(points, width=6, color=dark):
+        d.line(points, fill=color, width=width, joint="curve")
+
+    def blade(points, fill=None):
+        d.polygon(points, fill=rgba(fill or metal), outline=rgba(highlight))
+
+    def grip(points, width=5):
+        edge(points, width, shadow)
+        edge(points, max(2, width - 2), wood)
+        edge(points, 2, rgba(accent))
+
+    if weapon_id == "katana":
+        blade([(14, 52), (8, 45), (45, 5), (57, 7), (25, 54)], metal)
+        d.line((18, 47, 47, 12), fill=rgba(highlight), width=2)
+        grip([(8, 45), (19, 56)], 8)
+        edge([(4, 41), (18, 54)], 5, rgba(accent))
+        d.ellipse((14, 49, 22, 57), fill=rgba(metal), outline=rgba(highlight))
+    elif weapon_id == "tanto":
+        blade([(17, 45), (12, 39), (40, 13), (55, 10), (49, 24), (24, 48)], metal)
+        d.line((24, 40, 45, 19), fill=rgba(highlight), width=2)
+        grip([(11, 40), (23, 52)], 8)
+        edge([(8, 37), (20, 49)], 4, rgba(accent))
+        d.ellipse((18, 45, 26, 53), fill=rgba(metal), outline=rgba(highlight))
+    elif weapon_id == "scepter":
+        grip([(32, 57), (32, 13)], 8)
+        d.ellipse((17, 3, 47, 31), fill=rgba(accent), outline=rgba(highlight), width=3)
+        d.polygon([(32, 7), (41, 16), (32, 27), (23, 16)], fill=rgba(metal), outline=rgba(highlight))
+        d.line((32, 28, 32, 51), fill=rgba(highlight), width=2)
+        d.ellipse((27, 49, 37, 59), fill=rgba(wood), outline=rgba(metal))
+    elif weapon_id == "glaive_staff":
+        grip([(23, 58), (39, 7)], 7)
+        blade([(34, 4), (57, 8), (53, 27), (43, 34), (32, 22)], metal)
+        d.line((39, 11, 50, 15), fill=rgba(highlight), width=2)
+        d.ellipse((19, 52, 28, 61), fill=rgba(accent), outline=rgba(highlight))
+    elif weapon_id == "glock":
+        d.polygon([(4, 16), (56, 16), (61, 22), (54, 29), (39, 29),
+                   (37, 55), (22, 55), (22, 31), (6, 28)],
+                  fill=rgba(metal), outline=rgba(highlight))
+        d.rectangle((25, 29, 34, 51), fill=rgba(shadow), outline=rgba(accent))
+        d.rectangle((10, 19, 51, 23), fill=rgba(highlight))
+        d.rectangle((48, 17, 59, 20), fill=rgba(accent))
+        d.line((8, 29, 19, 29), fill=rgba(dark), width=3)
     elif weapon_id == "bow":
-        d.arc((11, 7, 51, 57), 275, 85, fill=rgba(metal), width=5)
-        d.line((19, 12, 45, 52), fill=rgba(accent), width=2)
-        d.line((17, 32, 48, 32), fill=rgba((226, 235, 246)), width=2)
-        d.polygon([(48, 32), (41, 28), (41, 36)], fill=rgba(accent))
-    elif weapon_id == "cataclysmic_chain":
-        d.line((7, 54, 51, 10), fill=(24, 30, 44, 255), width=7)
-        for n in range(7):
-            x, y = 5 + n * 7, 49 - n * 7
-            d.ellipse((x, y, x + 10, y + 7), outline=rgba(metal), width=3)
-        d.polygon([(46, 9), (58, 4), (55, 19), (49, 16)], fill=rgba(accent))
-        d.line((49, 14, 60, 21), fill=rgba((245, 237, 248)), width=2)
-    elif weapon_id == "chain_of_a_thousand_miles":
-        points = [(5, 12), (12, 7), (20, 15), (27, 22), (35, 28), (42, 37), (50, 47), (60, 53)]
-        for (x1, y1), (x2, y2) in zip(points, points[1:]):
-            d.line((x1, y1, x2, y2), fill=(24, 30, 44, 255), width=6)
-        for x, y in points[:-1]:
-            d.ellipse((x - 3, y - 3, x + 6, y + 4), outline=rgba(metal), width=3)
-        d.polygon([(53, 44), (62, 51), (54, 57)], fill=rgba(accent))
-    elif weapon_id == "inventory_curse":
-        d.ellipse((17, 13, 47, 43), fill=rgba(accent), outline=rgba(metal), width=3)
-        d.polygon([(31, 8), (37, 20), (31, 26), (24, 18)], fill=rgba((239, 236, 255)))
-        d.arc((11, 11, 53, 53), 20, 315, fill=rgba(metal), width=3)
-        d.point((32, 32), fill=rgba((255, 255, 255)))
-    elif weapon_id == "kamutoke":
-        d.line((31, 55, 31, 13), fill=(83, 62, 37, 255), width=6)
-        d.ellipse((19, 5, 43, 28), fill=rgba(metal), outline=rgba(accent), width=2)
-        d.line((29, 12, 18, 27, 30, 31, 21, 42, 37, 46), fill=rgba(accent), width=4)
-        d.point((32, 13), fill=rgba((255, 255, 255)))
-    elif weapon_id == "playful_cloud":
-        # Three linked sections of the original triple staff silhouette.
-        d.line((7, 52, 23, 36), fill=rgba((104, 69, 45)), width=9)
-        d.line((23, 36, 40, 51), fill=rgba((104, 69, 45)), width=9)
-        d.line((40, 51, 57, 30), fill=rgba((104, 69, 45)), width=9)
-        d.line((7, 52, 23, 36), fill=rgba(metal), width=4)
-        d.line((23, 36, 40, 51), fill=rgba(metal), width=4)
-        d.line((40, 51, 57, 30), fill=rgba(metal), width=4)
-        for x, y in ((23, 36), (40, 51)):
-            d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=rgba(accent), outline=rgba((247, 243, 226)), width=2)
+        d.arc((4, 3, 58, 61), 270, 90, fill=rgba(dark), width=9)
+        d.arc((7, 5, 55, 59), 270, 90, fill=rgba(metal), width=5)
+        d.line((11, 8, 11, 56), fill=rgba(highlight), width=2)
+        d.line((11, 32, 57, 32), fill=rgba(accent), width=2)
+        d.polygon([(55, 27), (63, 32), (55, 37)], fill=rgba(highlight))
+        d.ellipse((7, 28, 15, 36), fill=rgba(metal), outline=rgba(highlight))
+    elif weapon_id == "inverted_spear_of_heaven":
+        grip([(27, 59), (37, 7)], 7)
+        blade([(31, 5), (17, 18), (31, 26), (45, 17)], metal)
+        blade([(34, 22), (24, 35), (39, 38), (47, 26)], accent)
+        d.line((34, 12, 29, 28), fill=rgba(highlight), width=2)
+        d.ellipse((22, 51, 32, 61), fill=rgba(wood), outline=rgba(metal))
+    elif weapon_id == "dual_pistols":
+        # Two separate, readable sidearms with distinct grips and barrels.
+        d.polygon([(3, 10), (29, 10), (34, 15), (30, 22), (22, 22),
+                   (20, 38), (11, 38), (12, 23), (4, 20)],
+                  fill=rgba(metal), outline=rgba(highlight))
+        d.rectangle((13, 23, 19, 34), fill=rgba(shadow))
+        d.line((5, 13, 29, 13), fill=rgba(highlight), width=2)
+        d.polygon([(35, 30), (59, 30), (63, 35), (59, 42), (52, 42),
+                   (50, 57), (41, 57), (42, 43), (35, 40)],
+                  fill=rgba(accent), outline=rgba(highlight))
+        d.rectangle((43, 43, 49, 54), fill=rgba(shadow))
+        d.line((37, 33, 59, 33), fill=rgba(highlight), width=2)
     elif weapon_id == "mei_meis_axe":
-        d.line((22, 53, 43, 13), fill=(108, 73, 45, 255), width=5)
-        d.polygon([(28, 25), (38, 5), (55, 9), (49, 29), (38, 32)], fill=rgba(metal), outline=rgba(accent))
-        d.line((38, 9, 47, 25), fill=rgba((248, 249, 255)), width=2)
-    else:
-        # Blade / spear / rapier family, with individual silhouettes and fittings.
-        if weapon_id == "scepter":
-            d.line((31, 55, 31, 15), fill=(125, 91, 58, 255), width=5)
-            d.polygon([(31, 5), (42, 17), (31, 27), (20, 17)], fill=rgba(accent), outline=rgba(metal))
-            d.ellipse((27, 11, 35, 19), fill=rgba((246, 248, 255)))
-        elif weapon_id == "glaive_staff":
-            d.line((31, 57, 31, 11), fill=rgba((127, 90, 60)), width=5)
-            d.polygon([(31, 4), (42, 16), (31, 24), (20, 16)], fill=rgba(metal), outline=rgba(accent))
-            d.polygon([(31, 5), (34, 15), (31, 21), (28, 15)], fill=rgba(accent))
-        elif weapon_id == "inverted_spear_of_heaven":
-            d.line((31, 55, 31, 9), fill=rgba((146, 112, 72)), width=4)
-            d.polygon([(31, 3), (38, 15), (31, 25), (24, 15)], fill=rgba(metal), outline=rgba(accent))
-            d.line((31, 10, 31, 22), fill=rgba((255, 255, 255)), width=2)
-        elif weapon_id == "tanto":
-            d.line((19, 43, 44, 15), fill=rgba(metal), width=6)
-            d.polygon([(44, 15), (54, 6), (49, 20)], fill=rgba((245, 249, 255)))
-            d.line((13, 42, 25, 53), fill=rgba(accent), width=5)
-        else:
-            d.line((17, 49, 47, 12), fill=(23, 30, 43, 255), width=8)
-            d.line((19, 47, 46, 13), fill=rgba(metal), width=4)
-            d.line((21, 44, 43, 15), fill=rgba((248, 251, 255), 210), width=1)
-            d.line((12, 39, 27, 51), fill=rgba(accent), width=4)
-            d.line((17, 34, 30, 45), fill=rgba(metal), width=2)
-            if weapon_id == "rapier":
-                d.ellipse((9, 34, 25, 50), outline=rgba(accent), width=3)
-            elif weapon_id == "soul_split_katana":
-                d.line((36, 20, 48, 8), fill=rgba(accent), width=2)
-                d.point((47, 9), fill=rgba((255, 255, 255)))
-    d.line((7, 55, 18, 55), fill=rgba(accent, 180), width=1)
-    return image
+        grip([(10, 57), (47, 10)], 9)
+        blade([(36, 7), (57, 5), (61, 18), (54, 34), (39, 31), (31, 20)], metal)
+        d.line((43, 12, 56, 11), fill=rgba(highlight), width=2)
+        d.ellipse((5, 51, 15, 61), fill=rgba(wood), outline=rgba(accent))
+    elif weapon_id == "rapier":
+        edge([(10, 56), (51, 5)], 7)
+        edge([(12, 53), (50, 7)], 3, rgba(metal))
+        d.line((5, 41, 24, 57), fill=rgba(accent), width=4)
+        d.line((8, 38, 27, 54), fill=rgba(highlight), width=2)
+        d.ellipse((6, 51, 15, 60), fill=rgba(wood), outline=rgba(metal))
+        d.polygon([(47, 7), (59, 2), (55, 14)], fill=rgba(highlight))
+    elif weapon_id == "kamutoke":
+        grip([(31, 57), (31, 13)], 9)
+        d.polygon([(25, 17), (14, 8), (19, 3), (32, 12), (42, 2), (48, 8),
+                   (39, 19), (48, 31), (41, 36), (31, 26), (19, 38), (13, 31)],
+                  fill=rgba(metal), outline=rgba(highlight))
+        d.line((30, 11, 21, 23, 34, 23, 25, 34), fill=rgba(accent), width=3)
+        d.ellipse((26, 49, 36, 59), fill=rgba(accent), outline=rgba(highlight))
+    elif weapon_id == "cataclysmic_chain":
+        points = [(6, 53), (13, 44), (20, 37), (27, 29), (34, 22), (42, 15), (51, 9)]
+        edge(points, 7, shadow)
+        for x, y in points:
+            d.ellipse((x - 4, y - 3, x + 5, y + 3), outline=rgba(metal), width=3)
+        d.polygon([(48, 8), (61, 3), (57, 17), (51, 14)], fill=rgba(accent), outline=rgba(highlight))
+        d.line((52, 13, 62, 22), fill=rgba(highlight), width=2)
+    elif weapon_id == "playful_cloud":
+        # Three heavy linked baton segments, filling the full icon cell.
+        edge([(5, 54), (22, 36)], 11, shadow)
+        edge([(22, 36), (42, 53)], 11, shadow)
+        edge([(42, 53), (59, 27)], 11, shadow)
+        edge([(5, 54), (22, 36)], 7, rgba(wood))
+        edge([(22, 36), (42, 53)], 7, rgba(wood))
+        edge([(42, 53), (59, 27)], 7, rgba(wood))
+        for x, y in ((22, 36), (42, 53)):
+            d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=rgba(metal), outline=rgba(highlight), width=2)
+            d.ellipse((x - 3, y - 3, x + 3, y + 3), fill=rgba(accent))
+    elif weapon_id == "chain_of_a_thousand_miles":
+        points = [(4, 10), (12, 7), (19, 14), (25, 21), (32, 28), (39, 36), (47, 44), (59, 54)]
+        edge(points, 7, shadow)
+        for x, y in points:
+            d.ellipse((x - 4, y - 3, x + 5, y + 4), outline=rgba(metal), width=3)
+        d.polygon([(53, 45), (63, 55), (52, 60)], fill=rgba(accent), outline=rgba(highlight))
+    elif weapon_id == "soul_split_katana":
+        blade([(9, 54), (6, 47), (47, 4), (59, 6), (24, 59)], metal)
+        d.line((17, 48, 50, 13), fill=rgba(highlight), width=2)
+        d.line((18, 45, 38, 24), fill=rgba(accent), width=3)
+        grip([(6, 45), (18, 57)], 8)
+        d.ellipse((12, 50, 21, 59), fill=rgba(accent), outline=rgba(highlight))
+    elif weapon_id == "inventory_curse":
+        d.ellipse((7, 6, 57, 58), fill=rgba(dark), outline=rgba(accent), width=3)
+        d.ellipse((14, 13, 50, 49), fill=rgba(metal), outline=rgba(highlight), width=2)
+        d.ellipse((21, 19, 43, 42), fill=rgba(dark), outline=rgba(accent), width=3)
+        d.ellipse((27, 24, 37, 37), fill=rgba(highlight))
+        d.ellipse((30, 27, 34, 34), fill=rgba(accent))
+        d.arc((9, 20, 25, 58), 105, 250, fill=rgba(accent), width=3)
+        d.arc((39, 4, 57, 42), 40, 205, fill=rgba(accent), width=3)
 
+    # Shared edge gleam, no background disc or opaque square.
+    d.point((6, 6), fill=rgba(highlight, 180))
+    return image
 
 def make_panel(index):
     accent = ACCENTS[index % len(ACCENTS)]
