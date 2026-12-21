@@ -25,7 +25,7 @@ The resulting JAR is expected to contain **69 valid PNG resources** and **16 ite
 
 ## Build integration
 
-The reviewed source archive is checked into visual-source/curated_visual_sources.zip. Gradle validates the source atlas dimensions, extracts weapon items, splits the panel sheet with nearest-neighbor scaling, installs the icon and boss atlases, and writes visual_source_validation.json into generated resources. No runtime network download is required.
+The four reviewed PNG atlases are stored as individual files under visual-source/atlases/: reference_icons.png, weapon_icons.png, ui_panels.png and boss_portraits.png. Gradle opens each file directly, validates its PNG signature and exact dimensions, extracts the 16 weapon sprites, splits the UI atlas with nearest-neighbor scaling, installs the icon and boss atlases, and writes visual_source_validation.json into generated resources. No ZIP archive or runtime network download is required.
 
 VisualAssetAtlas exposes category/id lookups for the 59 glyphs and domain sigils. BossPortraitAtlas exposes portrait lookups by boss ID. The Boss Roster can be opened from the Central HUD.
 
