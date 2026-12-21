@@ -562,7 +562,7 @@ tasks.register('generateCalamityVisuals') {
             int sourceX = (index % 8) * 64
             int sourceY = index.intdiv(8) * 64
             BufferedImage tile = weaponAtlas.getSubimage(sourceX, sourceY, 64, 64)
-            writeGeneratedImage("assets/calamity/textures/item/\${id}.png", tile)
+            writeGeneratedImage("assets/calamity/textures/item/" + id + ".png", tile)
         }
 
         BufferedImage bossAtlas = loadSourceImage(
@@ -592,7 +592,7 @@ tasks.register('generateCalamityVisuals') {
             g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_SPEED)
             g.drawImage(tile, 0, 0, targetWidth, targetHeight, null)
             g.dispose()
-            writeGeneratedImage("assets/calamity/textures/gui/panels/\${panelId}.png", scaled)
+            writeGeneratedImage("assets/calamity/textures/gui/panels/" + panelId + ".png", scaled)
         }
 
         File validationMarker = new File(outputRoot, 'assets/calamity/visual_source_validation.json')
