@@ -65,7 +65,9 @@ tasks.register('generateCalamityVisuals') {
             ImageIO.write(image, 'png', target)
         }
         def weaponIds = ['katana', 'tanto', 'scepter', 'glaive_staff', 'glock', 'bow',
-                         'inverted_spear_of_heaven', 'dual_pistols', 'mei_meis_axe']
+                         'inverted_spear_of_heaven', 'dual_pistols', 'mei_meis_axe',
+                         'rapier', 'kamutoke', 'cataclysmic_chain', 'playful_cloud',
+                         'chain_of_a_thousand_miles', 'soul_split_katana', 'inventory_curse']
         def weaponColors = [
                 katana: [new Color(174, 218, 238), new Color(75, 184, 222)],
                 tanto: [new Color(221, 230, 240), new Color(203, 92, 110)],
@@ -75,7 +77,14 @@ tasks.register('generateCalamityVisuals') {
                 bow: [new Color(197, 153, 91), new Color(112, 194, 221)],
                 inverted_spear_of_heaven: [new Color(223, 210, 157), new Color(102, 202, 230)],
                 dual_pistols: [new Color(145, 151, 183), new Color(173, 113, 239)],
-                mei_meis_axe: [new Color(208, 220, 232), new Color(233, 174, 90)]
+                mei_meis_axe: [new Color(208, 220, 232), new Color(233, 174, 90)],
+                rapier: [new Color(224, 235, 247), new Color(104, 203, 242)],
+                kamutoke: [new Color(236, 197, 103), new Color(255, 230, 117)],
+                cataclysmic_chain: [new Color(174, 192, 211), new Color(231, 83, 104)],
+                playful_cloud: [new Color(177, 126, 82), new Color(242, 203, 134)],
+                chain_of_a_thousand_miles: [new Color(180, 202, 224), new Color(89, 181, 224)],
+                soul_split_katana: [new Color(220, 230, 242), new Color(235, 78, 105)],
+                inventory_curse: [new Color(148, 118, 205), new Color(223, 83, 185)]
         ]
         weaponIds.each { id ->
             def colors = weaponColors[id]
@@ -86,7 +95,60 @@ tasks.register('generateCalamityVisuals') {
                 g.setColor(new Color(39, 53, 75))
                 g.setStroke(new BasicStroke(1.5f))
                 g.drawOval(8, 8, 48, 48)
-                if (id == 'bow') {
+                if (id == 'rapier') {
+                    g.setColor(dark); g.setStroke(new BasicStroke(7f)); g.drawLine(17, 50, 48, 9)
+                    g.setColor(metal); g.setStroke(new BasicStroke(3f)); g.drawLine(18, 48, 47, 10)
+                    g.setColor(accent); g.setStroke(new BasicStroke(2f)); g.drawLine(19, 48, 43, 15)
+                    g.setColor(dark); g.setStroke(new BasicStroke(4f)); g.drawLine(10, 39, 26, 50)
+                    g.setColor(metal); g.drawLine(11, 39, 27, 50)
+                    g.setColor(new Color(128, 88, 58)); g.fillRoundRect(10, 45, 8, 12, 3, 3)
+                } else if (id == 'kamutoke') {
+                    g.setColor(dark); g.setStroke(new BasicStroke(8f)); g.drawLine(31, 56, 31, 9)
+                    g.setColor(new Color(143, 101, 48)); g.setStroke(new BasicStroke(4f)); g.drawLine(31, 55, 31, 10)
+                    g.setColor(metal); g.fillOval(22, 5, 18, 18)
+                    g.setColor(accent); g.setStroke(new BasicStroke(3f))
+                    g.drawLine(28, 14, 18, 27); g.drawLine(18, 27, 29, 30)
+                    g.drawLine(29, 30, 21, 41); g.drawLine(21, 41, 34, 48)
+                    g.fillOval(27, 7, 6, 6)
+                } else if (id == 'cataclysmic_chain' || id == 'chain_of_a_thousand_miles') {
+                    g.setColor(dark); g.setStroke(new BasicStroke(7f)); g.drawLine(11, 48, 50, 10)
+                    g.setColor(metal); g.setStroke(new BasicStroke(3f))
+                    for (int i = 0; i < 6; i++) {
+                        int x = 10 + i * 7, y = 47 - i * 7
+                        g.drawOval(x, y, 10, 7)
+                    }
+                    g.setColor(accent); g.setStroke(new BasicStroke(2f))
+                    g.drawLine(11, 48, 19, 40)
+                    if (id == 'cataclysmic_chain') {
+                        g.drawLine(45, 15, 55, 5); g.drawLine(55, 5, 54, 17)
+                        g.fillOval(47, 7, 7, 7)
+                    } else {
+                        g.drawLine(48, 12, 57, 3); g.drawLine(48, 12, 58, 22)
+                        g.setColor(metal); g.drawLine(54, 6, 40, 20)
+                    }
+                } else if (id == 'playful_cloud') {
+                    g.setColor(dark); g.setStroke(new BasicStroke(7f))
+                    g.drawLine(14, 50, 49, 15); g.drawLine(8, 31, 42, 55); g.drawLine(18, 9, 53, 42)
+                    g.setColor(new Color(134, 88, 57)); g.setStroke(new BasicStroke(4f))
+                    g.drawLine(14, 50, 49, 15); g.drawLine(8, 31, 42, 55); g.drawLine(18, 9, 53, 42)
+                    g.setColor(metal); g.setStroke(new BasicStroke(2f))
+                    g.drawLine(15, 48, 47, 16); g.drawLine(10, 32, 40, 53)
+                    g.setColor(accent); g.fillOval(43, 10, 8, 8); g.fillOval(37, 49, 8, 8)
+                } else if (id == 'soul_split_katana') {
+                    g.setColor(dark); g.setStroke(new BasicStroke(9f)); g.drawLine(13, 52, 52, 7)
+                    g.setColor(metal); g.setStroke(new BasicStroke(4f)); g.drawLine(15, 49, 50, 10)
+                    g.setColor(accent); g.setStroke(new BasicStroke(2f)); g.drawLine(18, 47, 48, 12)
+                    g.setColor(dark); g.setStroke(new BasicStroke(5f)); g.drawLine(8, 43, 22, 56)
+                    g.setColor(new Color(126, 83, 62)); g.setStroke(new BasicStroke(3f)); g.drawLine(9, 44, 20, 54)
+                    g.setColor(accent); g.drawLine(12, 46, 17, 51)
+                } else if (id == 'inventory_curse') {
+                    g.setColor(dark); g.fillOval(9, 8, 46, 48)
+                    g.setColor(metal); g.drawOval(10, 9, 44, 46)
+                    g.setColor(accent); g.setStroke(new BasicStroke(3f))
+                    g.drawOval(17, 17, 30, 28); g.drawArc(18, 19, 28, 25, 195, 150)
+                    g.fillOval(21, 25, 6, 9); g.fillOval(38, 25, 6, 9)
+                    g.setColor(new Color(245, 229, 255)); g.drawLine(24, 41, 40, 41)
+                } else if (id == 'bow') {
                     def curve = new Path2D.Double()
                     curve.moveTo(18, 7); curve.curveTo(55, 19, 55, 45, 18, 57)
                     g.setColor(dark); g.setStroke(new BasicStroke(8f)); g.draw(curve)
