@@ -37,11 +37,11 @@ The main weapon reference lists Katana, Tanto, Scepter, Glaive Staff, Glock, Bow
 
 All sixteen have separate Minecraft inventory textures and item models in this mod. Their visual designs are new pixel-art interpretations; the items do not yet implement full combat behavior.
 
-## Curated source archive in GitHub
+## Curated source atlases stored in GitHub
 
-Path: visual-source/curated_visual_sources.zip
+Directory: visual-source/atlases/
 
-The archive contains the four source atlases used by Gradle:
+The four standalone PNG files used directly by Gradle are:
 
 | Atlas | Dimensions | Layout | Purpose |
 |---|---:|---:|---|
@@ -65,4 +65,4 @@ The 19 panel backgrounds are new pixel-art compositions. The Character Creator f
 
 ## Build process
 
-Gradle reads visual-source/curated_visual_sources.zip, validates the image dimensions, extracts the weapon icons, scales the UI panels using nearest-neighbor interpolation and writes the boss/icon atlases into generated resources. The generated visual_source_validation.json records atlas dimensions and item counts. The source archive is not loaded by Minecraft at runtime.
+Gradle reads the four standalone PNGs in visual-source/atlases/, validates their image dimensions and decodability, extracts the weapon icons, scales the UI panels using nearest-neighbor interpolation and writes the boss/icon atlases into generated resources. The generated visual_source_validation.json records atlas dimensions and item counts. These source PNGs are build inputs and are not loaded by Minecraft at runtime.
