@@ -1,42 +1,40 @@
 # Visual reconstruction — Cursed Legacy
 
-This is an original Minecraft-native visual asset layer based on publicly visible screenshots, guide images and gameplay references for CALAMITY [EARLY ACCESS]. It is not a dump or direct copy of Roblox files.
+This asset pass is an original Minecraft-native reconstruction based on publicly visible CALAMITY [EARLY ACCESS] screenshots, guide images and gameplay references. It does not extract or redistribute the Roblox client, meshes, textures, animations or proprietary game files.
 
-## Included in the current build
+## Reviewed assets in this revision
 
-- **16 weapon/tool inventory items** and 16 item-model JSON resources: the nine weapons from the main weapon guide plus Rapier, Kamutoke, Cataclysmic Chain, Playful Cloud, Chain of a Thousand Miles, Soul Split Katana and Inventory Curse.
-- **12 technique sigils**, newly drawn as separate 64x64 PNGs.
-- **11 status icons** for health, CE, output, Yen, vow Links, curse level, stamina, RCT, Black Flash, ZONE and grade.
-- **7 particle/effect sprites** for cursed energy orbs, slashes, shockwaves, flames and Black Flash.
-- **One 40-glyph atlas** (384x240; 8x5 layout; 48x48 cells) for 10 clans, 4 paths, 8 publicly named flaws, 5 named innate traits, 3 documented perks and 8 named keystones, with additional lookups for skill nodes, sides, life modes, inventory and world markers.
-- **14 screen-panel textures**: central HUD, Binding Vow builder, Main Menu, Character Creator, Side Select, Clan Select, Path Select, Technique Select, Skill Tree, Inventory, Black Market, World Map, Shrine Menu and Combat HUD.
-- English and Brazilian Portuguese display names for every registered item.
-- A reference catalog with public original screenshot/icon URLs and the known evidence gaps.
+- **16 weapon/tool items** with individual 64x64 sprites and 16 item-model JSON files.
+- **12 technique sigils** at 64x64.
+- **11 status icons** for health, cursed energy, output, Yen, vow Links, curse level, stamina, RCT, Black Flash, Zone and grade.
+- **7 particle sprites** for energy orbs, cursed slashes, shockwaves, Disaster Flames and Black Flash.
+- **59 mapped icon glyphs** in a 256x256 atlas: 10 clans, 4 paths, 8 publicly named flaws, 5 innate traits, 3 perks, 8 keystones and 21 skill nodes. Existing side, life, inventory and world categories reuse explicit aliases instead of occupying incorrect atlas cells.
+- **12 boss portraits** in a dedicated 256x192 atlas, arranged as a 4x3 grid of 64x64 cells.
+- **21 panel textures**: 19 redesigned panels (Main Menu, Central HUD, Binding Vow builder, Character Creator, Side Select, Clan Select, Path Select, Technique Select, Skill Tree, Inventory, Black Market, World Map, Shrine Menu, Journal, Mission Board, Boss Roster, Settings, Credits and Loading) plus the existing Phone and Combat HUD panels.
+- English and Brazilian Portuguese labels for every registered weapon/tool and the boss archive.
 
-The current generated-resource inventory contains **61 PNG files** and **16 item-model JSON files**.
+The resulting JAR is expected to contain **69 valid PNG resources** and **16 item-model JSON files**. The build generates a validation manifest with the exact atlas dimensions, cell sizes and extracted resource counts.
 
-## Reference coverage
+## What was corrected
 
-See [VISUAL_SOURCE_CATALOG.md](VISUAL_SOURCE_CATALOG.md) for the source screenshots, individual clan/path/flaw references and the exact categories they support.
+1. The old icon helper assigned boss/domain identifiers to positions that were also used by skill icons. The new 59-cell map follows the actual atlas order; boss portraits have their own atlas and renderer.
+2. Icon sampling now uses 32x32 source cells in a 256x256 atlas, not the stale 16x16 coordinates.
+3. Dual Pistols now have two separate visible weapon silhouettes, and all 16 weapon icons are extracted from the reviewed 8x2 sprite sheet.
+4. The old panel backgrounds were mostly empty wireframe boxes. The new 5x4 panel source sheet contains detailed pixel-art layout backplates and is split into the correct full-size screen textures during the build.
+5. The 12 boss portraits are now available through BossPortraitAtlas and are displayed by the Boss Roster screen, which is reachable from the Central HUD.
 
-The atlas icons are newly generated pixel-art interpretations. The original source images remain reference-only and are not bundled. The 14 screen panels are newly constructed layouts based on the visible structure of the public screenshots; they are not pixel copies.
+## Build integration
 
-## Gradle integration
+The reviewed source archive is checked into visual-source/curated_visual_sources.zip. Gradle validates the source atlas dimensions, extracts weapon items, splits the panel sheet with nearest-neighbor scaling, installs the icon and boss atlases, and writes visual_source_validation.json into generated resources. No runtime network download is required.
 
-The Gradle task `generateCalamityVisuals` creates the item, sigil, status, particle, model and panel resources under `build/generated/resources/calamityVisuals`. This generated directory is registered as a main resource source and is packed by `processResources`. The 40-glyph atlas is stored in the normal resource directory and also packed into the JAR. There are no runtime image downloads.
+VisualAssetAtlas exposes category/id lookups for the 59 glyphs and domain sigils. BossPortraitAtlas exposes portrait lookups by boss ID. The Boss Roster can be opened from the Central HUD.
 
-The Java helper `VisualAssetAtlas` exposes icon lookups by category and ID, plus resource locations and blit support for each generated screen panel.
+## Visual scope and limitations
 
-## Source gaps and evidence limits
+The 16 weapon/tool items are still inventory visuals; their complete attack chains, damage rules, hit detection, projectiles, animation events, cooldowns and balance are not implemented by this image pass. The Boss Roster displays reference portraits but does not create boss entities or combat AI. The Main Menu, Character Creator, Clan/Path/Technique selection, Skill Tree, Inventory, Black Market, World Map, Shrine, Journal, Mission Board, Settings, Credits and Loading panels are generated assets; those full gameplay screens are not all wired yet.
 
-- The public guide describes fourteen total flaws, but only eight are individually named and visually referenced. The remaining six are not invented or mislabeled.
-- The complete original world map has not been made available as a standalone public image. The Minecraft map panel is explicitly schematic/original, not traced.
-- Complete model sheets for characters, NPCs, curses, bosses, shikigami, clothing and animation frames were not available in the public references inspected.
-- Technique showcases expose selected gameplay frames, not full texture or animation atlases.
-- Weapon and tool names may change during Early Access; publicly reported acquisition details are incomplete.
+The available public guide lists 14 flaws but only names and visually identifies eight. The six unknown names are not fabricated. The public sources also do not provide a complete original world-map image, full character/NPC/boss model sheets, every clothing texture or complete animation sheets; the relevant Minecraft art remains an original interpretation where direct visual references are incomplete.
 
-## Functionality boundary
+## Validation boundary
 
-The 16 weapon/tool entries are inventory items with generated icons and models. Their complete attack chains, damage rules, hit detection, projectiles, animation events, cooldowns and balance are still separate implementation work.
-
-The newly generated Main Menu, Creator, Clan, Path, Technique, Skill Tree, Inventory, Black Market, World Map, Shrine and Combat HUD panel images are resources, not fully connected gameplay screens. The Central HUD and Binding Vow screen remain the only currently connected custom screens in this pass. No in-game visual test has been claimed; the current validation target is the Forge Gradle build and unit-test workflow.
+GitHub Actions validates Java compilation, Gradle resource generation and unit tests. The atlas files are also inspected independently for dimensions and PNG decoding. This does not replace launching Minecraft and visually testing each screen in a live client; in-game runtime validation remains a separate step.
