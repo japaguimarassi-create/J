@@ -277,6 +277,137 @@ tasks.register('generateCalamityVisuals') {
             }
         }
 
+
+        def extendedPanelSpecs = [
+                main_menu: [960, 540], character_creator: [960, 540],
+                side_select: [960, 540], clan_select: [960, 540], path_select: [960, 540],
+                technique_select: [960, 540], skill_tree: [960, 540],
+                inventory: [960, 540], black_market: [960, 540],
+                world_map: [960, 540], shrine_menu: [960, 540], combat_hud: [960, 256]
+        ]
+        extendedPanelSpecs.each { id, dimensions ->
+            int w = dimensions[0], h = dimensions[1]
+            png("assets/calamity/textures/gui/panels/" + id + ".png", w, h) { g ->
+                g.setColor(new Color(5, 8, 16, 250)); g.fillRect(0, 0, w, h)
+                g.setColor(new Color(13, 21, 37)); g.fillRect(10, 10, w - 20, h - 20)
+                g.setColor(new Color(59, 77, 112)); g.setStroke(new BasicStroke(1f)); g.drawRect(10, 10, w - 20, h - 20)
+                g.setColor(new Color(54, 183, 222)); g.fillRect(12, 12, w - 24, 3)
+                g.setColor(new Color(28, 44, 68))
+                for (int y = 20; y < h - 20; y += 20) g.drawLine(12, y, w - 12, y)
+                g.setColor(new Color(180, 203, 226))
+                if (id == 'main_menu') {
+                    g.setColor(new Color(8, 12, 28)); g.fillRect(12, 15, w - 24, h - 30)
+                    g.setColor(new Color(20, 37, 68)); g.fillRect(12, 320, w - 24, 190)
+                    g.setColor(new Color(80, 105, 145)); g.setStroke(new BasicStroke(4f))
+                    g.drawLine(120, 510, 420, 280); g.drawLine(840, 510, 540, 280)
+                    g.drawLine(220, 510, 450, 280); g.drawLine(740, 510, 510, 280)
+                    g.setColor(new Color(145, 70, 198)); g.setStroke(new BasicStroke(8f))
+                    g.drawArc(300, 55, 360, 300, 185, 170)
+                    g.setColor(new Color(88, 186, 238)); g.setStroke(new BasicStroke(3f))
+                    g.drawArc(330, 90, 300, 250, 185, 170)
+                    g.setColor(new Color(10, 15, 27, 220)); g.fillRoundRect(350, 360, 260, 120, 8, 8)
+                    g.setColor(new Color(77, 190, 226)); g.drawRoundRect(350, 360, 260, 120, 8, 8)
+                    for (int i = 0; i < 4; i++) g.drawRoundRect(372, 374 + i * 24, 216, 18, 4, 4)
+                } else if (id == 'character_creator') {
+                    g.drawRect(24, 26, 912, 58)
+                    for (int i = 0; i < 9; i++) {
+                        int x = 30 + i * 100
+                        g.drawRoundRect(x, 42, 92, 24, 5, 5)
+                    }
+                    g.drawRect(24, 100, 270, 395)
+                    g.drawRect(305, 100, 350, 395)
+                    g.drawRect(666, 100, 270, 395)
+                    g.drawRoundRect(35, 458, 245, 24, 4, 4)
+                    g.drawRoundRect(315, 458, 330, 24, 4, 4)
+                    g.drawRoundRect(680, 458, 240, 24, 4, 4)
+                    g.setColor(new Color(31, 43, 65)); g.fillRect(420, 145, 120, 290)
+                    g.setColor(new Color(85, 121, 160)); g.drawOval(450, 120, 60, 60)
+                    for (int i = 0; i < 7; i++) g.drawRoundRect(38, 120 + i * 43, 235, 33, 4, 4)
+                    for (int i = 0; i < 5; i++) g.drawRoundRect(680, 130 + i * 58, 230, 42, 4, 4)
+                } else if (id == 'side_select') {
+                    g.drawRect(24, 26, 912, 64)
+                    g.drawRoundRect(65, 135, 390, 290, 12, 12)
+                    g.drawRoundRect(505, 135, 390, 290, 12, 12)
+                    g.drawOval(185, 175, 150, 150); g.drawOval(625, 175, 150, 150)
+                    g.drawRect(120, 365, 280, 36); g.drawRect(560, 365, 280, 36)
+                    g.drawRoundRect(385, 455, 190, 42, 8, 8)
+                } else if (id == 'clan_select' || id == 'path_select' || id == 'technique_select') {
+                    g.drawRect(22, 24, 916, 54)
+                    g.drawRect(22, 90, 620, 405); g.drawRect(654, 90, 284, 405)
+                    int columns = id == 'clan_select' ? 3 : (id == 'path_select' ? 2 : 2)
+                    int rows = id == 'clan_select' ? 4 : (id == 'path_select' ? 2 : 6)
+                    int cellW = id == 'clan_select' ? 190 : 285
+                    int cellH = id == 'clan_select' ? 82 : (id == 'path_select' ? 174 : 58)
+                    for (int row = 0; row < rows; row++) {
+                        for (int col = 0; col < columns; col++) {
+                            int x = 38 + col * (cellW + 10)
+                            int y = 106 + row * (cellH + 8)
+                            if (x + cellW < 640 && y + cellH < 490) g.drawRoundRect(x, y, cellW, cellH, 6, 6)
+                        }
+                    }
+                    g.drawOval(725, 125, 140, 140)
+                    for (int i = 0; i < 5; i++) g.drawLine(680, 300 + i * 28, 910, 300 + i * 28)
+                    g.drawRoundRect(700, 440, 190, 35, 6, 6)
+                } else if (id == 'skill_tree') {
+                    g.drawRect(16, 14, 928, 38)
+                    for (int i = 0; i < 4; i++) g.drawRoundRect(26 + i * 226, 19, 214, 26, 4, 4)
+                    g.drawRect(744, 62, 200, 424)
+                    g.drawRect(18, 498, 926, 28)
+                    int cx = 370, cy = 270
+                    g.setStroke(new BasicStroke(2f)); g.drawOval(cx - 30, cy - 30, 60, 60)
+                    for (int branch = 0; branch < 3; branch++) {
+                        double a = branch * Math.PI * 2 / 3 - Math.PI / 2
+                        int px = cx, py = cy
+                        for (int node = 1; node <= 5; node++) {
+                            int nx = cx + (int)(node * 62 * Math.cos(a))
+                            int ny = cy + (int)(node * 62 * Math.sin(a))
+                            g.drawLine(px, py, nx, ny); g.drawOval(nx - 12, ny - 12, 24, 24)
+                            px = nx; py = ny
+                        }
+                    }
+                } else if (id == 'inventory') {
+                    g.drawRect(18, 70, 220, 420); g.drawRect(250, 70, 470, 420); g.drawRect(730, 70, 210, 420)
+                    g.drawRect(28, 22, 200, 36); g.drawRect(262, 80, 448, 30)
+                    for (int row = 0; row < 4; row++) {
+                        for (int col = 0; col < 10; col++) g.drawRect(266 + col * 44, 125 + row * 75, 38, 64)
+                    }
+                    g.drawRect(744, 360, 180, 92); g.drawRect(744, 458, 180, 24)
+                    for (int i = 0; i < 5; i++) g.drawOval(45 + (i % 2) * 95, 120 + (i / 2) * 105, 46, 46)
+                } else if (id == 'black_market') {
+                    g.drawRect(20, 70, 370, 415); g.drawRect(405, 70, 535, 415)
+                    for (int i = 0; i < 7; i++) g.drawRoundRect(36, 84 + i * 55, 337, 45, 5, 5)
+                    g.drawRect(425, 90, 495, 230); g.drawRect(425, 340, 235, 55); g.drawRect(675, 340, 245, 55)
+                    g.drawRoundRect(425, 415, 495, 42, 5, 5)
+                } else if (id == 'world_map') {
+                    g.drawRect(20, 20, 920, 490)
+                    g.setColor(new Color(23, 38, 59)); g.fillRect(25, 25, 910, 480)
+                    g.setColor(new Color(61, 86, 115)); g.setStroke(new BasicStroke(2f))
+                    for (int i = 0; i < 14; i++) {
+                        int x = 45 + (i * 67) % 790, y = 42 + (i * 97) % 385
+                        g.drawOval(x, y, 55 + (i % 3) * 25, 34 + (i % 4) * 18)
+                    }
+                    g.setColor(new Color(74, 181, 229))
+                    for (int i = 0; i < 16; i++) {
+                        int x = 70 + (i * 53) % 800, y = 50 + (i * 71) % 400
+                        g.drawOval(x, y, 10, 10); g.drawLine(x + 5, y + 5, x + 5, y + 22)
+                    }
+                    g.setColor(new Color(211, 181, 115)); g.drawLine(120, 120, 440, 290); g.drawLine(440, 290, 780, 160)
+                } else if (id == 'shrine_menu') {
+                    g.drawRect(18, 20, 924, 48)
+                    for (int i = 0; i < 4; i++) g.drawRoundRect(30 + i * 226, 29, 214, 29, 4, 4)
+                    g.drawRect(24, 82, 912, 405)
+                    for (int i = 0; i < 4; i++) g.drawRoundRect(42 + i * 222, 102, 202, 355, 8, 8)
+                    g.setColor(new Color(74, 190, 230)); g.drawRect(45, 105, 196, 350)
+                } else if (id == 'combat_hud') {
+                    g.drawRoundRect(210, 12, 540, 20, 5, 5); g.drawRoundRect(210, 38, 540, 18, 5, 5)
+                    g.drawRoundRect(210, 62, 540, 14, 5, 5)
+                    for (int i = 0; i < 12; i++) g.drawRect(238 + i * 40, 175, 34, 34)
+                    g.drawRoundRect(16, 170, 190, 58, 6, 6); g.drawRoundRect(754, 170, 190, 58, 6, 6)
+                    g.drawRoundRect(20, 12, 180, 75, 6, 6)
+                }
+            }
+        }
+
         def panels = [
                 central_hud: [420, 250, new Color(7, 13, 27, 245), new Color(66, 197, 232)],
                 vow_builder: [600, 342, new Color(9, 16, 32, 246), new Color(67, 200, 232)]
@@ -302,9 +433,13 @@ tasks.register('generateCalamityVisuals') {
         File manifest = new File(outputRoot, 'assets/calamity/visual_manifest.json')
         manifest.parentFile.mkdirs()
         manifest.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
-                pack: 'Cursed Legacy Visual Reconstruction', version: '0.1.0-alpha',
+                pack: 'Cursed Legacy Visual Reconstruction', version: '0.2.0-alpha',
                 weapons: weaponIds, techniques: techniqueIds, status_icons: statusIds,
-                particle_sprites: particleSpecs.keySet().toList(), screens: ['central_hud', 'vow_builder']
+                particle_sprites: particleSpecs.keySet().toList(),
+                screens: ['central_hud', 'vow_builder', 'main_menu', 'character_creator',
+                          'side_select', 'clan_select', 'path_select', 'technique_select',
+                          'skill_tree', 'inventory', 'black_market', 'world_map', 'shrine_menu', 'combat_hud'],
+                icon_atlas: [path: 'assets/calamity/textures/gui/reference_icons.png', width: 384, height: 240, columns: 8, rows: 5]
         ]))
     }
 }
