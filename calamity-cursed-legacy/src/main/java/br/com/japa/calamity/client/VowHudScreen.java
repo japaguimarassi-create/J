@@ -3,6 +3,7 @@ package br.com.japa.calamity.client;
 import br.com.japa.calamity.network.VowNetwork;
 import br.com.japa.calamity.vow.VowCatalog;
 import br.com.japa.calamity.vow.VowOption;
+import br.com.japa.calamity.vow.VowService;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -127,9 +128,24 @@ public final class VowHudScreen extends Screen {
         String move = scope.equals("body") ? "none" : moveInput.getValue().trim();
         String activation = activations.get(activationIndex);
         String condition = activation.equals("conditional") ? conditions.get(conditionIndex) : "none";
-        VowNetwork.createVow(nameInput.getValue().trim(), sacrificeIds.get(sacrificeIndex),
-                rewardIds.get(rewardIndex), activation, durations.get(durationIndex),
-                scope, condition, move);
+        try {
+            VowService.resultingLinks(ClientHudState.profile().getLong("links"),
+                    List.of(sacrificeIds.get(sacrificeIndex)), List.of(rewardIds.get(rewardIndex)));
+            if (nameInput.getValue().isBlank()) {
+                ClientHudState.setStatus("ERRO: informe um nome para o voto.");
+                return;
+            }
+            if (scope.equals("move") && !move.matches("[a-z0-9_.:-]{1,64}")) {
+                ClientHudState.setStatus("ERRO: informe um ID de golpe valido.");
+                return;
+            }
+            VowNetwork.createVow(nameInput.getValue().trim(), sacrificeIds.get(sacrificeIndex),
+                    rewardIds.get(rewardIndex), activation, durations.get(durationIndex),
+                    scope, condition, move);
+            ClientHudState.setStatus("Enviando voto ao servidor...");
+        } catch (IllegalArgumentException exception) {
+            ClientHudState.setStatus("ERRO: " + exception.getMessage());
+        }
     }
 
     @Override
@@ -165,9 +181,14 @@ public final class VowHudScreen extends Screen {
 
         CompoundTag profile = ClientHudState.profile();
         long links = profile.getLong("links");
-        graphics.drawString(font, "AVAILABLE LINKS: " + links, left + 18, top + 260, CYAN);
+        int earned = sacrifice.links();
+        int spent = reward.links();
+        long projected = links + earned - spent;
+        graphics.drawString(font, "LINKS: " + links + "  |  +" + earned + " / -" + spent
+                        + "  |  AFTER: " + projected,
+                left + 18, top + 260, projected >= 0 && projected <= 12 ? CYAN : 0xFFFF6B6B);
         graphics.drawString(font, "VOWS SAVED: " + profile.getList("custom_vows", 10).size() + "/32",
-                left + 222, top + 260, MUTED);
+                left + 300, top + 260, MUTED);
 
         renderSavedVows(graphics, left, top, profile);
         graphics.drawString(font, ClientHudState.status(), left + 18, top + 321, 0xFFFFFFFF);
@@ -182,10 +203,13 @@ public final class VowHudScreen extends Screen {
             graphics.drawString(font, "No custom vows saved yet.", left + 18, top + 292, MUTED);
             return;
         }
-        CompoundTag first = vows.getCompound(0);
-        graphics.drawString(font, "LATEST: " + first.getString("name")
-                + "  [" + first.getString("sacrifice") + " → " + first.getString("reward") + "]",
-                left + 18, top + 292, 0xFFFFFFFF);
+        int count = Math.min(2, vows.size());
+        for (int i = 0; i < count; i++) {
+            CompoundTag vow = vows.getCompound(vows.size() - 1 - i);
+            graphics.drawString(font, vow.getString("name") + "  [" + vow.getString("sacrifice")
+                    + " → " + vow.getString("reward") + "]",
+                    left + 18, top + 286 + i * 12, 0xFFFFFFFF);
+        }
     }
 
     @Override

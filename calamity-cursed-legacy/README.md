@@ -117,6 +117,21 @@ The catalog includes sacrifices (arms, legs, life, chant, health, cursed energy,
 
 Community-observed values are represented explicitly: arms 12 Links, legs 10, one life 12, and chants 2-6 (default 4). Other costs are balancing defaults created for this mod because a reliable public cost table was not available. The reported 12-Link ceiling and damage caps are configurable design defaults, not official constants.
 
+## Central Binding Vow HUD
+
+Press **V** to open or close the central Binding Vow interface (configurable in Controls).
+The panel is client-side, non-pausing, and requests the player's authoritative profile from the server when opened.
+
+The alpha HUD includes:
+- Editable vow name and bound move ID.
+- Cycle controls for sacrifice, reward, activation, duration, target, and conditional trigger.
+- A live Link balance preview and the current stored-vow count.
+- A recent-vows display and a profile refresh action.
+- Server-side validation and persistence through the existing VowNetwork channel.
+- Portuguese (Brazil) and English key labels.
+
+The HUD currently creates one sacrifice/reward pair per vow. Multiple sacrifices/rewards, editing/deleting existing vows, live effect application, and Vow Breaker enforcement remain planned work. The HUD does not claim a vow is active merely because it has been saved.
+
 ## Build
 
 Requires JDK 17. GitHub Actions uses Gradle 8.8 and builds against Forge 1.20.1-47.4.32.
