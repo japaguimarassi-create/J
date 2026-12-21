@@ -49,6 +49,7 @@ Entity selectors are accepted. Yen is stored on each selected entity, so `@e` is
 Examples:
 
 ```text
+/calamity admin stats set maxce @s 1200
 /calamity admin stats set ce @s 1200
 /calamity admin stats set maxce @a 2000
 /calamity admin stats set output @p 150
@@ -56,7 +57,7 @@ Examples:
 /calamity admin stats set links @s 12
 ```
 
-Bounds: maximum CE 1,000,000,000; output 0-200%; curse level 0-10; links 0-12. Current CE is clamped to maximum CE.
+Direct operator aliases are also available: `/ce set|add|take`, `/maxce set|add|take`, `/output set|add|take`, `/curselevel set|add|take`, and `/vowlinks set|add|take`, each followed by `<targets> <value>`. Bounds: maximum CE 1,000,000,000; output 0-200%; curse level 0-10; links 0-12. Current CE is clamped to maximum CE.
 
 ### Technique, clan, and path
 
