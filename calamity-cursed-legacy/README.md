@@ -151,3 +151,8 @@ Output: `build/libs/calamity-0.1.0-alpha.jar`
 5. Domains, RCT, Black Flash, summons, bosses, quests, crafting, shops, and trading.
 6. Client HUD, keybinds, server-authoritative packets, animations, and effects.
 7. Data-driven configs/datapacks and dedicated-server integration tests.
+
+
+## Visual reconstruction assets
+
+The visual layer is generated during the Gradle build and packed into the mod JAR. It currently adds nine visual weapon items to the Cursed Legacy Arsenal tab, twelve technique sigils, eleven HUD status icons, seven effect sprites, two screen panels, and item model resources. See [VISUAL_RECONSTRUCTION.md](VISUAL_RECONSTRUCTION.md) for the full inventory and limitations. These weapons are visual inventory items only; full combat behavior remains separate work.
