@@ -49,8 +49,7 @@ sourceSets.main.resources.srcDir(calamityVisualResources)
 
 tasks.register('generateCalamityVisuals') {
     inputs.files(
-            layout.projectDirectory.file('visual-source/atlases/reference_icons.png'),
-            layout.projectDirectory.file('visual-source/atlases/weapon_icons.png')
+            layout.projectDirectory.file('visual-source/atlases/reference_icons.png')
     )
     outputs.dir(calamityVisualResources)
     doLast {
@@ -432,11 +431,6 @@ tasks.register('generateCalamityVisuals') {
             def colors = weaponColors[id]
             png("assets/calamity/textures/item/${id}.png", 64, 64) { g ->
                 Color metal = colors[0], accent = colors[1], dark = new Color(24, 31, 46)
-                g.setColor(new Color(6, 10, 18, 220))
-                g.fillOval(7, 7, 50, 50)
-                g.setColor(new Color(39, 53, 75))
-                g.setStroke(new BasicStroke(1.5f))
-                g.drawOval(8, 8, 48, 48)
                 if (id == 'rapier') {
                     g.setColor(dark); g.setStroke(new BasicStroke(7f)); g.drawLine(17, 50, 48, 9)
                     g.setColor(metal); g.setStroke(new BasicStroke(3f)); g.drawLine(18, 48, 47, 10)
@@ -452,30 +446,46 @@ tasks.register('generateCalamityVisuals') {
                     g.drawLine(28, 14, 18, 27); g.drawLine(18, 27, 29, 30)
                     g.drawLine(29, 30, 21, 41); g.drawLine(21, 41, 34, 48)
                     g.fillOval(27, 7, 6, 6)
-                } else if (id == 'cataclysmic_chain' || id == 'chain_of_a_thousand_miles') {
-                    g.setColor(dark); g.setStroke(new BasicStroke(7f)); g.drawLine(11, 48, 50, 10)
+                } else if (id == 'cataclysmic_chain') {
+                    def chainPath = new Path2D.Double()
+                    chainPath.moveTo(7, 51); chainPath.curveTo(17, 45, 21, 35, 29, 30)
+                    chainPath.curveTo(38, 23, 42, 16, 51, 10)
+                    g.setColor(dark); g.setStroke(new BasicStroke(7f)); g.draw(chainPath)
                     g.setColor(metal); g.setStroke(new BasicStroke(3f))
-                    for (int i = 0; i < 6; i++) {
-                        int x = 10 + i * 7, y = 47 - i * 7
-                        g.drawOval(x, y, 10, 7)
+                    for (int i = 0; i < 7; i++) {
+                        int x = 6 + i * 6, y = 46 - i * 6
+                        g.drawOval(x, y, 9, 7)
+                    }
+                    g.setColor(accent); g.setStroke(new BasicStroke(3f))
+                    g.drawLine(49, 13, 57, 4); g.drawLine(57, 4, 58, 18)
+                    g.drawLine(58, 18, 51, 22); g.fillOval(47, 9, 7, 7)
+                } else if (id == 'chain_of_a_thousand_miles') {
+                    def longChain = new Path2D.Double()
+                    longChain.moveTo(4, 11); longChain.curveTo(17, 4, 23, 22, 34, 31)
+                    longChain.curveTo(44, 40, 46, 56, 60, 51)
+                    g.setColor(dark); g.setStroke(new BasicStroke(6f)); g.draw(longChain)
+                    g.setColor(metal); g.setStroke(new BasicStroke(2.5f))
+                    [[7, 8], [14, 9], [21, 15], [27, 22], [34, 29], [40, 36], [46, 43], [53, 48]].each { p ->
+                        g.drawOval(p[0], p[1], 8, 6)
                     }
                     g.setColor(accent); g.setStroke(new BasicStroke(2f))
-                    g.drawLine(11, 48, 19, 40)
-                    if (id == 'cataclysmic_chain') {
-                        g.drawLine(45, 15, 55, 5); g.drawLine(55, 5, 54, 17)
-                        g.fillOval(47, 7, 7, 7)
-                    } else {
-                        g.drawLine(48, 12, 57, 3); g.drawLine(48, 12, 58, 22)
-                        g.setColor(metal); g.drawLine(54, 6, 40, 20)
-                    }
+                    g.drawLine(56, 49, 61, 43); g.drawLine(56, 49, 63, 55)
+                    g.fillOval(54, 46, 6, 6)
                 } else if (id == 'playful_cloud') {
-                    g.setColor(dark); g.setStroke(new BasicStroke(7f))
-                    g.drawLine(14, 50, 49, 15); g.drawLine(8, 31, 42, 55); g.drawLine(18, 9, 53, 42)
-                    g.setColor(new Color(134, 88, 57)); g.setStroke(new BasicStroke(4f))
-                    g.drawLine(14, 50, 49, 15); g.drawLine(8, 31, 42, 55); g.drawLine(18, 9, 53, 42)
+                    g.setColor(dark); g.setStroke(new BasicStroke(8f))
+                    g.drawLine(7, 53, 22, 37)
+                    g.drawLine(22, 37, 40, 51)
+                    g.drawLine(40, 51, 57, 31)
+                    g.setColor(new Color(135, 91, 61)); g.setStroke(new BasicStroke(5f))
+                    g.drawLine(8, 52, 22, 37)
+                    g.drawLine(22, 37, 40, 51)
+                    g.drawLine(40, 51, 56, 32)
                     g.setColor(metal); g.setStroke(new BasicStroke(2f))
-                    g.drawLine(15, 48, 47, 16); g.drawLine(10, 32, 40, 53)
-                    g.setColor(accent); g.fillOval(43, 10, 8, 8); g.fillOval(37, 49, 8, 8)
+                    g.drawLine(9, 50, 21, 38)
+                    g.drawLine(24, 38, 39, 50)
+                    g.drawLine(42, 49, 55, 33)
+                    g.setColor(accent); g.fillOval(17, 31, 10, 10); g.fillOval(35, 45, 10, 10)
+                    g.setColor(dark); g.fillOval(19, 33, 6, 6); g.fillOval(37, 47, 6, 6)
                 } else if (id == 'soul_split_katana') {
                     g.setColor(dark); g.setStroke(new BasicStroke(9f)); g.drawLine(13, 52, 52, 7)
                     g.setColor(metal); g.setStroke(new BasicStroke(4f)); g.drawLine(15, 49, 50, 10)
@@ -498,18 +508,32 @@ tasks.register('generateCalamityVisuals') {
                     g.setColor(accent); g.setStroke(new BasicStroke(1.5f)); g.drawLine(18, 7, 18, 57)
                     g.setColor(new Color(245, 226, 188)); g.setStroke(new BasicStroke(2f)); g.drawLine(13, 47, 50, 18)
                     g.setColor(accent); g.fillOval(46, 14, 6, 6)
-                } else if (id == 'glock' || id == 'dual_pistols') {
-                    [0, (id == 'dual_pistols' ? 1 : 0)].each { n ->
-                        int dx = n == 1 ? -7 : 0, dy = n == 1 ? 12 : 0
-                        g.setColor(dark)
-                        g.fillRoundRect(10 + dx, 22 + dy, 44, 14, 3, 3)
-                        g.fillPolygon(new Polygon([24 + dx, 39 + dx, 38 + dx, 34 + dx] as int[],
-                                [31 + dy, 31 + dy, 52 + dy, 53 + dy] as int[], 4))
-                        g.setColor(metal)
-                        g.fillRoundRect(14 + dx, 24 + dy, 36, 7, 2, 2)
-                        g.setColor(accent); g.fillRect(43 + dx, 25 + dy, 7, 3)
-                        g.setColor(new Color(100, 119, 143)); g.fillRect(27 + dx, 36 + dy, 7, 12)
-                    }
+                } else if (id == 'glock') {
+                    g.setColor(dark)
+                    g.fillRoundRect(8, 20, 47, 14, 3, 3)
+                    g.fillPolygon(new Polygon([25, 40, 41, 31] as int[],
+                            [31, 31, 53, 54] as int[], 4))
+                    g.setColor(metal)
+                    g.fillRoundRect(12, 22, 37, 7, 2, 2)
+                    g.setColor(accent); g.fillRect(45, 23, 8, 3)
+                    g.setColor(new Color(100, 119, 143)); g.fillRect(28, 35, 8, 14)
+                } else if (id == 'dual_pistols') {
+                    g.setColor(dark)
+                    g.fillRoundRect(4, 13, 25, 10, 2, 2)
+                    g.fillPolygon(new Polygon([13, 24, 25, 17] as int[],
+                            [21, 21, 38, 39] as int[], 4))
+                    g.fillRoundRect(35, 38, 25, 10, 2, 2)
+                    g.fillPolygon(new Polygon([44, 55, 56, 48] as int[],
+                            [46, 46, 61, 62] as int[], 4))
+                    g.setColor(metal)
+                    g.fillRoundRect(7, 15, 19, 5, 2, 2)
+                    g.fillRoundRect(38, 40, 19, 5, 2, 2)
+                    g.setColor(accent)
+                    g.fillRect(24, 16, 5, 3)
+                    g.fillRect(55, 41, 5, 3)
+                    g.setColor(new Color(102, 122, 150))
+                    g.fillRect(16, 29, 5, 8)
+                    g.fillRect(47, 54, 5, 8)
                 } else if (id == 'mei_meis_axe') {
                     g.setColor(dark); g.setStroke(new BasicStroke(10f)); g.drawLine(17, 53, 42, 23)
                     g.setColor(new Color(128, 90, 58)); g.setStroke(new BasicStroke(5f)); g.drawLine(17, 53, 42, 23)
@@ -740,14 +764,6 @@ tasks.register('generateCalamityVisuals') {
         BufferedImage iconAtlas = loadSourceImage('visual-source/atlases/reference_icons.png', 256, 256)
         writeGeneratedImage('assets/calamity/textures/gui/reference_icons.png', iconAtlas)
 
-        BufferedImage weaponAtlas = loadSourceImage('visual-source/atlases/weapon_icons.png', 512, 128)
-        weaponIds.eachWithIndex { id, index ->
-            int sourceX = (index % 8) * 64
-            int sourceY = index.intdiv(8) * 64
-            writeGeneratedImage("assets/calamity/textures/item/" + id + ".png",
-                    weaponAtlas.getSubimage(sourceX, sourceY, 64, 64))
-        }
-
         def drawBossPortrait = { Graphics2D g, int index ->
             Color[] accents = [
                     new Color(97, 186, 92), new Color(255, 104, 55), new Color(176, 204, 255),
@@ -898,11 +914,10 @@ tasks.register('generateCalamityVisuals') {
         validationMarker.parentFile.mkdirs()
         validationMarker.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
                 source_images: [
-                        'visual-source/atlases/reference_icons.png',
-                        'visual-source/atlases/weapon_icons.png'
+                        'visual-source/atlases/reference_icons.png'
                 ],
                 icon_atlas: [width: 256, height: 256, columns: 8, rows: 8, cell: 32, populated: 59],
-                weapon_atlas: [width: 512, height: 128, columns: 8, rows: 2, cell: 64, extracted_items: weaponIds.size()],
+                weapon_sprites: [generated_by_gradle: true, count: weaponIds.size(), resolution: [64, 64]],
                 generated_boss_portraits: [width: 256, height: 192, columns: 4, rows: 3, cell: 64, count: 12],
                 generated_panels: [count: 21, layout: 'generated in Gradle from panel-specific pixel-art components']
         ]))
@@ -917,7 +932,7 @@ tasks.register('generateCalamityVisuals') {
                           'side_select', 'clan_select', 'path_select', 'technique_select',
                           'skill_tree', 'inventory', 'black_market', 'world_map', 'shrine_menu',
                           'combat_hud', 'journal', 'phone', 'mission_board', 'boss_roster', 'settings', 'credits', 'loading'],
-                source_atlases: ['visual-source/atlases/reference_icons.png', 'visual-source/atlases/weapon_icons.png'],
+                source_atlases: ['visual-source/atlases/reference_icons.png'],
                 generated_visuals: ['boss_portraits', '21_screen_panels'],
                 icon_atlas: [path: 'assets/calamity/textures/gui/reference_icons.png', width: 256, height: 256, columns: 8, rows: 8, cell: 32, populated: 59],
                 boss_portraits: [path: 'assets/calamity/textures/gui/boss_portraits.png', width: 256, height: 192, columns: 4, rows: 3, cell: 64],
