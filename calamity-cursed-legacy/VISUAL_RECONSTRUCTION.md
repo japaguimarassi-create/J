@@ -19,13 +19,13 @@ The resulting JAR is expected to contain **69 valid PNG resources** and **16 ite
 
 1. The old icon helper assigned boss/domain identifiers to positions that were also used by skill icons. The new 59-cell map follows the actual atlas order; boss portraits have their own atlas and renderer.
 2. Icon sampling now uses 32x32 source cells in a 256x256 atlas, not the stale 16x16 coordinates.
-3. Weapon sprites are generated directly by Gradle with transparent backgrounds; Dual Pistols use two distinct silhouettes, and the two chain weapons and Playful Cloud have separate shapes rather than shared generic icons.
+3. Weapon sprites now use transparent, separate item silhouettes. The GitHub Python atlas has distinct Dual Pistols, Cataclysmic Chain, Chain of a Thousand Miles and three-section Playful Cloud designs; Gradle validates and extracts that atlas, or draws an offline fallback.
 4. The old panel backgrounds were mostly empty wireframe boxes. The new panel generator draws 21 screen-specific compositions with distinct layouts, frames, slots, status bars, skill nodes and cards.
 5. The 12 boss portraits are now available through BossPortraitAtlas and are displayed by the Boss Roster screen, which is reachable from the Central HUD.
 
 ## Build integration
 
-The only external PNG build input is visual-source/atlases/reference_icons.png. Gradle decodes and validates its dimensions, then generates the 16 weapon sprites, the 12 boss portraits and all 21 panel backgrounds from deterministic pixel-art drawing routines. It writes visual_source_validation.json into generated resources. No ZIP archive, external panel/weapon atlas or runtime network download is required.
+The committed PNG build input is visual-source/atlases/reference_icons.png. The GitHub workflow also runs tools/generate_visual_assets.py, which produces a transparent 16-item weapon atlas and a detailed 12-portrait boss atlas; Gradle validates and consumes those generated atlases when present. If either optional atlas is absent, Gradle draws a self-contained fallback. All 21 screen panels are generated from deterministic, panel-specific drawing routines. The build writes visual_source_validation.json into generated resources; no ZIP archive or runtime network download is required.
 
 VisualAssetAtlas exposes category/id lookups for the 59 glyphs and domain sigils. BossPortraitAtlas exposes portrait lookups by boss ID. The Boss Roster can be opened from the Central HUD.
 
