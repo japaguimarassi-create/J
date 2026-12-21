@@ -155,7 +155,7 @@ Output: `build/libs/calamity-0.1.0-alpha.jar`
 
 ## Visual reconstruction assets
 
-The reviewed visual resource pass includes sixteen weapon/tool inventory textures and models, twelve technique sigils, eleven status icons, seven effect sprites, a 59-glyph icon atlas, a twelve-portrait boss atlas and twenty-one panel textures. The Gradle build reads the checked-in source archive at visual-source/curated_visual_sources.zip, validates atlas dimensions and extracts the resources into the mod JAR.
+The reviewed visual resource pass includes sixteen weapon/tool inventory textures and models, twelve technique sigils, eleven status icons, seven effect sprites, a 59-glyph icon atlas, a twelve-portrait boss atlas and twenty-one panel textures. The Gradle build reads four standalone PNG source atlases under visual-source/atlases/, validates their dimensions and decodability, then extracts the resources into the mod JAR.
 
 Press **G** to open the Central HUD, then choose **Boss Roster** to view the twelve portrait cards. The **Binding Vows** button remains on the same panel. The Boss Roster is a visual catalog only; boss spawning, AI and combat behaviors are separate systems.
 
