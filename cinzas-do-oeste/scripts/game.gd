@@ -2,7 +2,7 @@ extends Node3D
 
 const PlayerController = preload("res://scripts/player_controller.gd")
 
-var player: CharacterBody3D
+var player
 var camera: Camera3D
 var horse_visual: Node3D
 var status_label: Label
