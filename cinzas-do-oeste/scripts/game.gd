@@ -44,6 +44,8 @@ func _ready() -> void:
 	_create_environment()
 	_create_game_systems()
 	_create_terrain()
+	_create_river()
+	_create_bridge()
 	_create_horizon()
 	_create_town()
 	_create_nature()
@@ -174,6 +176,57 @@ func _add_terrain_vertex(surface: SurfaceTool, point: Vector3) -> void:
 
 func _height_at(x: float, z: float) -> float:
 	return terrain_noise.get_noise_2d(x, z) * 2.4 + terrain_noise.get_noise_2d(x * 0.28 + 17.0, z * 0.28 - 9.0) * 2.8
+
+func _create_river() -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var segments: int = 64
+	for i in range(segments):
+		var t0: float = float(i) / float(segments)
+		var t1: float = float(i + 1) / float(segments)
+		var z0: float = -80.0 + t0 * 160.0
+		var z1: float = -80.0 + t1 * 160.0
+		var x0: float = 38.0 + sin(t0 * TAU * 1.6) * 4.2
+		var x1: float = 38.0 + sin(t1 * TAU * 1.6) * 4.2
+		var width0: float = 2.0 + sin(t0 * TAU * 2.2) * 0.35
+		var width1: float = 2.0 + sin(t1 * TAU * 2.2) * 0.35
+		var a := Vector3(x0 - width0, _height_at(x0 - width0, z0) + 0.10, z0)
+		var b := Vector3(x0 + width0, _height_at(x0 + width0, z0) + 0.10, z0)
+		var c0 := Vector3(x1 - width1, _height_at(x1 - width1, z1) + 0.10, z1)
+		var d := Vector3(x1 + width1, _height_at(x1 + width1, z1) + 0.10, z1)
+		surface.add_vertex(a)
+		surface.add_vertex(c0)
+		surface.add_vertex(b)
+		surface.add_vertex(b)
+		surface.add_vertex(c0)
+		surface.add_vertex(d)
+	surface.generate_normals()
+	var river_mesh := surface.commit()
+	var river_material := StandardMaterial3D.new()
+	river_material.albedo_color = Color(0.12, 0.31, 0.39, 0.86)
+	river_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	river_material.roughness = 0.22
+	river_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	river_mesh.surface_set_material(0, river_material)
+	var river := MeshInstance3D.new()
+	river.name = "RiverSurface"
+	river.mesh = river_mesh
+	add_child(river)
+
+func _create_bridge() -> void:
+	var bridge_x: float = 38.0 + sin((60.0 / 160.0) * TAU * 1.6) * 4.2
+	var bridge_z: float = -20.0
+	var deck_y: float = _height_at(bridge_x, bridge_z) + 0.48
+	var deck := _add_box(Vector3(bridge_x, deck_y, bridge_z), Vector3(10.0, 0.35, 4.4), Color(0.36, 0.23, 0.13))
+	deck.name = "BridgeDeck"
+	for side in [-1.0, 1.0]:
+		_add_box(Vector3(bridge_x, deck_y + 0.72, bridge_z + side * 1.92), Vector3(10.0, 0.16, 0.18), Color(0.22, 0.14, 0.08))
+		for i in range(6):
+			var post_x: float = bridge_x - 4.5 + float(i) * 1.8
+			_add_box(Vector3(post_x, deck_y + 0.38, bridge_z + side * 1.92), Vector3(0.18, 0.82, 0.18), Color(0.24, 0.15, 0.08))
+	for i in range(9):
+		var plank_x: float = bridge_x - 4.4 + float(i) * 1.1
+		_add_box(Vector3(plank_x, deck_y + 0.20, bridge_z), Vector3(0.07, 0.035, 4.1), Color(0.58, 0.39, 0.22))
 
 func _create_horizon() -> void:
 	var mountain_material := _material(Color(0.43, 0.34, 0.27))
