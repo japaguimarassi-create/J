@@ -3,7 +3,7 @@ extends Node3D
 const PlayerController = preload("res://scripts/player_controller.gd")
 const AmbientActor = preload("res://scripts/ambient_actor.gd")
 
-var player
+var player: Variant
 var camera: Camera3D
 var horse_visual: Node3D
 var status_label: Label
@@ -34,16 +34,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	world_clock = fposmod(world_clock + delta * 0.035, 24.0)
 	_update_sun()
-	var horse_is_moving := is_instance_valid(player) and player.mounted and Vector2(player.velocity.x, player.velocity.z).length() > 0.25
+	var horse_is_moving: bool = is_instance_valid(player) and player.mounted and Vector2(player.velocity.x, player.velocity.z).length() > 0.25
 	for i in range(horse_legs.size()):
 		var leg_target := sin(world_clock * 5.0 + float(i) * PI) * 0.30 if horse_is_moving else 0.0
 		horse_legs[i].rotation.x = move_toward(horse_legs[i].rotation.x, leg_target, delta * 2.5)
 	if is_instance_valid(player) and is_instance_valid(camera):
 		var distance := 6.8
-		var pitch := player.camera_pitch
+		var pitch: float = player.camera_pitch
 		var horizontal := cos(pitch) * distance
 		var offset := Vector3(sin(player.camera_yaw) * horizontal, 2.5 + sin(pitch) * distance, cos(player.camera_yaw) * horizontal)
-		var desired := player.global_position + offset
+		var desired: Vector3 = player.global_position + offset
 		camera.global_position = camera.global_position.lerp(desired, min(1.0, delta * 7.0))
 		camera.look_at(player.global_position + Vector3(0.0, 1.1 if not player.mounted else 1.7, 0.0), Vector3.UP)
 		_update_hud()
@@ -139,7 +139,7 @@ func _create_terrain() -> void:
 	add_child(ground_shape)
 
 func _add_terrain_vertex(surface: SurfaceTool, point: Vector3) -> void:
-	var shade := clamp(0.78 + point.y * 0.012 + terrain_noise.get_noise_2d(point.x * 2.1, point.z * 2.1) * 0.14, 0.55, 1.0)
+	var shade: float = clampf(0.78 + point.y * 0.012 + terrain_noise.get_noise_2d(point.x * 2.1, point.z * 2.1) * 0.14, 0.55, 1.0)
 	surface.set_color(Color(0.66 * shade, 0.48 * shade, 0.30 * shade, 1.0))
 	surface.add_vertex(point)
 
@@ -328,11 +328,11 @@ func _create_ambient_actors() -> void:
 	_spawn_ambient_actor("Rabbit", "rabbit", Vector3(8.0, _height_at(8.0, -4.0), -4.0), 5.5)
 
 func _spawn_ambient_actor(actor_name: String, kind: String, at: Vector3, radius: float) -> void:
-	var actor = AmbientActor.new()
+	var actor: Node3D = AmbientActor.new()
 	actor.name = actor_name
-	actor.actor_kind = kind
-	actor.wander_radius = radius
-	actor.height_function = Callable(self, "_height_at")
+	actor.set("actor_kind", kind)
+	actor.set("wander_radius", radius)
+	actor.set("height_function", Callable(self, "_height_at"))
 	actor.position = at
 	add_child(actor)
 
@@ -439,7 +439,7 @@ func _update_hud() -> void:
 	var time_text := "%02d:%02d" % [hour, minute]
 	status_label.text = "VALE DO SAL  •  DIA 01  •  " + time_text + "  •  " + ("MONTADO" if player.mounted else "A PÉ")
 	if not player.mounted and is_instance_valid(horse_visual):
-		var distance := player.global_position.distance_to(horse_visual.global_position)
+		var distance: float = player.global_position.distance_to(horse_visual.global_position)
 		if distance <= 5.0:
 			hint_label.text = "Cavalo próximo — toque em MONTAR."
 		elif hint_label.text.begins_with("Cavalo próximo"):
