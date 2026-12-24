@@ -1,0 +1,62 @@
+name: ANIMA-256 Pages
+on:
+  push:
+    branches: [anima-256-foundation]
+    paths: ['anima-256/**', '.github/workflows/anima-256-pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: anima-256-pages
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Python sources and dataset
+        run: |
+          python -m py_compile anima-256/training/model.py anima-256/training/train.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows = [json.loads(line) for line in Path('anima-256/datasets/seed.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+          assert len(rows) >= 5
+          assert all(isinstance(row.get('prompt'), str) and isinstance(row.get('response'), str) for row in rows)
+          print(f'Validated {len(rows)} original seed examples')
+          PY
+      - name: Validate browser JavaScript
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('anima-256/site/index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script>(.*?)</script>', html, flags=re.S)
+          assert scripts, 'No inline script found'
+          Path('/tmp/anima-256-app.js').write_text('\n'.join(scripts), encoding='utf-8')
+          PY
+          node --check /tmp/anima-256-app.js
+      - name: Verify static entry point
+        run: test -s anima-256/site/index.html
+  deploy:
+    if: ${{ vars.ANIMA_PAGES_ENABLED == 'true' }}
+    needs: validate
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: anima-256/site
+      - id: deployment
+        uses: actions/deploy-pages@v4
