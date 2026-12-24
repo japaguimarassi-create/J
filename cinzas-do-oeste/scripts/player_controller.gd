@@ -16,6 +16,11 @@ var visual_root: Node3D
 var body_shape: CapsuleShape3D
 var body_collision: CollisionShape3D
 var movement_axis := Vector2.ZERO
+var gait_clock := 0.0
+var left_leg: MeshInstance3D
+var right_leg: MeshInstance3D
+var left_arm: MeshInstance3D
+var right_arm: MeshInstance3D
 
 func _ready() -> void:
 	floor_snap_length = 0.35
@@ -41,11 +46,11 @@ func _build_human_visual() -> void:
 	_add_sphere(visual_root, Vector3(0.0, 1.78, 0.0), 0.22, skin)
 	_add_cylinder(visual_root, Vector3(0.0, 1.94, 0.0), 0.48, 0.48, 0.07, hat, 8)
 	_add_cylinder(visual_root, Vector3(0.0, 2.08, 0.0), 0.29, 0.29, 0.25, hat, 8)
-	_add_capsule(visual_root, Vector3(-0.16, 0.43, 0.0), 0.13, 0.82, trousers)
-	_add_capsule(visual_root, Vector3(0.16, 0.43, 0.0), 0.13, 0.82, trousers)
-	var left_arm := _add_capsule(visual_root, Vector3(-0.36, 1.04, 0.0), 0.12, 0.72, coat)
+	left_leg = _add_capsule(visual_root, Vector3(-0.16, 0.43, 0.0), 0.13, 0.82, trousers)
+	right_leg = _add_capsule(visual_root, Vector3(0.16, 0.43, 0.0), 0.13, 0.82, trousers)
+	left_arm = _add_capsule(visual_root, Vector3(-0.36, 1.04, 0.0), 0.12, 0.72, coat)
 	left_arm.rotation.z = -0.16
-	var right_arm := _add_capsule(visual_root, Vector3(0.36, 1.04, 0.0), 0.12, 0.72, coat)
+	right_arm = _add_capsule(visual_root, Vector3(0.36, 1.04, 0.0), 0.12, 0.72, coat)
 	right_arm.rotation.z = 0.16
 
 func _physics_process(delta: float) -> void:
@@ -70,9 +75,25 @@ func _physics_process(delta: float) -> void:
 		velocity.y = -0.1
 	if direction.length_squared() > 0.01 and not mounted:
 		visual_root.rotation.y = lerp_angle(visual_root.rotation.y, atan2(-direction.x, -direction.z), min(1.0, delta * 12.0))
+	_update_gait(delta)
 	if mounted and mount_visual != null:
 		mount_visual.rotation.y = visual_root.rotation.y
 	move_and_slide()
+
+
+func _update_gait(delta: float) -> void:
+	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	var moving := horizontal_speed > 0.2 and is_on_floor() and not mounted
+	if moving:
+		gait_clock += delta * (9.0 if horizontal_speed > WALK_SPEED + 0.4 else 6.2)
+	var stride := sin(gait_clock) * (0.38 if moving else 0.0)
+	left_leg.rotation.x = lerp(left_leg.rotation.x, stride, min(1.0, delta * 10.0))
+	right_leg.rotation.x = lerp(right_leg.rotation.x, -stride, min(1.0, delta * 10.0))
+	left_arm.rotation.x = lerp(left_arm.rotation.x, -stride * 0.7, min(1.0, delta * 10.0))
+	right_arm.rotation.x = lerp(right_arm.rotation.x, stride * 0.7, min(1.0, delta * 10.0))
+	if not mounted:
+		var target_bob := sin(gait_clock * 2.0) * 0.035 if moving else 0.0
+		visual_root.position.y = move_toward(visual_root.position.y, target_bob, delta * 0.22)
 
 func set_mobile_axis(axis: Vector2) -> void:
 	movement_axis = axis.limit_length(1.0)
