@@ -621,6 +621,10 @@ func _create_game_systems() -> void:
 	quests = QuestSystem.new()
 	save_system = SaveSystem.new()
 	weather_system = WeatherSystem.new()
+	inventory.name = "InventorySystem"
+	quests.name = "QuestSystem"
+	save_system.name = "SaveSystem"
+	weather_system.name = "WeatherSystem"
 	add_child(inventory)
 	add_child(quests)
 	add_child(save_system)
