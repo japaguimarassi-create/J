@@ -36,6 +36,8 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "$SDK_ROOT/cmdline-tools/16.0/bin" >> "$GITHUB_PATH"
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          if [ ! -e "$SDK_ROOT/cmdline-tools/latest" ]; then ln -s "16.0" "$SDK_ROOT/cmdline-tools/latest"; fi
 
       - name: Install Android build packages
         run: |
