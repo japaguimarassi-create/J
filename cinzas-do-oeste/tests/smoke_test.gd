@@ -16,7 +16,10 @@ func _run() -> void:
 	var horse = game.get_node_or_null("ChestnutHorse")
 	var terrain = game.get_node_or_null("ProceduralLowPolyTerrain")
 	var hud = game.get_node_or_null("MobileHUD")
-	if player == null or horse == null or terrain == null or hud == null:
+	var townsperson = game.get_node_or_null("Townsperson")
+	var deer = game.get_node_or_null("Deer")
+	var rabbit = game.get_node_or_null("Rabbit")
+	if player == null or horse == null or terrain == null or hud == null or townsperson == null or deer == null or rabbit == null:
 		push_error("Smoke test failed: one or more required prototype nodes are missing.")
 		quit(1)
 		return
