@@ -324,8 +324,8 @@ func _material(color: Color) -> StandardMaterial3D:
 
 func _create_ambient_actors() -> void:
 	_spawn_ambient_actor("Townsperson", "npc", Vector3(-4.5, _height_at(-4.5, -8.0), -8.0), 5.0)
-	_spawn_ambient_actor("Deer", "deer", Vector3(24.0, _height_at(24.0, 18.0), 18.0), 9.0)
-	_spawn_ambient_actor("Rabbit", "rabbit", Vector3(16.0, _height_at(16.0, 22.0), 22.0), 5.5)
+	_spawn_ambient_actor("Deer", "deer", Vector3(14.0, _height_at(14.0, -7.0), -7.0), 8.0)
+	_spawn_ambient_actor("Rabbit", "rabbit", Vector3(8.0, _height_at(8.0, -4.0), -4.0), 5.5)
 
 func _spawn_ambient_actor(actor_name: String, kind: String, at: Vector3, radius: float) -> void:
 	var actor = AmbientActor.new()
