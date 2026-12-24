@@ -8,6 +8,8 @@ Original western third-person open-world prototype for Android, built with Godot
 - Controllable third-person character.
 - Mountable horse prototype.
 - Procedural vegetation and rocks.
+- A wandering townsperson, deer and rabbit with lightweight ambient state logic.
+- Procedural walk/run gait for the player and a mounted-horse gait.
 - Landscape touch controls and desktop keyboard controls.
 - Basic time-of-day lighting.
 
@@ -19,4 +21,4 @@ Original western third-person open-world prototype for Android, built with Godot
 Open this folder in Godot 4.8. For an automated Android debug APK, run the Android Debug APK workflow in GitHub Actions.
 
 ## Project status
-Foundation sources are committed. Runtime import, Android export, and physical-device performance must be verified by CI and device testing before calling this milestone complete.
+Foundation sources and a headless smoke test are committed. Runtime import, smoke-test execution, Android export, and physical-device performance remain unverified until a successful workflow and device test.
