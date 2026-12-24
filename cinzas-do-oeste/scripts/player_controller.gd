@@ -10,6 +10,8 @@ const JUMP_SPEED := 4.6
 var camera_yaw := 0.0
 var camera_pitch := 0.18
 var mounted := false
+var stamina: float = 100.0
+const MAX_STAMINA: float = 100.0
 var mount_visual: Node3D
 var movement_enabled := true
 var visual_root: Node3D
@@ -62,7 +64,12 @@ func _physics_process(delta: float) -> void:
 	var right := Vector3(cos(camera_yaw), 0.0, sin(camera_yaw))
 	var direction := right * axis.x + forward * -axis.y
 	direction = direction.normalized()
-	var speed := HORSE_SPEED if mounted else (RUN_SPEED if Input.is_action_pressed("sprint") else WALK_SPEED)
+	var sprinting: bool = not mounted and Input.is_action_pressed("sprint") and direction.length_squared() > 0.01 and stamina > 0.0
+	if sprinting:
+		stamina = maxf(0.0, stamina - 22.0 * delta)
+	else:
+		stamina = minf(MAX_STAMINA, stamina + 13.0 * delta)
+	var speed := HORSE_SPEED if mounted else (RUN_SPEED if sprinting else WALK_SPEED)
 	var target_velocity := direction * speed
 	var rate := ACCELERATION if direction.length_squared() > 0.001 else DECELERATION
 	velocity.x = move_toward(velocity.x, target_velocity.x, rate * delta)
@@ -94,6 +101,12 @@ func _update_gait(delta: float) -> void:
 	if not mounted:
 		var target_bob := sin(gait_clock * 2.0) * 0.035 if moving else 0.0
 		visual_root.position.y = move_toward(visual_root.position.y, target_bob, delta * 0.22)
+
+func restore_stamina(amount: float) -> void:
+	stamina = clampf(stamina + maxf(0.0, amount), 0.0, MAX_STAMINA)
+
+func get_stamina_ratio() -> float:
+	return stamina / MAX_STAMINA
 
 func set_mobile_axis(axis: Vector2) -> void:
 	movement_axis = axis.limit_length(1.0)
