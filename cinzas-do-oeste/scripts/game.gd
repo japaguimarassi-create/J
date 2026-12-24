@@ -13,6 +13,7 @@ var world_clock := 8.0
 var terrain_noise := FastNoiseLite.new()
 var random := RandomNumberGenerator.new()
 var sun: DirectionalLight3D
+var horse_legs: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	_setup_input_map()
@@ -33,6 +34,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	world_clock = fposmod(world_clock + delta * 0.035, 24.0)
 	_update_sun()
+	var horse_is_moving := is_instance_valid(player) and player.mounted and Vector2(player.velocity.x, player.velocity.z).length() > 0.25
+	for i in range(horse_legs.size()):
+		var leg_target := sin(world_clock * 5.0 + float(i) * PI) * 0.30 if horse_is_moving else 0.0
+		horse_legs[i].rotation.x = move_toward(horse_legs[i].rotation.x, leg_target, delta * 2.5)
 	if is_instance_valid(player) and is_instance_valid(camera):
 		var distance := 6.8
 		var pitch := player.camera_pitch
@@ -294,7 +299,8 @@ func _create_horse() -> void:
 			leg.bottom_radius = 0.12
 			leg.height = 0.92
 			leg.radial_segments = 6
-			_add_mesh(horse_visual, leg, Vector3(x, 0.46, z), dark)
+			var leg_instance := _add_mesh(horse_visual, leg, Vector3(x, 0.46, z), dark)
+			horse_legs.append(leg_instance)
 	var tail := CapsuleMesh.new()
 	tail.radius = 0.10
 	tail.height = 0.72
