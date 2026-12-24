@@ -23,3 +23,9 @@
 - Avoid runtime shadow casters on small props.
 - Profile on physical Android devices before increasing draw distance or entity counts.
 - Treat all frame-rate targets as measured acceptance criteria, not guarantees.
+
+## Ambient actors
+The first slice includes one townsperson, one deer and one rabbit. They use lightweight idle/wander state logic and terrain-height sampling. This is a local simulation, not a generative AI or full navigation system.
+
+## Validation
+A headless smoke test checks that the main scene, terrain, player, horse, ambient actors and HUD instantiate, then checks the mount/dismount cycle. It must pass in CI before the prototype is considered runtime-validated.
