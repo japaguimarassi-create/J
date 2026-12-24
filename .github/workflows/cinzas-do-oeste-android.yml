@@ -65,6 +65,10 @@ jobs:
         run: |
           "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path . --quit
 
+      - name: Run headless prototype smoke test
+        run: |
+          "$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --headless --path . --script res://tests/smoke_test.gd
+
       - name: Export Android debug APK
         run: |
           mkdir -p build
