@@ -2,6 +2,10 @@ extends Node3D
 
 const PlayerController = preload("res://scripts/player_controller.gd")
 const AmbientActor = preload("res://scripts/ambient_actor.gd")
+const InventorySystem = preload("res://scripts/inventory_system.gd")
+const QuestSystem = preload("res://scripts/quest_system.gd")
+const SaveSystem = preload("res://scripts/save_system.gd")
+const WeatherSystem = preload("res://scripts/weather_system.gd")
 
 var player: Variant
 var camera: Camera3D
@@ -14,6 +18,22 @@ var terrain_noise := FastNoiseLite.new()
 var random := RandomNumberGenerator.new()
 var sun: DirectionalLight3D
 var horse_legs: Array[MeshInstance3D] = []
+var game_environment: Environment
+var inventory: Variant
+var quests: Variant
+var save_system: Variant
+var weather_system: Variant
+var quest_title_label: Label
+var quest_objective_label: Label
+var weather_label: Label
+var stamina_bar: ProgressBar
+var interact_button: Button
+var modal_panel: PanelContainer
+var modal_title: Label
+var modal_body: Label
+var modal_buttons: VBoxContainer
+var consumed_interactables: Array[String] = []
+var world_day: int = 1
 
 func _ready() -> void:
 	_setup_input_map()
@@ -22,6 +42,7 @@ func _ready() -> void:
 	terrain_noise.frequency = 0.018
 	terrain_noise.fractal_octaves = 3
 	_create_environment()
+	_create_game_systems()
 	_create_terrain()
 	_create_horizon()
 	_create_town()
@@ -29,11 +50,18 @@ func _ready() -> void:
 	_create_player()
 	_create_horse()
 	_create_ambient_actors()
+	_create_world_interactables()
 	_create_ui()
+	_refresh_ui()
 
 func _process(delta: float) -> void:
+	var previous_clock: float = world_clock
 	world_clock = fposmod(world_clock + delta * 0.035, 24.0)
+	if world_clock < previous_clock:
+		world_day += 1
 	_update_sun()
+	if Input.is_action_just_pressed("interact") and not modal_panel_is_open():
+		_interact_nearest()
 	var horse_is_moving: bool = is_instance_valid(player) and player.mounted and Vector2(player.velocity.x, player.velocity.z).length() > 0.25
 	for i in range(horse_legs.size()):
 		var leg_target := sin(world_clock * 5.0 + float(i) * PI) * 0.30 if horse_is_moving else 0.0
@@ -85,6 +113,7 @@ func _create_environment() -> void:
 	environment.ambient_light_color = Color(0.52, 0.48, 0.40)
 	environment.ambient_light_energy = 0.72
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	game_environment = environment
 	world.environment = environment
 	add_child(world)
 	sun = DirectionalLight3D.new()
@@ -178,6 +207,11 @@ func _create_town() -> void:
 	_add_box(Vector3(0.0, _height_at(0.0, -14.7) + 1.2, -14.7), Vector3(1.0, 0.5, 0.08), Color(0.76, 0.62, 0.38))
 	_add_road(Vector3(0.0, _height_at(0.0, -23.0) + 0.05, -23.0), Vector3(35.0, 0.08, 3.2), Color(0.35, 0.26, 0.18))
 	_add_box(Vector3(-12.0, _height_at(-12.0, -18.0) + 0.55, -18.0), Vector3(0.25, 1.1, 0.25), Color(0.20, 0.14, 0.09))
+	_add_box(Vector3(15.0, _height_at(15.0, -25.0) + 1.5, -25.0), Vector3(7.0, 3.0, 5.0), Color(0.42, 0.31, 0.20))
+	_add_roof(Vector3(15.0, _height_at(15.0, -25.0) + 3.15, -25.0), Vector3(7.5, 0.35, 5.5), Color(0.16, 0.12, 0.09))
+	_add_box(Vector3(19.0, _height_at(19.0, -22.0) + 1.2, -22.0), Vector3(5.0, 2.4, 3.8), Color(0.35, 0.24, 0.16))
+	_add_roof(Vector3(19.0, _height_at(19.0, -22.0) + 2.55, -22.0), Vector3(5.5, 0.3, 4.2), Color(0.12, 0.09, 0.07))
+	_add_road(Vector3(12.0, _height_at(12.0, -20.0) + 0.07, -20.0), Vector3(34.0, 0.08, 3.0), Color(0.32, 0.24, 0.17))
 
 func _add_box(at: Vector3, size: Vector3, color: Color) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
@@ -323,22 +357,91 @@ func _material(color: Color) -> StandardMaterial3D:
 	return material
 
 func _create_ambient_actors() -> void:
-	_spawn_ambient_actor("Townsperson", "npc", Vector3(-4.5, _height_at(-4.5, -8.0), -8.0), 5.0)
+	_spawn_ambient_actor("SheriffElias", "npc", Vector3(-4.5, _height_at(-4.5, -8.0), -8.0), 2.0, "sheriff", "Xerife Elias")
+	_spawn_ambient_actor("Merchant", "npc", Vector3(4.0, _height_at(4.0, -12.0), -12.0), 1.8, "merchant", "Comerciante Rosa")
+	_spawn_ambient_actor("ProspectorTomas", "npc", Vector3(25.0, _height_at(25.0, 11.0), 11.0), 3.0, "prospector", "Garimpeiro Tomás")
+	_spawn_ambient_actor("StationAgent", "npc", Vector3(15.0, _height_at(15.0, -22.0), -22.0), 1.4, "station_agent", "Agente da estação")
 	_spawn_ambient_actor("Deer", "deer", Vector3(14.0, _height_at(14.0, -7.0), -7.0), 8.0)
 	_spawn_ambient_actor("Rabbit", "rabbit", Vector3(8.0, _height_at(8.0, -4.0), -4.0), 5.5)
 
-func _spawn_ambient_actor(actor_name: String, kind: String, at: Vector3, radius: float) -> void:
+func _spawn_ambient_actor(actor_name: String, kind: String, at: Vector3, radius: float, interaction_id: String = "", display_label: String = "") -> void:
 	var actor: Node3D = AmbientActor.new()
 	actor.name = actor_name
 	actor.set("actor_kind", kind)
 	actor.set("wander_radius", radius)
 	actor.set("height_function", Callable(self, "_height_at"))
 	actor.position = at
+	if not interaction_id.is_empty():
+		actor.add_to_group("interactable")
+		actor.set_meta("interaction_id", interaction_id)
+		actor.set_meta("interaction_label", display_label)
 	add_child(actor)
+
+func _create_world_interactables() -> void:
+	_create_interactable_prop("SupplyCrate1", "crate_1", "Caixote de mantimentos", Vector3(17.0, _height_at(17.0, -4.0), -4.0), "crate")
+	_create_interactable_prop("SupplyCrate2", "crate_2", "Caixote de mantimentos", Vector3(22.0, _height_at(22.0, 1.0), 1.0), "crate")
+	_create_interactable_prop("SupplyCrate3", "crate_3", "Caixote de mantimentos", Vector3(19.0, _height_at(19.0, 8.0), 8.0), "crate")
+	_create_interactable_prop("HerbPatch1", "herb_patch_1", "Ervas medicinais", Vector3(-20.0, _height_at(-20.0, 12.0), 12.0), "herb")
+	_create_interactable_prop("HerbPatch2", "herb_patch_2", "Ervas medicinais", Vector3(32.0, _height_at(32.0, -18.0), -18.0), "herb")
+	_create_interactable_prop("HerbPatch3", "herb_patch_3", "Ervas medicinais", Vector3(40.0, _height_at(40.0, 21.0), 21.0), "herb")
+	_create_interactable_prop("Campfire", "campfire", "Fogueira", Vector3(-8.0, _height_at(-8.0, 18.0), 18.0), "campfire")
+
+func _create_interactable_prop(node_name: String, interaction_id: String, display_label: String, at: Vector3, kind: String) -> void:
+	var root := Node3D.new()
+	root.name = node_name
+	root.position = at
+	root.add_to_group("interactable")
+	root.set_meta("interaction_id", interaction_id)
+	root.set_meta("interaction_label", display_label)
+	add_child(root)
+	if kind == "crate":
+		var crate_mesh := BoxMesh.new()
+		crate_mesh.size = Vector3(1.0, 0.8, 0.8)
+		_add_mesh(root, crate_mesh, Vector3(0.0, 0.4, 0.0), _material(Color(0.43, 0.27, 0.13)))
+		var slat_mesh := BoxMesh.new()
+		slat_mesh.size = Vector3(1.04, 0.10, 0.06)
+		for y in [0.18, 0.42, 0.66]:
+			_add_mesh(root, slat_mesh, Vector3(0.0, y, -0.42), _material(Color(0.23, 0.14, 0.08)))
+	elif kind == "herb":
+		for i in range(5):
+			var stem := CylinderMesh.new()
+			stem.top_radius = 0.025
+			stem.bottom_radius = 0.035
+			stem.height = 0.55 + float(i % 3) * 0.12
+			stem.radial_segments = 5
+			_add_mesh(root, stem, Vector3(float(i - 2) * 0.12, stem.height * 0.5, 0.0), _material(Color(0.24, 0.39, 0.17)))
+			var leaf := SphereMesh.new()
+			leaf.radius = 0.13
+			leaf.height = 0.09
+			leaf.radial_segments = 6
+			leaf.rings = 3
+			_add_mesh(root, leaf, Vector3(float(i - 2) * 0.12 + 0.08, stem.height * 0.72, 0.0), _material(Color(0.38, 0.52, 0.20)))
+	elif kind == "campfire":
+		var log_mesh := CylinderMesh.new()
+		log_mesh.top_radius = 0.11
+		log_mesh.bottom_radius = 0.11
+		log_mesh.height = 1.2
+		var log_a := _add_mesh(root, log_mesh, Vector3(0.0, 0.12, 0.0), _material(Color(0.23, 0.13, 0.07)))
+		log_a.rotation.z = PI * 0.5
+		var log_b := _add_mesh(root, log_mesh, Vector3(0.0, 0.15, 0.0), _material(Color(0.29, 0.17, 0.08)))
+		log_b.rotation.x = PI * 0.5
+		var flame_mesh := SphereMesh.new()
+		flame_mesh.radius = 0.26
+		flame_mesh.height = 0.58
+		flame_mesh.radial_segments = 6
+		flame_mesh.rings = 3
+		_add_mesh(root, flame_mesh, Vector3(0.0, 0.48, 0.0), _material(Color(0.92, 0.37, 0.08)))
+		var light := OmniLight3D.new()
+		light.position = Vector3(0.0, 1.0, 0.0)
+		light.light_color = Color(1.0, 0.49, 0.18)
+		light.light_energy = 0.75
+		light.omni_range = 7.0
+		root.add_child(light)
 
 func _create_ui() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "MobileHUD"
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(layer)
 	var overlay := Control.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -347,18 +450,44 @@ func _create_ui() -> void:
 	layer.add_child(overlay)
 	var title := Label.new()
 	title.text = "CINZAS DO OESTE"
-	title.position = Vector2(26.0, 20.0)
+	title.position = Vector2(26.0, 18.0)
 	title.add_theme_font_size_override("font_size", 25)
 	title.add_theme_color_override("font_color", Color(0.97, 0.86, 0.68))
 	overlay.add_child(title)
 	status_label = Label.new()
-	status_label.position = Vector2(28.0, 55.0)
+	status_label.position = Vector2(28.0, 53.0)
 	status_label.add_theme_font_size_override("font_size", 15)
 	status_label.add_theme_color_override("font_color", Color(0.97, 0.91, 0.81))
 	overlay.add_child(status_label)
+	quest_title_label = Label.new()
+	quest_title_label.position = Vector2(28.0, 82.0)
+	quest_title_label.size = Vector2(490.0, 28.0)
+	quest_title_label.add_theme_font_size_override("font_size", 17)
+	quest_title_label.add_theme_color_override("font_color", Color(1.0, 0.84, 0.53))
+	overlay.add_child(quest_title_label)
+	quest_objective_label = Label.new()
+	quest_objective_label.position = Vector2(28.0, 108.0)
+	quest_objective_label.size = Vector2(490.0, 42.0)
+	quest_objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	quest_objective_label.add_theme_font_size_override("font_size", 14)
+	quest_objective_label.add_theme_color_override("font_color", Color(0.96, 0.91, 0.84))
+	overlay.add_child(quest_objective_label)
+	weather_label = Label.new()
+	weather_label.position = Vector2(850.0, 22.0)
+	weather_label.size = Vector2(300.0, 26.0)
+	weather_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	weather_label.add_theme_font_size_override("font_size", 15)
+	weather_label.add_theme_color_override("font_color", Color(0.97, 0.91, 0.81))
+	overlay.add_child(weather_label)
+	stamina_bar = ProgressBar.new()
+	stamina_bar.position = Vector2(28.0, 152.0)
+	stamina_bar.size = Vector2(190.0, 13.0)
+	stamina_bar.max_value = 100.0
+	stamina_bar.show_percentage = false
+	overlay.add_child(stamina_bar)
 	hint_label = Label.new()
-	hint_label.position = Vector2(490.0, 650.0)
-	hint_label.size = Vector2(380.0, 36.0)
+	hint_label.position = Vector2(480.0, 650.0)
+	hint_label.size = Vector2(400.0, 36.0)
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_label.add_theme_font_size_override("font_size", 16)
 	hint_label.add_theme_color_override("font_color", Color(1.0, 0.91, 0.72))
@@ -383,6 +512,60 @@ func _create_ui() -> void:
 	_style_button(mount_button)
 	mount_button.pressed.connect(_toggle_mount)
 	overlay.add_child(mount_button)
+	interact_button = Button.new()
+	interact_button.text = "INTERAGIR"
+	interact_button.position = Vector2(890.0, 500.0)
+	interact_button.size = Vector2(165.0, 54.0)
+	interact_button.visible = false
+	_style_button(interact_button)
+	interact_button.pressed.connect(_interact_nearest)
+	overlay.add_child(interact_button)
+	var inventory_button := Button.new()
+	inventory_button.text = "MOCHILA"
+	inventory_button.position = Vector2(890.0, 565.0)
+	inventory_button.size = Vector2(165.0, 54.0)
+	_style_button(inventory_button)
+	inventory_button.pressed.connect(_open_inventory)
+	overlay.add_child(inventory_button)
+	var pause_button := Button.new()
+	pause_button.text = "MENU"
+	pause_button.position = Vector2(1140.0, 20.0)
+	pause_button.size = Vector2(90.0, 42.0)
+	_style_button(pause_button)
+	pause_button.pressed.connect(_open_pause_menu)
+	overlay.add_child(pause_button)
+	_build_modal(overlay)
+
+func _build_modal(parent: Control) -> void:
+	modal_panel = PanelContainer.new()
+	modal_panel.position = Vector2(350.0, 115.0)
+	modal_panel.size = Vector2(580.0, 490.0)
+	modal_panel.visible = false
+	modal_panel.z_index = 20
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.075, 0.055, 0.04, 0.97)
+	panel_style.border_color = Color(0.62, 0.43, 0.24, 0.95)
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(12)
+	panel_style.set_content_margin_all(20)
+	modal_panel.add_theme_stylebox_override("panel", panel_style)
+	parent.add_child(modal_panel)
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 12)
+	modal_panel.add_child(layout)
+	modal_title = Label.new()
+	modal_title.add_theme_font_size_override("font_size", 25)
+	modal_title.add_theme_color_override("font_color", Color(0.96, 0.82, 0.59))
+	layout.add_child(modal_title)
+	modal_body = Label.new()
+	modal_body.custom_minimum_size = Vector2(0.0, 115.0)
+	modal_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	modal_body.add_theme_font_size_override("font_size", 17)
+	modal_body.add_theme_color_override("font_color", Color(0.94, 0.89, 0.81))
+	layout.add_child(modal_body)
+	modal_buttons = VBoxContainer.new()
+	modal_buttons.add_theme_constant_override("separation", 8)
+	layout.add_child(modal_buttons)
 
 func _add_touch_button(parent: Control, caption: String, at: Vector2, action_name: String, dimensions: Vector2) -> void:
 	var button := Button.new()
@@ -433,14 +616,228 @@ func _toggle_mount() -> void:
 	else:
 		hint_label.text = "Aproxime-se do cavalo para montar."
 
+func _create_game_systems() -> void:
+	inventory = InventorySystem.new()
+	quests = QuestSystem.new()
+	save_system = SaveSystem.new()
+	weather_system = WeatherSystem.new()
+	add_child(inventory)
+	add_child(quests)
+	add_child(save_system)
+	add_child(weather_system)
+	weather_system.configure(game_environment, sun)
+	inventory.changed.connect(_refresh_ui)
+	quests.updated.connect(_refresh_ui)
+
+func modal_panel_is_open() -> bool:
+	return is_instance_valid(modal_panel) and modal_panel.visible
+
+func _nearest_interactable() -> Node3D:
+	var nearest: Node3D
+	var nearest_distance: float = 5.5
+	if not is_instance_valid(player):
+		return nearest
+	for candidate in get_tree().get_nodes_in_group("interactable"):
+		if not candidate is Node3D:
+			continue
+		var target: Node3D = candidate
+		var distance_to_target: float = player.global_position.distance_to(target.global_position)
+		if distance_to_target < nearest_distance:
+			nearest_distance = distance_to_target
+			nearest = target
+	return nearest
+
+func _interact_nearest() -> void:
+	if modal_panel_is_open():
+		_close_modal()
+		return
+	var target: Node3D = _nearest_interactable()
+	if target == null:
+		hint_label.text = "Não há nada para interagir por perto."
+		return
+	var interaction_id: String = str(target.get_meta("interaction_id", ""))
+	if interaction_id.is_empty():
+		return
+	if interaction_id == "merchant":
+		_open_shop()
+		return
+	if interaction_id.begins_with("herb_patch_"):
+		if inventory.add_item("herb", 1):
+			consumed_interactables.append(interaction_id)
+			target.remove_from_group("interactable")
+			target.visible = false
+			_show_message("Coleta", "Você recolheu ervas medicinais. Elas podem ser vendidas no comércio.")
+		return
+	if interaction_id == "campfire":
+		world_clock += 8.0
+		if world_clock >= 24.0:
+			world_clock = fposmod(world_clock, 24.0)
+			world_day += 1
+		player.restore_stamina(55.0)
+		_show_message("Descanso", "Você descansou junto à fogueira. O tempo avançou e sua energia foi recuperada.")
+		return
+	var supplies_before: int = inventory.count("supply")
+	var response: String = quests.handle_interaction(interaction_id, inventory)
+	if interaction_id.begins_with("crate_") and inventory.count("supply") > supplies_before:
+		consumed_interactables.append(interaction_id)
+		target.remove_from_group("interactable")
+		target.visible = false
+	_show_message(str(target.get_meta("interaction_label", "Encontro")), response)
+	_refresh_ui()
+
+func _show_message(title: String, body: String) -> void:
+	_show_modal(title, body)
+	_add_modal_button("Fechar", _close_modal)
+
+func _show_modal(title: String, body: String) -> void:
+	if not is_instance_valid(modal_panel):
+		return
+	for child in modal_buttons.get_children():
+		child.queue_free()
+	modal_title.text = title
+	modal_body.text = body
+	modal_panel.visible = true
+	player.movement_enabled = false
+
+func _close_modal() -> void:
+	if is_instance_valid(modal_panel):
+		modal_panel.visible = false
+	if is_instance_valid(player):
+		player.movement_enabled = true
+
+func _add_modal_button(caption: String, callback: Callable) -> void:
+	var button := Button.new()
+	button.text = caption
+	button.custom_minimum_size = Vector2(0.0, 44.0)
+	_style_button(button)
+	button.pressed.connect(callback)
+	modal_buttons.add_child(button)
+
+func _open_inventory() -> void:
+	_show_modal("Mochila", inventory.get_summary())
+	if inventory.count("jerky") > 0:
+		_add_modal_button("Comer carne seca", _use_jerky)
+	if inventory.count("water") > 0:
+		_add_modal_button("Beber água", _use_water)
+	_add_modal_button("Fechar", _close_modal)
+
+func _use_jerky() -> void:
+	if inventory.use_item("jerky"):
+		player.restore_stamina(38.0)
+	_open_inventory()
+
+func _use_water() -> void:
+	if inventory.use_item("water"):
+		player.restore_stamina(22.0)
+	_open_inventory()
+
+func _open_shop() -> void:
+	_show_modal("Armazém de Rosa", "Dinheiro disponível: $%d\nCompre itens para a viagem ou venda as ervas que encontrar." % inventory.money)
+	_add_modal_button("Comprar água — $5", _buy_water)
+	_add_modal_button("Comprar carne seca — $6", _buy_jerky)
+	_add_modal_button("Comprar mantimentos — $8", _buy_supplies)
+	if inventory.count("herb") > 0:
+		_add_modal_button("Vender uma erva — +$3", _sell_herb)
+	_add_modal_button("Fechar", _close_modal)
+
+func _buy_water() -> void:
+	_shop_transaction("water", 5, "Água adicionada à mochila.")
+
+func _buy_jerky() -> void:
+	_shop_transaction("jerky", 6, "Carne seca adicionada à mochila.")
+
+func _buy_supplies() -> void:
+	_shop_transaction("supply", 8, "Mantimentos adicionados à mochila.")
+
+func _shop_transaction(item_id: String, price: int, success_message: String) -> void:
+	var purchased: bool = inventory.buy_item(item_id, price, 1)
+	_open_shop()
+	modal_body.text += "\n\n" + (success_message if purchased else "Dinheiro insuficiente.")
+
+func _sell_herb() -> void:
+	var sold: bool = inventory.sell_item("herb", 3, 1)
+	_open_shop()
+	modal_body.text += "\n\n" + ("Erva vendida por $3." if sold else "Você não tem ervas para vender.")
+
+func _open_pause_menu() -> void:
+	_show_modal("Menu", "Cinzas do Oeste\nDia %d — Vale do Sal" % world_day)
+	_add_modal_button("Salvar progresso", _save_game)
+	_add_modal_button("Carregar progresso", _load_game)
+	_add_modal_button("Abrir mochila", _open_inventory)
+	_add_modal_button("Retomar", _close_modal)
+
+func _save_game() -> void:
+	var data: Dictionary = {
+		"player_position": [player.global_position.x, player.global_position.y, player.global_position.z],
+		"player_stamina": player.stamina,
+		"world_clock": world_clock,
+		"world_day": world_day,
+		"inventory": inventory.to_dictionary(),
+		"quests": quests.to_dictionary(),
+		"consumed_interactables": consumed_interactables.duplicate(),
+		"weather": weather_system.weather_name
+	}
+	var saved: bool = save_system.save_game(data)
+	_show_modal("Salvar progresso", "Progresso salvo com sucesso." if saved else "Não foi possível salvar o progresso.")
+	_add_modal_button("Fechar", _close_modal)
+
+func _load_game() -> void:
+	var data: Dictionary = save_system.load_game()
+	if data.is_empty():
+		_show_modal("Carregar progresso", "Nenhum salvamento válido foi encontrado.")
+		_add_modal_button("Fechar", _close_modal)
+		return
+	var position_data: Variant = data.get("player_position", [])
+	if position_data is Array and position_data.size() == 3:
+		player.global_position = Vector3(float(position_data[0]), float(position_data[1]), float(position_data[2]))
+	player.stamina = clampf(float(data.get("player_stamina", 100.0)), 0.0, 100.0)
+	world_clock = fposmod(float(data.get("world_clock", 8.0)), 24.0)
+	world_day = maxi(1, int(data.get("world_day", 1)))
+	var inventory_data: Variant = data.get("inventory", {})
+	if inventory_data is Dictionary:
+		inventory.from_dictionary(inventory_data)
+	var quest_data: Variant = data.get("quests", {})
+	if quest_data is Dictionary:
+		quests.from_dictionary(quest_data)
+	consumed_interactables.clear()
+	var consumed_data: Variant = data.get("consumed_interactables", [])
+	if consumed_data is Array:
+		for entry in consumed_data:
+			consumed_interactables.append(str(entry))
+	for node in get_tree().get_nodes_in_group("interactable"):
+		var node_id: String = str(node.get_meta("interaction_id", ""))
+		if consumed_interactables.has(node_id) or quests.collected_crates.has(node_id):
+			node.remove_from_group("interactable")
+			node.visible = false
+	weather_system.set_weather(str(data.get("weather", "Céu limpo")))
+	_show_modal("Carregar progresso", "Seu progresso foi restaurado.")
+	_add_modal_button("Fechar", _close_modal)
+	_refresh_ui()
+
+func _refresh_ui() -> void:
+	if not is_instance_valid(quest_title_label):
+		return
+	quest_title_label.text = quests.get_active_title()
+	quest_objective_label.text = quests.get_objective_text()
+	if is_instance_valid(status_label):
+		status_label.text = "VALE DO SAL  •  DIA %02d  •  $%d" % [world_day, inventory.money]
+	if is_instance_valid(weather_label):
+		weather_label.text = weather_system.weather_name if is_instance_valid(weather_system) else "Céu limpo"
+	if is_instance_valid(stamina_bar) and is_instance_valid(player):
+		stamina_bar.value = player.stamina
+
 func _update_hud() -> void:
-	var hour := int(world_clock)
-	var minute := int((world_clock - float(hour)) * 60.0)
-	var time_text := "%02d:%02d" % [hour, minute]
-	status_label.text = "VALE DO SAL  •  DIA 01  •  " + time_text + "  •  " + ("MONTADO" if player.mounted else "A PÉ")
-	if not player.mounted and is_instance_valid(horse_visual):
-		var distance: float = player.global_position.distance_to(horse_visual.global_position)
-		if distance <= 5.0:
-			hint_label.text = "Cavalo próximo — toque em MONTAR."
-		elif hint_label.text.begins_with("Cavalo próximo"):
-			hint_label.text = ""
+	var hour: int = int(world_clock)
+	var minute: int = int((world_clock - float(hour)) * 60.0)
+	var time_text: String = "%02d:%02d" % [hour, minute]
+	status_label.text = "VALE DO SAL  •  DIA %02d  •  %s  •  %s" % [world_day, time_text, ("MONTADO" if player.mounted else "A PÉ")]
+	stamina_bar.value = player.stamina
+	weather_label.text = weather_system.weather_name
+	var target: Node3D = _nearest_interactable()
+	interact_button.visible = target != null and not modal_panel_is_open()
+	if target != null and not modal_panel_is_open():
+		hint_label.text = "Interagir: " + str(target.get_meta("interaction_label", "Objeto"))
+	elif not player.mounted and is_instance_valid(horse_visual) and player.global_position.distance_to(horse_visual.global_position) <= 5.0:
+		hint_label.text = "Cavalo próximo — toque em MONTAR."
+	elif not modal_panel_is_open():
+		hint_label.text = ""
