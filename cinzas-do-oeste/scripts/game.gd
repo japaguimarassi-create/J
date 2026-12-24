@@ -1,6 +1,7 @@
 extends Node3D
 
 const PlayerController = preload("res://scripts/player_controller.gd")
+const AmbientActor = preload("res://scripts/ambient_actor.gd")
 
 var player
 var camera: Camera3D
@@ -26,6 +27,7 @@ func _ready() -> void:
 	_create_nature()
 	_create_player()
 	_create_horse()
+	_create_ambient_actors()
 	_create_ui()
 
 func _process(delta: float) -> void:
@@ -313,6 +315,20 @@ func _material(color: Color) -> StandardMaterial3D:
 	material.albedo_color = color
 	material.roughness = 1.0
 	return material
+
+func _create_ambient_actors() -> void:
+	_spawn_ambient_actor("Townsperson", "npc", Vector3(-4.5, _height_at(-4.5, -8.0), -8.0), 5.0)
+	_spawn_ambient_actor("Deer", "deer", Vector3(24.0, _height_at(24.0, 18.0), 18.0), 9.0)
+	_spawn_ambient_actor("Rabbit", "rabbit", Vector3(16.0, _height_at(16.0, 22.0), 22.0), 5.5)
+
+func _spawn_ambient_actor(actor_name: String, kind: String, at: Vector3, radius: float) -> void:
+	var actor = AmbientActor.new()
+	actor.name = actor_name
+	actor.actor_kind = kind
+	actor.wander_radius = radius
+	actor.height_function = Callable(self, "_height_at")
+	actor.position = at
+	add_child(actor)
 
 func _create_ui() -> void:
 	var layer := CanvasLayer.new()
