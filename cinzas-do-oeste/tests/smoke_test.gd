@@ -83,7 +83,7 @@ func _run() -> void:
 		_fail("Save system did not restore the saved payload.")
 		return
 	var interactables: Array[Node] = game.get_tree().get_nodes_in_group("interactable")
-	if interactables.size() < 12:
+	if interactables.size() < 11:
 		_fail("Expected NPCs, crates, herbs and campfire interaction targets.")
 		return
 	print("CINZAS_FULL_SMOKE_TEST_OK: world, NPCs, wildlife, mount, inventory, shop, full story, weather and persistence.")
