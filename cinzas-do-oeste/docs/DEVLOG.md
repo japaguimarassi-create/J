@@ -26,4 +26,4 @@
 - Added wildlife flee behavior: deer and rabbits react to the player entering their fear radius and move away using lightweight state logic.
 - Added a horse whistle/follow command through a mobile button and the F key for desktop testing.
 - Expanded the headless smoke test to check both behaviors.
-- Automated Android ARM64 export is being validated for this revision; physical-device testing remains outstanding.
+- GitHub Actions run #51 passed project import, wildlife/horse smoke tests, Android ARM64 export and artifact upload. Physical-device testing remains outstanding.
