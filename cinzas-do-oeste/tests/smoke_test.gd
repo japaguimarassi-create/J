@@ -23,6 +23,8 @@ func _run() -> void:
 	var merchant: Node3D = game.get_node_or_null("Merchant")
 	var prospector: Node3D = game.get_node_or_null("ProspectorTomas")
 	var station_agent: Node3D = game.get_node_or_null("StationAgent")
+	var deer: Node = game.get_node_or_null("Deer")
+	var rabbit: Node = game.get_node_or_null("Rabbit")
 	var inventory: Variant = game.get_node_or_null("InventorySystem")
 	var quests: Variant = game.get_node_or_null("QuestSystem")
 	var save_system: Variant = game.get_node_or_null("SaveSystem")
@@ -30,7 +32,7 @@ func _run() -> void:
 	if player == null or horse == null or terrain == null or hud == null:
 		_fail("Core player, horse, terrain or HUD node is missing.")
 		return
-	if sheriff == null or merchant == null or prospector == null or station_agent == null:
+	if sheriff == null or merchant == null or prospector == null or station_agent == null or deer == null or rabbit == null:
 		_fail("One or more story NPCs are missing.")
 		return
 	if inventory == null or quests == null or save_system == null or weather == null:
@@ -45,6 +47,20 @@ func _run() -> void:
 		return
 	if not player.dismount_horse() or player.mounted:
 		_fail("Dismounting the horse failed.")
+		return
+	var far_horse_position: Vector3 = player.global_position + Vector3(20.0, 0.0, 0.0)
+	horse.global_position = far_horse_position
+	var distance_before_call: float = Vector2(horse.global_position.x - player.global_position.x, horse.global_position.z - player.global_position.z).length()
+	game.call("_toggle_horse_follow")
+	game.call("_update_horse_follow", 1.0)
+	var distance_after_call: float = Vector2(horse.global_position.x - player.global_position.x, horse.global_position.z - player.global_position.z).length()
+	if distance_after_call >= distance_before_call:
+		_fail("Horse whistle did not move the horse toward the player.")
+		return
+	player.global_position = deer.global_position + Vector3(0.5, 0.0, 0.0)
+	deer.call("_process", 0.016)
+	if str(deer.get("state")) != "FLEE":
+		_fail("Wildlife did not flee when the player approached.")
 		return
 	if not inventory.add_item("herb", 2) or inventory.count("herb") != 2:
 		_fail("Inventory item addition failed.")
@@ -86,5 +102,5 @@ func _run() -> void:
 	if interactables.size() < 11:
 		_fail("Expected NPCs, crates, herbs and campfire interaction targets.")
 		return
-	print("CINZAS_FULL_SMOKE_TEST_OK: world, NPCs, wildlife, mount, inventory, shop, full story, weather and persistence.")
+	print("CINZAS_FULL_SMOKE_TEST_OK: world, NPCs, wildlife flee behavior, mount, horse whistle/follow, inventory, shop, full story, weather and persistence.")
 	quit(0)
