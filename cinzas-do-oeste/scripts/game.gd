@@ -71,6 +71,9 @@ func _process(delta: float) -> void:
 	if world_clock < previous_clock:
 		world_day += 1
 	_update_sun()
+	if Input.is_action_just_pressed("whistle") and not modal_panel_is_open():
+		_toggle_horse_follow()
+	_update_horse_follow(delta)
 	if is_instance_valid(rain_emitter) and is_instance_valid(player):
 		rain_emitter.global_position = player.global_position + Vector3(0.0, 8.0, 0.0)
 	if Input.is_action_just_pressed("interact") and not modal_panel_is_open():
