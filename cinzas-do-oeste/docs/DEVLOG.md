@@ -21,3 +21,9 @@
 - Added quest markers, a minimap, title menu, new/continue flow, graphics quality choices, and pause actions.
 - Godot 4.8 import and the expanded headless test passed; Android ARM64 debug export and artifact upload passed in GitHub Actions run #37.
 - Physical installation and performance measurement on an Android handset remain outstanding.
+
+## 0.4.0 wildlife and horse behavior
+- Added wildlife flee behavior: deer and rabbits react to the player entering their fear radius and move away using lightweight state logic.
+- Added a horse whistle/follow command through a mobile button and the F key for desktop testing.
+- Expanded the headless smoke test to check both behaviors.
+- Automated Android ARM64 export is being validated for this revision; physical-device testing remains outstanding.
