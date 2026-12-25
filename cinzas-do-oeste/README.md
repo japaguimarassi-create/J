@@ -16,7 +16,7 @@ Original western exploration adventure for Android, built with Godot 4.8 Standar
 
 ## Controls
 - Android: landscape orientation; directional pad to move; CORRER to sprint; PULAR to jump; MONTAR/DESCER near the horse; INTERAGIR near a character or object; MOCHILA for inventory; MENU for save, load and settings; drag the right side of the screen to orbit the camera.
-- Desktop test: WASD, Shift, Space, E, right mouse drag.
+- Desktop test: WASD, Shift, Space, E, F to whistle/call the horse, right mouse drag.
 
 ## Build and test
 Open this folder with Godot 4.8. The GitHub Actions workflow imports the project, runs tests/smoke_test.gd, exports the Android debug APK and uploads it as an artifact.
