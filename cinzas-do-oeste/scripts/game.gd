@@ -705,7 +705,7 @@ func _toggle_horse_follow() -> void:
 func _update_horse_follow(delta: float) -> void:
 	if not horse_following or player.mounted or not is_instance_valid(horse_visual):
 		return
-	var offset := player.global_position - horse_visual.global_position
+	var offset: Vector3 = player.global_position - horse_visual.global_position
 	offset.y = 0.0
 	var distance_to_player: float = offset.length()
 	if distance_to_player <= 2.2:
