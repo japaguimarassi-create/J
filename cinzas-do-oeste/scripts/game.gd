@@ -429,12 +429,12 @@ func _create_ambient_actors() -> void:
 func _spawn_ambient_actor(actor_name: String, kind: String, at: Vector3, radius: float, interaction_id: String = "", display_label: String = "") -> void:
 	var actor: Node3D = AmbientActor.new()
 	actor.name = actor_name
-	actor.add_to_group("world_interactable")
 	actor.set("actor_kind", kind)
 	actor.set("wander_radius", radius)
 	actor.set("height_function", Callable(self, "_height_at"))
 	actor.position = at
 	if not interaction_id.is_empty():
+		actor.add_to_group("world_interactable")
 		actor.add_to_group("interactable")
 		actor.set_meta("interaction_id", interaction_id)
 		actor.set_meta("interaction_label", display_label)
