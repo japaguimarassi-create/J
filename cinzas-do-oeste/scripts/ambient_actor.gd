@@ -4,6 +4,8 @@ var actor_kind := "deer"
 var wander_radius := 7.0
 var height_function: Callable
 var walk_speed := 1.15
+var player_reference: Node3D
+var flee_distance: float = 7.0
 var origin := Vector3.ZERO
 var target := Vector3.ZERO
 var state := "IDLE"
@@ -32,25 +34,48 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	animation_time += delta
 	state_remaining -= delta
+	if actor_kind in ["deer", "rabbit"] and is_instance_valid(player_reference):
+		var player_distance: float = global_position.distance_to(player_reference.global_position)
+		if player_distance < flee_distance and state != "FLEE":
+			_start_flee()
 	if state == "IDLE":
 		if state_remaining <= 0.0:
 			_choose_wander()
-	elif state == "WANDER":
+	elif state == "WANDER" or state == "FLEE":
 		var offset := target - position
 		offset.y = 0.0
 		if offset.length() < 0.45 or state_remaining <= 0.0:
+			if state == "FLEE":
+				origin = position
 			_choose_idle()
 		else:
 			var direction := offset.normalized()
-			position.x += direction.x * walk_speed * delta
-			position.z += direction.z * walk_speed * delta
+			var movement_speed: float = walk_speed * (2.8 if state == "FLEE" else 1.0)
+			position.x += direction.x * movement_speed * delta
+			position.z += direction.z * movement_speed * delta
 			if height_function.is_valid():
 				position.y = float(height_function.call(position.x, position.z))
-			rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), min(1.0, delta * 4.0))
+			rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), min(1.0, delta * (8.0 if state == "FLEE" else 4.0)))
 	if visual_root != null:
-		visual_root.position.y = sin(animation_time * (7.0 if state == "WANDER" else 2.0)) * (0.035 if state == "WANDER" else 0.012)
+		var active_motion: bool = state in ["WANDER", "FLEE"]
+		var motion_rate: float = 10.0 if state == "FLEE" else 7.0
+		visual_root.position.y = sin(animation_time * (motion_rate if active_motion else 2.0)) * (0.055 if state == "FLEE" else (0.035 if active_motion else 0.012))
 		for i in range(moving_parts.size()):
-			moving_parts[i].rotation.x = sin(animation_time * 7.0 + float(i % 2) * PI) * (0.28 if state == "WANDER" else 0.025)
+			var stride: float = 0.45 if state == "FLEE" else (0.28 if active_motion else 0.025)
+			moving_parts[i].rotation.x = sin(animation_time * motion_rate + float(i % 2) * PI) * stride
+
+func _start_flee() -> void:
+	state = "FLEE"
+	state_remaining = random.randf_range(2.4, 3.8)
+	var away: Vector3 = global_position - player_reference.global_position
+	away.y = 0.0
+	if away.length_squared() < 0.01:
+		var angle: float = random.randf_range(0.0, TAU)
+		away = Vector3(cos(angle), 0.0, sin(angle))
+	away = away.normalized()
+	var side: Vector3 = Vector3(-away.z, 0.0, away.x) * random.randf_range(-0.45, 0.45)
+	target = global_position + (away + side).normalized() * random.randf_range(flee_distance * 1.2, flee_distance * 1.8)
+
 
 func _choose_idle() -> void:
 	state = "IDLE"
