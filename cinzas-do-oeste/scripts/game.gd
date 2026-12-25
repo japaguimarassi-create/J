@@ -19,6 +19,8 @@ var terrain_noise := FastNoiseLite.new()
 var random := RandomNumberGenerator.new()
 var sun: DirectionalLight3D
 var horse_legs: Array[MeshInstance3D] = []
+var horse_following: bool = false
+var horse_call_button: Button
 var game_environment: Environment
 var inventory: Variant
 var quests: Variant
@@ -95,6 +97,7 @@ func _setup_input_map() -> void:
 	_add_key_action("sprint", KEY_SHIFT)
 	_add_key_action("jump", KEY_SPACE)
 	_add_key_action("interact", KEY_E)
+	_add_key_action("whistle", KEY_F)
 
 func _add_key_action(action_name: String, keycode: int) -> void:
 	if not InputMap.has_action(action_name):
@@ -432,6 +435,8 @@ func _spawn_ambient_actor(actor_name: String, kind: String, at: Vector3, radius:
 	actor.set("actor_kind", kind)
 	actor.set("wander_radius", radius)
 	actor.set("height_function", Callable(self, "_height_at"))
+	if kind in ["deer", "rabbit"]:
+		actor.set("player_reference", player)
 	actor.position = at
 	if not interaction_id.is_empty():
 		actor.add_to_group("world_interactable")
@@ -593,6 +598,13 @@ func _create_ui() -> void:
 	_style_button(interact_button)
 	interact_button.pressed.connect(_interact_nearest)
 	overlay.add_child(interact_button)
+	horse_call_button = Button.new()
+	horse_call_button.text = "CHAMAR CAVALO"
+	horse_call_button.position = Vector2(890.0, 630.0)
+	horse_call_button.size = Vector2(165.0, 48.0)
+	_style_button(horse_call_button)
+	horse_call_button.pressed.connect(_toggle_horse_follow)
+	overlay.add_child(horse_call_button)
 	var inventory_button := Button.new()
 	inventory_button.text = "MOCHILA"
 	inventory_button.position = Vector2(890.0, 565.0)
@@ -677,13 +689,45 @@ func _on_overlay_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		player.rotate_camera(event.relative)
 
+func _toggle_horse_follow() -> void:
+	if not is_instance_valid(player) or not is_instance_valid(horse_visual):
+		return
+	if player.mounted:
+		hint_label.text = "Você já está montado."
+		return
+	horse_following = not horse_following
+	horse_call_button.text = "PARAR CHAMADO" if horse_following else "CHAMAR CAVALO"
+	hint_label.text = "Você chamou seu cavalo." if horse_following else "O cavalo parou de seguir o chamado."
+
+func _update_horse_follow(delta: float) -> void:
+	if not horse_following or player.mounted or not is_instance_valid(horse_visual):
+		return
+	var offset := player.global_position - horse_visual.global_position
+	offset.y = 0.0
+	var distance_to_player: float = offset.length()
+	if distance_to_player <= 2.2:
+		horse_following = false
+		horse_call_button.text = "CHAMAR CAVALO"
+		hint_label.text = "Seu cavalo chegou."
+		return
+	var direction: Vector3 = offset.normalized()
+	var step: float = minf(distance_to_player - 1.8, 5.2 * delta)
+	horse_visual.global_position.x += direction.x * step
+	horse_visual.global_position.z += direction.z * step
+	horse_visual.global_position.y = _height_at(horse_visual.global_position.x, horse_visual.global_position.z)
+	horse_visual.rotation.y = lerp_angle(horse_visual.rotation.y, atan2(-direction.x, -direction.z), minf(1.0, delta * 4.0))
+
 func _toggle_mount() -> void:
 	if player.mounted:
+		horse_following = false
+		horse_call_button.text = "CHAMAR CAVALO"
 		player.dismount_horse()
 		mount_button.text = "MONTAR"
 		hint_label.text = "Você está a pé."
 		return
 	if player.mount_horse(horse_visual):
+		horse_following = false
+		horse_call_button.text = "CHAMAR CAVALO"
 		mount_button.text = "DESCER"
 		hint_label.text = "Montaria: cavalo castanho."
 	else:
@@ -1048,6 +1092,8 @@ func _refresh_ui() -> void:
 		weather_label.text = weather_system.weather_name if is_instance_valid(weather_system) else "Céu limpo"
 	if is_instance_valid(stamina_bar) and is_instance_valid(player):
 		stamina_bar.value = player.stamina
+	if is_instance_valid(horse_call_button):
+		horse_call_button.text = "PARAR CHAMADO" if horse_following else "CHAMAR CAVALO"
 
 func _update_hud() -> void:
 	var hour: int = int(world_clock)
