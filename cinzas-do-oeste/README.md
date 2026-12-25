@@ -1,12 +1,12 @@
-# Cinzas do Oeste — 0.3.0
+# Cinzas do Oeste — 0.4.0
 
 Original western exploration adventure for Android, built with Godot 4.8 Standard and GDScript. The game uses original procedural geometry and does not reuse Red Dead Redemption characters, story, maps, music, or proprietary assets.
 
 ## Included in this playable build
 - Third-person player controller with walk, sprint, jump, stamina and mobile touch controls.
 - Procedural low-poly terrain, western settlement, distant mesas, river surface and traversable wooden bridge.
-- Procedural town characters, a deer, a rabbit, herb patches, supply crates and campfire.
-- Mountable horse prototype with ride and dismount support.
+- Procedural town characters, a deer and a rabbit that flee when approached, herb patches, supply crates and campfire.
+- Mountable horse with ride, dismount, whistle and follow command (button or F key).
 - Main story campaign: meet Sheriff Elias, collect three supply crates, deliver them to Prospector Tomás, and take his letter to the station agent.
 - Inventory, item use, shop purchases and herb sales.
 - Day/night clock, changing clear/cloudy/fog/rain weather, and low-cost rain particles.
@@ -23,7 +23,7 @@ Open this folder with Godot 4.8. The GitHub Actions workflow imports the project
 
 ## Current validation
 - Godot headless project import: passed.
-- Automated smoke test: passed for scene creation, NPCs, horse mounting, inventory, shop transactions, full short campaign, weather and save/load.
+- Automated smoke test: passed for scene creation, NPCs, wildlife flee behavior, horse mounting/whistle-follow, inventory, shop transactions, full short campaign, weather and save/load.
 - Android ARM64 debug APK export: passed.
 - APK structure and lib/arm64-v8a/libgodot_android.so: checked.
 - Physical installation and performance on target Android hardware: not yet verified.
