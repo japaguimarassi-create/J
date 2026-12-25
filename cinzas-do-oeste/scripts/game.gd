@@ -33,6 +33,7 @@ var modal_title: Label
 var modal_body: Label
 var modal_buttons: VBoxContainer
 var consumed_interactables: Array[String] = []
+var rain_emitter: CPUParticles3D
 var world_day: int = 1
 
 func _ready() -> void:
@@ -62,6 +63,8 @@ func _process(delta: float) -> void:
 	if world_clock < previous_clock:
 		world_day += 1
 	_update_sun()
+	if is_instance_valid(rain_emitter) and is_instance_valid(player):
+		rain_emitter.global_position = player.global_position + Vector3(0.0, 8.0, 0.0)
 	if Input.is_action_just_pressed("interact") and not modal_panel_is_open():
 		_interact_nearest()
 	var horse_is_moving: bool = is_instance_valid(player) and player.mounted and Vector2(player.velocity.x, player.velocity.z).length() > 0.25
@@ -429,6 +432,8 @@ func _spawn_ambient_actor(actor_name: String, kind: String, at: Vector3, radius:
 		actor.set_meta("interaction_id", interaction_id)
 		actor.set_meta("interaction_label", display_label)
 	add_child(actor)
+	if not interaction_id.is_empty():
+		_add_quest_marker(actor, 2.65)
 
 func _create_world_interactables() -> void:
 	_create_interactable_prop("SupplyCrate1", "crate_1", "Caixote de mantimentos", Vector3(17.0, _height_at(17.0, -4.0), -4.0), "crate")
@@ -447,6 +452,7 @@ func _create_interactable_prop(node_name: String, interaction_id: String, displa
 	root.set_meta("interaction_id", interaction_id)
 	root.set_meta("interaction_label", display_label)
 	add_child(root)
+	_add_quest_marker(root, 1.65 if kind == "crate" else 1.05)
 	if kind == "crate":
 		var crate_mesh := BoxMesh.new()
 		crate_mesh.size = Vector3(1.0, 0.8, 0.8)
@@ -683,8 +689,78 @@ func _create_game_systems() -> void:
 	add_child(save_system)
 	add_child(weather_system)
 	weather_system.configure(game_environment, sun)
+	weather_system.weather_changed.connect(_on_weather_changed)
+	_create_weather_effects()
 	inventory.changed.connect(_refresh_ui)
 	quests.updated.connect(_refresh_ui)
+
+func _add_quest_marker(parent: Node3D, height: float) -> void:
+	var marker := Label3D.new()
+	marker.position = Vector3(0.0, height, 0.0)
+	marker.text = "!"
+	marker.font_size = 64
+	marker.pixel_size = 0.006
+	marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	marker.no_depth_test = true
+	marker.modulate = Color(1.0, 0.75, 0.30)
+	parent.add_child(marker)
+	parent.set_meta("quest_marker", marker)
+
+func _update_quest_markers() -> void:
+	if not is_instance_valid(quests):
+		return
+	for node in get_tree().get_nodes_in_group("interactable"):
+		var node_id: String = str(node.get_meta("interaction_id", ""))
+		var marker: Variant = node.get_meta("quest_marker", null)
+		if not marker is Label3D:
+			continue
+		var marker_text: String = ""
+		match node_id:
+			"sheriff":
+				if quests.active_id == "meet_sheriff":
+					marker_text = "!"
+			"prospector":
+				if quests.active_id == "deliver_supplies":
+					marker_text = "!"
+			"station_agent":
+				if quests.active_id == "the_last_letter":
+					marker_text = "!"
+			"merchant":
+				marker_text = "$"
+			"herb_patch_1", "herb_patch_2", "herb_patch_3":
+				marker_text = "+"
+			_:
+				if node_id.begins_with("crate_") and quests.active_id == "collect_supplies" and not quests.collected_crates.has(node_id):
+					marker_text = "◆"
+		marker.text = marker_text
+		marker.visible = not marker_text.is_empty()
+
+func _create_weather_effects() -> void:
+	rain_emitter = CPUParticles3D.new()
+	rain_emitter.name = "RainEmitter"
+	rain_emitter.amount = 135
+	rain_emitter.lifetime = 1.15
+	rain_emitter.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	rain_emitter.emission_box_extents = Vector3(22.0, 0.0, 22.0)
+	rain_emitter.direction = Vector3(0.0, -1.0, 0.0)
+	rain_emitter.spread = 5.0
+	rain_emitter.gravity = Vector3(0.0, -3.0, 0.0)
+	rain_emitter.initial_velocity_min = 15.0
+	rain_emitter.initial_velocity_max = 19.0
+	rain_emitter.scale_amount_min = 0.018
+	rain_emitter.scale_amount_max = 0.028
+	rain_emitter.color = Color(0.64, 0.76, 0.84, 0.75)
+	var rain_mesh := BoxMesh.new()
+	rain_mesh.size = Vector3(0.025, 0.42, 0.025)
+	rain_emitter.mesh = rain_mesh
+	rain_emitter.emitting = false
+	add_child(rain_emitter)
+
+func _on_weather_changed(weather_name: String) -> void:
+	if is_instance_valid(rain_emitter):
+		rain_emitter.emitting = weather_name == "Chuva leve"
+	if is_instance_valid(weather_label):
+		weather_label.text = weather_name
 
 func modal_panel_is_open() -> bool:
 	return is_instance_valid(modal_panel) and modal_panel.visible
@@ -890,6 +966,7 @@ func _update_hud() -> void:
 	status_label.text = "VALE DO SAL  •  DIA %02d  •  %s  •  %s" % [world_day, time_text, ("MONTADO" if player.mounted else "A PÉ")]
 	stamina_bar.value = player.stamina
 	weather_label.text = weather_system.weather_name
+	_update_quest_markers()
 	var target: Node3D = _nearest_interactable()
 	interact_button.visible = target != null and not modal_panel_is_open()
 	if target != null and not modal_panel_is_open():
