@@ -6,6 +6,7 @@ const InventorySystem = preload("res://scripts/inventory_system.gd")
 const QuestSystem = preload("res://scripts/quest_system.gd")
 const SaveSystem = preload("res://scripts/save_system.gd")
 const WeatherSystem = preload("res://scripts/weather_system.gd")
+const MinimapController = preload("res://scripts/minimap.gd")
 
 var player: Variant
 var camera: Camera3D
@@ -34,6 +35,10 @@ var modal_body: Label
 var modal_buttons: VBoxContainer
 var consumed_interactables: Array[String] = []
 var rain_emitter: CPUParticles3D
+var minimap: Control
+var graphics_level: String = "Média"
+var rain_effects_enabled: bool = true
+var settings_return_to_title: bool = false
 var world_day: int = 1
 
 func _ready() -> void:
@@ -56,6 +61,7 @@ func _ready() -> void:
 	_create_world_interactables()
 	_create_ui()
 	_refresh_ui()
+	_open_title_menu()
 
 func _process(delta: float) -> void:
 	var previous_clock: float = world_clock
@@ -423,6 +429,7 @@ func _create_ambient_actors() -> void:
 func _spawn_ambient_actor(actor_name: String, kind: String, at: Vector3, radius: float, interaction_id: String = "", display_label: String = "") -> void:
 	var actor: Node3D = AmbientActor.new()
 	actor.name = actor_name
+	actor.add_to_group("world_interactable")
 	actor.set("actor_kind", kind)
 	actor.set("wander_radius", radius)
 	actor.set("height_function", Callable(self, "_height_at"))
@@ -448,6 +455,7 @@ func _create_interactable_prop(node_name: String, interaction_id: String, displa
 	var root := Node3D.new()
 	root.name = node_name
 	root.position = at
+	root.add_to_group("world_interactable")
 	root.add_to_group("interactable")
 	root.set_meta("interaction_id", interaction_id)
 	root.set_meta("interaction_label", display_label)
@@ -538,6 +546,12 @@ func _create_ui() -> void:
 	weather_label.add_theme_font_size_override("font_size", 15)
 	weather_label.add_theme_color_override("font_color", Color(0.97, 0.91, 0.81))
 	overlay.add_child(weather_label)
+	minimap = MinimapController.new()
+	minimap.name = "Minimap"
+	minimap.position = Vector2(1072.0, 72.0)
+	minimap.size = Vector2(160.0, 160.0)
+	minimap.configure(player, quests)
+	overlay.add_child(minimap)
 	stamina_bar = ProgressBar.new()
 	stamina_bar.position = Vector2(28.0, 152.0)
 	stamina_bar.size = Vector2(190.0, 13.0)
@@ -758,7 +772,7 @@ func _create_weather_effects() -> void:
 
 func _on_weather_changed(weather_name: String) -> void:
 	if is_instance_valid(rain_emitter):
-		rain_emitter.emitting = weather_name == "Chuva leve"
+		rain_emitter.emitting = rain_effects_enabled and weather_name == "Chuva leve"
 	if is_instance_valid(weather_label):
 		weather_label.text = weather_name
 
@@ -846,6 +860,72 @@ func _add_modal_button(caption: String, callback: Callable) -> void:
 	button.pressed.connect(callback)
 	modal_buttons.add_child(button)
 
+func _open_title_menu() -> void:
+	_show_modal("CINZAS DO OESTE", "O Vale de Cinza está mudando. Escolha como começar sua jornada.")
+	_add_modal_button("Nova jornada", _start_new_game)
+	_add_modal_button("Continuar", _load_game)
+	_add_modal_button("Configurações", _open_title_settings)
+	_add_modal_button("Sair", _quit_game)
+
+func _start_new_game() -> void:
+	if player.mounted:
+		player.dismount_horse()
+	inventory.from_dictionary({"items": {}, "money": 35})
+	quests.from_dictionary({"active_id": "meet_sheriff", "completed_ids": [], "collected_crates": [], "story_complete": false})
+	consumed_interactables.clear()
+	for node in get_tree().get_nodes_in_group("world_interactable"):
+		node.visible = true
+		node.add_to_group("interactable")
+	world_clock = 8.0
+	world_day = 1
+	player.global_position = Vector3(0.0, _height_at(0.0, 3.0) + 0.2, 3.0)
+	player.velocity = Vector3.ZERO
+	player.stamina = 100.0
+	player.movement_enabled = true
+	weather_system.set_weather("Céu limpo")
+	_close_modal()
+	_refresh_ui()
+
+func _open_title_settings() -> void:
+	settings_return_to_title = true
+	_open_settings(true)
+
+func _open_settings(from_title: bool = false) -> void:
+	settings_return_to_title = from_title
+	_show_modal("Configurações", "Qualidade gráfica e efeitos visuais ajustáveis para equilibrar aparência, desempenho e temperatura do celular.")
+	_add_modal_button("Qualidade: " + graphics_level + " — alterar", _cycle_graphics_quality)
+	_add_modal_button("Efeitos de chuva: " + ("ligados" if rain_effects_enabled else "desligados"), _toggle_rain_effects)
+	_add_modal_button("Voltar", _return_from_settings)
+
+func _cycle_graphics_quality() -> void:
+	var levels: Array[String] = ["Baixa", "Média", "Alta"]
+	var current_index: int = levels.find(graphics_level)
+	graphics_level = levels[(current_index + 1) % levels.size()]
+	_apply_graphics_settings()
+	_open_settings(settings_return_to_title)
+
+func _toggle_rain_effects() -> void:
+	rain_effects_enabled = not rain_effects_enabled
+	_apply_graphics_settings()
+	_open_settings(settings_return_to_title)
+
+func _return_from_settings() -> void:
+	if settings_return_to_title:
+		_open_title_menu()
+	else:
+		_open_pause_menu()
+
+func _apply_graphics_settings() -> void:
+	if is_instance_valid(sun):
+		sun.shadow_enabled = graphics_level != "Baixa"
+		sun.directional_shadow_max_distance = 24.0 if graphics_level == "Baixa" else (38.0 if graphics_level == "Média" else 52.0)
+	if is_instance_valid(rain_emitter):
+		rain_emitter.amount = 60 if graphics_level == "Baixa" else (135 if graphics_level == "Média" else 210)
+		rain_emitter.emitting = rain_effects_enabled and weather_system.weather_name == "Chuva leve"
+
+func _quit_game() -> void:
+	get_tree().quit()
+
 func _open_inventory() -> void:
 	_show_modal("Mochila", inventory.get_summary())
 	if inventory.count("jerky") > 0:
@@ -895,6 +975,7 @@ func _sell_herb() -> void:
 func _open_pause_menu() -> void:
 	_show_modal("Menu", "Cinzas do Oeste\nDia %d — Vale do Sal" % world_day)
 	_add_modal_button("Salvar progresso", _save_game)
+	_add_modal_button("Configurações", _open_settings)
 	_add_modal_button("Carregar progresso", _load_game)
 	_add_modal_button("Abrir mochila", _open_inventory)
 	_add_modal_button("Retomar", _close_modal)
@@ -908,7 +989,9 @@ func _save_game() -> void:
 		"inventory": inventory.to_dictionary(),
 		"quests": quests.to_dictionary(),
 		"consumed_interactables": consumed_interactables.duplicate(),
-		"weather": weather_system.weather_name
+		"weather": weather_system.weather_name,
+		"graphics_level": graphics_level,
+		"rain_effects_enabled": rain_effects_enabled
 	}
 	var saved: bool = save_system.save_game(data)
 	_show_modal("Salvar progresso", "Progresso salvo com sucesso." if saved else "Não foi possível salvar o progresso.")
@@ -937,12 +1020,19 @@ func _load_game() -> void:
 	if consumed_data is Array:
 		for entry in consumed_data:
 			consumed_interactables.append(str(entry))
-	for node in get_tree().get_nodes_in_group("interactable"):
-		var node_id: String = str(node.get_meta("interaction_id", ""))
-		if consumed_interactables.has(node_id) or quests.collected_crates.has(node_id):
+	weather_system.set_weather(str(data.get("weather", "Céu limpo")))
+	graphics_level = str(data.get("graphics_level", "Média"))
+	if graphics_level not in ["Baixa", "Média", "Alta"]:
+		graphics_level = "Média"
+	rain_effects_enabled = bool(data.get("rain_effects_enabled", true))
+	_apply_graphics_settings()
+	for node in get_tree().get_nodes_in_group("world_interactable"):
+		node.visible = true
+		node.add_to_group("interactable")
+		var saved_node_id: String = str(node.get_meta("interaction_id", ""))
+		if consumed_interactables.has(saved_node_id) or quests.collected_crates.has(saved_node_id):
 			node.remove_from_group("interactable")
 			node.visible = false
-	weather_system.set_weather(str(data.get("weather", "Céu limpo")))
 	_show_modal("Carregar progresso", "Seu progresso foi restaurado.")
 	_add_modal_button("Fechar", _close_modal)
 	_refresh_ui()
