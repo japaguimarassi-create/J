@@ -45,10 +45,11 @@ local function spend(player, state, amount)
 end
 
 local function ready(state, action, cooldown)
-    local now = os.clock()
-    if now - (state.lastAction[action] or 0) < cooldown then return false end
-    state.lastAction[action] = now
-    return true
+    return os.clock() - (state.lastAction[action] or 0) >= cooldown
+end
+
+local function markAction(state, action)
+    state.lastAction[action] = os.clock()
 end
 
 local function hit(player, damage, range, boxSize)
@@ -105,6 +106,7 @@ local function act(player, action)
     if not character then return end
 
     if action == "BlockStart" then
+        if state.stamina <= 0 then return end
         state.blocking = true
         publish(player, state)
         return
@@ -113,7 +115,9 @@ local function act(player, action)
         publish(player, state)
         return
     elseif action == "Dodge" then
-        if not ready(state, action, Config.DodgeCooldown) or not spend(player, state, Config.DodgeCost) then return end
+        if not ready(state, action, Config.DodgeCooldown) then return end
+        if not spend(player, state, Config.DodgeCost) then return end
+        markAction(state, action)
         local direction = humanoid.MoveDirection
         if direction.Magnitude < 0.1 then direction = root.CFrame.LookVector end
         root.AssemblyLinearVelocity = Vector3.new(direction.Unit.X * 48, math.max(root.AssemblyLinearVelocity.Y, 5), direction.Unit.Z * 48)
@@ -122,7 +126,9 @@ local function act(player, action)
 
     local spec = actions[action]
     if not spec or state.blocking then return end
-    if not ready(state, action, spec.cooldown) or not spend(player, state, spec.cost) then return end
+    if not ready(state, action, spec.cooldown) then return end
+    if not spend(player, state, spec.cost) then return end
+    markAction(state, action)
     hit(player, spec.damage, spec.range, spec.box)
 end
 
