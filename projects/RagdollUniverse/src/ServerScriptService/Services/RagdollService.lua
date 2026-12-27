@@ -92,12 +92,20 @@ function RagdollService.Prepare(model)
 
     preparedModels[model] = jointData
     model:SetAttribute("IsRagdolled", false)
+    humanoid.Died:Connect(function()
+        if model.Parent and model:GetAttribute("IsRagdolled") ~= true then
+            RagdollService.SetRagdoll(model, true)
+        end
+    end)
 end
 
 function RagdollService.SetRagdoll(model, enabled)
     local jointData = model and preparedModels[model]
     local humanoid = model and model:FindFirstChildOfClass("Humanoid")
-    if not jointData or not humanoid or humanoid.Health <= 0 then
+    if not jointData or not humanoid then
+        return false
+    end
+    if humanoid.Health <= 0 and not enabled then
         return false
     end
 
@@ -145,7 +153,9 @@ function RagdollService.SetRagdoll(model, enabled)
 
         humanoid.AutoRotate = false
         humanoid.PlatformStand = true
-        humanoid:ChangeState(Enum.HumanoidStateType.Physics)
+        if humanoid.Health > 0 then
+            humanoid:ChangeState(Enum.HumanoidStateType.Physics)
+        end
     else
         local root = model:FindFirstChild("HumanoidRootPart")
         if root and not root.Anchored then
@@ -182,7 +192,9 @@ function RagdollService.SetRagdoll(model, enabled)
             humanoid.PlatformStand = original.platformStand
             humanoid.AutoRotate = original.autoRotate
         end
-        humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+        if humanoid.Health > 0 then
+            humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+        end
 
         if root and not root.Anchored then
             local owner = networkOwnerSnapshots[model]

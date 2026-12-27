@@ -56,7 +56,7 @@ local function startDrag(player, model)
     local npcHumanoid = model:FindFirstChildOfClass("Humanoid")
     local npcRoot = model:FindFirstChild("HumanoidRootPart")
     if not playerHumanoid or playerHumanoid.Health <= 0
-        or not playerRoot or not npcHumanoid or npcHumanoid.Health <= 0 or not npcRoot then
+        or not playerRoot or not npcHumanoid or not npcRoot then
         return false
     end
     if (playerRoot.Position - npcRoot.Position).Magnitude > 14 then
@@ -112,8 +112,10 @@ local function startDrag(player, model)
         end
     end
     table.insert(state.connections, model:GetAttributeChangedSignal("IsRagdolled"):Connect(releaseIfInvalid))
-    table.insert(state.connections, npcHumanoid.Died:Connect(function()
-        stopDrag(player)
+    table.insert(state.connections, model.AncestryChanged:Connect(function(_, parent)
+        if parent == nil then
+            stopDrag(player)
+        end
     end))
     table.insert(state.connections, playerHumanoid.Died:Connect(function()
         stopDrag(player)
@@ -146,7 +148,6 @@ local function bindNPC(model, config)
 
     local function updatePrompt()
         prompt.Enabled = model.Parent ~= nil
-            and humanoid.Health > 0
             and model:GetAttribute("IsRagdolled") == true
         prompt.ActionText = model:GetAttribute("IsBeingDragged") and "Soltar" or "Arrastar"
     end
