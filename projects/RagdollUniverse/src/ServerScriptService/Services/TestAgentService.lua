@@ -85,8 +85,8 @@ local function createTestAgent(folder)
     return model
 end
 
-local function persistReport()
-    local payload = {
+local function buildReportPayload()
+    return {
         game = "Ragdoll Universe",
         version = "0.2.0-alpha-test",
         placeId = game.PlaceId,
@@ -95,11 +95,69 @@ local function persistReport()
         summary = reportText,
         results = results,
     }
+end
+
+local function writeServerReport(encoded, payload)
+    local projectFolder = ServerStorage:FindFirstChild("RagdollUniverse")
+    if not projectFolder then
+        projectFolder = Instance.new("Folder")
+        projectFolder.Name = "RagdollUniverse"
+        projectFolder.Parent = ServerStorage
+    end
+
+    local reportsFolder = projectFolder:FindFirstChild("Reports")
+    if not reportsFolder then
+        reportsFolder = Instance.new("Folder")
+        reportsFolder.Name = "Reports"
+        reportsFolder.Parent = projectFolder
+    end
+
+    local latest = reportsFolder:FindFirstChild("latest.json")
+    if not latest then
+        latest = Instance.new("StringValue")
+        latest.Name = "latest.json"
+        latest.Parent = reportsFolder
+    end
+    latest.Value = encoded
+
+    local summary = reportsFolder:FindFirstChild("Summary")
+    if not summary then
+        summary = Instance.new("StringValue")
+        summary.Name = "Summary"
+        summary.Parent = reportsFolder
+    end
+    summary.Value = payload.summary
+
+    local resultsFolder = reportsFolder:FindFirstChild("Results")
+    if not resultsFolder then
+        resultsFolder = Instance.new("Folder")
+        resultsFolder.Name = "Results"
+        resultsFolder.Parent = reportsFolder
+    end
+
+    for _, child in ipairs(resultsFolder:GetChildren()) do
+        child:Destroy()
+    end
+    for index, row in ipairs(payload.results) do
+        local entry = Instance.new("StringValue")
+        entry.Name = string.format("%03d_%s", index, string.gsub(row.name, "[^%w_%-]", "_"))
+        entry.Value = HttpService:JSONEncode(row)
+        entry.Parent = resultsFolder
+    end
+
+    local legacyReport = ServerStorage:FindFirstChild("RagdollUniverseTestReport")
+    if not legacyReport then
+        legacyReport = Instance.new("StringValue")
+        legacyReport.Name = "RagdollUniverseTestReport"
+        legacyReport.Parent = ServerStorage
+    end
+    legacyReport.Value = encoded
+end
+
+local function persistReport()
+    local payload = buildReportPayload()
     local encoded = HttpService:JSONEncode(payload)
-    local localReport = ServerStorage:FindFirstChild("RagdollUniverseTestReport") or Instance.new("StringValue")
-    localReport.Name = "RagdollUniverseTestReport"
-    localReport.Value = encoded
-    localReport.Parent = ServerStorage
+    writeServerReport(encoded, payload)
 
     local ok, err = pcall(function()
         REPORT_STORE:SetAsync("latest", encoded)
@@ -108,7 +166,7 @@ local function persistReport()
         warn("[RU TEST] DataStore persistence failed. Enable Studio Access to API Services and publish a test place: " .. tostring(err))
         return false, tostring(err)
     end
-    return true, "Relatório persistido no DataStore."
+    return true, "Relatório salvo na pasta ServerStorage/RagdollUniverse/Reports e no DataStore."
 end
 
 function TestAgentService.Start(ragdollService, npcFolder)
@@ -259,6 +317,19 @@ function TestAgentService.Start(ragdollService, npcFolder)
 
         local saved, saveDetail = persistReport()
         addResult("REPORT_PERSISTENCE", saved and "PASS" or "FAIL", saveDetail)
+
+        local finalPayload = buildReportPayload()
+        local finalEncoded = HttpService:JSONEncode(finalPayload)
+        writeServerReport(finalEncoded, finalPayload)
+        if saved then
+            local finalSaveOk, finalSaveError = pcall(function()
+                REPORT_STORE:SetAsync("latest", finalEncoded)
+            end)
+            if not finalSaveOk then
+                warn("[RU TEST] Final report update failed: " .. tostring(finalSaveError))
+            end
+        end
+
         reportRemote:FireAllClients("COMPLETE", {
             summary = reportText,
             results = results,
