@@ -1,33 +1,24 @@
-# Eclipse: Blood & Breath — Upgrade Pack
+# Eclipse: Blood & Breath — Integrated combat hardening
 
-This additive package is isolated from the original alpha archive and does not replace the original branch.
+This package patches the original Rojo source after the original alpha archive is extracted. It does not install a second combat controller or duplicate the existing client HUD.
 
-## Included
-- Server-owned combat decisions and damage.
-- Light, heavy and skill attacks with independent cooldowns and stamina costs.
-- Server-side spatial hit detection.
-- Blocking with damage reduction and stamina upkeep; guard breaks at zero stamina.
-- Player-versus-player damage disabled by default; same-faction damage is also denied when faction attributes are present.
-- Directional dodge and stamina regeneration.
-- Keyboard, gamepad and ContextActionService touch-button input.
+## Applied to the original source
 
-## Installation
-Copy the package files into the matching services in the existing Rojo source tree:
-- ServerScriptService/EclipseUpgrade/CombatConfig.lua as a ModuleScript.
-- ServerScriptService/EclipseUpgrade/CombatService.server.lua as a Script.
-- StarterPlayer/StarterPlayerScripts/EclipseCombatInput.client.lua as a LocalScript.
+- Server cooldowns are committed only after character, profile, combat-lock and energy checks pass.
+- Combat requests are restricted to the six supported actions and rate-limited to 18 requests per second per player. Block release is always accepted so a dropped input cannot leave a player stuck blocking.
+- Player attack hitboxes and faction skills respect walls through server-side raycasts.
+- NPC melee and boss attacks respect obstruction, dodge remains invulnerable for its configured duration, and missing character roots are handled safely.
+- Existing faction rules, enemy-only targeting, energy economy, combat feedback, wind-ups, recovery, HUD and mobile buttons remain the source of truth.
 
-Do not install this alongside the existing combat controller until its attack, block, dodge, stamina and skill handlers have been reconciled. The original alpha already has a combat system; running two controllers simultaneously would duplicate input and damage. Treat this package as a candidate replacement for those handlers, not as a second combat system.
+## Integration
 
-## Integration contract
-The server creates ReplicatedStorage.EclipseUpgradeRemotes.CombatRequest. Clients may request only Light, Heavy, Skill, Dodge, BlockStart and BlockEnd. Damage, stamina, cooldowns and hit detection are calculated by the server. Client-supplied damage, targets, positions and cooldown values are never accepted.
+`integrate.py` receives the extracted project directory and applies exact, one-time source transformations to:
 
-Player attributes exposed for HUD integration:
-- EclipseStamina: current stamina, 0–100.
-- EclipseBlocking: whether the server considers the player to be blocking.
+- `src/server/Services/CombatService.lua`
+- `src/server/Services/NPCService.lua`
 
-## Release validation
-This source package has not yet been executed in Roblox Studio. Before release, test with two clients: NPC damage, PvP policy, faction restrictions, attack reach, wall obstruction, respawn reset, stamina regeneration, mobile touch controls, gamepad controls and DataStore behavior.
+It fails closed if the expected original source does not match exactly. The validation workflow builds both an untouched baseline and an upgraded candidate. The publishing workflow applies the same integration before building and publishing.
 
-## Tuning
-Edit CombatConfig.lua to adjust costs, damage, cooldowns, ranges and hitbox dimensions. Keep balance-critical values server-side.
+## Validation limits
+
+Rojo build success confirms project structure and serialization, not Roblox runtime behavior. Still required in Roblox Studio: two-client combat, mobile touch, gamepad, NPC wall obstruction, boss area attack, death/respawn during wind-up, energy regeneration, DataStore round-trip and live server observation. The package does not claim those tests have passed.
