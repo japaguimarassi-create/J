@@ -14,6 +14,7 @@ local Config = {
     DodgeCooldown = 0.85,
     SkillCooldown = 5,
     BlockDamageMultiplier = 0.28,
+    BlockDrainPerSecond = 8,
     LightRange = 5.5,
     HeavyRange = 6.5,
     SkillRange = 9,
