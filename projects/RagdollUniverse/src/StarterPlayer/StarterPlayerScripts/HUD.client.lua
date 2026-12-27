@@ -1,5 +1,6 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -8,73 +9,93 @@ local screen = Instance.new("ScreenGui")
 screen.Name = "RagdollUniverseHUD"
 screen.ResetOnSpawn = false
 screen.DisplayOrder = 10
+screen.IgnoreGuiInset = false
 screen.Parent = playerGui
 
-local function makeLabel(parent, name, position, size, text, fontSize, font)
-    local label = Instance.new("TextLabel")
-    label.Name = name
-    label.BackgroundTransparency = 1
-    label.Position = position
-    label.Size = size
-    label.Font = font or Enum.Font.Gotham
-    label.Text = text
-    label.TextColor3 = Color3.fromRGB(235, 242, 250)
-    label.TextSize = fontSize
-    label.TextXAlignment = Enum.TextXAlignment.Left
-    label.TextWrapped = true
-    label.Parent = parent
-    return label
+local function corner(instance, radius)
+    local item = Instance.new("UICorner")
+    item.CornerRadius = UDim.new(0, radius)
+    item.Parent = instance
 end
 
-local panel = Instance.new("Frame")
-panel.Name = "Header"
-panel.Position = UDim2.fromOffset(14, 14)
-panel.Size = UDim2.fromOffset(300, 72)
-panel.BackgroundColor3 = Color3.fromRGB(20, 25, 34)
-panel.BackgroundTransparency = 0.08
-panel.BorderSizePixel = 0
-panel.Parent = screen
-Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 10)
-local stroke = Instance.new("UIStroke")
-stroke.Color = Color3.fromRGB(75, 145, 205)
-stroke.Transparency = 0.25
-stroke.Parent = panel
-makeLabel(panel, "Title", UDim2.fromOffset(12, 7), UDim2.new(1, -24, 0, 26), "RAGDOLL UNIVERSE", 18, Enum.Font.GothamBold)
-makeLabel(panel, "Subtitle", UDim2.fromOffset(12, 36), UDim2.new(1, -24, 0, 24), "ALPHA 0.2 | AGENTE DE TESTES ATIVO", 11)
+local function label(parent, name, position, size, value, fontSize, bold)
+    local item = Instance.new("TextLabel")
+    item.Name = name
+    item.Position = position
+    item.Size = size
+    item.BackgroundTransparency = 1
+    item.Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham
+    item.Text = value
+    item.TextColor3 = Color3.fromRGB(238, 243, 252)
+    item.TextSize = fontSize
+    item.TextWrapped = true
+    item.TextXAlignment = Enum.TextXAlignment.Left
+    item.Parent = parent
+    return item
+end
 
-local status = Instance.new("TextLabel")
-status.Name = "TestStatus"
-status.AnchorPoint = Vector2.new(0.5, 1)
-status.Position = UDim2.new(0.5, 0, 1, -16)
-status.Size = UDim2.new(1, -28, 0, 42)
-status.BackgroundColor3 = Color3.fromRGB(20, 25, 34)
-status.BackgroundTransparency = 0.08
-status.BorderSizePixel = 0
-status.Font = Enum.Font.GothamBold
-status.Text = "AGENTE DE TESTES: EXECUTANDO..."
-status.TextColor3 = Color3.fromRGB(245, 210, 120)
-status.TextSize = 14
-status.TextWrapped = true
-status.Parent = screen
-Instance.new("UICorner", status).CornerRadius = UDim.new(0, 9)
+local header = Instance.new("Frame")
+header.Name = "PlayerHUD"
+header.Position = UDim2.fromOffset(12, 12)
+header.Size = UDim2.fromOffset(224, 82)
+header.BackgroundColor3 = Color3.fromRGB(18, 23, 34)
+header.BackgroundTransparency = 0.06
+header.BorderSizePixel = 0
+header.Parent = screen
+corner(header, 12)
+
+local outline = Instance.new("UIStroke")
+outline.Color = Color3.fromRGB(117, 89, 204)
+outline.Transparency = 0.25
+outline.Parent = header
+
+label(header, "Title", UDim2.fromOffset(12, 7), UDim2.new(1, -24, 0, 25), "RAGDOLL UNIVERSE", 16, true)
+local killsLabel = label(header, "Kills", UDim2.fromOffset(12, 35), UDim2.new(1, -24, 0, 20), "ELIMINAÇÕES: 0 / 45", 12, true)
+local weaponLabel = label(header, "Loadout", UDim2.fromOffset(12, 57), UDim2.new(1, -24, 0, 17), "PULSE BLASTER", 10, false)
+
+local ragdollButton = Instance.new("TextButton")
+ragdollButton.Name = "RagdollButton"
+ragdollButton.AnchorPoint = Vector2.new(0.5, 1)
+ragdollButton.Position = UDim2.new(0.5, 0, 1, -18)
+ragdollButton.Size = UDim2.fromOffset(190, 48)
+ragdollButton.BackgroundColor3 = Color3.fromRGB(101, 67, 171)
+ragdollButton.TextColor3 = Color3.new(1, 1, 1)
+ragdollButton.Font = Enum.Font.GothamBold
+ragdollButton.TextSize = 14
+ragdollButton.Text = "ATIVAR RAGDOLL  [R]"
+ragdollButton.AutoButtonColor = true
+ragdollButton.Parent = screen
+corner(ragdollButton, 12)
+
+local reportButton = Instance.new("TextButton")
+reportButton.Name = "ReportButton"
+reportButton.AnchorPoint = Vector2.new(1, 0)
+reportButton.Position = UDim2.new(1, -12, 0, 12)
+reportButton.Size = UDim2.fromOffset(112, 38)
+reportButton.BackgroundColor3 = Color3.fromRGB(37, 43, 59)
+reportButton.TextColor3 = Color3.fromRGB(235, 240, 250)
+reportButton.Font = Enum.Font.GothamBold
+reportButton.TextSize = 11
+reportButton.Text = "RELATÓRIO QA"
+reportButton.Parent = screen
+corner(reportButton, 9)
 
 local reportPanel = Instance.new("Frame")
 reportPanel.Name = "TestReportPanel"
 reportPanel.AnchorPoint = Vector2.new(1, 0)
-reportPanel.Position = UDim2.new(1, -14, 0, 96)
-reportPanel.Size = UDim2.new(0, 310, 0, 260)
-reportPanel.BackgroundColor3 = Color3.fromRGB(15, 20, 28)
-reportPanel.BackgroundTransparency = 0.04
+reportPanel.Position = UDim2.new(1, -12, 0, 58)
+reportPanel.Size = UDim2.new(0, 290, 0, 260)
+reportPanel.BackgroundColor3 = Color3.fromRGB(15, 20, 29)
 reportPanel.BorderSizePixel = 0
 reportPanel.Visible = false
 reportPanel.Parent = screen
-Instance.new("UICorner", reportPanel).CornerRadius = UDim.new(0, 10)
-makeLabel(reportPanel, "ReportTitle", UDim2.fromOffset(12, 8), UDim2.new(1, -24, 0, 24), "RELATÓRIO DO AGENTE", 13, Enum.Font.GothamBold)
+corner(reportPanel, 10)
 
+label(reportPanel, "ReportTitle", UDim2.fromOffset(10, 8), UDim2.new(1, -20, 0, 22), "RELATÓRIO DO AGENTE", 12, true)
 local reportBox = Instance.new("TextBox")
 reportBox.Name = "ReportContents"
-reportBox.Position = UDim2.fromOffset(10, 38)
-reportBox.Size = UDim2.new(1, -20, 1, -48)
+reportBox.Position = UDim2.fromOffset(9, 34)
+reportBox.Size = UDim2.new(1, -18, 1, -43)
 reportBox.BackgroundColor3 = Color3.fromRGB(25, 32, 43)
 reportBox.TextColor3 = Color3.fromRGB(215, 225, 238)
 reportBox.Font = Enum.Font.Code
@@ -85,16 +106,57 @@ reportBox.TextWrapped = true
 reportBox.MultiLine = true
 reportBox.ClearTextOnFocus = false
 reportBox.TextEditable = false
-reportBox.Text = "Aguardando resultados..."
+reportBox.Text = "Aguardando testes..."
 reportBox.Parent = reportPanel
-Instance.new("UICorner", reportBox).CornerRadius = UDim.new(0, 6)
+corner(reportBox, 6)
+
+local testStatus = Instance.new("TextLabel")
+testStatus.Name = "TestStatus"
+testStatus.AnchorPoint = Vector2.new(0.5, 1)
+testStatus.Position = UDim2.new(0.5, 0, 1, -72)
+testStatus.Size = UDim2.new(1, -24, 0, 28)
+testStatus.BackgroundTransparency = 1
+testStatus.Font = Enum.Font.GothamBold
+testStatus.TextColor3 = Color3.fromRGB(242, 202, 116)
+testStatus.TextSize = 12
+testStatus.Text = "AMBIENTE DE TESTE"
+testStatus.Parent = screen
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes", 45)
-local event = remotes and remotes:WaitForChild("TestReport", 45)
-local fetch = remotes and remotes:WaitForChild("GetTestReport", 45)
+local reportEvent = remotes and remotes:WaitForChild("TestReport", 45)
+local reportFetch = remotes and remotes:WaitForChild("GetTestReport", 45)
+local ragdollRemote = remotes and remotes:WaitForChild("RagdollToggle", 45)
+
+local function toggleRagdoll()
+    if ragdollRemote then
+        ragdollRemote:FireServer()
+    end
+end
+
+ragdollButton.Activated:Connect(toggleRagdoll)
+reportButton.Activated:Connect(function()
+    reportPanel.Visible = not reportPanel.Visible
+end)
+
+UserInputService.InputBegan:Connect(function(input, processed)
+    if processed then
+        return
+    end
+    if input.KeyCode == Enum.KeyCode.R then
+        toggleRagdoll()
+    end
+end)
+
+local function refreshStats()
+    local kills = player:GetAttribute("RU_Kills") or 0
+    killsLabel.Text = string.format("ELIMINAÇÕES: %d / 45", kills)
+    weaponLabel.Text = kills >= 45 and "ARSENAL ESPECIAL DESBLOQUEADO" or "PULSE BLASTER"
+end
+player:GetAttributeChangedSignal("RU_Kills"):Connect(refreshStats)
+refreshStats()
 
 local function renderReport(summary, rows)
-    local lines = {summary, ""}
+    local lines = {summary or "Relatório disponível", ""}
     for _, row in ipairs(rows or {}) do
         table.insert(lines, string.format("[%s] %s — %s", row.status, row.name, row.detail))
     end
@@ -102,26 +164,27 @@ local function renderReport(summary, rows)
     reportPanel.Visible = true
 end
 
-if event then
-    event.OnClientEvent:Connect(function(kind, payload)
+if reportEvent then
+    reportEvent.OnClientEvent:Connect(function(kind, payload)
         if kind == "RESULT" then
-            status.Text = "TESTANDO: " .. payload.name
+            testStatus.Text = "QA: " .. payload.name
         elseif kind == "COMPLETE" then
-            status.Text = "CONCLUÍDO O TESTE"
-            status.TextColor3 = Color3.fromRGB(135, 235, 165)
+            testStatus.Text = "CONCLUÍDO O TESTE"
+            testStatus.TextColor3 = Color3.fromRGB(125, 235, 165)
             renderReport(payload.summary, payload.results)
         end
     end)
 end
 
-if fetch then
+if reportFetch then
     task.spawn(function()
         task.wait(3)
         local ok, summary, rows = pcall(function()
-            return fetch:InvokeServer()
+            return reportFetch:InvokeServer()
         end)
         if ok and summary and summary ~= "TEST_NOT_STARTED" then
-            status.Text = summary
+            testStatus.Text = "CONCLUÍDO O TESTE"
+            testStatus.TextColor3 = Color3.fromRGB(125, 235, 165)
             renderReport(summary, rows)
         end
     end)

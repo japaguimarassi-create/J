@@ -39,7 +39,6 @@ local function createNPC(index, position, ragdollService, folder, config)
         return Players:CreateHumanoidModelFromDescriptionAsync(description, Enum.HumanoidRigType.R15)
     end)
     description:Destroy()
-
     if not success then
         warn("Ragdoll Universe: NPC creation failed: " .. tostring(modelOrError))
         return nil
@@ -60,7 +59,10 @@ local function createNPC(index, position, ragdollService, folder, config)
 
     model.PrimaryPart = root
     humanoid.DisplayName = npcName
+    humanoid.MaxHealth = 120
+    humanoid.Health = 120
     humanoid.BreakJointsOnDeath = false
+    humanoid.RequiresNeck = false
     setGreyAppearance(model)
 
     model:SetAttribute("NpcId", "dummy-" .. index)
@@ -80,15 +82,26 @@ local function createNPC(index, position, ragdollService, folder, config)
     prompt.Parent = root
 
     prompt.Triggered:Connect(function(_player)
-        if not model.Parent then
+        if not model.Parent or humanoid.Health <= 0 then
             return
         end
-
         local nextRagdoll = model:GetAttribute("IsRagdolled") ~= true
         if ragdollService.SetRagdoll(model, nextRagdoll) then
             prompt.ActionText = nextRagdoll and "Levantar" or "Derrubar"
             model:SetAttribute("NpcState", nextRagdoll and "Ragdolled" or "Recovering")
         end
+    end)
+
+    humanoid.Died:Connect(function()
+        prompt.Enabled = false
+        task.delay(config.NPC_RESPAWN_TIME, function()
+            if folder.Parent and folder:IsDescendantOf(Workspace) then
+                if model.Parent then
+                    model:Destroy()
+                end
+                createNPC(index, position, ragdollService, folder, config)
+            end
+        end)
     end)
 
     return model
