@@ -316,8 +316,9 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
         end)
 
         runCheck("WEAPON_SYSTEM", function()
-            return weaponService ~= nil and weaponService.IsReady(),
-                "Templates de armas criados no servidor."
+            local diagnostics = weaponService and weaponService.GetDiagnostics()
+            return diagnostics ~= nil and diagnostics.ready == true and diagnostics.weaponCount == 4,
+                "Quatro armas e canal de disparo validados no servidor."
         end)
         runCheck("PURPLE_HIT_FX", function()
             local diagnostics = weaponService and weaponService.GetDiagnostics()

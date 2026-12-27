@@ -50,6 +50,16 @@ local progression
 local ragdollService
 local lastShot = {}
 local started = false
+local weaponFireRemote
+
+local function findDefinition(name)
+    for _, definition in ipairs(definitions) do
+        if definition.name == name then
+            return definition
+        end
+    end
+    return nil
+end
 
 local function createEffect(position, color, size)
     local orb = Instance.new("Part")
@@ -159,6 +169,80 @@ local function damageCrate(part, amount)
     return true
 end
 
+local function fireWeapon(player, tool, aimDirection)
+    if typeof(tool) ~= "Instance" or not tool:IsA("Tool") or tool:GetAttribute("RUWeapon") ~= true then
+        return
+    end
+    if typeof(aimDirection) ~= "Vector3" then
+        return
+    end
+    local magnitude = aimDirection.Magnitude
+    if magnitude < 0.9 or magnitude > 1.1 then
+        return
+    end
+
+    local character = player.Character
+    if not character or tool.Parent ~= character then
+        return
+    end
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    local head = character:FindFirstChild("Head")
+    if not humanoid or humanoid.Health <= 0 or not head then
+        return
+    end
+
+    local definition = findDefinition(tool:GetAttribute("WeaponName"))
+    if not definition then
+        return
+    end
+
+    lastShot[player] = lastShot[player] or {}
+    local now = os.clock()
+    local previous = lastShot[player][definition.name] or 0
+    if now - previous < definition.cooldown then
+        return
+    end
+    lastShot[player][definition.name] = now
+
+    local direction = aimDirection.Unit
+    local origin = head.Position + direction * 1.5
+    local rayDirection = direction * definition.range
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Exclude
+    params.FilterDescendantsInstances = { character }
+    params.IgnoreWater = true
+    local hit = Workspace:Raycast(origin, rayDirection, params)
+    local finish = hit and hit.Position or (origin + rayDirection)
+    createTracer(origin, finish, definition.color)
+
+    if not hit then
+        return
+    end
+
+    createEffect(finish, Color3.fromRGB(175, 65, 255), definition.radius > 0 and 2.5 or 1.1)
+    damageCrate(hit.Instance, definition.damage)
+    local targetModel, targetHumanoid = findHumanoid(hit.Instance)
+    if definition.radius > 0 then
+        local overlap = OverlapParams.new()
+        overlap.FilterType = Enum.RaycastFilterType.Exclude
+        overlap.FilterDescendantsInstances = { character }
+        local parts = Workspace:GetPartBoundsInRadius(finish, definition.radius, overlap)
+        local seen = {}
+        for _, part in ipairs(parts) do
+            local model, target = findHumanoid(part)
+            if model and target and not seen[model] then
+                seen[model] = true
+                local distance = (model:GetPivot().Position - finish).Magnitude
+                local falloff = math.clamp(1 - distance / definition.radius, 0.25, 1)
+                damageModel(player, model, target, definition.damage * falloff)
+            end
+            damageCrate(part, definition.damage * 0.5)
+        end
+    elseif targetModel and targetHumanoid then
+        damageModel(player, targetModel, targetHumanoid, definition.damage)
+    end
+end
+
 local function grantTool(player, definition)
     local backpack = player:FindFirstChildOfClass("Backpack")
     if not backpack then
@@ -185,62 +269,6 @@ local function grantTool(player, definition)
     handle.CanCollide = false
     handle.Massless = true
     handle.Parent = tool
-
-    tool.Activated:Connect(function()
-        local currentCharacter = player.Character
-        if not currentCharacter or tool.Parent ~= currentCharacter then
-            return
-        end
-        local humanoid = currentCharacter:FindFirstChildOfClass("Humanoid")
-        local head = currentCharacter:FindFirstChild("Head")
-        if not humanoid or humanoid.Health <= 0 or not head then
-            return
-        end
-
-        lastShot[player] = lastShot[player] or {}
-        local now = os.clock()
-        local previous = lastShot[player][definition.name] or 0
-        if now - previous < definition.cooldown then
-            return
-        end
-        lastShot[player][definition.name] = now
-
-        local origin = head.Position + head.CFrame.LookVector * 1.5
-        local direction = head.CFrame.LookVector * definition.range
-        local params = RaycastParams.new()
-        params.FilterType = Enum.RaycastFilterType.Exclude
-        params.FilterDescendantsInstances = { currentCharacter }
-        params.IgnoreWater = true
-        local hit = Workspace:Raycast(origin, direction, params)
-        local finish = hit and hit.Position or (origin + direction)
-        createTracer(origin, finish, definition.color)
-
-        if hit then
-            createEffect(finish, Color3.fromRGB(175, 65, 255), definition.radius > 0 and 2.5 or 1.1)
-            damageCrate(hit.Instance, definition.damage)
-            local targetModel, targetHumanoid = findHumanoid(hit.Instance)
-            if definition.radius > 0 then
-                local overlap = OverlapParams.new()
-                overlap.FilterType = Enum.RaycastFilterType.Exclude
-                overlap.FilterDescendantsInstances = { currentCharacter }
-                local parts = Workspace:GetPartBoundsInRadius(finish, definition.radius, overlap)
-                local seen = {}
-                for _, part in ipairs(parts) do
-                    local model, target = findHumanoid(part)
-                    if model and target and not seen[model] then
-                        seen[model] = true
-                        local distance = (model:GetPivot().Position - finish).Magnitude
-                        local falloff = math.clamp(1 - distance / definition.radius, 0.25, 1)
-                        damageModel(player, model, target, definition.damage * falloff)
-                    end
-                    damageCrate(part, definition.damage * 0.5)
-                end
-            elseif targetModel and targetHumanoid then
-                damageModel(player, targetModel, targetHumanoid, definition.damage)
-            end
-        end
-    end)
-
     tool.Parent = backpack
 end
 
@@ -294,6 +322,7 @@ function WeaponService.Start(ragdoll, progressionService)
     local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
     remotes.Name = "Remotes"
     remotes.Parent = ReplicatedStorage
+
     local toggle = remotes:FindFirstChild("RagdollToggle") or Instance.new("RemoteEvent")
     toggle.Name = "RagdollToggle"
     toggle.Parent = remotes
@@ -312,6 +341,15 @@ function WeaponService.Start(ragdoll, progressionService)
         ragdollService.SetRagdoll(character, character:GetAttribute("IsRagdolled") ~= true)
     end)
 
+    weaponFireRemote = remotes:FindFirstChild("WeaponFire") or Instance.new("RemoteEvent")
+    weaponFireRemote.Name = "WeaponFire"
+    weaponFireRemote.Parent = remotes
+    weaponFireRemote.OnServerEvent:Connect(fireWeapon)
+
+    local previousTemplates = ServerStorage:FindFirstChild("RagdollWeaponTemplates")
+    if previousTemplates then
+        previousTemplates:Destroy()
+    end
     templates = Instance.new("Folder")
     templates.Name = "RagdollWeaponTemplates"
     templates.Parent = ServerStorage
@@ -373,6 +411,7 @@ end
 
 function WeaponService.IsReady()
     return started and templates ~= nil and templates.Parent == ServerStorage
+        and weaponFireRemote ~= nil and weaponFireRemote.Parent ~= nil
 end
 
 function WeaponService.GetUnlockableCount()
