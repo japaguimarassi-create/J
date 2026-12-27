@@ -66,8 +66,10 @@ local function loadPlayer(player)
     end
 
     if ok then
-        session.kills = type(data) == "table" and math.max(0, math.floor(tonumber(data.kills) or 0)) or 0
+        local storedKills = type(data) == "table" and math.max(0, math.floor(tonumber(data.kills) or 0)) or 0
+        session.kills = math.max(storedKills, session.kills)
         session.loaded = true
+        session.dirty = session.kills > storedKills
         setKills(player, session.kills)
         player:SetAttribute("RU_DataLoaded", true)
     else
@@ -95,7 +97,7 @@ function ProgressionService.SavePlayer(player)
         warn("[RU DATA] Save failed for " .. player.UserId .. ": " .. tostring(result))
         return false
     end
-    session.dirty = false
+    session.dirty = session.kills ~= amount
     return true
 end
 

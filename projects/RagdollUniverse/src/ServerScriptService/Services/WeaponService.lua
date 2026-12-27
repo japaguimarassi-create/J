@@ -338,6 +338,11 @@ function WeaponService.Start(ragdoll, progressionService)
                 grantLoadout(player)
             end
         end)
+        player:GetAttributeChangedSignal("RU_DataLoaded"):Connect(function()
+            if player:GetAttribute("RU_DataLoaded") == true then
+                grantLoadout(player)
+            end
+        end)
         task.defer(grantLoadout, player)
     end)
     Players.PlayerRemoving:Connect(function(player)
@@ -355,6 +360,11 @@ function WeaponService.Start(ragdoll, progressionService)
             task.wait(0.5)
             if character.Parent then
                 ragdollService.Prepare(character)
+                grantLoadout(player)
+            end
+        end)
+        player:GetAttributeChangedSignal("RU_DataLoaded"):Connect(function()
+            if player:GetAttribute("RU_DataLoaded") == true then
                 grantLoadout(player)
             end
         end)

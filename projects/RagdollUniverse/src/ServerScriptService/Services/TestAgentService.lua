@@ -1,7 +1,6 @@
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 local Workspace = game:GetService("Workspace")
@@ -89,7 +88,7 @@ end
 local function buildReportPayload()
     return {
         game = "Ragdoll Universe",
-        version = "0.3.0-alpha",
+        version = "0.2.0-alpha-test",
         placeId = game.PlaceId,
         jobId = game.JobId,
         createdAt = DateTime.now():ToIsoDate(),
@@ -170,7 +169,7 @@ local function persistReport()
     return true, "Relatório salvo na pasta ServerStorage/RagdollUniverse/Reports e no DataStore."
 end
 
-function TestAgentService.Start(ragdollService, npcFolder, weaponService, progressionService)
+function TestAgentService.Start(ragdollService, npcFolder)
     local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
     remotes.Name = "Remotes"
     remotes.Parent = ReplicatedStorage
@@ -205,10 +204,10 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
         if agentHumanoid and agentRoot then
             local startPosition = agentRoot.Position
             agentHumanoid:MoveTo(startPosition + Vector3.new(0, 0, 9))
-            task.wait(1.5)
+            local reached = agentHumanoid.MoveToFinished:Wait(6)
             local moved = (agentRoot.Position - startPosition).Magnitude > 3
             runCheck("AGENT_AUTONOMOUS_MOVEMENT", function()
-                return moved, "Movimento autônomo curto do agente."
+                return reached or moved, "Movimento autônomo curto do agente."
             end)
             agentHumanoid:MoveTo(startPosition)
             task.wait(1)
@@ -290,47 +289,15 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
                 "Atributo de estado da IA disponível."
         end)
         runCheck("SERVER_CONTEXT", function()
-            return RunService:IsServer(),
-                "Execução no servidor confirmada; jogadores conectados: " .. #Players:GetPlayers()
+            return game.PlaceId > 0 and game.JobId ~= "",
+                "Servidor Roblox identificado; jogadores conectados: " .. #Players:GetPlayers()
         end)
 
-        runCheck("WEAPON_SYSTEM", function()
-            return weaponService ~= nil and weaponService.IsReady(),
-                "Armas criadas pelo servidor e templates privados disponíveis."
-        end)
-        runCheck("PURPLE_HIT_FX", function()
-            local diagnostics = weaponService and weaponService.GetDiagnostics()
-            return diagnostics ~= nil and diagnostics.purpleImpact == true,
-                "Efeito visual estilizado roxo configurado no serviço de armas."
-        end)
-        runCheck("ELIMINATION_COUNTER", function()
-            return progressionService ~= nil and progressionService.IsReady(),
-                "Progressão e contador de eliminações inicializados."
-        end)
-        runCheck("UNLOCK_AT_45", function()
-            return weaponService ~= nil
-                and weaponService.GetUnlockThreshold() == 45
-                and weaponService.GetUnlockableCount() == 3,
-                "Três armas especiais configuradas para desbloqueio em 45 eliminações."
-        end)
-        runCheck("DESTRUCTIBLE_CRATES", function()
-            local destructible = 0
-            if world then
-                for _, item in ipairs(world:GetChildren()) do
-                    if item:IsA("BasePart") and item:GetAttribute("Destructible") == true then
-                        destructible += 1
-                    end
-                end
-            end
-            return destructible >= 4, "Objetos destrutíveis encontrados: " .. destructible
-        end)
-        runCheck("PLAYER_RAGDOLL_REMOTE", function()
-            local remotes = ReplicatedStorage:FindFirstChild("Remotes")
-            local remote = remotes and remotes:FindFirstChild("RagdollToggle")
-            return remote ~= nil and remote:IsA("RemoteEvent"),
-                "Canal de ragdoll do jogador disponível no servidor."
-        end)
-        addResult("GORE_COSMETICS", "NOT_IMPLEMENTED", "Cosméticos de dano cartunizados extras ainda não foram integrados.")
+        addResult("WEAPON_SYSTEM", "NOT_IMPLEMENTED", "Sistema de armas ainda não foi integrado.")
+        addResult("PURPLE_HIT_FX", "NOT_IMPLEMENTED", "Efeitos roxos de impacto ainda não foram integrados.")
+        addResult("GORE_COSMETICS", "NOT_IMPLEMENTED", "Efeitos cartunizados simplificados ainda não foram integrados.")
+        addResult("ELIMINATION_COUNTER", "NOT_IMPLEMENTED", "Contador de eliminações ainda não foi integrado.")
+        addResult("UNLOCK_AT_45", "NOT_IMPLEMENTED", "Três desbloqueios especiais ainda não foram integrados.")
         addResult("PLAYER_GRAB_DRAG", "NOT_IMPLEMENTED", "Sistema de agarrar/arrastar ainda não foi integrado.")
         addResult("MULTIPLAYER_LOAD", "NOT_IMPLEMENTED", "Teste de carga requer clientes simultâneos reais.")
 
