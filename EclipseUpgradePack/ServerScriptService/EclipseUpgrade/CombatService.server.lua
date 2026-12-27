@@ -146,6 +146,11 @@ local allowed = { Light = true, Heavy = true, Skill = true, Dodge = true, BlockS
 remote.OnServerEvent:Connect(function(player, action)
     local state = states[player]
     if not state or type(action) ~= "string" or not allowed[action] then return end
+    if action == "BlockEnd" then
+        act(player, action)
+        return
+    end
+
     local now = os.clock()
     if now - state.lastRequest < 1 / Config.RequestRate then return end
     state.lastRequest = now
