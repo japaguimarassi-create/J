@@ -235,10 +235,14 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
                 end
             end
         end
-        runCheck("PHYSICS_CRATES", function() return crateCount >= 4, "Caixas físicas encontradas: " .. crateCount end)
+        runCheck("PHYSICS_CRATES", function()
+            return crateCount >= 8, "Caixas físicas encontradas: " .. crateCount .. " / 8 esperadas."
+        end)
 
         local npcs = npcFolder and npcFolder:GetChildren() or {}
-        runCheck("NPC_POPULATION", function() return #npcs >= 1, "NPCs encontrados: " .. #npcs end)
+        runCheck("NPC_POPULATION", function()
+            return #npcs >= 8, "NPCs encontrados: " .. #npcs .. " / 8 esperados."
+        end)
         local target = npcs[1]
         local humanoid = target and target:FindFirstChildOfClass("Humanoid")
         local root = target and target:FindFirstChild("HumanoidRootPart")
@@ -344,7 +348,7 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
                     end
                 end
             end
-            return destructible >= 4, "Objetos destrutíveis encontrados: " .. destructible
+            return destructible >= 8, "Objetos destrutíveis encontrados: " .. destructible .. " / 8 esperados."
         end)
         runCheck("PLAYER_RAGDOLL_REMOTE", function()
             local remotes = ReplicatedStorage:FindFirstChild("Remotes")
@@ -359,8 +363,8 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
         end)
         runCheck("DRAG_SYSTEM_WIRING", function()
             return dragService ~= nil and dragService.IsReady()
-                and dragService.GetBoundNPCCount() >= 1,
-                "Prompts de arrastar vinculados aos NPCs."
+                and dragService.GetBoundNPCCount() >= 8,
+                "Prompts de arrastar vinculados a pelo menos 8 NPCs."
         end)
         addResult("DRAG_INTERACTION_RUNTIME", "NOT_IMPLEMENTED", "Arrastar exige validação física com cliente Roblox real.")
         addResult("MULTIPLAYER_LOAD", "NOT_IMPLEMENTED", "Teste de carga requer clientes simultâneos reais.")
