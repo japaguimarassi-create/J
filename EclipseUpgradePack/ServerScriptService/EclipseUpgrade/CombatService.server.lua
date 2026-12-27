@@ -165,10 +165,16 @@ RunService.Heartbeat:Connect(function(dt)
     accumulator = 0
     local now = os.clock()
     for player, state in pairs(states) do
-        if player.Parent == Players and not state.blocking and now - state.lastStaminaUse >= Config.StaminaRegenDelay
-            and state.stamina < Config.MaxStamina then
-            state.stamina = math.min(Config.MaxStamina, state.stamina + Config.StaminaRegenPerSecond * elapsed)
-            publish(player, state)
+        if player.Parent == Players then
+            if state.blocking then
+                state.stamina = math.max(0, state.stamina - Config.BlockDrainPerSecond * elapsed)
+                state.lastStaminaUse = now
+                if state.stamina <= 0 then state.blocking = false end
+                publish(player, state)
+            elseif now - state.lastStaminaUse >= Config.StaminaRegenDelay and state.stamina < Config.MaxStamina then
+                state.stamina = math.min(Config.MaxStamina, state.stamina + Config.StaminaRegenPerSecond * elapsed)
+                publish(player, state)
+            end
         end
     end
 end)
