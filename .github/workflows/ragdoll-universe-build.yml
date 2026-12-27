@@ -30,6 +30,7 @@ jobs:
           curl --retry 5 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh -o "$RUNNER_TEMP/rokit-install.sh"
           bash "$RUNNER_TEMP/rokit-install.sh"
           echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.rokit/bin:$PATH"
           rokit authenticate github --token "$GITHUB_TOKEN"
 
       - name: Install pinned tools
