@@ -80,8 +80,15 @@ local function createNPC(index, position, ragdollService, folder, config)
     prompt.ClickablePrompt = true
     prompt.Parent = root
 
-    prompt.Triggered:Connect(function(_player)
-        if not model.Parent or humanoid.Health <= 0 then
+    prompt.Triggered:Connect(function(player)
+        local character = player.Character
+        local playerHumanoid = character and character:FindFirstChildOfClass("Humanoid")
+        local playerRoot = character and character:FindFirstChild("HumanoidRootPart")
+        if not model.Parent or humanoid.Health <= 0
+            or not playerHumanoid or playerHumanoid.Health <= 0 or not playerRoot then
+            return
+        end
+        if (playerRoot.Position - root.Position).Magnitude > config.INTERACTION_DISTANCE + 2 then
             return
         end
         local nextRagdoll = model:GetAttribute("IsRagdolled") ~= true
