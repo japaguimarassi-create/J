@@ -6,7 +6,7 @@ This additive package is isolated from the original alpha archive and does not r
 - Server-owned combat decisions and damage.
 - Light, heavy and skill attacks with independent cooldowns and stamina costs.
 - Server-side spatial hit detection.
-- Blocking with damage reduction.
+- Blocking with damage reduction and stamina upkeep; guard breaks at zero stamina.
 - Player-versus-player damage disabled by default; same-faction damage is also denied when faction attributes are present.
 - Directional dodge and stamina regeneration.
 - Keyboard, gamepad and ContextActionService touch-button input.
