@@ -16,6 +16,9 @@ local function stopDrag(player)
     draggingByPlayer[player] = nil
     draggedByModel[state.model] = nil
 
+    for _, connection in ipairs(state.connections) do
+        connection:Disconnect()
+    end
     for _, instance in ipairs(state.instances) do
         if instance and instance.Parent then
             instance:Destroy()
@@ -37,10 +40,11 @@ local function startDrag(player, model)
         return false
     end
     if draggingByPlayer[player] then
-        stopDrag(player)
-        if draggingByPlayer[player] == nil and draggedByModel[model] == nil then
+        if draggingByPlayer[player].model == model then
+            stopDrag(player)
             return true
         end
+        stopDrag(player)
     end
     if draggedByModel[model] or model:GetAttribute("IsRagdolled") ~= true then
         return false
@@ -96,6 +100,7 @@ local function startDrag(player, model)
         model = model,
         root = npcRoot,
         instances = { targetAttachment, draggedAttachment, alignPosition, alignOrientation },
+        connections = {},
     }
     draggingByPlayer[player] = state
     draggedByModel[model] = player
@@ -106,13 +111,13 @@ local function startDrag(player, model)
             stopDrag(player)
         end
     end
-    model:GetAttributeChangedSignal("IsRagdolled"):Connect(releaseIfInvalid)
-    npcHumanoid.Died:Connect(function()
+    table.insert(state.connections, model:GetAttributeChangedSignal("IsRagdolled"):Connect(releaseIfInvalid))
+    table.insert(state.connections, npcHumanoid.Died:Connect(function()
         stopDrag(player)
-    end)
-    playerHumanoid.Died:Connect(function()
+    end))
+    table.insert(state.connections, playerHumanoid.Died:Connect(function()
         stopDrag(player)
-    end)
+    end))
     return true
 end
 
