@@ -62,7 +62,6 @@ local function createNPC(index, position, ragdollService, folder, config)
     humanoid.MaxHealth = 120
     humanoid.Health = 120
     humanoid.BreakJointsOnDeath = false
-    humanoid.RequiresNeck = false
     setGreyAppearance(model)
 
     model:SetAttribute("NpcId", "dummy-" .. index)

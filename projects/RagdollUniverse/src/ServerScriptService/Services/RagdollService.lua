@@ -1,8 +1,27 @@
+local PhysicsService = game:GetService("PhysicsService")
+
 local RagdollService = {}
 
 local preparedModels = setmetatable({}, { __mode = "k" })
 local collisionSnapshots = setmetatable({}, { __mode = "k" })
-local neckSnapshots = setmetatable({}, { __mode = "k" })
+local humanoidSnapshots = setmetatable({}, { __mode = "k" })
+local networkOwnerSnapshots = setmetatable({}, { __mode = "k" })
+local COLLISION_GROUP = "RU_RagdollBody"
+local collisionGroupReady = false
+
+local function ensureCollisionGroup()
+    if collisionGroupReady then
+        return true
+    end
+    pcall(function()
+        PhysicsService:RegisterCollisionGroup(COLLISION_GROUP)
+    end)
+    local ok = pcall(function()
+        PhysicsService:CollisionGroupSetCollidable(COLLISION_GROUP, COLLISION_GROUP, false)
+    end)
+    collisionGroupReady = ok
+    return ok
+end
 
 local function jointLimits(name)
     if name == "Neck" then
@@ -22,7 +41,7 @@ local function jointLimits(name)
 end
 
 function RagdollService.Prepare(model)
-    if preparedModels[model] then
+    if not model or preparedModels[model] then
         return
     end
 
@@ -32,7 +51,11 @@ function RagdollService.Prepare(model)
     end
 
     humanoid.BreakJointsOnDeath = false
-    neckSnapshots[model] = humanoid.RequiresNeck
+    humanoidSnapshots[model] = {
+        requiresNeck = humanoid.RequiresNeck,
+        autoRotate = humanoid.AutoRotate,
+        platformStand = humanoid.PlatformStand,
+    }
 
     local jointData = {}
     for _, descendant in ipairs(model:GetDescendants()) do
@@ -84,12 +107,18 @@ function RagdollService.SetRagdoll(model, enabled)
 
     if enabled then
         local snapshot = {}
+        local useCollisionGroup = ensureCollisionGroup()
         for _, descendant in ipairs(model:GetDescendants()) do
             if descendant:IsA("BasePart") then
-                snapshot[descendant] = descendant.CanCollide
-                if descendant.Name == "HumanoidRootPart" then
-                    descendant.CanCollide = false
-                elseif descendant:FindFirstAncestorOfClass("Accessory") then
+                snapshot[descendant] = {
+                    canCollide = descendant.CanCollide,
+                    collisionGroup = descendant.CollisionGroup,
+                }
+                if useCollisionGroup then
+                    descendant.CollisionGroup = COLLISION_GROUP
+                end
+                if descendant.Name == "HumanoidRootPart"
+                    or descendant:FindFirstAncestorOfClass("Accessory") then
                     descendant.CanCollide = false
                 else
                     descendant.CanCollide = true
@@ -99,22 +128,38 @@ function RagdollService.SetRagdoll(model, enabled)
         collisionSnapshots[model] = snapshot
         humanoid.RequiresNeck = false
 
+        local root = model:FindFirstChild("HumanoidRootPart")
+        if root and not root.Anchored then
+            local owner
+            pcall(function()
+                owner = root:GetNetworkOwner()
+                root:SetNetworkOwner(nil)
+            end)
+            networkOwnerSnapshots[model] = owner
+        end
+
         for _, joint in ipairs(jointData) do
             joint.constraint.Enabled = true
             joint.motor.Enabled = false
-        end
-
-        local root = model:FindFirstChild("HumanoidRootPart")
-        if root and not root.Anchored then
-            pcall(function()
-                root:SetNetworkOwner(nil)
-            end)
         end
 
         humanoid.AutoRotate = false
         humanoid.PlatformStand = true
         humanoid:ChangeState(Enum.HumanoidStateType.Physics)
     else
+        local root = model:FindFirstChild("HumanoidRootPart")
+        if root and not root.Anchored then
+            local look = root.CFrame.LookVector
+            local flatLook = Vector3.new(look.X, 0, look.Z)
+            if flatLook.Magnitude < 0.001 then
+                flatLook = Vector3.new(0, 0, -1)
+            else
+                flatLook = flatLook.Unit
+            end
+            local yaw = math.atan2(-flatLook.X, -flatLook.Z)
+            root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, yaw, 0)
+        end
+
         for _, joint in ipairs(jointData) do
             joint.constraint.Enabled = false
             joint.motor.Enabled = true
@@ -122,18 +167,28 @@ function RagdollService.SetRagdoll(model, enabled)
 
         local snapshot = collisionSnapshots[model]
         if snapshot then
-            for part, canCollide in pairs(snapshot) do
+            for part, values in pairs(snapshot) do
                 if part and part.Parent then
-                    part.CanCollide = canCollide
+                    part.CanCollide = values.canCollide
+                    part.CollisionGroup = values.collisionGroup
                 end
             end
             collisionSnapshots[model] = nil
         end
 
-        humanoid.RequiresNeck = neckSnapshots[model] ~= false
-        humanoid.PlatformStand = false
-        humanoid.AutoRotate = true
+        local original = humanoidSnapshots[model]
+        humanoid.RequiresNeck = original and original.requiresNeck or true
+        humanoid.PlatformStand = original and original.platformStand or false
+        humanoid.AutoRotate = original and original.autoRotate ~= false
         humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+
+        if root and not root.Anchored then
+            local owner = networkOwnerSnapshots[model]
+            pcall(function()
+                root:SetNetworkOwner(owner)
+            end)
+        end
+        networkOwnerSnapshots[model] = nil
     end
 
     model:SetAttribute("IsRagdolled", enabled)

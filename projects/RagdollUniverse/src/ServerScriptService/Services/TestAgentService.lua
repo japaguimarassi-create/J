@@ -2,6 +2,7 @@ local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 local Workspace = game:GetService("Workspace")
@@ -249,7 +250,10 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
             local collisionBefore = {}
             for _, part in ipairs(target:GetDescendants()) do
                 if part:IsA("BasePart") then
-                    collisionBefore[part] = part.CanCollide
+                    collisionBefore[part] = {
+                        canCollide = part.CanCollide,
+                        collisionGroup = part.CollisionGroup,
+                    }
                 end
             end
             local entered = ragdollService.SetRagdoll(target, true)
@@ -270,7 +274,7 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
             end)
             local collisionsRestored = true
             for part, value in pairs(collisionBefore) do
-                if part.Parent and part.CanCollide ~= value then
+                if part.Parent and (part.CanCollide ~= value.canCollide or part.CollisionGroup ~= value.collisionGroup) then
                     collisionsRestored = false
                     break
                 end
