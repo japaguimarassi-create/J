@@ -45,29 +45,6 @@ jobs:
           print(json.dumps(data, indent=2))
           PY
 
-      - name: Inspect original combat integration points
-        working-directory: eclipse-blood-breath-roblox
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          files = [
-              "src/server/Services/CombatService.lua",
-              "src/server/Services/NPCService.lua",
-              "src/server/Services/RemoteService.lua",
-              "src/server/Bootstrap.server.lua",
-              "src/client/ClientBootstrap.client.lua",
-              "src/shared/Config.lua",
-              "docs/IMPLEMENTATION_STATUS.md",
-          ]
-          for name in files:
-              path = Path(name)
-              print(f"\\n===== {name} =====")
-              if path.exists():
-                  print(path.read_text()[:24000])
-              else:
-                  print("MISSING")
-          PY
-
       - name: Build original place without publishing
         working-directory: eclipse-blood-breath-roblox
         run: |
