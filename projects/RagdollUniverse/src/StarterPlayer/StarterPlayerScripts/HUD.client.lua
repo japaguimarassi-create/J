@@ -142,7 +142,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
     if processed then
         return
     end
-    if input.KeyCode == Enum.KeyCode.R then
+    if input.KeyCode == Enum.KeyCode.R or input.KeyCode == Enum.KeyCode.ButtonY then
         toggleRagdoll()
     end
 end)

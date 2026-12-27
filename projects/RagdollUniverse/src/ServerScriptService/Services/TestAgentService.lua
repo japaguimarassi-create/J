@@ -64,7 +64,7 @@ local function createTestAgent(folder)
     model.Name = "RU_AUTOMATED_TEST_AGENT"
     model:SetAttribute("IsTestAgent", true)
     model.Parent = folder
-    model:PivotTo(CFrame.new(0, 4, -34))
+    model:PivotTo(CFrame.new(-50, 4, -45))
     local humanoid = model:FindFirstChildOfClass("Humanoid")
     if humanoid then
         humanoid.DisplayName = "TEST AGENT"
