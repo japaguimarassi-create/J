@@ -31,6 +31,7 @@ local function addResult(name, status, detail)
     if reportRemote then
         reportRemote:FireAllClients("RESULT", row)
     end
+    return row
 end
 
 local function runCheck(name, callback)
@@ -159,16 +160,20 @@ end
 local function persistReport()
     local payload = buildReportPayload()
     local encoded = HttpService:JSONEncode(payload)
-    writeServerReport(encoded, payload)
+    local folderOk, folderError = pcall(writeServerReport, encoded, payload)
+    if not folderOk then
+        warn("[RU TEST] Server report folder write failed: " .. tostring(folderError))
+        return false, false, tostring(folderError)
+    end
 
-    local ok, err = pcall(function()
+    local dataStoreOk, dataStoreError = pcall(function()
         REPORT_STORE:SetAsync("latest", encoded)
     end)
-    if not ok then
-        warn("[RU TEST] DataStore persistence failed. Enable Studio Access to API Services and publish a test place: " .. tostring(err))
-        return false, tostring(err)
+    if not dataStoreOk then
+        warn("[RU TEST] DataStore persistence failed. Enable Studio Access to API Services and publish a test place: " .. tostring(dataStoreError))
+        return true, false, "Pasta do servidor salva; DataStore indisponível: " .. tostring(dataStoreError)
     end
-    return true, "Relatório salvo na pasta ServerStorage/RagdollUniverse/Reports e no DataStore."
+    return true, true, "Pasta do servidor e DataStore salvos."
 end
 
 function TestAgentService.Start(ragdollService, npcFolder, weaponService, progressionService)
@@ -247,6 +252,11 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
 
         if target and humanoid and humanoid.Health > 0 then
             local startingHealth = humanoid.Health
+            local humanoidBefore = {
+                requiresNeck = humanoid.RequiresNeck,
+                autoRotate = humanoid.AutoRotate,
+                platformStand = humanoid.PlatformStand,
+            }
             local collisionBefore = {}
             for _, part in ipairs(target:GetDescendants()) do
                 if part:IsA("BasePart") then
@@ -272,6 +282,12 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
                 return humanoid.Health == startingHealth,
                     "Vida preservada durante alternância de ragdoll."
             end)
+            runCheck("RAGDOLL_HUMANOID_FLAGS", function()
+                return humanoid.RequiresNeck == humanoidBefore.requiresNeck
+                    and humanoid.AutoRotate == humanoidBefore.autoRotate
+                    and humanoid.PlatformStand == humanoidBefore.platformStand,
+                    "RequiresNeck, AutoRotate e PlatformStand restaurados."
+            end)
             local collisionsRestored = true
             for part, value in pairs(collisionBefore) do
                 if part.Parent and (part.CanCollide ~= value.canCollide or part.CollisionGroup ~= value.collisionGroup) then
@@ -286,6 +302,7 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
             addResult("RAGDOLL_ENABLE", "FAIL", "Sem NPC vivo para teste.")
             addResult("RAGDOLL_RECOVERY", "FAIL", "Sem NPC vivo para teste.")
             addResult("RAGDOLL_HEALTH", "FAIL", "Sem NPC vivo para teste.")
+            addResult("RAGDOLL_HUMANOID_FLAGS", "FAIL", "Sem NPC vivo para teste.")
             addResult("COLLISION_RESTORE", "FAIL", "Sem NPC vivo para teste.")
         end
 
@@ -338,43 +355,66 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
         addResult("PLAYER_GRAB_DRAG", "NOT_IMPLEMENTED", "Sistema de agarrar/arrastar ainda não foi integrado.")
         addResult("MULTIPLAYER_LOAD", "NOT_IMPLEMENTED", "Teste de carga requer clientes simultâneos reais.")
 
-        local passCount, failCount, missingCount = 0, 0, 0
-        for _, row in ipairs(results) do
-            if row.status == "PASS" then
-                passCount += 1
-            elseif row.status == "FAIL" then
-                failCount += 1
-            else
-                missingCount += 1
+        local function updateSummary()
+            local passCount, failCount, missingCount = 0, 0, 0
+            for _, row in ipairs(results) do
+                if row.status == "PASS" then
+                    passCount += 1
+                elseif row.status == "FAIL" then
+                    failCount += 1
+                else
+                    missingCount += 1
+                end
             end
+            local state = failCount > 0 and "CONCLUÍDO COM FALHAS" or
+                (missingCount > 0 and "CONCLUÍDO COM SISTEMAS AUSENTES" or "CONCLUÍDO")
+            reportText = string.format("%s | PASS=%d | FAIL=%d | AUSENTES=%d", state, passCount, failCount, missingCount)
         end
-        local state = failCount > 0 and "CONCLUÍDO COM FALHAS" or
-            (missingCount > 0 and "CONCLUÍDO COM SISTEMAS AUSENTES" or "CONCLUÍDO")
-        reportText = string.format("%s | PASS=%d | FAIL=%d | AUSENTES=%d", state, passCount, failCount, missingCount)
 
-        local saved, saveDetail = persistReport()
-        addResult("REPORT_PERSISTENCE", saved and "PASS" or "FAIL", saveDetail)
+        updateSummary()
+        local serverSaved, dataStoreSaved, saveDetail = persistReport()
+        local folderRow = addResult("SERVER_REPORT_FOLDER", serverSaved and "PASS" or "FAIL",
+            serverSaved and "Relatório criado em ServerStorage/RagdollUniverse/Reports." or saveDetail)
+        local dataStoreRow = addResult("DATASTORE_PERSISTENCE", dataStoreSaved and "PASS" or "FAIL",
+            dataStoreSaved and "Relatório persistido no DataStore." or saveDetail)
+        updateSummary()
 
         local finalPayload = buildReportPayload()
         local finalEncoded = HttpService:JSONEncode(finalPayload)
-        writeServerReport(finalEncoded, finalPayload)
-        if saved then
+        local finalFolderOk, finalFolderError = pcall(writeServerReport, finalEncoded, finalPayload)
+        if not finalFolderOk then
+            folderRow.status = "FAIL"
+            folderRow.detail = "Falha ao atualizar relatório final: " .. tostring(finalFolderError)
+            serverSaved = false
+            updateSummary()
+            finalPayload = buildReportPayload()
+            finalEncoded = HttpService:JSONEncode(finalPayload)
+        end
+
+        if dataStoreSaved then
             local finalSaveOk, finalSaveError = pcall(function()
                 REPORT_STORE:SetAsync("latest", finalEncoded)
             end)
             if not finalSaveOk then
-                warn("[RU TEST] Final report update failed: " .. tostring(finalSaveError))
+                dataStoreRow.status = "FAIL"
+                dataStoreRow.detail = "Falha na atualização final do DataStore: " .. tostring(finalSaveError)
+                dataStoreSaved = false
+                updateSummary()
+                finalPayload = buildReportPayload()
+                finalEncoded = HttpService:JSONEncode(finalPayload)
+                pcall(writeServerReport, finalEncoded, finalPayload)
             end
         end
 
         reportRemote:FireAllClients("COMPLETE", {
             summary = reportText,
             results = results,
-            saved = saved,
+            saved = serverSaved,
+            dataStoreSaved = dataStoreSaved,
         })
         print("[RU TEST] " .. reportText)
-        print("[RU TEST] Relatório completo armazenado em ServerStorage.RagdollUniverseTestReport.")
-        if saved then
+        print("[RU TEST] Relatório completo armazenado em ServerStorage/RagdollUniverse/Reports/latest.json.")
+        if dataStoreSaved then
             print("[RU TEST] Relatório persistido em DataStore RagdollUniverse_TestReports_v1 / latest.")
         end
     end)
