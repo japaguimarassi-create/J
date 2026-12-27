@@ -137,6 +137,25 @@ function TestAgentService.Start(ragdollService, npcFolder)
             return agent ~= nil, agent and "NPC agente criado no servidor." or agentError
         end)
         task.wait(1)
+        local agentHumanoid = agent and agent:FindFirstChildOfClass("Humanoid")
+        local agentRoot = agent and agent:FindFirstChild("HumanoidRootPart")
+        runCheck("AGENT_DIAGNOSTIC_TOOL", function()
+            return agent ~= nil and agent:FindFirstChild("Diagnostic Scanner") ~= nil,
+                "Ferramenta visual de diagnóstico do NPC."
+        end)
+        if agentHumanoid and agentRoot then
+            local startPosition = agentRoot.Position
+            agentHumanoid:MoveTo(startPosition + Vector3.new(0, 0, 9))
+            local reached = agentHumanoid.MoveToFinished:Wait(6)
+            local moved = (agentRoot.Position - startPosition).Magnitude > 3
+            runCheck("AGENT_AUTONOMOUS_MOVEMENT", function()
+                return reached or moved, "Movimento autônomo curto do agente."
+            end)
+            agentHumanoid:MoveTo(startPosition)
+            task.wait(1)
+        else
+            addResult("AGENT_AUTONOMOUS_MOVEMENT", "FAIL", "Humanoid ou RootPart do agente ausente.")
+        end
 
         local world = Workspace:FindFirstChild("RagdollWorld")
         runCheck("WORLD_FOLDER", function() return world ~= nil, "RagdollWorld presente." end)
@@ -168,6 +187,12 @@ function TestAgentService.Start(ragdollService, npcFolder)
 
         if target and humanoid and humanoid.Health > 0 then
             local startingHealth = humanoid.Health
+            local collisionBefore = {}
+            for _, part in ipairs(target:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    collisionBefore[part] = part.CanCollide
+                end
+            end
             local entered = ragdollService.SetRagdoll(target, true)
             task.wait(0.35)
             runCheck("RAGDOLL_ENABLE", function()
@@ -184,10 +209,21 @@ function TestAgentService.Start(ragdollService, npcFolder)
                 return humanoid.Health == startingHealth,
                     "Vida preservada durante alternância de ragdoll."
             end)
+            local collisionsRestored = true
+            for part, value in pairs(collisionBefore) do
+                if part.Parent and part.CanCollide ~= value then
+                    collisionsRestored = false
+                    break
+                end
+            end
+            runCheck("COLLISION_RESTORE", function()
+                return collisionsRestored, "Propriedades CanCollide restauradas ao estado original."
+            end)
         else
             addResult("RAGDOLL_ENABLE", "FAIL", "Sem NPC vivo para teste.")
             addResult("RAGDOLL_RECOVERY", "FAIL", "Sem NPC vivo para teste.")
             addResult("RAGDOLL_HEALTH", "FAIL", "Sem NPC vivo para teste.")
+            addResult("COLLISION_RESTORE", "FAIL", "Sem NPC vivo para teste.")
         end
 
         runCheck("NPC_AI_STATE", function()
