@@ -1,0 +1,100 @@
+name: Eclipse upgrade validation
+
+on:
+  push:
+    branches:
+      - eclipse-blood-breath-upgrades
+  pull_request:
+    branches:
+      - demon-slayer-rpg-alpha
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-baseline-and-inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rojo 7.7.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://github.com/rojo-rbx/rojo/releases/download/v7.7.1/rojo-7.7.1-linux-x86_64.zip \
+            --output /tmp/rojo.zip
+          echo "00feb4fa0829a1dd72b49df2639da519a352bfe13cadcd83969e2ba2bb5693c4  /tmp/rojo.zip" | sha256sum --check
+          unzip -q /tmp/rojo.zip -d /tmp/rojo
+          sudo install -m 0755 /tmp/rojo/rojo /usr/local/bin/rojo
+          rojo --version
+
+      - name: Inspect archived source layout
+        run: |
+          set -euo pipefail
+          tar -tzf EclipseBloodBreath-Alpha.tar.gz | head -n 160
+          tar -xzf EclipseBloodBreath-Alpha.tar.gz
+          test -s eclipse-blood-breath-roblox/default.project.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("eclipse-blood-breath-roblox/default.project.json")
+          data = json.loads(p.read_text())
+          print(json.dumps(data, indent=2))
+          PY
+
+      - name: Build original place without publishing
+        working-directory: eclipse-blood-breath-roblox
+        run: |
+          mkdir -p build
+          rojo build default.project.json --output build/EclipseBloodBreath-baseline.rbxlx
+          test -s build/EclipseBloodBreath-baseline.rbxlx
+
+      - name: Upload baseline preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: EclipseBloodBreath-baseline-preview
+          path: eclipse-blood-breath-roblox/build/EclipseBloodBreath-baseline.rbxlx
+          if-no-files-found: error
+
+      - name: Apply integrated combat hardening
+        run: python3 EclipseUpgradePack/integrate.py eclipse-blood-breath-roblox
+
+      - name: Install Luau compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://github.com/luau-lang/luau/releases/download/0.751/luau-ubuntu.zip \
+            --output /tmp/luau.zip
+          echo "5078ded062b0fbc9a9250974b4bcaa6cd10886c24ca4cefa75ef6ab6bd4af1e9  /tmp/luau.zip" | sha256sum --check
+          unzip -q /tmp/luau.zip -d /tmp/luau
+          COMPILER="$(find /tmp/luau -type f -name luau-compile -print -quit)"
+          test -n "$COMPILER"
+          sudo install -m 0755 "$COMPILER" /usr/local/bin/luau-compile
+          luau-compile --version || true
+
+      - name: Validate all Luau source syntax
+        working-directory: eclipse-blood-breath-roblox
+        run: |
+          set -euo pipefail
+          find src -type f -name '*.lua' -print0 | while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            luau-compile "$file" >/dev/null
+          done
+
+      - name: Build upgraded place without publishing
+        working-directory: eclipse-blood-breath-roblox
+        run: |
+          mkdir -p build
+          rojo build default.project.json --output build/EclipseBloodBreath-upgraded.rbxlx
+          test -s build/EclipseBloodBreath-upgraded.rbxlx
+
+      - name: Upload upgraded place candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: EclipseBloodBreath-upgraded-candidate
+          path: eclipse-blood-breath-roblox/build/EclipseBloodBreath-upgraded.rbxlx
+          if-no-files-found: error
