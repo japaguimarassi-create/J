@@ -1,26 +1,38 @@
 # Ragdoll Universe
 
-An independent Roblox sandbox project focused on articulated characters, physical interactions, and expandable NPC simulation.
+Independent Roblox ragdoll sandbox project. This branch is a test build and is not published or connected to another experience.
 
-## Current milestone: Alpha foundation
+## Alpha 0.2 test build
 
 Included:
-- Procedurally generated test arena.
-- R15 grey humanoid NPCs.
-- Server-side ragdoll and recovery toggle through ProximityPrompt.
+- Procedurally generated enclosed arena, spawn point, test platform and movable physics crates.
+- Grey R15 NPC population with server-side interaction prompts.
+- Server-side ragdoll/recovery using BallSocketConstraints, joint-specific angular limits, neck safety, and restoration of original part collision settings.
 - Basic NPC awareness and follow behavior.
-- Mobile-friendly interaction prompts and a compact HUD.
-- Rojo project structure and automated place-file build.
+- Mobile-oriented HUD and ProximityPrompt interactions.
+- Automated server test NPC with a diagnostic scanner prop.
+- Automated checks for arena setup, spawn, physics crates, NPC rig, touch prompt, ragdoll entry/recovery, health preservation, collision restoration, and test-agent movement.
+- Full test report shown in the game UI and server Output; report is also written to ServerStorage and to DataStore when Roblox API access is enabled.
 
-Not included yet:
-- Advanced neural NPC policy, facial animation, body-condition simulation, medical equipment, weapons, vehicles, and full environmental destruction. These are planned modules and will be implemented in later milestones.
+## Test report persistence
 
-## Project safety and authority
+The server stores the latest JSON report in:
+- `ServerStorage.RagdollUniverseTestReport` for the current server session.
+- DataStore `RagdollUniverse_TestReports_v1`, key `latest`, for later retrieval.
 
-- NPC state, ragdoll transitions, and world setup run on the server.
-- Client UI is informational; it does not decide authoritative physics state.
-- Weapons and medical devices, when added, will use fictional game-only effects and abstract state values.
-- No real-world medical procedures, drug dosages, or firearm operation are modeled.
+For Studio testing, publish a private test experience and enable **Game Settings → Security → Enable Studio Access to API Services**. DataStore calls can fail in an unpublished place or when API access is disabled; this is recorded as a test failure. The HUD keeps the report visible after completion, and the server Output contains each check.
+
+The assistant cannot directly read a live Roblox server, Studio Output, or a private Roblox DataStore from this GitHub repository. To review the actual run, the report must be made available in the conversation (for example, as copied report text or an exported file). A short message saying the test ended does not transmit the server's private runtime data.
+
+## Explicitly not implemented yet
+
+The test agent reports these as `NOT_IMPLEMENTED`, never as passing:
+- Player weapon system and starter equipment.
+- Purple impact particles and stylized non-graphic gore cosmetics.
+- NPC elimination counter and the 45-elimination unlock path for up to three special weapons.
+- Player grab/drag mechanics.
+- Multiplayer load/stress testing with multiple real clients.
+- Advanced neural NPC behavior, facial animation, body-condition simulation, vehicles, and full environmental destruction.
 
 ## Build
 
@@ -31,12 +43,10 @@ rokit install
 rojo build default.project.json --output build/RagdollUniverse.rbxlx
 ```
 
-Open the generated place file in Roblox Studio to run and validate it. Studio is required for visual gameplay testing and the initial creation/publication of a new Roblox experience.
+Open the generated place in Roblox Studio to run the server tests. Roblox Studio is required for actual physics validation and publication. GitHub source checks do not substitute for a Roblox runtime test.
 
-## Roblox publishing
+## Publishing and isolation
 
-This repository branch is not connected to any existing Roblox Place ID. Do not add an existing game's IDs or API key. A new experience must first be created under the intended Roblox account; its newly issued Universe ID and starting Place ID can then be added to a dedicated deployment workflow. API keys belong in GitHub Actions Secrets, never in source files.
+This branch is `ragdoll-universe/alpha`. It is a new independent project and must receive its own Universe ID and Place ID after a new Roblox experience is created. Do not reuse IDs or API keys from Eclipse Slayer, Collision Battlestar, or any other experience. Secrets must never be committed to source.
 
-## Branch isolation
-
-This project lives on `ragdoll-universe/alpha`. The repository's `main` branch and other Roblox projects are not modified by this project.
+The test NPC is intentionally retained in this test build. It must only be removed after the report has been reviewed and fixes have been validated.
