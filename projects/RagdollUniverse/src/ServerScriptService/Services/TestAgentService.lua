@@ -1,0 +1,239 @@
+local DataStoreService = game:GetService("DataStoreService")
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
+local Workspace = game:GetService("Workspace")
+
+local TestAgentService = {}
+local REPORT_STORE = DataStoreService:GetDataStore("RagdollUniverse_TestReports_v1")
+local results = {}
+local reportText = "TEST_NOT_STARTED"
+local reportRemote
+local reportFunction
+
+local function addResult(name, status, detail)
+    local row = {
+        name = name,
+        status = status,
+        detail = tostring(detail or ""),
+        timestamp = DateTime.now():ToIsoDate(),
+    }
+    table.insert(results, row)
+    local line = string.format("[RU TEST] %-5s | %s | %s", status, name, row.detail)
+    if status == "FAIL" then
+        warn(line)
+    else
+        print(line)
+    end
+    if reportRemote then
+        reportRemote:FireAllClients("RESULT", row)
+    end
+end
+
+local function runCheck(name, callback)
+    local ok, passed, detail = pcall(callback)
+    if not ok then
+        addResult(name, "FAIL", passed)
+        return false
+    end
+    addResult(name, passed and "PASS" or "FAIL", detail)
+    return passed == true
+end
+
+local function createTestAgent(folder)
+    local description = Instance.new("HumanoidDescription")
+    local tint = Color3.fromRGB(112, 190, 220)
+    description.HeadColor = tint
+    description.LeftArmColor = tint
+    description.RightArmColor = tint
+    description.LeftLegColor = tint
+    description.RightLegColor = tint
+    description.TorsoColor = tint
+    local ok, model = pcall(function()
+        return Players:CreateHumanoidModelFromDescriptionAsync(description, Enum.HumanoidRigType.R15)
+    end)
+    description:Destroy()
+    if not ok then
+        return nil, tostring(model)
+    end
+
+    model.Name = "RU_AUTOMATED_TEST_AGENT"
+    model:SetAttribute("IsTestAgent", true)
+    model.Parent = folder
+    model:PivotTo(CFrame.new(0, 4, -34))
+    local humanoid = model:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        humanoid.DisplayName = "TEST AGENT"
+        humanoid.WalkSpeed = 12
+        humanoid.BreakJointsOnDeath = false
+    end
+
+    local scanner = Instance.new("Tool")
+    scanner.Name = "Diagnostic Scanner"
+    scanner.RequiresHandle = true
+    scanner.CanBeDropped = false
+    local handle = Instance.new("Part")
+    handle.Name = "Handle"
+    handle.Size = Vector3.new(0.35, 1.1, 0.35)
+    handle.Color = Color3.fromRGB(55, 210, 225)
+    handle.Material = Enum.Material.Neon
+    handle.CanCollide = false
+    handle.Massless = true
+    handle.Parent = scanner
+    scanner.Parent = model
+    return model
+end
+
+local function persistReport()
+    local payload = {
+        game = "Ragdoll Universe",
+        version = "0.2.0-alpha-test",
+        placeId = game.PlaceId,
+        jobId = game.JobId,
+        createdAt = DateTime.now():ToIsoDate(),
+        summary = reportText,
+        results = results,
+    }
+    local encoded = HttpService:JSONEncode(payload)
+    local localReport = ServerStorage:FindFirstChild("RagdollUniverseTestReport") or Instance.new("StringValue")
+    localReport.Name = "RagdollUniverseTestReport"
+    localReport.Value = encoded
+    localReport.Parent = ServerStorage
+
+    local ok, err = pcall(function()
+        REPORT_STORE:SetAsync("latest", encoded)
+    end)
+    if not ok then
+        warn("[RU TEST] DataStore persistence failed. Enable Studio Access to API Services and publish a test place: " .. tostring(err))
+        return false, tostring(err)
+    end
+    return true, "Relatório persistido no DataStore."
+end
+
+function TestAgentService.Start(ragdollService, npcFolder)
+    local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
+    remotes.Name = "Remotes"
+    remotes.Parent = ReplicatedStorage
+
+    reportRemote = remotes:FindFirstChild("TestReport") or Instance.new("RemoteEvent")
+    reportRemote.Name = "TestReport"
+    reportRemote.Parent = remotes
+
+    reportFunction = remotes:FindFirstChild("GetTestReport") or Instance.new("RemoteFunction")
+    reportFunction.Name = "GetTestReport"
+    reportFunction.Parent = remotes
+    reportFunction.OnServerInvoke = function(_player)
+        return reportText, results
+    end
+
+    local agentFolder = Workspace:FindFirstChild("RagdollTestAgent") or Instance.new("Folder")
+    agentFolder.Name = "RagdollTestAgent"
+    agentFolder.Parent = Workspace
+
+    task.spawn(function()
+        local agent, agentError = createTestAgent(agentFolder)
+        runCheck("TEST_AGENT_SPAWN", function()
+            return agent ~= nil, agent and "NPC agente criado no servidor." or agentError
+        end)
+        task.wait(1)
+
+        local world = Workspace:FindFirstChild("RagdollWorld")
+        runCheck("WORLD_FOLDER", function() return world ~= nil, "RagdollWorld presente." end)
+        runCheck("ARENA_FLOOR", function() return world and world:FindFirstChild("ArenaFloor") ~= nil, "Piso da arena." end)
+        runCheck("PLAYER_SPAWN", function() return world and world:FindFirstChild("MainSpawn") ~= nil, "Spawn principal." end)
+
+        local crateCount = 0
+        if world then
+            for _, item in ipairs(world:GetChildren()) do
+                if item:IsA("BasePart") and item:GetAttribute("Interactable") == true then
+                    crateCount += 1
+                end
+            end
+        end
+        runCheck("PHYSICS_CRATES", function() return crateCount >= 4, "Caixas físicas encontradas: " .. crateCount end)
+
+        local npcs = npcFolder and npcFolder:GetChildren() or {}
+        runCheck("NPC_POPULATION", function() return #npcs >= 1, "NPCs encontrados: " .. #npcs end)
+        local target = npcs[1]
+        local humanoid = target and target:FindFirstChildOfClass("Humanoid")
+        local root = target and target:FindFirstChild("HumanoidRootPart")
+        runCheck("NPC_RIG", function() return humanoid ~= nil and root ~= nil, "Humanoid e HumanoidRootPart." end)
+
+        local prompt = root and root:FindFirstChild("RagdollInteraction")
+        runCheck("MOBILE_PROMPT", function()
+            return prompt ~= nil and prompt:IsA("ProximityPrompt") and prompt.ClickablePrompt == true,
+                "ProximityPrompt clicável para toque."
+        end)
+
+        if target and humanoid and humanoid.Health > 0 then
+            local startingHealth = humanoid.Health
+            local entered = ragdollService.SetRagdoll(target, true)
+            task.wait(0.35)
+            runCheck("RAGDOLL_ENABLE", function()
+                return entered and target:GetAttribute("IsRagdolled") == true,
+                    "Estado IsRagdolled ativado."
+            end)
+            local recovered = ragdollService.SetRagdoll(target, false)
+            task.wait(0.35)
+            runCheck("RAGDOLL_RECOVERY", function()
+                return recovered and target:GetAttribute("IsRagdolled") == false,
+                    "Estado de recuperação restaurado."
+            end)
+            runCheck("RAGDOLL_HEALTH", function()
+                return humanoid.Health == startingHealth,
+                    "Vida preservada durante alternância de ragdoll."
+            end)
+        else
+            addResult("RAGDOLL_ENABLE", "FAIL", "Sem NPC vivo para teste.")
+            addResult("RAGDOLL_RECOVERY", "FAIL", "Sem NPC vivo para teste.")
+            addResult("RAGDOLL_HEALTH", "FAIL", "Sem NPC vivo para teste.")
+        end
+
+        runCheck("NPC_AI_STATE", function()
+            return target ~= nil and target:GetAttribute("NpcState") ~= nil,
+                "Atributo de estado da IA disponível."
+        end)
+        runCheck("SERVER_CONTEXT", function()
+            return game.PlaceId > 0 and game.JobId ~= "",
+                "Servidor Roblox identificado; jogadores conectados: " .. #Players:GetPlayers()
+        end)
+
+        addResult("WEAPON_SYSTEM", "NOT_IMPLEMENTED", "Sistema de armas ainda não foi integrado.")
+        addResult("PURPLE_HIT_FX", "NOT_IMPLEMENTED", "Efeitos roxos de impacto ainda não foram integrados.")
+        addResult("GORE_COSMETICS", "NOT_IMPLEMENTED", "Efeitos cartunizados simplificados ainda não foram integrados.")
+        addResult("ELIMINATION_COUNTER", "NOT_IMPLEMENTED", "Contador de eliminações ainda não foi integrado.")
+        addResult("UNLOCK_AT_45", "NOT_IMPLEMENTED", "Três desbloqueios especiais ainda não foram integrados.")
+        addResult("PLAYER_GRAB_DRAG", "NOT_IMPLEMENTED", "Sistema de agarrar/arrastar ainda não foi integrado.")
+        addResult("MULTIPLAYER_LOAD", "NOT_IMPLEMENTED", "Teste de carga requer clientes simultâneos reais.")
+
+        local passCount, failCount, missingCount = 0, 0, 0
+        for _, row in ipairs(results) do
+            if row.status == "PASS" then
+                passCount += 1
+            elseif row.status == "FAIL" then
+                failCount += 1
+            else
+                missingCount += 1
+            end
+        end
+        local state = failCount > 0 and "CONCLUÍDO COM FALHAS" or
+            (missingCount > 0 and "CONCLUÍDO COM SISTEMAS AUSENTES" or "CONCLUÍDO")
+        reportText = string.format("%s | PASS=%d | FAIL=%d | AUSENTES=%d", state, passCount, failCount, missingCount)
+
+        local saved, saveDetail = persistReport()
+        addResult("REPORT_PERSISTENCE", saved and "PASS" or "FAIL", saveDetail)
+        reportRemote:FireAllClients("COMPLETE", {
+            summary = reportText,
+            results = results,
+            saved = saved,
+        })
+        print("[RU TEST] " .. reportText)
+        print("[RU TEST] Relatório completo armazenado em ServerStorage.RagdollUniverseTestReport.")
+        if saved then
+            print("[RU TEST] Relatório persistido em DataStore RagdollUniverse_TestReports_v1 / latest.")
+        end
+    end)
+end
+
+return TestAgentService
