@@ -76,7 +76,7 @@ jobs:
       - name: Publish place to Roblox
         env:
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
-          ROBLOX_PLACE_ID: ${{ secrets.ROBLOX_PLACE_ID }}
+          ROBLOX_PLACE_ID: "15338267657"
         run: |
           if [ -z "$ROBLOX_API_KEY" ] || [ -z "$ROBLOX_PLACE_ID" ]; then
             echo "::notice::Roblox publish skipped. Configure ROBLOX_API_KEY and ROBLOX_PLACE_ID in repository Actions secrets."
