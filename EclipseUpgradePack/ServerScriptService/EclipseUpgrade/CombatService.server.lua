@@ -61,14 +61,29 @@ local function hit(player, damage, range, boxSize)
 
     local cf = root.CFrame * CFrame.new(0, 0, -(range * 0.5 + 1))
     local hitParts = workspace:GetPartBoundsInBox(cf, boxSize, params)
+    local rayParams = RaycastParams.new()
+    rayParams.FilterType = Enum.RaycastFilterType.Exclude
+    rayParams.FilterDescendantsInstances = { character }
     local hitHumanoids = {}
 
     for _, part in ipairs(hitParts) do
         local model = part:FindFirstAncestorOfClass("Model")
         local targetHumanoid = model and model:FindFirstChildOfClass("Humanoid")
         if targetHumanoid and targetHumanoid.Health > 0 and not hitHumanoids[targetHumanoid] then
-            hitHumanoids[targetHumanoid] = true
             local targetPlayer = Players:GetPlayerFromCharacter(model)
+            local sameFaction = targetPlayer
+                and player:GetAttribute("Faction") ~= nil
+                and player:GetAttribute("Faction") == targetPlayer:GetAttribute("Faction")
+
+            if targetPlayer and not Config.AllowPvP then continue end
+            if sameFaction and not Config.FriendlyFire then continue end
+
+            local targetRoot = model:FindFirstChild("HumanoidRootPart")
+            local destination = targetRoot and targetRoot.Position or part.Position
+            local ray = workspace:Raycast(root.Position, destination - root.Position, rayParams)
+            if ray and not ray.Instance:IsDescendantOf(model) then continue end
+
+            hitHumanoids[targetHumanoid] = true
             local targetState = targetPlayer and states[targetPlayer]
             local finalDamage = targetState and targetState.blocking
                 and damage * Config.BlockDamageMultiplier or damage
