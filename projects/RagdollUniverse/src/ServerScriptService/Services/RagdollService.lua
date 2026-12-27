@@ -1,6 +1,25 @@
 local RagdollService = {}
 
 local preparedModels = setmetatable({}, { __mode = "k" })
+local collisionSnapshots = setmetatable({}, { __mode = "k" })
+local neckSnapshots = setmetatable({}, { __mode = "k" })
+
+local function jointLimits(name)
+    if name == "Neck" then
+        return 35, -35, 35
+    elseif name == "Waist" or name == "Root" or name == "RootJoint" then
+        return 25, -20, 20
+    elseif string.find(name, "Shoulder") then
+        return 100, -70, 70
+    elseif string.find(name, "Hip") then
+        return 75, -45, 45
+    elseif string.find(name, "Elbow") or string.find(name, "Knee") then
+        return 12, -8, 8
+    elseif string.find(name, "Wrist") or string.find(name, "Ankle") then
+        return 35, -25, 25
+    end
+    return 52, -32, 32
+end
 
 function RagdollService.Prepare(model)
     if preparedModels[model] then
@@ -13,9 +32,9 @@ function RagdollService.Prepare(model)
     end
 
     humanoid.BreakJointsOnDeath = false
+    neckSnapshots[model] = humanoid.RequiresNeck
 
     local jointData = {}
-
     for _, descendant in ipairs(model:GetDescendants()) do
         if descendant:IsA("Motor6D") and descendant.Part0 and descendant.Part1 then
             local attachment0 = Instance.new("Attachment")
@@ -28,15 +47,16 @@ function RagdollService.Prepare(model)
             attachment1.CFrame = descendant.C1
             attachment1.Parent = descendant.Part1
 
+            local upper, twistLower, twistUpper = jointLimits(descendant.Name)
             local constraint = Instance.new("BallSocketConstraint")
             constraint.Name = "RU_RagdollConstraint"
             constraint.Attachment0 = attachment0
             constraint.Attachment1 = attachment1
             constraint.LimitsEnabled = true
-            constraint.UpperAngle = 52
+            constraint.UpperAngle = upper
             constraint.TwistLimitsEnabled = true
-            constraint.TwistLowerAngle = -32
-            constraint.TwistUpperAngle = 32
+            constraint.TwistLowerAngle = twistLower
+            constraint.TwistUpperAngle = twistUpper
             constraint.Enabled = false
             constraint.Parent = descendant.Parent
 
@@ -52,9 +72,8 @@ function RagdollService.Prepare(model)
 end
 
 function RagdollService.SetRagdoll(model, enabled)
-    local jointData = preparedModels[model]
+    local jointData = model and preparedModels[model]
     local humanoid = model and model:FindFirstChildOfClass("Humanoid")
-
     if not jointData or not humanoid or humanoid.Health <= 0 then
         return false
     end
@@ -64,15 +83,25 @@ function RagdollService.SetRagdoll(model, enabled)
     end
 
     if enabled then
+        local snapshot = {}
+        for _, descendant in ipairs(model:GetDescendants()) do
+            if descendant:IsA("BasePart") then
+                snapshot[descendant] = descendant.CanCollide
+                if descendant.Name == "HumanoidRootPart" then
+                    descendant.CanCollide = false
+                elseif descendant:FindFirstAncestorOfClass("Accessory") then
+                    descendant.CanCollide = false
+                else
+                    descendant.CanCollide = true
+                end
+            end
+        end
+        collisionSnapshots[model] = snapshot
+        humanoid.RequiresNeck = false
+
         for _, joint in ipairs(jointData) do
             joint.constraint.Enabled = true
             joint.motor.Enabled = false
-        end
-
-        for _, descendant in ipairs(model:GetDescendants()) do
-            if descendant:IsA("BasePart") then
-                descendant.CanCollide = descendant.Name ~= "HumanoidRootPart"
-            end
         end
 
         local root = model:FindFirstChild("HumanoidRootPart")
@@ -91,12 +120,17 @@ function RagdollService.SetRagdoll(model, enabled)
             joint.motor.Enabled = true
         end
 
-        for _, descendant in ipairs(model:GetDescendants()) do
-            if descendant:IsA("BasePart") then
-                descendant.CanCollide = false
+        local snapshot = collisionSnapshots[model]
+        if snapshot then
+            for part, canCollide in pairs(snapshot) do
+                if part and part.Parent then
+                    part.CanCollide = canCollide
+                end
             end
+            collisionSnapshots[model] = nil
         end
 
+        humanoid.RequiresNeck = neckSnapshots[model] ~= false
         humanoid.PlatformStand = false
         humanoid.AutoRotate = true
         humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
@@ -110,7 +144,6 @@ function RagdollService.Toggle(model)
     if not model then
         return false
     end
-
     return RagdollService.SetRagdoll(model, model:GetAttribute("IsRagdolled") ~= true)
 end
 
