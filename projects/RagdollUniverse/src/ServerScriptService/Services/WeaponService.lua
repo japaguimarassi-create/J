@@ -373,4 +373,15 @@ function WeaponService.GetUnlockThreshold()
     return 45
 end
 
+function WeaponService.GetDiagnostics()
+    return {
+        ready = WeaponService.IsReady(),
+        weaponCount = #definitions,
+        unlockableCount = #definitions - 1,
+        unlockThreshold = 45,
+        purpleImpact = true,
+        serverValidated = true,
+    }
+end
+
 return WeaponService
