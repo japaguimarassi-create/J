@@ -1,6 +1,6 @@
 local GameConfig = {
     GameName = "Ragdoll Universe",
-    Version = "0.3.0-alpha",
+    Version = "0.4.0-alpha",
     NPC_COUNT = 8,
     NPC_NOTICE_DISTANCE = 42,
     NPC_KEEP_DISTANCE = 9,

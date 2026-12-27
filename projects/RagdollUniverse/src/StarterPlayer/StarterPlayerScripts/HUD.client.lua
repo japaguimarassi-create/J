@@ -53,6 +53,29 @@ label(header, "Title", UDim2.fromOffset(12, 7), UDim2.new(1, -24, 0, 25), "RAGDO
 local killsLabel = label(header, "Kills", UDim2.fromOffset(12, 35), UDim2.new(1, -24, 0, 20), "ELIMINAÇÕES: 0 / 45", 12, true)
 local weaponLabel = label(header, "Loadout", UDim2.fromOffset(12, 57), UDim2.new(1, -24, 0, 17), "PULSE BLASTER", 10, false)
 
+local reticle = Instance.new("Frame")
+reticle.Name = "AimReticle"
+reticle.AnchorPoint = Vector2.new(0.5, 0.5)
+reticle.Position = UDim2.fromScale(0.5, 0.5)
+reticle.Size = UDim2.fromOffset(18, 18)
+reticle.BackgroundTransparency = 1
+reticle.Parent = screen
+local reticleStroke = Instance.new("UIStroke")
+reticleStroke.Color = Color3.fromRGB(205, 180, 255)
+reticleStroke.Thickness = 1.5
+reticleStroke.Transparency = 0.12
+reticleStroke.Parent = reticle
+corner(reticle, 9)
+local reticleDot = Instance.new("Frame")
+reticleDot.Name = "CenterDot"
+reticleDot.AnchorPoint = Vector2.new(0.5, 0.5)
+reticleDot.Position = UDim2.fromScale(0.5, 0.5)
+reticleDot.Size = UDim2.fromOffset(3, 3)
+reticleDot.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+reticleDot.BorderSizePixel = 0
+reticleDot.Parent = reticle
+corner(reticleDot, 2)
+
 local ragdollButton = Instance.new("TextButton")
 ragdollButton.Name = "RagdollButton"
 ragdollButton.AnchorPoint = Vector2.new(0.5, 1)

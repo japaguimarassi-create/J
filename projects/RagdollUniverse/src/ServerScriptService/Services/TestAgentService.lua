@@ -91,7 +91,7 @@ end
 local function buildReportPayload()
     return {
         game = "Ragdoll Universe",
-        version = "0.3.0-alpha",
+        version = "0.4.0-alpha",
         placeId = game.PlaceId,
         jobId = game.JobId,
         createdAt = DateTime.now():ToIsoDate(),
