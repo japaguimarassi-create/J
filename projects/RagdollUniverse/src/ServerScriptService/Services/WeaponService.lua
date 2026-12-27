@@ -153,11 +153,13 @@ local function tagHumanoid(humanoid, player)
     if old then
         old:Destroy()
     end
+    humanoid:SetAttribute("RU_LastAttackerUserId", player.UserId)
+    humanoid:SetAttribute("RU_LastHitAt", os.clock())
     local tag = Instance.new("ObjectValue")
     tag.Name = "creator"
     tag.Value = player
     tag.Parent = humanoid
-    Debris:AddItem(tag, 3)
+    Debris:AddItem(tag, 10)
 end
 
 local function damageModel(player, model, humanoid, amount)
@@ -331,6 +333,14 @@ local function hookNPC(model)
         model:SetAttribute("RU_Rewarded", true)
         local tag = humanoid:FindFirstChild("creator")
         local player = tag and tag.Value
+        if not player or not player:IsA("Player") or player.Parent ~= Players then
+            local userId = humanoid:GetAttribute("RU_LastAttackerUserId")
+            local lastHitAt = humanoid:GetAttribute("RU_LastHitAt")
+            if typeof(userId) == "number" and typeof(lastHitAt) == "number"
+                and os.clock() - lastHitAt <= 15 then
+                player = Players:GetPlayerByUserId(userId)
+            end
+        end
         if player and player:IsA("Player") and player.Parent == Players then
             local kills = progression.AddKill(player)
             if kills >= 45 then
