@@ -28,7 +28,7 @@ jobs:
           version: v1.1.0
 
       - name: Install pinned tools
-        run: rokit install
+        run: rokit install --no-trust-check
 
       - name: Validate project JSON
         run: python -m json.tool default.project.json > /dev/null
