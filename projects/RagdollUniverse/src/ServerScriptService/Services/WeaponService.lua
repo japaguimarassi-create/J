@@ -390,7 +390,7 @@ function WeaponService.GetDiagnostics()
         unlockableCount = #definitions - 1,
         unlockThreshold = 45,
         purpleImpact = true,
-        serverValidated = true,
+        serverAuthoritative = true,
     }
 end
 

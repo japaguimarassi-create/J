@@ -177,9 +177,11 @@ function RagdollService.SetRagdoll(model, enabled)
         end
 
         local original = humanoidSnapshots[model]
-        humanoid.RequiresNeck = original and original.requiresNeck or true
-        humanoid.PlatformStand = original and original.platformStand or false
-        humanoid.AutoRotate = original and original.autoRotate ~= false
+        if original then
+            humanoid.RequiresNeck = original.requiresNeck
+            humanoid.PlatformStand = original.platformStand
+            humanoid.AutoRotate = original.autoRotate
+        end
         humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
 
         if root and not root.Anchored then
