@@ -1,0 +1,36 @@
+name: MORSE-256 Advanced Benchmark Checks
+
+on:
+  push:
+    branches:
+      - morse-256-training
+    paths:
+      - morse256/advanced_benchmark.py
+      - morse256/advanced_train.py
+      - tests/test_advanced.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: morse-256-training
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Compile all MORSE-256 Python modules
+        run: python -m compileall -q morse256 tests
+      - name: Run all benchmark and codec tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate one randomized 5,000-question pass
+        run: python -m morse256.advanced_benchmark
