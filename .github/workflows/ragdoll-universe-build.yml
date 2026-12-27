@@ -38,7 +38,7 @@ jobs:
         with:
           repository: luau-lang/luau
           ref: 0.751
-          path: .luau-source
+          path: projects/RagdollUniverse/.luau-source
 
       - name: Build Luau compiler
         run: |
