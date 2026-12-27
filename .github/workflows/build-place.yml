@@ -37,6 +37,28 @@ jobs:
       - name: Apply integrated combat hardening
         run: python3 EclipseUpgradePack/integrate.py eclipse-blood-breath-roblox
 
+      - name: Install Luau compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://github.com/luau-lang/luau/releases/download/0.751/luau-ubuntu.zip \
+            --output /tmp/luau.zip
+          echo "5078ded062b0fbc9a9250974b4bcaa6cd10886c24ca4cefa75ef6ab6bd4af1e9  /tmp/luau.zip" | sha256sum --check
+          unzip -q /tmp/luau.zip -d /tmp/luau
+          COMPILER="$(find /tmp/luau -type f -name luau-compile -print -quit)"
+          test -n "$COMPILER"
+          sudo install -m 0755 "$COMPILER" /usr/local/bin/luau-compile
+
+      - name: Validate Luau source syntax
+        working-directory: eclipse-blood-breath-roblox
+        run: |
+          set -euo pipefail
+          find src -type f -name '*.lua' -print0 | while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            luau-compile "$file" >/dev/null
+          done
+
       - name: Build Roblox place
         working-directory: eclipse-blood-breath-roblox
         run: |
