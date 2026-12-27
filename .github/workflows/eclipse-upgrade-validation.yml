@@ -52,6 +52,7 @@ jobs:
           from pathlib import Path
           files = [
               "src/server/Services/CombatService.lua",
+              "src/server/Services/NPCService.lua",
               "src/server/Services/RemoteService.lua",
               "src/server/Bootstrap.server.lua",
               "src/client/ClientBootstrap.client.lua",
