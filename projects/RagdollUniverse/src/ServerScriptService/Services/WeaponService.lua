@@ -103,6 +103,37 @@ local function createTracer(origin, finish, color)
     Debris:AddItem(beam, 0.08)
 end
 
+local function createPurpleSplatter(position)
+    local offsets = {
+        Vector3.new(0.55, 0.15, 0),
+        Vector3.new(-0.45, 0.22, 0.18),
+        Vector3.new(0.1, -0.28, 0.48),
+        Vector3.new(-0.12, 0.32, -0.42),
+        Vector3.new(0.38, -0.12, -0.3),
+    }
+    for _, offset in ipairs(offsets) do
+        local droplet = Instance.new("Part")
+        droplet.Name = "RU_StylizedPurpleSplatter"
+        droplet.Shape = Enum.PartType.Ball
+        droplet.Size = Vector3.new(0.18, 0.18, 0.18)
+        droplet.Position = position + offset * 0.35
+        droplet.Anchored = true
+        droplet.CanCollide = false
+        droplet.CanTouch = false
+        droplet.CanQuery = false
+        droplet.Material = Enum.Material.Neon
+        droplet.Color = Color3.fromRGB(154, 55, 225)
+        droplet.Parent = Workspace
+        local tween = TweenService:Create(droplet, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Position = position + offset * 1.5,
+            Size = Vector3.new(0.06, 0.06, 0.06),
+            Transparency = 1,
+        })
+        tween:Play()
+        Debris:AddItem(droplet, 0.38)
+    end
+end
+
 local function findHumanoid(part)
     local current = part
     while current and current ~= Workspace do
@@ -140,6 +171,7 @@ local function damageModel(player, model, humanoid, amount)
         return
     end
     tagHumanoid(humanoid, player)
+    createPurpleSplatter(model:GetPivot().Position)
     local before = humanoid.Health
     humanoid:TakeDamage(amount)
     if before > amount and amount >= 35 and ragdollService then
@@ -429,6 +461,7 @@ function WeaponService.GetDiagnostics()
         unlockableCount = #definitions - 1,
         unlockThreshold = 45,
         purpleImpact = true,
+        stylizedHitFX = true,
         serverAuthoritative = true,
     }
 end

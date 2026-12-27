@@ -28,7 +28,6 @@ The folder is server-private. Inspect it in Roblox Studio Explorer under ServerS
 
 ## Known remaining work
 
-- Additional stylized damage cosmetics beyond the purple hit effects.
 - Player grab/drag mechanics.
 - Automated multi-client load testing.
 - Advanced NPC decision-making, expressive facial animation, vehicles, and broad environment destruction.

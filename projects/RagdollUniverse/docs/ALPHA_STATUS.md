@@ -9,7 +9,7 @@
 - Basic NPC awareness and follow behavior.
 - Server-authoritative hitscan weapon tools, cooldowns, range checks and damage attribution.
 - Pulse Blaster starter weapon and three special weapons unlocked at 45 NPC eliminations.
-- Purple hit effects, area damage, and destructible crate durability.
+- Purple hit and non-graphic splatter effects, area damage, and destructible crate durability.
 - Server-side elimination leaderboard and DataStore-backed kill persistence.
 - Mobile ragdoll control, keyboard shortcut, and QA report HUD.
 - QA agent with report persistence in ServerStorage and DataStore.

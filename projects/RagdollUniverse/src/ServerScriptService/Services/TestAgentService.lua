@@ -352,7 +352,11 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
             return remote ~= nil and remote:IsA("RemoteEvent"),
                 "Canal de ragdoll do jogador disponível."
         end)
-        addResult("GORE_COSMETICS", "NOT_IMPLEMENTED", "Cosméticos de dano cartunizados adicionais ainda não foram integrados.")
+        runCheck("STYLIZED_PURPLE_HIT_FX", function()
+            local diagnostics = weaponService and weaponService.GetDiagnostics()
+            return diagnostics ~= nil and diagnostics.stylizedHitFX == true,
+                "Partículas geométricas roxas, sem gore gráfico."
+        end)
         runCheck("DRAG_SYSTEM_WIRING", function()
             return dragService ~= nil and dragService.IsReady()
                 and dragService.GetBoundNPCCount() >= 1,
