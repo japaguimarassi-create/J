@@ -16,9 +16,14 @@ Included:
 
 ## Test report persistence
 
-The server stores the latest JSON report in:
-- `ServerStorage.RagdollUniverseTestReport` for the current server session.
-- DataStore `RagdollUniverse_TestReports_v1`, key `latest`, for later retrieval.
+The server stores the report in a structured folder for the current server session:
+- `ServerStorage/RagdollUniverse/Reports/latest.json`: complete JSON report.
+- `ServerStorage/RagdollUniverse/Reports/Summary`: readable completion summary.
+- `ServerStorage/RagdollUniverse/Reports/Results`: one JSON StringValue per individual check.
+- `ServerStorage/RagdollUniverseTestReport`: compatibility copy of the complete JSON report.
+- DataStore `RagdollUniverse_TestReports_v1`, key `latest`: persistent copy for later retrieval when API access is enabled.
+
+The folder is created by the server test agent automatically. It is visible to the server in Roblox Studio's Explorer under ServerStorage, but it is not directly readable by a player client. The in-game HUD and report RemoteFunction are the player-facing read paths. Roblox does not provide a built-in general-purpose QA bot that can replace a scripted test agent; this NPC is the project's own server-side test bot.
 
 For Studio testing, publish a private test experience and enable **Game Settings → Security → Enable Studio Access to API Services**. DataStore calls can fail in an unpublished place or when API access is disabled; this is recorded as a test failure. The HUD keeps the report visible after completion, and the server Output contains each check.
 
