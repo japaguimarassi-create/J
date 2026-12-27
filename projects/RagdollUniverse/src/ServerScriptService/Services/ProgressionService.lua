@@ -75,7 +75,7 @@ local function loadPlayer(player)
     else
         warn("[RU DATA] Load failed for " .. player.UserId .. ": " .. tostring(data))
         player:SetAttribute("RU_DataLoadFailed", true)
-        setKills(player, 0)
+        setKills(player, session.kills)
     end
 end
 

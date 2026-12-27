@@ -1,20 +1,23 @@
 # Alpha status
 
-## Implemented in source
+## Version 0.3.0-alpha — source implementation
 
 - Rojo project manifest and pinned Rojo toolchain.
-- Procedural enclosed physics test arena with movable crates.
-- Four R15 grey humanoid NPCs.
-- Server-side Motor6D-to-BallSocketConstraint ragdoll toggle.
-- ProximityPrompt interactions with keyboard, gamepad, and touch support.
-- Basic NPC proximity awareness and follow behavior.
-- Compact client HUD.
-- GitHub Actions place-file build workflow.
+- Enclosed arena with cover, pillars, spawn and destructible physics crates.
+- Eight grey R15 NPCs with ragdoll prompts and timed respawn.
+- R15 ragdoll preparation/recovery for NPCs and player characters.
+- Basic NPC awareness and follow behavior.
+- Server-authoritative hitscan weapon tools, cooldowns, range checks and damage attribution.
+- Pulse Blaster starter weapon and three special weapons unlocked at 45 NPC eliminations.
+- Purple hit effects, area damage, and destructible crate durability.
+- Server-side elimination leaderboard and DataStore-backed kill persistence.
+- Mobile ragdoll control, keyboard shortcut, and QA report HUD.
+- QA agent with report persistence in ServerStorage and DataStore.
 
 ## Validation boundary
 
-The source files and branch have been checked through GitHub. A Roblox Studio runtime session has not yet been executed, so visual behavior, rig constraint stability, mobile prompt behavior, and actual physics still require Studio/client validation.
+Source is checked through GitHub and Rojo packaging. No Roblox Studio runtime session has yet been executed. R15 constraint stability, tool activation and hit registration, mobile UI, NPC respawn, persistence permissions, multiplayer replication, and performance still require actual Roblox runtime validation. Automated checks cover only the systems they can inspect without simulating multiple clients.
 
-## Publication boundary
+## Release boundary
 
-No Universe ID, Place ID, or Roblox API key has been configured. This branch must only be published to a newly created Ragdoll Universe experience after its IDs are verified. Never reuse IDs from Eclipse Slayer, Collision Battlestar, or Cursed Collision.
+This branch is a QA/development build and intentionally retains the test agent. A separate release candidate must be created after reviewing the live test report. No Universe ID, Place ID, or publishing credential is configured. Publish only to a newly created Ragdoll Universe experience. Do not reuse identifiers from Eclipse Slayer, Collision Battlestar, or other experiences.
