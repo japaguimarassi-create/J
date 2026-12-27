@@ -21,5 +21,7 @@ local Config = {
     HeavyBox = Vector3.new(6, 5, 6),
     SkillBox = Vector3.new(9, 7, 9),
     RequestRate = 14,
+    AllowPvP = false,
+    FriendlyFire = false,
 }
 return table.freeze(Config)
