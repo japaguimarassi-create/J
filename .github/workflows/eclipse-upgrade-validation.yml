@@ -19,10 +19,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Rojo
-        uses: rojo-rbx/setup-rojo@v1
-        with:
-          version: "7.7.1"
+      - name: Install Rojo 7.7.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://github.com/rojo-rbx/rojo/releases/download/v7.7.1/rojo-7.7.1-linux-x86_64.zip \
+            --output /tmp/rojo.zip
+          echo "00feb4fa0829a1dd72b49df2639da519a352bfe13cadcd83969e2ba2bb5693c4  /tmp/rojo.zip" | sha256sum --check
+          unzip -q /tmp/rojo.zip -d /tmp/rojo
+          sudo install -m 0755 /tmp/rojo/rojo /usr/local/bin/rojo
+          rojo --version
 
       - name: Inspect archived source layout
         run: |
