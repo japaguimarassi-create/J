@@ -81,3 +81,20 @@ jobs:
           name: EclipseBloodBreath-baseline-preview
           path: eclipse-blood-breath-roblox/build/EclipseBloodBreath-baseline.rbxlx
           if-no-files-found: error
+
+      - name: Apply integrated combat hardening
+        run: python3 EclipseUpgradePack/integrate.py eclipse-blood-breath-roblox
+
+      - name: Build upgraded place without publishing
+        working-directory: eclipse-blood-breath-roblox
+        run: |
+          mkdir -p build
+          rojo build default.project.json --output build/EclipseBloodBreath-upgraded.rbxlx
+          test -s build/EclipseBloodBreath-upgraded.rbxlx
+
+      - name: Upload upgraded place candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: EclipseBloodBreath-upgraded-candidate
+          path: eclipse-blood-breath-roblox/build/EclipseBloodBreath-upgraded.rbxlx
+          if-no-files-found: error
