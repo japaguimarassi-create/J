@@ -33,6 +33,27 @@ jobs:
       - name: Validate project JSON
         run: python -m json.tool default.project.json > /dev/null
 
+      - name: Checkout official Luau compiler
+        uses: actions/checkout@v4
+        with:
+          repository: luau-lang/luau
+          ref: 0.751
+          path: .luau-source
+
+      - name: Build Luau compiler
+        run: |
+          cmake -S .luau-source -B .luau-build -DCMAKE_BUILD_TYPE=Release
+          cmake --build .luau-build --target Luau.Compile.CLI --config Release -j2
+
+      - name: Compile all Luau source files
+        run: |
+          COMPILER="$(find .luau-build -type f -name luau-compile -executable -print -quit)"
+          test -n "$COMPILER"
+          while IFS= read -r -d '' file; do
+            echo "Compiling $file"
+            "$COMPILER" "$file" > /dev/null
+          done < <(find src -type f -name '*.lua' -print0)
+
       - name: Build Roblox place
         run: |
           mkdir -p build
