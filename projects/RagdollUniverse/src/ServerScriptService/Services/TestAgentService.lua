@@ -176,7 +176,7 @@ local function persistReport()
     return true, true, "Pasta do servidor e DataStore salvos."
 end
 
-function TestAgentService.Start(ragdollService, npcFolder, weaponService, progressionService)
+function TestAgentService.Start(ragdollService, npcFolder, weaponService, progressionService, dragService)
     local remotes = ReplicatedStorage:FindFirstChild("Remotes") or Instance.new("Folder")
     remotes.Name = "Remotes"
     remotes.Parent = ReplicatedStorage
@@ -353,7 +353,12 @@ function TestAgentService.Start(ragdollService, npcFolder, weaponService, progre
                 "Canal de ragdoll do jogador disponível."
         end)
         addResult("GORE_COSMETICS", "NOT_IMPLEMENTED", "Cosméticos de dano cartunizados adicionais ainda não foram integrados.")
-        addResult("PLAYER_GRAB_DRAG", "NOT_IMPLEMENTED", "Sistema de agarrar/arrastar ainda não foi integrado.")
+        runCheck("DRAG_SYSTEM_WIRING", function()
+            return dragService ~= nil and dragService.IsReady()
+                and dragService.GetBoundNPCCount() >= 1,
+                "Prompts de arrastar vinculados aos NPCs."
+        end)
+        addResult("DRAG_INTERACTION_RUNTIME", "NOT_IMPLEMENTED", "Arrastar exige validação física com cliente Roblox real.")
         addResult("MULTIPLAYER_LOAD", "NOT_IMPLEMENTED", "Teste de carga requer clientes simultâneos reais.")
 
         local function updateSummary()

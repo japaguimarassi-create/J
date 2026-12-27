@@ -11,6 +11,7 @@ local NPCService = require(services:WaitForChild("NPCService"))
 local NpcBehaviorService = require(services:WaitForChild("NpcBehaviorService"))
 local ProgressionService = require(services:WaitForChild("ProgressionService"))
 local WeaponService = require(services:WaitForChild("WeaponService"))
+local DragService = require(services:WaitForChild("DragService"))
 local TestAgentService = require(services:WaitForChild("TestAgentService"))
 
 WorldService.Build(config)
@@ -18,6 +19,7 @@ ProgressionService.Start()
 
 local npcFolder = NPCService.Start(RagdollService, config)
 NpcBehaviorService.Start(npcFolder, config)
+DragService.Start(npcFolder, config)
 WeaponService.Start(RagdollService, ProgressionService)
 
 Players.PlayerAdded:Connect(function(player)
@@ -40,5 +42,5 @@ for _, player in ipairs(Players:GetPlayers()) do
     end)
 end
 
-TestAgentService.Start(RagdollService, npcFolder, WeaponService, ProgressionService)
+TestAgentService.Start(RagdollService, npcFolder, WeaponService, ProgressionService, DragService)
 print(string.format("%s %s initialized", config.GameName, config.Version))
