@@ -24,3 +24,18 @@ jobs:
         run: python -m unittest discover -s mega-brain/tests -v
       - name: Package validation
         run: python mega-brain/scripts/validate_package.py
+      - name: Build portable and Claude Skill archives
+        run: |
+          cd mega-brain
+          zip -qr ../mega-brain-portable.zip .
+          cd skills
+          zip -qr ../../mega-brain-claude-skill.zip mega-brain
+      - name: Upload installable archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-brain-installers
+          path: |
+            mega-brain-portable.zip
+            mega-brain-claude-skill.zip
+          if-no-files-found: error
+          retention-days: 30
