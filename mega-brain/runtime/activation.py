@@ -2,13 +2,13 @@
 from __future__ import annotations
 import re
 
-_MAXIMUM = re.compile(r"\\b(no máximo|no maximo|maximum|absolute maximum|at its maximum|no limite)\\b", re.I)
+_MAXIMUM = re.compile(r"\b(no máximo|no maximo|maximum|absolute maximum|at its maximum|no limite)\b", re.I)
 _PATTERNS = (
-    re.compile(r"mega\\s+brain\\s*(?:at\\s*)?(\\d+(?:[.,]\\d+)?\\s*%)", re.I),
-    re.compile(r"(\\d+(?:[.,]\\d+)?\\s*%)\\s*mega\\s+brain", re.I),
-    re.compile(r"mega\\s+brain\\s*(?:×|x)\\s*(\\d+(?:[.,]\\d+)?)", re.I),
-    re.compile(r"(\\d+(?:[.,]\\d+)?)\\s*(?:×|x)\\s*mega\\s+brain", re.I),
-    re.compile(r"mega\\s+brain\\s+(\\d+(?:[.,]\\d+)?)", re.I),
+    re.compile(r"mega\s+brain\s*(?:at\s*)?(\d+(?:[.,]\d+)?\s*%)", re.I),
+    re.compile(r"(\d+(?:[.,]\d+)?\s*%)\s*mega\s+brain", re.I),
+    re.compile(r"mega\s+brain\s*(?:×|x)\s*(\d+(?:[.,]\d+)?)", re.I),
+    re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:×|x)\s*mega\s+brain", re.I),
+    re.compile(r"mega\s+brain\s+(\d+(?:[.,]\d+)?)", re.I),
 )
 
 def parse_activation(message: str) -> str | None:
@@ -20,6 +20,5 @@ def parse_activation(message: str) -> str | None:
     for pattern in _PATTERNS:
         match = pattern.search(message)
         if match:
-            value = match.group(1).replace(",", ".").replace(" ", "")
-            return value
+            return match.group(1).replace(",", ".").replace(" ", "")
     return None
