@@ -1,0 +1,26 @@
+name: Mega Brain CI
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "mega-brain/**"
+      - ".github/workflows/mega-brain-ci.yml"
+  pull_request:
+    paths:
+      - "mega-brain/**"
+      - ".github/workflows/mega-brain-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s mega-brain/tests -v
+      - name: Package validation
+        run: python mega-brain/scripts/validate_package.py
