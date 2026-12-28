@@ -21,9 +21,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Unit tests
-        run: python -m unittest discover -s mega-brain/tests -v
+        working-directory: mega-brain
+        run: python -m unittest discover -s tests -v
       - name: Package validation
-        run: python mega-brain/scripts/validate_package.py
+        working-directory: mega-brain
+        run: python scripts/validate_package.py
       - name: Build portable and Claude Skill archives
         run: |
           cd mega-brain
