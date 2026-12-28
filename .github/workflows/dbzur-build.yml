@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - dragonblockz-ultra-remake-1.20.1
+      - dbzur/github-first-execution
     paths:
       - 'dragonblockz-ultra-remake/**'
       - '.github/workflows/dbzur-build.yml'
