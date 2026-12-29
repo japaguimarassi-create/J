@@ -21,7 +21,9 @@ def test_multimodal_inputs():
         "numeric": torch.randn(2, 3, config.modality_dims["numeric"]),
         "image": torch.randn(2, 2, config.modality_dims["image"])
     }
-    assert model(ids, modality_inputs=modalities)["logits"].shape[1] == 13
+    output = model(ids, modality_inputs=modalities)
+    assert output["logits"].shape == (2, 8, config.vocab_size)
+    assert output["hidden_states"].shape[1] == 13
 
 def test_tokenizer_roundtrip():
     tokenizer = ByteTokenizer()
