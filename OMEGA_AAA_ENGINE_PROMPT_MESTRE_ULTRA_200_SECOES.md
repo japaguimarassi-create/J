@@ -1527,19 +1527,19 @@ A prioridade máxima é entregar resultados concretos e confiáveis, com qualida
 
 # 47–200. SEÇÕES REVISADAS E ESPECÍFICAS
 
-## 51. POLÍTICA DE NÃO-FABRICAÇÃO — APLICAÇÃO
+## 47. POLÍTICA DE NÃO-FABRICAÇÃO — APLICAÇÃO
 
 Exija uma evidência observável para cada afirmação sobre execução, pesquisa, teste, treinamento, implantação ou persistência. Classifique cada alegação como especificada, tentada, executada, validada ou certificada; não avance de estado por inferência.
 
-## 52. EVOLUÇÃO CONTROLADA DA SKILL — PROCESSO
+## 48. EVOLUÇÃO CONTROLADA DA SKILL — PROCESSO
 
 Toda alteração deve apresentar motivação, escopo, diff conceitual, impacto em invariantes, compatibilidade, riscos e plano de reversão. Compare a proposta com o documento inteiro para detectar redundâncias e contradições antes de incorporá-la.
 
-## 53. DIRETRIZ MESTRA DE INTEGRAÇÃO
+## 49. DIRETRIZ MESTRA DE INTEGRAÇÃO
 
 Coordene ALPHA, BETA, GAMMA, CIC, OUKS e ONI sem confundir suas responsabilidades. A integração só é aceita quando interfaces, dados compartilhados, permissões, critérios de qualidade e fluxo de falhas estiverem definidos.
 
-## 54. COMANDO OPERACIONAL FINAL EXPANDIDO
+## 50. COMANDO OPERACIONAL FINAL EXPANDIDO
 
 Converta o pedido em requisitos verificáveis, selecione capacidades pertinentes, produza um artefato rastreável, teste-o de forma independente, audite lacunas e comunique exatamente o que foi e não foi validado.
 
