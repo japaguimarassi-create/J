@@ -65,29 +65,35 @@ class OmniaBrain(nn.Module):
         batch, length = input_ids.shape
         if length > self.config.max_sequence_length:
             raise ValueError("Sequence exceeds max_sequence_length")
-        positions = torch.arange(length, device=input_ids.device).unsqueeze(0)
-        x = self.token_embedding(input_ids) + self.position_embedding(positions)
+        token_states = self.token_embedding(input_ids)
+        modality_states = []
         if modality_inputs:
-            additions = []
             for name, values in modality_inputs.items():
                 if name not in self.modality_adapters:
                     raise ValueError(f"Unsupported modality: {name}")
                 if values.ndim != 3 or values.shape[0] != batch:
                     raise ValueError(f"{name} must have shape [batch, sequence, features]")
-                additions.append(self.modality_adapters[name](values.to(x.dtype)))
-            if additions:
-                x = torch.cat([x] + additions, dim=1)
-        total_length = x.shape[1]
+                expected = self.config.modality_dims[name]
+                if values.shape[-1] != expected:
+                    raise ValueError(f"{name} feature dimension must be {expected}")
+                projected = self.modality_adapters[name](values.to(device=input_ids.device, dtype=token_states.dtype))
+                modality_states.append(projected)
+        modality_length = sum(state.shape[1] for state in modality_states)
+        total_length = length + modality_length
+        if total_length > self.config.max_sequence_length:
+            raise ValueError("Combined text and modality sequence exceeds max_sequence_length")
+        states = torch.cat(modality_states + [token_states], dim=1) if modality_states else token_states
+        positions = torch.arange(total_length, device=input_ids.device).unsqueeze(0)
+        x = states + self.position_embedding(positions)
         causal_mask = torch.triu(torch.ones(total_length, total_length, device=x.device,
                                             dtype=torch.bool), diagonal=1)
         padding_mask = None
         if attention_mask is not None:
             if attention_mask.shape != (batch, length):
                 raise ValueError("attention_mask must match input_ids")
-            if total_length != length:
-                extra = torch.ones(batch, total_length - length, device=x.device,
-                                   dtype=attention_mask.dtype)
-                attention_mask = torch.cat([attention_mask, extra], dim=1)
+            if modality_length:
+                prefix = torch.ones(batch, modality_length, device=x.device, dtype=attention_mask.dtype)
+                attention_mask = torch.cat([prefix, attention_mask], dim=1)
             padding_mask = attention_mask == 0
         for block in self.blocks:
             x = block(x, causal_mask, padding_mask)
@@ -95,9 +101,10 @@ class OmniaBrain(nn.Module):
         query = self.memory_norm(x)
         recalled, _ = self.memory_attention(query, memory, memory, need_weights=False)
         x = self.final_norm(x + recalled)
-        pooled = x[:, :length].mean(dim=1)
+        text_states = x[:, modality_length:]
+        pooled = text_states.mean(dim=1)
         return {
-            "logits": self.text_head(x[:, :length]),
+            "logits": self.text_head(text_states),
             "classification": self.classification_head(pooled),
             "numeric": self.numeric_head(pooled).squeeze(-1),
             "actions": self.action_head(pooled),
