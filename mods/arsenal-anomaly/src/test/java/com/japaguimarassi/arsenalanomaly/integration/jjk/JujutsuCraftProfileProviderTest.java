@@ -1,6 +1,7 @@
 package com.japaguimarassi.arsenalanomaly.integration.jjk;
 
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Optional;
 
@@ -12,6 +13,18 @@ public final class JujutsuCraftProfileProviderTest {
         Optional<EntityProfile> gojo = JujutsuCraftProfileProvider.profileForPath("gojo_satoru");
         require(gojo.isPresent() && gojo.get().sorcerer(),
                 "An exact known sorcerer ID must resolve as a sorcerer");
+
+        Optional<EntityProfile> gojoById = JujutsuCraftProfileProvider.profileForEntityId(
+                new ResourceLocation("jujutsucraft", "gojo_satoru")
+        );
+        require(gojoById.isPresent() && gojoById.get().sorcerer(),
+                "JJK profiles must be resolvable through the entity registry ID");
+
+        Optional<EntityProfile> wrongNamespace = JujutsuCraftProfileProvider.profileForEntityId(
+                new ResourceLocation("unrelated_mod", "gojo_satoru")
+        );
+        require(wrongNamespace.isEmpty(),
+                "An unrelated namespace must not inherit a JJK character profile");
 
         Optional<EntityProfile> mahito = JujutsuCraftProfileProvider.profileForPath("mahito");
         require(mahito.isPresent()
