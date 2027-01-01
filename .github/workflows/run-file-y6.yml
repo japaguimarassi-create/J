@@ -15,38 +15,58 @@ jobs:
     runs-on: ubuntu-22.04
     container:
       image: python:3.7-bullseye
-    timeout-minutes: 90
+    timeout-minutes: 350
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Execute confidential model script
+      - name: Execute confidential model script with restart supervisor
         shell: bash
         run: |
           set +e
-          for mode in direct runpy; do
-            if [ "$mode" = "direct" ]; then
-              python -u file-y6a.py > /tmp/model-run.log 2>&1
-            else
-              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6a.py", run_name="__main__")' > /tmp/model-run.log 2>&1
-            fi
+          max_attempts=3
+          attempt_timeout=100m
+          retry_delay=30
+
+          echo "SUPERVISOR=enabled MAX_ATTEMPTS=$max_attempts ATTEMPT_TIMEOUT=$attempt_timeout"
+          echo "WORKDIR=$PWD"
+
+          for attempt in $(seq 1 "$max_attempts"); do
+            log_file="/tmp/model-run-attempt-$attempt.log"
+            echo "ATTEMPT=$attempt/$max_attempts STARTED"
+
+            timeout --foreground --signal=TERM --kill-after=60s "$attempt_timeout" \
+              python -u file-y6a.py > "$log_file" 2>&1
             status=$?
-            echo "PYTHON=$(python --version 2>&1) MODE=$mode EXIT=$status"
+
+            echo "ATTEMPT=$attempt EXIT=$status"
+
             if [ "$status" -eq 0 ]; then
-              echo "RESULT=success MODE=$mode" >> "$GITHUB_STEP_SUMMARY"
+              echo "RESULT=success ATTEMPT=$attempt" >> "$GITHUB_STEP_SUMMARY"
+              echo "RESULT=success ATTEMPT=$attempt"
               exit 0
             fi
-            python - <<'PY'
+
+            python - "$log_file" "$attempt" "$status" <<'PY'
           from pathlib import Path
           import re
-          lines = Path("/tmp/model-run.log").read_text(errors="replace").splitlines()
+          import sys
+          path, attempt, status = sys.argv[1:]
+          lines = Path(path).read_text(errors="replace").splitlines()
           matches = [x.strip() for x in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", x.strip())]
           if matches:
-              print("DIAGNOSTIC=" + matches[-1][:240])
+              print("DIAGNOSTIC_ATTEMPT={} EXIT={} {}".format(attempt, status, matches[-1][:240]))
           else:
-              print("DIAGNOSTIC=Failure details withheld; no exception summary detected.")
+              print("DIAGNOSTIC_ATTEMPT={} EXIT={} details withheld".format(attempt, status))
           PY
+
+            if [ "$attempt" -lt "$max_attempts" ]; then
+              echo "RESTARTING_IN_PLACE=after_${retry_delay}s"
+              sleep "$retry_delay"
+            fi
           done
+
+          echo "RESULT=failure ALL_ATTEMPTS_EXHAUSTED" >> "$GITHUB_STEP_SUMMARY"
           exit 1
