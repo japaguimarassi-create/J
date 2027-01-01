@@ -4,7 +4,6 @@ import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfileProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -14,59 +13,86 @@ import java.util.Set;
 
 public final class JujutsuCraftProfileProvider implements EntityProfileProvider {
     private static final String MOD_ID = "jujutsucraft";
+    private static final ResourceLocation PLAYER_ID = new ResourceLocation("minecraft", "player");
+
     private static final Set<String> HUMANOID_CURSES = Set.of(
             "mahito", "jogo", "hanami", "dagon", "naoya_zenin_curse"
     );
+
+    private static final Set<String> CURSED_SPIRITS = Set.of(
+            "mahito", "jogo", "hanami", "dagon", "naoya_zenin_curse",
+            "kurourushi", "finger_bearer", "smallpox_deity"
+    );
+
     private static final Set<String> KNOWN_SORCERERS = Set.of(
-            "gojo", "gojo_satoru", "sukuna", "ryomen_sukuna", "geto", "suguru_geto",
-            "kenjaku", "yuta", "yuta_okkotsu", "yuji", "itadori_yuji", "megumi",
-            "fushiguro_megumi", "nobara", "nanami", "toji", "maki", "choso"
+            "gojo", "gojo_satoru", "sukuna", "ryomen_sukuna",
+            "geto", "suguru_geto", "kenjaku", "yuta", "yuta_okkotsu",
+            "yuji", "itadori_yuji", "megumi", "fushiguro_megumi",
+            "nobara", "nanami", "toji", "maki", "choso"
     );
 
     @Override
     public Optional<EntityProfile> getProfile(LivingEntity entity) {
-        if (!ModList.get().isLoaded(MOD_ID)) {
+        if (entity == null || !ModList.get().isLoaded(MOD_ID)) {
             return Optional.empty();
-        }
-
-        if (entity instanceof Player) {
-            return Optional.of(new EntityProfile("jujutsucraft:human_user", true, true, 0.0));
         }
 
         ResourceLocation entityId = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
-        if (entityId == null || !MOD_ID.equals(entityId.getNamespace())) {
+        return profileForEntityId(entityId);
+    }
+
+    @Override
+    public Optional<EntityProfile> getProfile(ResourceLocation entityTypeId) {
+        if (!ModList.get().isLoaded(MOD_ID)) {
+            return Optional.empty();
+        }
+        return profileForEntityId(entityTypeId);
+    }
+
+    static Optional<EntityProfile> profileForEntityId(ResourceLocation entityTypeId) {
+        if (entityTypeId == null) {
+            return Optional.empty();
+        }
+        if (PLAYER_ID.equals(entityTypeId)) {
+            return Optional.of(playerProfile());
+        }
+        if (!MOD_ID.equals(entityTypeId.getNamespace())) {
+            return Optional.empty();
+        }
+        return profileForPath(entityTypeId.getPath());
+    }
+
+    static EntityProfile playerProfile() {
+        return new EntityProfile("jujutsucraft:player", true, true, 0.0, false);
+    }
+
+    static Optional<EntityProfile> profileForPath(String path) {
+        if (path == null || path.isBlank()) {
             return Optional.empty();
         }
 
-        String path = entityId.getPath().toLowerCase(Locale.ROOT);
-        String normalized = path.replace('-', '_');
+        String normalized = path.toLowerCase(Locale.ROOT).replace('-', '_');
 
-        if (isCursedSpirit(normalized)) {
-            boolean humanoid = HUMANOID_CURSES.stream().anyMatch(normalized::contains);
+        if (CURSED_SPIRITS.contains(normalized)) {
             return Optional.of(new EntityProfile(
                     "jujutsucraft:cursed_spirit",
-                    humanoid,
+                    HUMANOID_CURSES.contains(normalized),
                     false,
-                    1.0
+                    1.0,
+                    false
             ));
         }
 
-        if (KNOWN_SORCERERS.stream().anyMatch(normalized::contains)) {
-            return Optional.of(new EntityProfile("jujutsucraft:sorcerer", true, true, 0.0));
+        if (KNOWN_SORCERERS.contains(normalized)) {
+            return Optional.of(new EntityProfile(
+                    "jujutsucraft:sorcerer",
+                    true,
+                    true,
+                    0.0,
+                    true
+            ));
         }
 
         return Optional.empty();
-    }
-
-    private static boolean isCursedSpirit(String path) {
-        return path.contains("curse")
-                || path.contains("spirit")
-                || path.contains("jogo")
-                || path.contains("hanami")
-                || path.contains("dagon")
-                || path.contains("mahito")
-                || path.contains("kurourushi")
-                || path.contains("finger_bearer")
-                || path.contains("smallpox_deity");
     }
 }
