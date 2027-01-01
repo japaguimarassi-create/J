@@ -57,7 +57,7 @@ jobs:
           PY
           done
           echo "success=false" >> "$GITHUB_OUTPUT"
-          exit 1
+          exit 0
 
       - name: Set up Python 3.9
         if: ${{ !cancelled() && steps.38.outputs.success != 'true' }}
@@ -254,3 +254,8 @@ jobs:
           echo "success=false" >> "$GITHUB_OUTPUT"
           exit 1
 
+      - name: Mark all compatibility attempts failed
+        if: ${{ steps.py38.outputs.success != 'true' && steps.py39.outputs.success != 'true' && steps.py310.outputs.success != 'true' && steps.py311.outputs.success != 'true' && steps.py312.outputs.success != 'true' && steps.py313.outputs.success != 'true' }}
+        run: |
+          echo "No tested Python version and launcher combination completed successfully." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
