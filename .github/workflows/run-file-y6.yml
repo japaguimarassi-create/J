@@ -25,13 +25,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Execute confidential script
+      - name: Execute through runpy wrapper
         shell: bash
         run: |
           set +e
-          python -u file-y6.py > /tmp/model-run.log 2>&1
+          python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
           status=$?
+          echo "EXECUTOR=runpy"
           echo "SCRIPT_EXIT_CODE=$status"
-          echo "---- Last 40 execution-log lines (source code is not displayed) ----"
-          tail -n 40 /tmp/model-run.log
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          lines = Path("/tmp/model-run.log").read_text(errors="replace").splitlines()
+          print("LOG_LINES=" + str(len(lines)))
+          errors = [line.strip() for line in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", line.strip())]
+          if errors:
+              print("DIAGNOSTIC=" + errors[-1][:300])
+          elif status == 0:
+              print("DIAGNOSTIC=Execution completed without a reported exception.")
+          else:
+              print("DIAGNOSTIC=Non-zero exit; detailed output withheld to preserve source confidentiality.")
+          PY
           exit "$status"
