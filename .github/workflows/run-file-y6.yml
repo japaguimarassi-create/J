@@ -36,9 +36,9 @@ jobs:
           set +e
           for mode in direct runpy; do
             if [ "$mode" = "direct" ]; then
-              python -u file-y6.py > /tmp/model-run.log 2>&1
+              python -u file-y6a.py > /tmp/model-run.log 2>&1
             else
-              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
+              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6a.py", run_name="__main__")' > /tmp/model-run.log 2>&1
             fi
             status=$?
             echo "PYTHON=3.15 MODE=$mode EXIT=$status"
@@ -76,9 +76,9 @@ jobs:
           set +e
           for mode in direct runpy; do
             if [ "$mode" = "direct" ]; then
-              python -u file-y6.py > /tmp/model-run.log 2>&1
+              python -u file-y6a.py > /tmp/model-run.log 2>&1
             else
-              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
+              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6a.py", run_name="__main__")' > /tmp/model-run.log 2>&1
             fi
             status=$?
             echo "PYTHON=3.15.3 MODE=$mode EXIT=$status"
