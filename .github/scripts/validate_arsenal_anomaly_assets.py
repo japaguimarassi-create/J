@@ -103,7 +103,8 @@ def main() -> int:
             namespace, separator, texture_path = reference.partition(":")
             if not separator:
                 namespace, texture_path = "arsenalanomaly", reference
-            if (not re.fullmatch(r"[a-z0-9_.-]+", namespace)
+            if (namespace in {".", ".."}
+                    or not re.fullmatch(r"[a-z0-9_.-]+", namespace)
                     or not re.fullmatch(r"[a-z0-9/._-]+", texture_path)
                     or ".." in Path(texture_path).parts):
                 fail(errors, f"{model_path.relative_to(ROOT)}: unsafe texture reference: {reference}")
