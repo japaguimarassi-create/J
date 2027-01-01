@@ -20,17 +20,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Python 3.15
-        id: setup315
-        continue-on-error: true
+      - name: Set up Python 3.7
         uses: actions/setup-python@v6
         with:
-          python-version: "3.15"
+          python-version: "3.7"
 
-      - name: Try Python 3.15 launch methods
-        id: try315
-        if: always() && steps.setup315.outcome == 'success'
-        continue-on-error: true
+      - name: Execute confidential model script
         shell: bash
         run: |
           set +e
@@ -41,9 +36,9 @@ jobs:
               python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6a.py", run_name="__main__")' > /tmp/model-run.log 2>&1
             fi
             status=$?
-            echo "PYTHON=3.15 MODE=$mode EXIT=$status"
+            echo "PYTHON=$(python --version 2>&1) MODE=$mode EXIT=$status"
             if [ "$status" -eq 0 ]; then
-              echo "RESULT=success PYTHON=3.15 MODE=$mode" >> "$GITHUB_STEP_SUMMARY"
+              echo "RESULT=success MODE=$mode" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             python - <<'PY'
@@ -57,51 +52,4 @@ jobs:
               print("DIAGNOSTIC=Failure details withheld; no exception summary detected.")
           PY
           done
-          exit 1
-
-      - name: Set up Python 3.15.3
-        id: setup3153
-        if: always() && steps.try315.outcome != 'success'
-        continue-on-error: true
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.15.3"
-
-      - name: Try Python 3.15.3 launch methods
-        id: try3153
-        if: always() && steps.try315.outcome != 'success' && steps.setup3153.outcome == 'success'
-        continue-on-error: true
-        shell: bash
-        run: |
-          set +e
-          for mode in direct runpy; do
-            if [ "$mode" = "direct" ]; then
-              python -u file-y6a.py > /tmp/model-run.log 2>&1
-            else
-              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6a.py", run_name="__main__")' > /tmp/model-run.log 2>&1
-            fi
-            status=$?
-            echo "PYTHON=3.15.3 MODE=$mode EXIT=$status"
-            if [ "$status" -eq 0 ]; then
-              echo "RESULT=success PYTHON=3.15.3 MODE=$mode" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            python - <<'PY'
-          from pathlib import Path
-          import re
-          lines = Path("/tmp/model-run.log").read_text(errors="replace").splitlines()
-          matches = [x.strip() for x in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", x.strip())]
-          if matches:
-              print("DIAGNOSTIC=" + matches[-1][:240])
-          else:
-              print("DIAGNOSTIC=Failure details withheld; no exception summary detected.")
-          PY
-          done
-          exit 1
-
-      - name: Mark run failed if both versions failed
-        if: always() && steps.try315.outcome != 'success' && steps.try3153.outcome != 'success'
-        shell: bash
-        run: |
-          echo "Neither Python 3.15 nor Python 3.15.3 completed successfully." >> "$GITHUB_STEP_SUMMARY"
           exit 1
