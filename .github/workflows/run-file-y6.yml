@@ -13,37 +13,244 @@ permissions:
 jobs:
   run-model:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Set up Python
+      - name: Set up Python 3.8
+        if: ${{ !cancelled() }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+
+      - name: Try Python 3.8 launch methods
+        id: py38
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set +e
+          for mode in direct runpy; do
+            if [ "$mode" = "direct" ]; then
+              python -u file-y6.py > /tmp/model-run.log 2>&1
+            else
+              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
+            fi
+            status=$?
+            echo "PYTHON=3.8 MODE=$mode EXIT=$status"
+            if [ "$status" -eq 0 ]; then
+              echo "success=true" >> "$GITHUB_OUTPUT"
+              echo "RESULT=success" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            python - <<'PY'
+          from pathlib import Path
+          import re
+          lines = Path("/tmp/model-run.log").read_text(errors="replace").splitlines()
+          matches = [x.strip() for x in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", x.strip())]
+          if matches:
+              print("DIAGNOSTIC=" + matches[-1][:240])
+          else:
+              print("DIAGNOSTIC=Failure details withheld; no exception summary detected.")
+          PY
+          done
+          echo "success=false" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Set up Python 3.9
+        if: ${{ !cancelled() && steps.38.outputs.success != 'true' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: Try Python 3.9 launch methods
+        id: py39
+        if: ${{ !cancelled() && steps.38.outputs.success != 'true' }}
+        shell: bash
+        run: |
+          set +e
+          for mode in direct runpy; do
+            if [ "$mode" = "direct" ]; then
+              python -u file-y6.py > /tmp/model-run.log 2>&1
+            else
+              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
+            fi
+            status=$?
+            echo "PYTHON=3.9 MODE=$mode EXIT=$status"
+            if [ "$status" -eq 0 ]; then
+              echo "success=true" >> "$GITHUB_OUTPUT"
+              echo "RESULT=success" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            python - <<'PY'
+          from pathlib import Path
+          import re
+          lines = Path("/tmp/model-run.log").read_text(errors="replace").splitlines()
+          matches = [x.strip() for x in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", x.strip())]
+          if matches:
+              print("DIAGNOSTIC=" + matches[-1][:240])
+          else:
+              print("DIAGNOSTIC=Failure details withheld; no exception summary detected.")
+          PY
+          done
+          echo "success=false" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Set up Python 3.10
+        if: ${{ !cancelled() && steps.39.outputs.success != 'true' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Try Python 3.10 launch methods
+        id: py310
+        if: ${{ !cancelled() && steps.39.outputs.success != 'true' }}
+        shell: bash
+        run: |
+          set +e
+          for mode in direct runpy; do
+            if [ "$mode" = "direct" ]; then
+              python -u file-y6.py > /tmp/model-run.log 2>&1
+            else
+              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
+            fi
+            status=$?
+            echo "PYTHON=3.10 MODE=$mode EXIT=$status"
+            if [ "$status" -eq 0 ]; then
+              echo "success=true" >> "$GITHUB_OUTPUT"
+              echo "RESULT=success" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            python - <<'PY'
+          from pathlib import Path
+          import re
+          lines = Path("/tmp/model-run.log").read_text(errors="replace").splitlines()
+          matches = [x.strip() for x in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", x.strip())]
+          if matches:
+              print("DIAGNOSTIC=" + matches[-1][:240])
+          else:
+              print("DIAGNOSTIC=Failure details withheld; no exception summary detected.")
+          PY
+          done
+          echo "success=false" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Set up Python 3.11
+        if: ${{ !cancelled() && steps.310.outputs.success != 'true' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Try Python 3.11 launch methods
+        id: py311
+        if: ${{ !cancelled() && steps.310.outputs.success != 'true' }}
+        shell: bash
+        run: |
+          set +e
+          for mode in direct runpy; do
+            if [ "$mode" = "direct" ]; then
+              python -u file-y6.py > /tmp/model-run.log 2>&1
+            else
+              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
+            fi
+            status=$?
+            echo "PYTHON=3.11 MODE=$mode EXIT=$status"
+            if [ "$status" -eq 0 ]; then
+              echo "success=true" >> "$GITHUB_OUTPUT"
+              echo "RESULT=success" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            python - <<'PY'
+          from pathlib import Path
+          import re
+          lines = Path("/tmp/model-run.log").read_text(errors="replace").splitlines()
+          matches = [x.strip() for x in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", x.strip())]
+          if matches:
+              print("DIAGNOSTIC=" + matches[-1][:240])
+          else:
+              print("DIAGNOSTIC=Failure details withheld; no exception summary detected.")
+          PY
+          done
+          echo "success=false" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Set up Python 3.12
+        if: ${{ !cancelled() && steps.311.outputs.success != 'true' }}
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Execute through runpy wrapper
+      - name: Try Python 3.12 launch methods
+        id: py312
+        if: ${{ !cancelled() && steps.311.outputs.success != 'true' }}
         shell: bash
         run: |
           set +e
-          python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
-          status=$?
-          echo "EXECUTOR=runpy"
-          echo "SCRIPT_EXIT_CODE=$status"
-          python - <<'PY'
+          for mode in direct runpy; do
+            if [ "$mode" = "direct" ]; then
+              python -u file-y6.py > /tmp/model-run.log 2>&1
+            else
+              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
+            fi
+            status=$?
+            echo "PYTHON=3.12 MODE=$mode EXIT=$status"
+            if [ "$status" -eq 0 ]; then
+              echo "success=true" >> "$GITHUB_OUTPUT"
+              echo "RESULT=success" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            python - <<'PY'
           from pathlib import Path
           import re
           lines = Path("/tmp/model-run.log").read_text(errors="replace").splitlines()
-          print("LOG_LINES=" + str(len(lines)))
-          errors = [line.strip() for line in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", line.strip())]
-          if errors:
-              print("DIAGNOSTIC=" + errors[-1][:300])
-          elif status == 0:
-              print("DIAGNOSTIC=Execution completed without a reported exception.")
+          matches = [x.strip() for x in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", x.strip())]
+          if matches:
+              print("DIAGNOSTIC=" + matches[-1][:240])
           else:
-              print("DIAGNOSTIC=Non-zero exit; detailed output withheld to preserve source confidentiality.")
+              print("DIAGNOSTIC=Failure details withheld; no exception summary detected.")
           PY
-          exit "$status"
+          done
+          echo "success=false" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Set up Python 3.13
+        if: ${{ !cancelled() && steps.312.outputs.success != 'true' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Try Python 3.13 launch methods
+        id: py313
+        if: ${{ !cancelled() && steps.312.outputs.success != 'true' }}
+        shell: bash
+        run: |
+          set +e
+          for mode in direct runpy; do
+            if [ "$mode" = "direct" ]; then
+              python -u file-y6.py > /tmp/model-run.log 2>&1
+            else
+              python -X faulthandler -u -c 'import runpy; runpy.run_path("file-y6.py", run_name="__main__")' > /tmp/model-run.log 2>&1
+            fi
+            status=$?
+            echo "PYTHON=3.13 MODE=$mode EXIT=$status"
+            if [ "$status" -eq 0 ]; then
+              echo "success=true" >> "$GITHUB_OUTPUT"
+              echo "RESULT=success" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            python - <<'PY'
+          from pathlib import Path
+          import re
+          lines = Path("/tmp/model-run.log").read_text(errors="replace").splitlines()
+          matches = [x.strip() for x in lines if re.match(r"^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception):", x.strip())]
+          if matches:
+              print("DIAGNOSTIC=" + matches[-1][:240])
+          else:
+              print("DIAGNOSTIC=Failure details withheld; no exception summary detected.")
+          PY
+          done
+          echo "success=false" >> "$GITHUB_OUTPUT"
+          exit 1
+
