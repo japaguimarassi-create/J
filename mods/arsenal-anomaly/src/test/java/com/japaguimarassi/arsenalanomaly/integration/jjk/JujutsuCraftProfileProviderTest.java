@@ -1,8 +1,12 @@
 package com.japaguimarassi.arsenalanomaly.integration.jjk;
 
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
+import com.japaguimarassi.arsenalanomaly.profile.EntityProfileProvider;
+import com.japaguimarassi.arsenalanomaly.profile.ProfileRegistry;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 
+import java.util.Map;
 import java.util.Optional;
 
 public final class JujutsuCraftProfileProviderTest {
@@ -45,9 +49,41 @@ public final class JujutsuCraftProfileProviderTest {
         require(blank.isEmpty(),
                 "Blank entity identifiers must not resolve");
 
+        verifyRegistryResolution();
+
         EntityProfile player = JujutsuCraftProfileProvider.playerProfile();
         require(player.humanoidAnatomy() && player.supportsBleeding() && !player.sorcerer(),
                 "The generic player profile must not imply canon sorcerer eligibility");
+    }
+
+    private static void verifyRegistryResolution() {
+        ResourceLocation targetId = new ResourceLocation("testmod", "profiled_sorcerer");
+        EntityProfile provided = new EntityProfile("testmod:provided", true, true, 0.0, true);
+        EntityProfile datapackOverride = new EntityProfile("testmod:datapack_override", true, true, 0.0, false);
+
+        EntityProfileProvider testProvider = new EntityProfileProvider() {
+            @Override
+            public Optional<EntityProfile> getProfile(LivingEntity entity) {
+                return Optional.empty();
+            }
+
+            @Override
+            public Optional<EntityProfile> getProfile(ResourceLocation entityTypeId) {
+                return targetId.equals(entityTypeId) ? Optional.of(provided) : Optional.empty();
+            }
+        };
+
+        ProfileRegistry.registerProvider(testProvider);
+        try {
+            require(ProfileRegistry.resolve(targetId).equals(provided),
+                    "The profile registry must query providers by exact entity ID");
+            ProfileRegistry.replaceDatapackProfiles(Map.of(targetId, datapackOverride));
+            require(ProfileRegistry.resolve(targetId).equals(datapackOverride),
+                    "Datapack profiles must override provider-generated defaults");
+        } finally {
+            ProfileRegistry.replaceDatapackProfiles(Map.of());
+            ProfileRegistry.unregisterProvider(testProvider);
+        }
     }
 
     private static void require(boolean condition, String message) {
