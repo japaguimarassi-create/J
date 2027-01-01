@@ -109,6 +109,11 @@ def main() -> int:
                     or ".." in Path(texture_path).parts):
                 fail(errors, f"{model_path.relative_to(ROOT)}: unsafe texture reference: {reference}")
                 continue
+            if namespace == "minecraft":
+                continue
+            if namespace != "arsenalanomaly":
+                fail(errors, f"{model_path.relative_to(ROOT)}: unsupported external texture namespace: {namespace}")
+                continue
             texture_file = ASSETS / namespace / "textures" / f"{texture_path}.png"
             texture_refs += 1
             if not texture_file.is_file():
