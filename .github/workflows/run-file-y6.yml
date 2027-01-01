@@ -13,17 +13,14 @@ permissions:
 jobs:
   run-model:
     runs-on: ubuntu-22.04
+    container:
+      image: python:3.7-bullseye
     timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-
-      - name: Set up Python 3.7
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.7"
 
       - name: Execute confidential model script
         shell: bash
