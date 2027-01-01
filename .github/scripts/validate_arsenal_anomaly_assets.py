@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+import re
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -11,7 +12,7 @@ RESOURCES = MOD_ROOT / "src" / "main" / "resources"
 ASSETS = RESOURCES / "assets"
 LANG_DIR = ASSETS / "arsenalanomaly" / "lang"
 MODEL_DIR = ASSETS / "arsenalanomaly" / "models" / "item"
-PNG_SIGNATURE = b"\\x89PNG\\r\\n\\x1a\\n"
+PNG_SIGNATURE = bytes.fromhex("89504e470d0a1a0a")
 
 
 class DuplicateKeyError(ValueError):
@@ -102,7 +103,9 @@ def main() -> int:
             namespace, separator, texture_path = reference.partition(":")
             if not separator:
                 namespace, texture_path = "arsenalanomaly", reference
-            if not namespace or not texture_path or ".." in Path(texture_path).parts:
+            if (not re.fullmatch(r"[a-z0-9_.-]+", namespace)
+                    or not re.fullmatch(r"[a-z0-9/._-]+", texture_path)
+                    or ".." in Path(texture_path).parts):
                 fail(errors, f"{model_path.relative_to(ROOT)}: unsafe texture reference: {reference}")
                 continue
             texture_file = ASSETS / namespace / "textures" / f"{texture_path}.png"
