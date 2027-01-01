@@ -4,7 +4,6 @@ import com.japaguimarassi.arsenalanomaly.profile.EntityProfile;
 import com.japaguimarassi.arsenalanomaly.profile.EntityProfileProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -14,6 +13,7 @@ import java.util.Set;
 
 public final class JujutsuCraftProfileProvider implements EntityProfileProvider {
     private static final String MOD_ID = "jujutsucraft";
+    private static final ResourceLocation PLAYER_ID = new ResourceLocation("minecraft", "player");
 
     private static final Set<String> HUMANOID_CURSES = Set.of(
             "mahito", "jogo", "hanami", "dagon", "naoya_zenin_curse"
@@ -37,16 +37,29 @@ public final class JujutsuCraftProfileProvider implements EntityProfileProvider 
             return Optional.empty();
         }
 
-        if (entity instanceof Player) {
-            return Optional.of(playerProfile());
-        }
-
         ResourceLocation entityId = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
-        if (entityId == null || !MOD_ID.equals(entityId.getNamespace())) {
+        return profileForEntityId(entityId);
+    }
+
+    @Override
+    public Optional<EntityProfile> getProfile(ResourceLocation entityTypeId) {
+        if (!ModList.get().isLoaded(MOD_ID)) {
             return Optional.empty();
         }
+        return profileForEntityId(entityTypeId);
+    }
 
-        return profileForPath(entityId.getPath());
+    static Optional<EntityProfile> profileForEntityId(ResourceLocation entityTypeId) {
+        if (entityTypeId == null) {
+            return Optional.empty();
+        }
+        if (PLAYER_ID.equals(entityTypeId)) {
+            return Optional.of(playerProfile());
+        }
+        if (!MOD_ID.equals(entityTypeId.getNamespace())) {
+            return Optional.empty();
+        }
+        return profileForPath(entityTypeId.getPath());
     }
 
     static EntityProfile playerProfile() {
