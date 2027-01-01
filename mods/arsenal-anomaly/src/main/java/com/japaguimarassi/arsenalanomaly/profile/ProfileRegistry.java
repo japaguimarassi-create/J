@@ -7,9 +7,11 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -63,6 +65,18 @@ public final class ProfileRegistry {
     }
 
     public static EntityProfile resolve(LivingEntity entity) {
+        if (entity == null) {
+            return EntityProfile.unknown();
+        }
+
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        if (id != null) {
+            EntityProfile datapackProfile = DATAPACK_PROFILES.get(id);
+            if (datapackProfile != null) {
+                return datapackProfile;
+            }
+        }
+
         for (EntityProfileProvider provider : PROVIDERS) {
             try {
                 Optional<EntityProfile> profile = provider.getProfile(entity);
@@ -74,18 +88,31 @@ public final class ProfileRegistry {
             }
         }
 
-        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
-        return id == null ? EntityProfile.unknown() : resolve(id);
+        return resolve(id);
     }
 
     public static EntityProfile resolve(ResourceLocation entityTypeId) {
         if (entityTypeId == null) {
             return EntityProfile.unknown();
         }
+
         EntityProfile datapackProfile = DATAPACK_PROFILES.get(entityTypeId);
         if (datapackProfile != null) {
             return datapackProfile;
         }
+
+        for (EntityProfileProvider provider : PROVIDERS) {
+            try {
+                Optional<EntityProfile> profile = provider.getProfile(entityTypeId);
+                if (profile != null && profile.isPresent()) {
+                    return profile.get();
+                }
+            } catch (RuntimeException exception) {
+                ArsenalAnomaly.LOGGER.warn("Entity profile provider failed for {}; continuing with fallback resolution",
+                        entityTypeId, exception);
+            }
+        }
+
         return PROFILES.getOrDefault(entityTypeId, EntityProfile.unknown());
     }
 
@@ -94,17 +121,16 @@ public final class ProfileRegistry {
     }
 
     public static List<ResourceLocation> discoverSorcererEntityTypes() {
+        Set<ResourceLocation> candidates = new HashSet<>(PROFILES.keySet());
+        candidates.addAll(DATAPACK_PROFILES.keySet());
+        candidates.addAll(ForgeRegistries.ENTITY_TYPES.getKeys());
+
         List<ResourceLocation> discovered = new ArrayList<>();
-        PROFILES.forEach((id, profile) -> {
-            if (profile.sorcerer()) {
+        for (ResourceLocation id : candidates) {
+            if (resolve(id).sorcerer()) {
                 discovered.add(id);
             }
-        });
-        DATAPACK_PROFILES.forEach((id, profile) -> {
-            if (profile.sorcerer() && !discovered.contains(id)) {
-                discovered.add(id);
-            }
-        });
+        }
         discovered.sort(Comparator.comparing(ResourceLocation::toString));
         return List.copyOf(discovered);
     }
