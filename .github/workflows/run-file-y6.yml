@@ -1,0 +1,37 @@
+name: Run confidential Python model script
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/run-file-y6.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Execute confidential script
+        shell: bash
+        run: |
+          set +e
+          python -u file-y6.py > /tmp/model-run.log 2>&1
+          status=$?
+          echo "SCRIPT_EXIT_CODE=$status"
+          echo "---- Last 40 execution-log lines (source code is not displayed) ----"
+          tail -n 40 /tmp/model-run.log
+          exit "$status"
