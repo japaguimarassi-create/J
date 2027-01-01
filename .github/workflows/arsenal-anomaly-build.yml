@@ -1,16 +1,18 @@
-name: Arsenal Anomaly Build
+name: Arsenal Anomaly Quality Gate
 
 on:
   push:
     branches:
-      - mod/arsenal-anomaly-foundation
+      - 'mod/arsenal-anomaly-*'
     paths:
       - 'mods/arsenal-anomaly/**'
       - '.github/workflows/arsenal-anomaly-build.yml'
+      - '.github/scripts/validate_arsenal_anomaly_assets.py'
   pull_request:
     paths:
       - 'mods/arsenal-anomaly/**'
       - '.github/workflows/arsenal-anomaly-build.yml'
+      - '.github/scripts/validate_arsenal_anomaly_assets.py'
   workflow_dispatch:
 
 concurrency:
@@ -21,8 +23,26 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  validate-assets:
+    name: Validate resources and localization
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate JSON, models, textures and translations
+        run: python .github/scripts/validate_arsenal_anomaly_assets.py
+
+  build:
+    name: Compile, test and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: mods/arsenal-anomaly
@@ -41,8 +61,8 @@ jobs:
         with:
           gradle-version: '8.8'
 
-      - name: Run tests and build mod
-        run: gradle clean test build
+      - name: Run core tests and build mod
+        run: gradle --no-daemon clean test build
 
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
@@ -50,3 +70,4 @@ jobs:
           name: arsenal-anomaly-1.20.1-forge
           path: mods/arsenal-anomaly/build/libs/*.jar
           if-no-files-found: error
+          retention-days: 30
