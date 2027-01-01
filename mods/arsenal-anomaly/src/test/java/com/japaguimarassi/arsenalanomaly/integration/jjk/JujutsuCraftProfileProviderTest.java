@@ -17,7 +17,7 @@ public final class JujutsuCraftProfileProviderTest {
         require(mahito.isPresent()
                         && !mahito.get().supportsBleeding()
                         && !mahito.get().sorcerer()
-                        && !mahito.get().humanoidAnatomy() == false,
+                        && mahito.get().humanoidAnatomy(),
                 "Known humanoid cursed spirits must not be classified as bleeding sorcerers");
 
         Optional<EntityProfile> unknownCharacter = JujutsuCraftProfileProvider.profileForPath("custom_gojo_variant");
